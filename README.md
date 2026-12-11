@@ -1,41 +1,53 @@
 # Super Mario 63 3DS
 
-Super Mario 63 on your 3DS. Not an emulator: Runouw's Flash classic rebuilt from its original source, so it plays the way you remember it, quirks and all.
+A native Nintendo 3DS port of Runouw's Super Mario 63, built from the game's original Flash source. Runs on all 3DS and 2DS models.
 
-The whole game is here, from the intro to the end credits: every course, the castle and its secrets, Bowser's three fights, Luigi, and all 64 Shine Sprites and 64 Star Coins. Only the level editor didn't make the trip.
+## Features
 
-It runs on every 3DS and 2DS, old or New. Most of the testing happened on an Old 2DS, so if it's fine there, it's fine anywhere.
+- The full story, from the intro to the end credits
+- All courses, mini-courses and secret levels, and Bowser's three fights
+- Luigi as a playable character
+- All 64 Shine Sprites and 64 Star Coins
+- Original music and sound effects
+- Four save files
 
-## Installing
+## Planned
 
-Grab the latest version from the [Releases](../../releases) page. You can pick either file:
+- Level editor
+- Multiplayer
+- Bottom screen features
 
-- **sm63_3ds.cia**: install it with FBI and the game gets its own icon on the HOME Menu.
-- **sm63_3ds.3dsx**: drop it in `/3ds/` on your SD card and launch it from the Homebrew Launcher.
+## Installation
 
-For music and sound, your console needs `/3ds/dspfirm.cdc`. If you've never done it, run DSP1 once. Without it, the game works but stays silent.
+Download the latest release from the [Releases](../../releases) page, then either:
 
-Your saves live in `/3ds/sm63_3ds/` on the SD card, whichever version you use.
+- install `sm63_3ds.cia` with FBI, or
+- copy `sm63_3ds.3dsx` to `/3ds/` on your SD card and launch it from the Homebrew Launcher.
+
+Audio requires a DSP firmware dump at `/3ds/dspfirm.cdc` (run DSP1 once). Saves are stored in `/3ds/sm63_3ds/`.
 
 ## Controls
 
-- **Circle Pad**: walk, tap twice to run. Up to go through a door or into a painting, Down to go down a pipe.
-- **A / B**: jump. Time it right on landing for double and triple jumps.
-- **Down**: dive. **X**: spin.
-- **L**: ground pound in the air, read signs and talk to Toads on the ground.
-- **R**: spray FLUDD (hold it to charge the Rocket). **D-Pad Up / Down**: switch nozzles.
-- **START**: pause.
+| Button | Action |
+| --- | --- |
+| Circle Pad | Move (tap twice to run), Up to enter doors and paintings, Down to enter pipes |
+| A / B | Jump |
+| Down | Dive |
+| X | Spin |
+| L | Ground pound (in the air), read signs and talk (on the ground) |
+| R | FLUDD (hold to charge the Rocket nozzle) |
+| D-Pad Up / Down | Switch nozzle |
+| START | Pause |
 
-## Building it yourself
+## Building
 
-Install devkitPro's `3ds-dev` and Python 3, then run `make`. The game's pictures and sounds were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`.
+Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`.
 
 ## Credits
 
-Super Mario 63 was made by Runouw, who released its source code in 2020.
+- Super Mario 63 by Runouw
+- 3DS port by Renalee5
+- HOME Menu icon by simoncadieux18
+- stb_vorbis (public domain), zstd (BSD), miniz tinfl (MIT)
 
-Mario and everything related belong to Nintendo. This is a free fan project, not affiliated with Nintendo or Runouw.
-
-3DS port by Renalee5. HOME Menu icon drawn by simoncadieux18.
-
-Uses stb_vorbis (Sean Barrett, public domain), zstd (Meta Platforms, BSD license) and miniz's tinfl (MIT license).
+Mario and all related characters belong to Nintendo. This is a non-commercial fan project, not affiliated with Nintendo or Runouw.

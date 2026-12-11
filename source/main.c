@@ -92,39 +92,6 @@
 // Circle Pad values go up to about 156; stay clear of the resting drift
 #define PAD_DEADZONE 40
 
-// Objects aren't implemented yet, so just show where they are
-static void drawEntities(const Room *room, int camX, int camY)
-{
-	for (int i = 0; i < room->entity_count; i++) {
-		const RoomEntity *e = &room->entities[i];
-		float x = e->x - camX, y = e->y - camY;
-		u32 color;
-
-		if (x < -8 || x > SCREEN_W + 8 || y < -8 || y > SCREEN_H + 8)
-			continue;
-
-		switch (e->kind) {
-		case ENT_COIN:      continue; // coins.c
-		case ENT_RED_COIN:
-		case ENT_STAR_COIN:
-		case ENT_SHINE:
-		case ENT_GOOMBA:
-		case ENT_BOBOMB:
-		case ENT_SIGN:      continue; // objects.c, enemies.c, signs.c
-		case ENT_TIPPING_LOG: case ENT_MOVING_GREEN: case ENT_GREEN_CIRCLE:
-		case ENT_TOUCH_GREEN: case ENT_ROT_BLOCK: case ENT_FALLING_LOG: case ENT_GOONIE:
-		case ENT_KOOPA: case ENT_SHYGUY: case ENT_BUTTERFLY: case ENT_KING_BOBOMB:
-		case ENT_BLUE_COIN: case ENT_SILVER_STAR: case ENT_HEART:
-		case ENT_BOX: case ENT_BOTTLE: case ENT_NOZZLE_BOX: case ENT_TURBO_BOX: case ENT_ROCKET_BOX: case ENT_CANNON: case ENT_CANNON_PL: case ENT_DOOR: case ENT_STAR_DOOR: case ENT_BOWLING: case ENT_TOAD: case ENT_ONE_UP:
-			continue; // implemented
-		case ENT_ENEMY:     color = C2D_Color32(160, 60, 255, 255);  break;
-		case ENT_ZONE:      color = C2D_Color32(0, 0, 0, 160);       break;
-		default:            color = C2D_Color32(255, 0, 255, 255);   break;
-		}
-		C2D_DrawCircleSolid(x, y, 0.6f, 4.0f, color);
-	}
-}
-
 static MarioInput readInput(void)
 {
 	u32 held = hidKeysHeld();
@@ -466,7 +433,6 @@ int main(void)
 	}
 	const Room *room = NULL;
 	float ticks = 0;
-	bool showEntities = false;
 	u32 tickKeys = 0; // the buttons pressed since the last tick
 	bool paused = false;
 	bool gameOver = false;
@@ -896,8 +862,6 @@ int main(void)
 				continue;
 			}
 		}
-		if (debugEnabled && (down & KEY_SELECT))
-			showEntities = !showEntities;
 
 		MarioInput in = readInput();
 		tickKeys |= down;
@@ -1513,8 +1477,6 @@ int main(void)
 			coinsDraw(cx, cy);
 			objectsDraw(cx, cy);
 			starsDraw(cx, cy);
-			if (showEntities)
-				drawEntities(room, cx, cy);
 			miniFxDrawBack(cx, cy);
 			ballsDraw(cx, cy);
 			kingDraw(cx, cy);
@@ -1650,7 +1612,6 @@ int main(void)
 		aheadStats(&aheadHits, &aheadMisses, &aheadHeld);
 		dbgLine("Read ahead: %d ready %d not  %.1f MB", aheadHits, aheadMisses, aheadHeld / 1048576.0f);
 		printf("%s", HELP_TEXT);
-		dbgLine("SELECT: object markers %s", showEntities ? "on" : "off");
 	}
 
 	menuClose();
