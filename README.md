@@ -43,6 +43,10 @@ Audio requires a DSP firmware dump at `/3ds/dspfirm.cdc` (run DSP1 once). Saves 
 | D-Pad Up / Down | Switch nozzle |
 | START | Pause |
 
+## Bug reports
+
+Found a bug, or something that doesn't play like the original? Open an issue on the [Issues](../../issues) page, with your console, the version shown on the bottom screen, where it happened and a photo if you can.
+
 ## Building
 
 Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`.
