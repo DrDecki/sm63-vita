@@ -42,7 +42,7 @@ jobs:
           mkdir -p /tmp/ciatools && cd /tmp/ciatools
           tag=$(curl -s https://api.github.com/repos/3DSGuy/Project_CTR/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
           git clone -q --depth 1 --branch "$tag" https://github.com/3DSGuy/Project_CTR ctr
-          make -s -C ctr/makerom >/dev/null 2>&1 || make -C ctr/makerom
+          (make -C ctr/makerom deps && make -C ctr/makerom program) >/dev/null 2>&1
           url=$(curl -s https://api.github.com/repos/Epicpkmn11/bannertool/releases/latest | grep -o 'https://[^"]*bannertool[^"]*\.zip' | head -1)
           curl -sL -o bannertool.zip "$url" && unzip -qo bannertool.zip -d bannertool
           mkdir -p bin
