@@ -25,7 +25,7 @@ jobs:
       - name: Tools
         run: |
           apt-get update -qq
-          apt-get install -y -qq git python3 libzstd1 curl unzip >/dev/null
+          apt-get install -y -qq git python3 libzstd1 curl unzip build-essential >/dev/null
 
       - uses: actions/checkout@v4
 
@@ -34,17 +34,19 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           make -j$(nproc)
 
-      # makerom and bannertool aren't part of devkitPro (see meta/README.md)
+      # makerom and bannertool aren't part of devkitPro (see meta/README.md);
+      # makerom's Linux build needs a newer glibc than the container's: built here
       - name: CIA
         continue-on-error: true
         run: |
           mkdir -p /tmp/ciatools && cd /tmp/ciatools
-          url=$(curl -s https://api.github.com/repos/3DSGuy/Project_CTR/releases/latest | grep -o 'https://[^"]*makerom[^"]*ubuntu[^"]*x86_64[^"]*\.zip' | head -1)
-          curl -sL -o makerom.zip "$url" && unzip -qo makerom.zip -d makerom
+          tag=$(curl -s https://api.github.com/repos/3DSGuy/Project_CTR/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
+          git clone -q --depth 1 --branch "$tag" https://github.com/3DSGuy/Project_CTR ctr
+          make -s -C ctr/makerom -j$(nproc) >/dev/null
           url=$(curl -s https://api.github.com/repos/Epicpkmn11/bannertool/releases/latest | grep -o 'https://[^"]*bannertool[^"]*\.zip' | head -1)
           curl -sL -o bannertool.zip "$url" && unzip -qo bannertool.zip -d bannertool
           mkdir -p bin
-          cp "$(find makerom -type f -name makerom | head -1)" bin/
+          cp "$(find ctr/makerom -type f -name makerom -perm -u+x | head -1)" bin/
           cp "$(find bannertool -path '*linux-x86_64*' -name bannertool | head -1)" bin/
           chmod +x bin/*
           export PATH="/tmp/ciatools/bin:$PATH"
