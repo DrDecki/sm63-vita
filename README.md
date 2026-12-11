@@ -24,6 +24,10 @@ Download the latest release from the [Releases](../../releases) page, then eithe
 - install `sm63_3ds.cia` with FBI, or
 - copy `sm63_3ds.3dsx` to `/3ds/` on your SD card and launch it from the Homebrew Launcher.
 
+To install the latest `.cia` straight from the console, scan this QR code in FBI (Remote Install > Scan QR Code):
+
+<img src="meta/qr_cia.png" alt="QR code for the latest sm63_3ds.cia" width="200">
+
 Audio requires a DSP firmware dump at `/3ds/dspfirm.cdc` (run DSP1 once). Saves are stored in `/3ds/sm63_3ds/`.
 
 ## Controls
