@@ -1,0 +1,4 @@
+--atlas -f rgba8888 -z none
+puffs/cloud0.png
+puffs/cloud1.png
+puffs/cloud2.png

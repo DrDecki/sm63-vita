@@ -1,0 +1,143 @@
+"""Exports the bowling balls of 1-4, 3-2 and 6-1-2: their paths, the rooms they roll in, and
+the ball's picture.
+
+usage: export_bowling.py <xfl_dir> <project_dir>
+
+In the original each path is a clip on 1-4's BackGFX ("Bowling Ball
+Animation", "1-Bowling Ball Animation 2", "1- Bowling Ball 3"), one ball per
+clip, moved by keyframes and classic motion tweens. Only "Bowling Ball" carries
+the code that hurts; the clips start with "Bolwing Ball (No Code)" while the
+ball grows in. Some instances start further on (gotoAndPlay(n) on load).
+
+Writes source/bowling.h (paths sampled for every frame, instances per room)
+and gfx/bowling.t3s with gfx/bowling/ball.png.
+"""
+import os, re, sys, html
+from lxml import etree
+from xflrender import XFL, NS, norm
+
+ROOMS = {'1-4': 'Course Clips/1 - Bob-omb Battlefield/Area 1-4/1-4 BackGFX',
+         '3-2': 'Course Clips/3 - Hazy Maze Cave/Areas 3-1 & 3-2/3-2 Back GFX',
+         '6-1-2': 'Course Clips/6 - Tall Tall Mountian/6-1-2BackGFX'}
+PATHS = ['Course Clips/1 - Bob-omb Battlefield/Area 1-4/Bowling Ball Animation',
+         'Course Clips/1 - Bob-omb Battlefield/Area 1-4/1-Bowling Ball Animation 2',
+         'Course Clips/1 - Bob-omb Battlefield/Area 1-4/1- Bowling Ball 3',
+         'Course Clips/3 - Hazy Maze Cave/Areas 3-1 & 3-2/3- Bolwing Ball Animation',
+         'Course Clips/6 - Tall Tall Mountian/6-1 & 6-2/6-1 Bowling Ball']
+CODED = 'Course Clips/1 - Bob-omb Battlefield/Area 1-4/Bowling Ball'
+BALL = 'Course Clips/1 - Bob-omb Battlefield/Area 1-4/GBBE 1'
+
+
+def ease(t, acc):
+    # Flash's classic easing (-100..100), as the compiled SWF has it: a quadratic
+    # blend; negative starts fast and slows down, positive speeds up
+    return t - acc / 100.0 * t * (1 - t)
+
+
+def matrix(el):
+    m = el.find(NS + 'matrix/' + NS + 'Matrix')
+    g = (lambda k, d: float(m.get(k, d))) if m is not None else (lambda k, d: d)
+    return g('a', 1), g('b', 0), g('c', 0), g('d', 1), g('tx', 0), g('ty', 0)
+
+
+def pivot(el):
+    p = el.find(NS + 'transformationPoint/' + NS + 'Point')
+    return (float(p.get('x', 0)), float(p.get('y', 0))) if p is not None else (0.0, 0.0)
+
+
+def sample(xfl, name):
+    """(x, y, scale, coded) of the ball for every frame of the clip"""
+    sym = xfl.symbol(name)
+    layers = [l for l in sym.iter(NS + 'DOMLayer') if l.find('.//' + NS + 'DOMSymbolInstance') is not None]
+    assert len(layers) == 1, name
+    frames = list(layers[0].iter(NS + 'DOMFrame'))
+    length = max(int(f.get('index')) + int(f.get('duration', 1)) for f in frames)
+    out = []
+    for i in range(length):
+        k = next(j for j, f in enumerate(frames) if int(f.get('index')) <= i < int(f.get('index')) + int(f.get('duration', 1)))
+        f = frames[k]
+        el = f.find(NS + 'elements/' + NS + 'DOMSymbolInstance')
+        if el is None:  # 3-2's path: no ball before frame 21 (6-1's: frame 3)
+            out.append((0, 0, 0, False))
+            continue
+        a, b, c, d, tx, ty = matrix(el)
+        assert abs(b) < 1e-6 and abs(c) < 1e-6, (name, i)  # no rotation in these paths
+        px, py = pivot(el)
+        x, y = tx + a * px, ty + d * py  # the transformation point
+        if f.get('tweenType') == 'motion' and k + 1 < len(frames) and i > int(f.get('index')):
+            t = ease((i - int(f.get('index'))) / int(f.get('duration', 1)), float(f.get('acceleration', 0)))
+            el1 = frames[k + 1].find(NS + 'elements/' + NS + 'DOMSymbolInstance')
+            a1, _, _, d1, tx1, ty1 = matrix(el1)
+            x += (tx1 + a1 * px - x) * t
+            y += (ty1 + d1 * py - y) * t
+            a += (a1 - a) * t
+            d += (d1 - d) * t
+        assert abs(a - d) < 0.01, (name, i, a, d)
+        s = (a + d) / 2
+        out.append((x - s * px, y - s * py, s, norm(el.get('libraryItemName')) == CODED))
+    return out
+
+
+def repeat(xfl, name):
+    """the frame a path goes back to at its end: its "repeat" label (3-2's), else 0"""
+    for f in xfl.symbol(name).iter(NS + 'DOMFrame'):
+        if f.get('name') == 'repeat':
+            return int(f.get('index'))
+    return 0
+
+
+def instances(xfl, room):
+    out = []
+    for el in xfl.symbol(room).iter(NS + 'DOMSymbolInstance'):
+        name = norm(el.get('libraryItemName'))
+        if name not in PATHS:
+            continue
+        _, _, _, _, tx, ty = matrix(el)
+        script = ''.join(s.text or '' for s in el.iter(NS + 'script'))
+        m = re.search(r'gotoAndPlay\((\d+)\)', script)
+        out.append((PATHS.index(name), tx, ty, int(m.group(1)) - 1 if m else 0))
+    return out
+
+
+def main():
+    xfl_dir, proj = sys.argv[1], sys.argv[2]
+    xfl = XFL(xfl_dir)
+    paths = [sample(xfl, p) for p in PATHS]
+
+    os.makedirs(os.path.join(proj, 'gfx/bowling'), exist_ok=True)
+    img = xfl.image(norm(BALL))
+    img.write_to_png(os.path.join(proj, 'gfx/bowling/ball.png'))
+    with open(os.path.join(proj, 'gfx/bowling.t3s'), 'w') as f:
+        f.write('--atlas -f rgba8888 -z auto\nbowling/ball.png\n')
+
+    L = ['// Bowling balls of 1-4, 3-2 and 6-1-2, generated by tools/export_bowling.py', '#pragma once',
+         '#include <3ds/types.h>', '',
+         '// one frame of a path: the ball\'s center (x4), its scale (x1024), 1 if it hurts',
+         'typedef struct { s16 x, y; u16 scale; u8 hurts; } BowlingFrame;',
+         '// repeat: the frame it goes back to after its last one (gotoAndPlay("repeat"))',
+         'typedef struct { const BowlingFrame *frames; int count, repeat; } BowlingPath;',
+         '// a path clip on a room\'s BackGFX, and the frame it starts on',
+         'typedef struct { const char *room; u8 path; s16 x, y; s16 start; } BowlingClip;',
+         f'#define BOWLING_BALL_W {img.get_width()}', f'#define BOWLING_BALL_H {img.get_height()}', '']
+    for n, p in enumerate(paths):
+        L.append(f'static const BowlingFrame bowling_path{n}[{len(p)}] = {{')
+        row = [f'{{{round(x * 4)}, {round(y * 4)}, {round(s * 1024)}, {int(h)}}}' for x, y, s, h in p]
+        for j in range(0, len(row), 6):
+            L.append('\t' + ', '.join(row[j:j + 6]) + ',')
+        L.append('};')
+    L.append('static const BowlingPath bowling_paths[] = {')
+    L += [f'\t{{bowling_path{n}, {len(p)}, {repeat(xfl, PATHS[n])}}},' for n, p in enumerate(paths)]
+    L.append('};')
+    L.append('static const BowlingClip bowling_clips[] = {')
+    for room, sym in ROOMS.items():
+        for path, x, y, start in instances(xfl, sym):
+            L.append(f'\t{{"{room}", {path}, {round(x)}, {round(y)}, {start}}},')
+    L.append('};')
+    L.append('#define BOWLING_CLIP_COUNT (int)(sizeof(bowling_clips) / sizeof(bowling_clips[0]))')
+    with open(os.path.join(proj, 'source/bowling.h'), 'w') as f:
+        f.write('\n'.join(L) + '\n')
+    print(', '.join(f'{len(p)} frames' for p in paths), '|', sum(1 for _ in instances(xfl, ROOMS['1-4'])), 'clips')
+
+
+if __name__ == '__main__':
+    main()

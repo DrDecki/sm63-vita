@@ -1,0 +1,10 @@
+--atlas -f rgba8888 -z none
+bills/bill_red.png
+bills/bill_gold.png
+bills/bill_green.png
+bills/bill_cyan.png
+bills/bill_blue.png
+bills/bill_purple.png
+bills/bill_black.png
+bills/bill_white.png
+bills/bill_brown.png

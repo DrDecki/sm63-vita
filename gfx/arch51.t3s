@@ -1,0 +1,4 @@
+--atlas -f rgba8888 -z none
+arch51/mask.png
+arch51/line.png
+arch51/block.png

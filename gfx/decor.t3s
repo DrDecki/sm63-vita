@@ -1,0 +1,6 @@
+--atlas -f rgba8888 -z none
+decor/flag_1.png
+decor/flag_2.png
+decor/flag_3.png
+decor/wave.png
+decor/bubble.png
