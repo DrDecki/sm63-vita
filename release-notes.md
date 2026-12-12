@@ -4,6 +4,7 @@ Fixes for v1.0.0.
 - Bowser's fireballs have the original's colours: orange for the ground breath and the air breath's straight shots, purple for the bouncing and aimed ones.
 - Goombas, Bob-ombs, Koopas, Shy Guys, Bullies and penguins turn back at water as in the original; Goombas and Bob-ombs are knocked out in it, Shy Guys squashed, Koopas go into their shell and float (the underwater ones only slow down).
 - The debug teleport and Save & Exit let go of more pictures kept from room to room (the traps', Bowser's, the nozzles', the files read ahead), so a long play leaves fewer holes in memory.
+- The tutorial's first area no longer leads to Bowser's world when walking to the left: that way out never works in the original.
 - Debug mode: the bottom screen shows how long the last nozzle change took to load, to measure the small stop some see when switching nozzles.
 
 Controls: Circle Pad to move (tap twice to run), Up on it for doors and paintings, Down on a pipe to go in, A/B jump, X spin, Down dive, R FLUDD (hold to charge the Rocket), L ground pound in the air, read a sign or talk to a Toad, close a message, D-Pad Up/Down change nozzle. Swinging Bowser: Left and Right, R throws him. In a cannon: Left/Right aim, R fires. On a Sling Star: X or R. On the loading screen: A or START skips. In the movies: START skips, L goes to the next message. START pauses. In the menus and on the save screens: Circle Pad or D-Pad to choose, A to confirm, B to go back.
