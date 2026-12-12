@@ -1,7 +1,8 @@
 // Made by a PC build of the game that starts every room once: the atlases
 // (not the tiles) each room loads, read ahead while Mario walks into it
 // (world.c worldPrefetchRoom). A room that loads something else as well
-// only loads it the usual way.
+// only loads it the usual way. roomSheetsUses() at the end is written by hand:
+// keep it when this file is made again.
 
 #include <string.h>
 #include "readahead.h"
@@ -274,4 +275,17 @@ void roomSheetsWant(const char *room, int prio)
 		}
 		return;
 	}
+}
+
+bool roomSheetsUses(const char *room, const char *name)
+{
+	for (unsigned i = 0; i < sizeof(rooms) / sizeof(rooms[0]); i++) {
+		if (strcmp(rooms[i].room, room))
+			continue;
+		for (int k = 0; rooms[i].sheets[k] >= 0; k++)
+			if (!strcmp(names[rooms[i].sheets[k]], name))
+				return true;
+		return false;
+	}
+	return false;
 }

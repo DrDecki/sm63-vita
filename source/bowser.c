@@ -1088,6 +1088,19 @@ static void backUpdate(Mario *m)
 	}
 }
 
+static bool loadSheets(void)
+{
+	bool ok = cinemaReady() || cinemaLoad();
+	for (int i = 0; i < BOWSER_SHEETS; i++) {
+		char path[32];
+		snprintf(path, sizeof(path), "romfs:/gfx/bowser%d.t3x", i);
+		if (!sheets[i])
+			sheets[i] = C2D_SpriteSheetLoad(path);
+		ok &= sheets[i] != NULL;
+	}
+	return ok;
+}
+
 bool bowserInit(const Room *room)
 {
 	on = false;
@@ -1154,15 +1167,24 @@ bool bowserInit(const Room *room)
 	back.frame = 2;
 	back.keyFrame = -1;
 	grab.end = -1;
-	bool ok = cinemaLoad();
-	for (int i = 0; i < BOWSER_SHEETS; i++) {
-		char path[32];
-		snprintf(path, sizeof(path), "romfs:/gfx/bowser%d.t3x", i);
-		if (!sheets[i])
-			sheets[i] = C2D_SpriteSheetLoad(path);
-		ok &= sheets[i] != NULL;
-	}
-	return ok;
+	cinemaReset();
+	return loadSheets();
+}
+
+// Bowser's room: his atlases and cinema.c's, before the room's tiles and
+// backgrounds (8-E5-4's own background is big): the big textures go in first
+bool bowserPreload(const Room *room)
+{
+	for (int i = 0; i < room->entity_count; i++)
+		if (room->entities[i].kind == ENT_BOWSER)
+			return loadSheets();
+	return true;
+}
+
+// once the last room's objects have let go of theirs: what didn't fit before
+bool bowserReload(void)
+{
+	return !on || loadSheets();
 }
 
 void bowserExit(void)

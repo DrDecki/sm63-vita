@@ -8,6 +8,10 @@
 // Bowser's fights in 8-E2-2 and 8-16 (bowser.c)
 bool bowserInit(const Room *room);
 void bowserExit(void);
+// Bowser's room: his atlases, loaded before the rest of the room
+bool bowserPreload(const Room *room);
+// in his room, the atlases that couldn't be loaded, tried again
+bool bowserReload(void);
 void bowserUpdate(Mario *m, const MarioInput *in);
 void bowserDraw(float camX, float camY);
 // Mario's "DiveSpin" and "bosscinema" clips, drawn in his place

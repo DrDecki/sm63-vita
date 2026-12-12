@@ -1,7 +1,9 @@
 // _root.CinemaMessage during a course (Bowser talking): the "Cinema Message
 // Clip (Press Z)" of the movies (see movie.c), on its frame 3. Its text is
 // written two letters a frame once the box has faded in; Z (L here) shows all
-// of it, and CinemaMessageFinished tells when it's all there.
+// of it, and CinemaMessageFinished tells when it's all there. The text moves on
+// even without the atlas (only the drawing needs it): Bowser, Kamek and the
+// Clown Car wait for CinemaMessageFinished.
 #include <string.h>
 #include <citro2d.h>
 #include "cinema.h"
@@ -56,6 +58,11 @@ void cinemaSay(const char *text)
 	msg = text;
 }
 
+bool cinemaReady(void)
+{
+	return sheet != NULL;
+}
+
 bool cinemaFinished(void)
 {
 	return finished;
@@ -63,8 +70,6 @@ bool cinemaFinished(void)
 
 void cinemaUpdate(bool z)
 {
-	if (!sheet)
-		return;
 	finished = false;
 	mzFrame = (mzFrame + 1) % CINEMA_MZ_FRAMES;
 	alpha += ((msg ? 100 : 0) - alpha) / 4;

@@ -564,6 +564,36 @@ void worldFree(void)
 	room = NULL;
 }
 
+// The last room's objects whose atlases the next room doesn't use, let go
+// before anything of the next room is loaded: their own init would only free
+// them after the atlases loaded before it (the ones a fight needs, say)
+static void releaseUnused(const Room *next)
+{
+	static const struct { void (*exit)(void); const char *sheets[14]; } mods[] = {
+		{ballsExit, {"bowling"}},
+		{oneupExit, {"oneup"}},
+		{hazyExit, {"hazy"}},
+		{mansionExit, {"mansion", "mansionbook", "snapbook", "kingboo", "kingboo2"}},
+		{castle8Exit, {"castle8", "bc3anim", "bcplat1", "bcplat2", "bcplat3"}},
+		{meteor8Exit, {"meteor8anim"}},
+		{lavalandExit, {"lavaland", "lavaland2", "arch51", "block810b", "cave903", "current", "grate903",
+		                "m23arrow", "spin65", "spin911", "switchpl", "wheel52"}},
+		{rainbowExit, {"rainbow"}},
+		{conveyorExit, {"conveyor"}},
+		{kamekExit, {"kamek", "kamekair", "kamekground", "kamekintro", "kamekpipe", "kameksummon", "kamektalk",
+		             "kamekgoomboss", "gbdead", "gbhurt", "gbjump", "gbsuper", "gbwalk"}},
+		{clowncarExit, {"clowncar", "clowncaranim"}},
+		{trapRelease, {"trap", "bills", "ttint1", "ttint2", "ttint3", "ttint4", "ttint5", "ttint6", "ttint7", "ttint8", "ttint9"}},
+	};
+	for (int i = 0; i < (int)(sizeof(mods) / sizeof(mods[0])); i++) {
+		bool used = false;
+		for (int k = 0; k < 14 && mods[i].sheets[k] && !used; k++)
+			used = roomSheetsUses(next->id, mods[i].sheets[k]);
+		if (!used)
+			mods[i].exit();
+	}
+}
+
 static bool startObjects(void)
 {
 	boxesExit();
@@ -636,9 +666,13 @@ bool worldLoad(const Room *r, float x, float y)
 		boxesExit();
 		colFree();
 		freeTiles();
+		releaseUnused(r);
 	}
 	room = r;
 	castleColorStart();
+	// before the tiles and backgrounds: on an Old 3DS, 8-E5-4's background left
+	// no room for them once the last room's objects were let go
+	bool early = bowserPreload(r);
 	entryX = x;
 	entryY = y;
 	missing = 0;
@@ -676,6 +710,8 @@ bool worldLoad(const Room *r, float x, float y)
 		pipeSheet = NULL;
 	}
 	ok = startObjects() && ok;
+	if (!early)
+		ok = bowserReload() && ok;
 	marioLoadPlayer();
 	aheadForget();
 	hudReset(); // StartChar attaches a new "Stats Clip"
