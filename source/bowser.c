@@ -56,6 +56,7 @@ typedef struct {
 	float x, y, xspeed, yspeed, rotation, speed;
 	bool bounce, small;
 	int bouncecount, count, frame;
+	int clip; // clip.gotoAndStop(frame): 1 orange (no frame given), 2 purple
 } Fire;
 
 typedef struct {
@@ -173,7 +174,7 @@ static void hit(Mario *m, int hp, int blink, float vy, float vx, int stun, int n
 
 // ---------- BowserFire1 ----------
 
-static void addFire(float x, float y, float rotation, float speed, bool bounce, bool small)
+static void addFire(float x, float y, float rotation, float speed, bool bounce, bool small, int clip)
 {
 	for (int i = 0; i < MAX_FIRES; i++) {
 		Fire *f = &fires[i];
@@ -187,6 +188,7 @@ static void addFire(float x, float y, float rotation, float speed, bool bounce, 
 		f->speed = speed > 0 ? speed : 5 + frand() * 5;
 		f->bounce = bounce;
 		f->small = small;
+		f->clip = clip;
 		float r = rotation * (float)M_PI / 180;
 		f->yspeed = -sinf(r) * f->speed;
 		f->xspeed = -cosf(r) * f->speed;
@@ -483,7 +485,7 @@ static void clipScript(Mario *m, int cf)
 			fireCount();
 		if (cf == 15) {
 			float speed = b.hp == 1 ? 8 : b.hp == 2 ? 7 : 6;
-			addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(10) - 5, speed, false, true);
+			addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(10) - 5, speed, false, true, 1);
 			if (b.hp == 2)
 				b.cf = 23;
 			if (b.hp == 1)
@@ -500,9 +502,9 @@ static void clipScript(Mario *m, int cf)
 		if (cf == 6) {
 			b.randomnum = rnd(2) + 1;
 			if (b.randomnum == 1)
-				addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(10) - 5, 0, true, true);
+				addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(10) - 5, 0, true, true, 2);
 			else
-				addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(20) - 15, 0, false, true);
+				addFire(b.x - 25 * dir, b.y - 30, (dir < 0 ? 180 : 0) + rnd(20) - 15, 0, false, true, 1);
 			if (b.hp == 2)
 				b.cf = 8;
 			if (b.hp == 1)
@@ -527,7 +529,7 @@ static void clipScript(Mario *m, int cf)
 			fireCount();
 		if (cf == 23) {
 			bool bounce = rnd(2) == 1;
-			addFire(b.x - 25 * dir, b.y - 40, dir > 0 ? -45 : -135, 0, bounce, true);
+			addFire(b.x - 25 * dir, b.y - 40, dir > 0 ? -45 : -135, 0, bounce, true, 2);
 			if (b.hp == 2)
 				b.cf = 24;
 			if (b.hp == 1)
@@ -542,7 +544,7 @@ static void clipScript(Mario *m, int cf)
 		if (cf == 0)
 			fireCount();
 		if (cf == 14) {
-			addFire(b.x - 15 * dir, b.y - 50, (dir > 0 ? 70 : -110) + rnd(20) - 10, 11, true, true);
+			addFire(b.x - 15 * dir, b.y - 50, (dir > 0 ? 70 : -110) + rnd(20) - 10, 11, true, true, 2);
 			if (b.hp == 2)
 				b.cf = 15;
 			if (b.hp == 1)
@@ -1378,7 +1380,7 @@ void bowserDraw(float camX0, float camY0)
 		if (!f->on || viewOutside(f->x + ox, f->y + oy, 60, 60, 60, 60))
 			continue;
 		if (f->state == FB_FLY)
-			drawSprite(ANIM(fireball, f->count % 8), f->x + ox, f->y + oy, 1, 1, f->rotation, 1);
+			drawSprite(f->clip == 1 ? ANIM(fireball1, f->count % 8) : ANIM(fireball, f->count % 8), f->x + ox, f->y + oy, 1, 1, f->rotation, 1);
 		else if (f->state == FB_SMALL && f->frame < 15)
 			drawSprite(ANIM(expl_small, f->frame), f->x + ox, f->y + oy, 1, 1, 0, 1);
 		else if (f->state == FB_GROUND && f->frame < 13)

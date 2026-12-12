@@ -41,9 +41,11 @@ ANIMS = [
     ('cinema', 'Char/Mario CLIPS/Mario Boss Cinema', range(385), (0.5, -14.55)),
     # Bowser's last fight (8-16): turned by the game around the clip's origin
     ('jumpspin', 'Char/Mario CLIPS/Mario Jump Spin', range(29), (0, 0)),
-    # "BowserFire1" (Bowser Fireball 1): clip.gotoAndStop(frame), frame:2 for all of
-    # Bowser's (AdjustColorFilter hue -110...), its Fireball Animation going on
-    # (F1, F1, F2, F2...) since it was placed: 8 frames
+    # "BowserFire1" (Bowser Fireball 1): clip.gotoAndStop(frame), its Fireball
+    # Animation going on (F1, F1, F2, F2...) since it was placed: 8 frames.
+    # frame:2 (AdjustColorFilter hue -110...: purple) for the bouncing ones of
+    # "Bowser Air Firebreath" and all of the aimed ones; frame 1 (orange, below)
+    # for "Bowser Firebreath" and the Air Firebreath's ones that don't bounce
     ('fireball', 'Bowser Fireball Clip', [1] * 8, (10, 0), 'flash', range(-1, 7)),
     ('expl_small', 'Effects/ Explosion/Small Explosion', range(15), (0, 0)),
     ('expl_nuke', 'Effects/ Explosion/Nuke Explosion', range(17), (0, 0)),
@@ -51,6 +53,8 @@ ANIMS = [
     ('bomb', 'Bowser Bomb-Spikes Clip', [0], (0, 0)),
     ('key', B + 'Bowser Key A', [0], (0, 0)),
     ('shine', 'Effects/ Light Effects Folder/Shine Light Effect', [0], (0, 0)),
+    # last, so that the images before it keep their places
+    ('fireball1', 'Bowser Fireball Clip', [0] * 8, (10, 0), 'flash', range(-1, 7)),
 ]
 # pixels per atlas: at most 512x512 (1 MB), with room left for the packing.
 # A 1024x1024 texture (4 MB in one piece) is often not there anymore once the
