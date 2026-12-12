@@ -42,6 +42,7 @@
 #include "edges.h"
 #include "music.h"
 #include "world.h"
+#include "water.h"
 #include "trap_sprites.h"
 #include "trap_tint_table.h"
 #include "bill_sprites.h"
@@ -194,6 +195,8 @@ static bool bullyGround(const Bully *b, int dir)
 				continue;
 			if (anyAt(b->x + xs, b->y + ys))
 				return true;
+			if (waterHit(b->x + xs, b->y + ys)) // this column looks no further down
+				break;
 		}
 	}
 	return false;
@@ -828,6 +831,10 @@ static void penguinMove(Penguin *p, int dir)
 				continue;
 			if (colSolid(px, py) || colSemi(px, py)) {
 				offground = false;
+				break;
+			}
+			if (waterHit(px, py)) {
+				offground = true;
 				break;
 			}
 		}

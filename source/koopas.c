@@ -17,6 +17,7 @@
 #include "objects.h"
 #include "object_sprites.h"
 #include "params.h"
+#include "water.h"
 
 #define MAX_KOOPAS 24
 #define DEG (180 / (float)M_PI)
@@ -32,6 +33,7 @@ typedef struct {
 	float x, y, xspeed, yspeed;
 	float scale, walkspeed, walkDistance, airspeed, idleTime;
 	bool right;              // movedirection
+	bool underwater;         // a Koopa's: it walks in the water (slower) instead of hiding
 	bool air, idle, bounce, powerhit, coinDropped, active;
 	Frame frame, shown;
 	int animFrame;
@@ -136,6 +138,7 @@ static void addKoopas(const Room *room, bool switched)
 		k->airspeed = paramNum(p, "airspeed", 1);
 		k->walkDistance = paramNum(p, "WalkDistance", shy ? 75 : 100);
 		k->idleTime = paramNum(p, "IdleTime", 50);
+		k->underwater = paramIs(p, "underwater", "true", false);
 		k->right = rand() % 2 == 0;
 		k->randomnum = k->right ? 0 : 1;
 		restart(k);
@@ -160,16 +163,22 @@ void koopasPause(bool on)
 // Moveright / Moveleft: only walk where there's ground ahead
 static void walk(Koopa *k, int dir)
 {
-	bool offground = true;
-	for (int x2 = 15; x2 < 40 && offground; x2 += 10) {
+	bool offground = true, shy = k->kind != ENT_KOOPA;
+	for (int x2 = 15; x2 < 40; x2 += 10) {
 		float xs = dir * x2 + k->xspeed * 7;
 		float adding = 3;
 		for (float ys = -5; ys < 30; ys += (adding += 0.5f)) {
 			adding = fminf(adding, 5);
-			if (colLava(k->x + xs, k->y + ys)) // lava isn't ground
+			float px = k->x + xs, py = k->y + ys;
+			if (!shy && colLava(px, py)) // lava isn't ground (the Shy Guy doesn't look)
 				continue;
-			if (anyAt(k->x + xs, k->y + ys)) {
+			if (anyAt(px, py)) {
 				offground = false;
+				break;
+			}
+			// water ahead: no ground, whatever an earlier column found
+			if ((shy || !k->underwater) && waterHit(px, py)) {
+				offground = true;
 				break;
 			}
 		}
@@ -309,6 +318,29 @@ static void updateKoopa(Koopa *k, Mario *m)
 	}
 	if (k->state == S_FLYING || k->state == S_WALK)
 		hurtSides(k, 5, false);
+
+	// walked into the water: into its shell, or slowed down (underwater)
+	if (k->state == S_WALK && waterHit(k->x, k->y)) {
+		if (!k->underwater)
+			k->state = S_SHELL;
+		else
+			k->xspeed *= 0.9f;
+	}
+	// a shell floats up to the surface
+	if (k->state == S_SHELL) {
+		int n = 0;
+		while (waterHit(k->x, k->y - n + 5) && ++n <= 7)
+			;
+		if (waterHit(k->x, k->y - n + 5)) {
+			if (!colSolid(k->x, k->y - 8)) {
+				k->yspeed *= 0.9f;
+				k->yspeed -= n / 7.0f;
+			}
+			if (colSolid(k->x, k->y + 3))
+				k->y -= 5;
+			k->xspeed *= 0.85f;
+		}
+	}
 
 	if (k->state == S_WALK || k->state == S_SHELL) {
 		if (anyAt(k->x, k->y)) {
@@ -503,8 +535,8 @@ static void updateShyGuy(Koopa *k, Mario *m, const MarioInput *in)
 	if (k->state == S_FLYING || k->state == S_WALK)
 		hurtSides(k, 9, true);
 
-	// knocked out in the lava (not while flying)
-	if (k->state != S_FLYING && k->state != S_SQUISH && colLava(k->x, k->y)) {
+	// knocked out in the water or the lava (not while flying)
+	if (k->state != S_FLYING && k->state != S_SQUISH && (waterHit(k->x, k->y) || colLava(k->x, k->y))) {
 		k->state = S_SQUISH;
 		k->xspeed = k->yspeed = 0;
 	}

@@ -15,6 +15,7 @@
 #include "game.h"
 #include "objects.h"
 #include "object_sprites.h"
+#include "water.h"
 
 #define MAX_ENEMIES 32
 #define DEG (180 / (float)M_PI)
@@ -331,6 +332,11 @@ static void goombaMove(Enemy *e, int dir)
 				offground = false;
 				break;
 			}
+			// water ahead: no ground, whatever an earlier column found
+			if (waterHit(e->x + xs, e->y + ys)) {
+				offground = true;
+				break;
+			}
 		}
 	}
 	if (!offground) {
@@ -514,6 +520,10 @@ static void goombaUpdate(Enemy *e, Mario *m, const MarioInput *in)
 		e->tumblerot = 0;
 		e->bounce = true;
 	}
+	if (waterHit(e->x, e->y)) {
+		e->hurt = true;
+		e->tumblerot = 0;
+	}
 
 	if (!anyAt(e->x, e->y)) {
 		e->y += e->yspeed;
@@ -682,6 +692,9 @@ static void bombMove(Enemy *e, int dir)
 				offground = false;
 				break;
 			}
+			// water: this column looks no further down
+			if (waterHit(e->x + xs, e->y + ys))
+				break;
 		}
 	}
 	if (!offground) {
@@ -780,6 +793,10 @@ static void bombUpdate(Enemy *e, Mario *m)
 			if (marioHit(m, 0, 0, 0, -3, 0, HIT_QUIET, false))
 				e->xspeed -= fminf(m->xspeed / 3, 0);
 		}
+	}
+	if (waterHit(e->x, e->y)) {
+		e->hurt = true;
+		e->tumblerot = 0;
 	}
 
 	if (!anyAt(e->x, e->y)) {
