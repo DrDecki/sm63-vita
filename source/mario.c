@@ -1091,8 +1091,11 @@ static void groundClip(Mario *m, const MarioInput *in)
 
 	if (jumped) {
 		groundEnterFrame(m);
-	} else if (m->clipPlaying && m->clipFrame < 42) {
-		m->clipFrame++;
+	} else if (m->clipPlaying) {
+		// no stop() on the last frame: when Mario pounds again on the next
+		// frame (attack is true again before charClip changes frame), the
+		// clip keeps playing and loops back to its first frame
+		m->clipFrame = m->clipFrame < 42 ? m->clipFrame + 1 : 0;
 		groundEnterFrame(m);
 	}
 }

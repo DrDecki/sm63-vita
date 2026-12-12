@@ -19,6 +19,7 @@
 #include "coins.h"
 #include "enemies.h"
 #include "params.h"
+#include "game.h"
 #include "boxfx_sprites.h"
 #include <citro2d.h>
 
@@ -145,8 +146,8 @@ static bool shouldBreak(const Box *b, Mario *m)
 {
 	float x = b->x, y = b->y, r[4];
 
-	// ground pound onto it: Mario bounces back up a little
-	if (m->action == ACT_GROUND && m->yspeed > 3 && marioFeetBox(m, &r[0], &r[1], &r[2], &r[3]) &&
+	// ground pound onto it (not under water, but with the metal cap): Mario bounces back up a little
+	if (m->action == ACT_GROUND && m->yspeed > 3 && (!m->inWater || game.metal) && marioFeetBox(m, &r[0], &r[1], &r[2], &r[3]) &&
 	    overlap(r, x - 21.39f, y - 39.52f, x + 21.39f, y - 19.48f)) {
 		m->yspeed = m->yspeed * 0.75f - 3;
 		return true;
