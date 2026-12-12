@@ -187,6 +187,8 @@ void marioStopWarp(Mario *m);
 void marioFindNozzles(Mario *m);
 // reads ahead the atlases of a nozzle that may soon be worn (a Fludd)
 void marioWantNozzle(int f);
+// the last load of a nozzle's atlases: ms, and how many of its count were read ahead
+void marioNozzleLoadStats(int *ms, int *ready, int *count);
 void marioEnterRoom(Mario *m, float x, float y);
 // how dark the screen gets as Mario faints (_root.Blackout()), 0 to 1
 float marioBlackout(const Mario *m);

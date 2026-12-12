@@ -1596,10 +1596,13 @@ int main(void)
 		dbgLine("Mario: %7.1f, %7.1f", mario.x, mario.y);
 		dbgLine("Speed: %6.2f, %6.2f", mario.xspeed, mario.yspeed);
 		dbgLine("Water: %5.0f  Power: %5.1f", mario.water, mario.power);
-		if (room && strcmp(room->id, "1-4") == 0)
+		if (room && strcmp(room->id, "1-4") == 0) {
 			dbgLine("King Bob-omb: %-22s", kingStatus());
-		else
-			dbgLine("");
+		} else {
+			int nms, nready, ncount;
+			marioNozzleLoadStats(&nms, &nready, &ncount);
+			dbgLine("Nozzle load: %d ms (%d/%d read ahead)", nms, nready, ncount);
+		}
 		dbgLine("Lives: %d  Red coins: %d  Silver: %d", game.lives, game.redCoins, game.silverStars);
 		dbgLine("FPS: %2d  CPU: %5.1f%%  GPU: %5.1f%%", fps, C3D_GetProcessingTime() * 6.0f, C3D_GetDrawingTime() * 6.0f);
 		// textures go to the linear heap; the app region is what the system gave the game

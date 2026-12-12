@@ -23,6 +23,7 @@
 #include "camera.h"
 #include "powerups.h"
 #include "water.h"
+#include "readahead.h"
 #include "music.h"
 #include "mario_swim.h"
 #include "mario_lava.h"
@@ -2725,6 +2726,10 @@ void marioLoadPlayer(void)
 	sfxLoadLuigi();
 }
 
+// the last time a nozzle's atlases were loaded (the bottom screen): how long it
+// took, and how many of them had been read ahead
+static int nozzleMs, nozzleReady, nozzleCount;
+
 // When the memory is short, a failed load isn't tried again on every frame
 // (that read the romfs 60 times a second, in Sinking Sand Land with the Turbo)
 static bool loadNozzleSheets(int kind)
@@ -2733,19 +2738,32 @@ static bool loadNozzleSheets(int kind)
 		return true;
 	if (nozzleFailed == kind)
 		return false;
+	u64 t0 = osGetTime();
 	freeNozzleSheets();
+	nozzleReady = 0;
+	nozzleCount = nozzleKinds[kind].sheets;
 	for (int i = 0; i < nozzleKinds[kind].sheets; i++) {
 		char path[32];
 		snprintf(path, sizeof(path), "romfs:/gfx/%s%d.t3x", nozzleKinds[kind].name, i);
+		nozzleReady += aheadReady(path);
 		nozzleSheets[i] = C2D_SpriteSheetLoad(path);
 		if (!nozzleSheets[i]) {
 			freeNozzleSheets();
 			nozzleFailed = kind;
+			nozzleMs = (int)(osGetTime() - t0);
 			return false;
 		}
 	}
 	nozzleSheetKind = kind;
+	nozzleMs = (int)(osGetTime() - t0);
 	return true;
+}
+
+void marioNozzleLoadStats(int *ms, int *ready, int *count)
+{
+	*ms = nozzleMs;
+	*ready = nozzleReady;
+	*count = nozzleCount;
 }
 
 // v1.0.0: the Rocket's or the Turbo's atlases (3 of 1 MB) are read ahead while
