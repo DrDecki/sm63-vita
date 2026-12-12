@@ -791,7 +791,7 @@ int main(void)
 				// the debug list (X+Y): to the room's origin (StartChar(room, 0, 0))
 				paused = false;
 				const char *id = pauseDebugRoom();
-				worldFree();
+				worldFreeAll();
 				musicStop();
 				sfxLoop(SFX_FLUDD, false);
 				consoleClear();
@@ -1207,7 +1207,7 @@ int main(void)
 			// "Save & Exit": the game is saved, back to the title
 			scoreExit();
 			castleExitReset();
-			worldFree();
+			worldFreeAll();
 			musicStop();
 			sfxLoop(SFX_FLUDD, false);
 			room = NULL;

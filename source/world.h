@@ -13,6 +13,10 @@
 // back to their start. Mario comes in at (x, y), in the original code's coordinates.
 bool worldLoad(const Room *room, float x, float y);
 void worldFree(void);
+// worldFree(), and what is kept from room to room too (the trap's, Bowser's and
+// cinema.c's atlases, Mario's nozzles, the files read ahead): the debug teleport
+// and Save & Exit, so that a long play leaves fewer holes in the linear heap
+void worldFreeAll(void);
 const Room *worldRoom(void);
 // a room of the castle or its grounds ("Castle", "C-..."), not of a course
 bool worldIsCastle(const char *id);

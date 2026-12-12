@@ -594,6 +594,17 @@ static void releaseUnused(const Room *next)
 	}
 }
 
+void worldFreeAll(void)
+{
+	worldFree();
+	trapRelease();
+	bowserRelease();
+	cinemaFree();
+	c13bgStop();
+	marioExit();
+	aheadForget();
+}
+
 static bool startObjects(void)
 {
 	boxesExit();

@@ -12,6 +12,8 @@ void bowserExit(void);
 bool bowserPreload(const Room *room);
 // in his room, the atlases that couldn't be loaded, tried again
 bool bowserReload(void);
+// out of his room for good (the debug teleport, Save & Exit): his atlases freed too
+void bowserRelease(void);
 void bowserUpdate(Mario *m, const MarioInput *in);
 void bowserDraw(float camX, float camY);
 // Mario's "DiveSpin" and "bosscinema" clips, drawn in his place

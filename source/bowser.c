@@ -1189,6 +1189,16 @@ bool bowserReload(void)
 	return !on || loadSheets();
 }
 
+void bowserRelease(void)
+{
+	bowserExit();
+	for (int i = 0; i < BOWSER_SHEETS; i++) {
+		if (sheets[i])
+			C2D_SpriteSheetFree(sheets[i]);
+		sheets[i] = NULL;
+	}
+}
+
 void bowserExit(void)
 {
 	if (on)
