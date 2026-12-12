@@ -1639,7 +1639,6 @@ static const RoomEntity r8_e1_1_entities[] = {
 
 static const RoomWarp r8_e1_1_warps[] = {
 	{WARP_ZONE, 2267, 306, 2317, 556, "8-E1-1-2", "righttransition", "righttransition2", 0, 0, 0, 0, 0, 0}, // warp1
-	{WARP_ZONE, 204, 426, 254, 668, "8-E2-1", "righttransition", "righttransition2", 0, 0, 0, 0, 0, 0}, // warp2
 };
 
 // 8-E1-1-2
@@ -24143,7 +24142,7 @@ const Room rooms[] = {
 	 rc_2_warps, 3, {NULL, NULL, NULL, NULL}},
 	{"8-E1-1", 2482, 1144, 436, 557, "romfs:/col/r8_e1_1_solid.bin", "romfs:/col/r8_e1_1_semi.bin",
 	 r8_e1_1_tiles, 39, r8_e1_1_entities, 58,
-	 r8_e1_1_warps, 2, {&bg_castlecoloredfarbg, &bg_castlecoloredbg, NULL, &bg_8_e1_1closebg}},
+	 r8_e1_1_warps, 1, {&bg_castlecoloredfarbg, &bg_castlecoloredbg, NULL, &bg_8_e1_1closebg}},
 	{"8-E1-1-2", 2410, 1144, 304, 572, "romfs:/col/r8_e1_1_2_solid.bin", "romfs:/col/r8_e1_1_2_semi.bin",
 	 r8_e1_1_2_tiles, 37, r8_e1_1_2_entities, 45,
 	 r8_e1_1_2_warps, 2, {&bg_castlecoloredfarbg, &bg_castlecoloredbg, NULL, &bg_8_e1_1closebg}},

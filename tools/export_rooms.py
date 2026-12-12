@@ -38,6 +38,11 @@ PORT_CLEAR = {'8-E1-2-2': [(160, 930, 1371, 975)]}
 # frame. It's a clip, so the export leaves its hole open; Bowser's Trap (8-E2-1)
 # isn't in yet, so the trap door stays shut.
 PORT_FILL = {}  # C-5's trap door: closed by castlefx.c until it opens
+# zones that are only on a frame of the BackGFX that is never shown: 8-E1-1's
+# warp2 (to 8-E2-1) is on frame 4, but the BackGFX stops on frame 3, whose
+# script tests this.warp2 (undefined there): the left way out does nothing
+DEAD_WARPS = {'8-E1-1': ['warp2']}
+
 PORT_WARPS = {'C-11': ['{WARP_ZONE, 699, 118, 931, 190, "9-08", "uptransition", "lefttransition2", 0, 0, 0, 0, 0, WARP_MUSIC|WARP_NO_NOZZLE}, // warp1 (port: BackGFX frame 2 plays "KamekBattle2", the "9-08 Cinema Clip" film, then StartChar("9-08", 0, 0, 0, 0))'],
               '5-7': ['{WARP_ZONE, 562, 1349, 665, 1499, "5-9", "lefttransition", "lefttransition2", 0, 0, 0, 0, 0, WARP_MUSIC|WARP_NO_NOZZLE}, // warp1 (port: a hitTest on frame 2 of the HL layer, Fluddpow = "")'],
               '6-1': ['{WARP_ZONE, 529, 193, 3578, 293, "6-1-2", "uptransition", "uptransition2", 0, 120, 0, 120, REL_CAM_X|REL_X, 0}, // warp2 (Char._x-_x: BackGFX._x is 0)'],
@@ -441,6 +446,8 @@ def warps_from_script(room, src, zones):
             c = chg.get(num, chg_else) or ''
             tm = re.search(r'attachMovie\("(\w+)"', a)
             cm = re.search(r'_root\.changecourse\((.*)\)\s*;', c)
+            if zone in DEAD_WARPS.get(room, []):
+                continue
             if any(f'// {zone} ' in s for s in PORT_WARPS.get(room, [])):
                 continue  # written by hand in PORT_WARPS (5-7's warp1, a hitTest of the body)
             if not cm or zone not in zones:
