@@ -1360,7 +1360,7 @@ int main(void)
 			if (ty < 0) ty = 0;
 			if (vw > room->width)  tx = (room->width - vw) / 2;
 			if (vh > room->height) ty = (room->height - vh) / 2;
-			edgesKeepView(&tx, &ty, (int)vw, (int)vh, my, lavalandRayFloor);
+			edgesKeepView(&tx, &ty, (int)vw, (int)vh, my, lavalandRayFloor, camSnap || !following ? NAN : camX);
 			// (not while a Camcenter holds the view, nor while the view goes back to
 			// Mario after one; not along a side the room is smaller than the view)
 			static bool camFree;

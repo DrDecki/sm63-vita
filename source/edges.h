@@ -39,7 +39,9 @@ bool edgesFall(float x, float y);
 // floor (may be NULL): how deep that slack may go over x to x + w (the original
 // never shows what is under 8-2's CamEdge, where the lava's glow ends)
 typedef float (*EdgeFloor)(float x, float w, float below);
-void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloor floor);
+// heldX: where the view is now (NAN on a snap or under a Camcenter), for a
+// target that goes into a wall the camera is held against
+void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloor floor, float heldX);
 // The original's camera can't go through CamEdge (its speed drops to 1 pixel
 // when the next step gets into it, and what got in is pushed back): falling
 // through it into the void, Mario leaves the view behind. The port holds the

@@ -177,7 +177,7 @@ static float drawnAcross(float x, int w, float y, float max)
 	return d;
 }
 
-void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloor floor)
+void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloor floor, float heldX)
 {
 	if (!masks[0][0])
 		return;
@@ -185,6 +185,21 @@ void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloo
 	float far = (float)(ch > cw ? ch : cw) * EDGE_CELL;
 	// bottom, then top, from the middle column
 	float n = pushOut(x + w / 2, y + h - 1, 0, -1, h);
+	if (n > h && heldX == heldX) {
+		// the middle column is in a CamEdge wall beside the view (5-2's right end,
+		// before the way out), not where the camera is now: the original's camera
+		// never gets there, the wall holds it. The sides first then, when that
+		// brings the column out and keeps the view in the room
+		float r = pushOut(x + w - 1, y + h / 2, -1, 0, w), l = pushOut(x, y + h / 2, 1, 0, w);
+		float sx = r > 0 && r <= w ? x - r : l > 0 && l <= w ? x + l : x;
+		if (sx != x && sx >= 0 && sx + w <= cw * EDGE_CELL && pushOut(heldX + w / 2, y + h - 1, 0, -1, h) <= h) {
+			float sn = pushOut(sx + w / 2, y + h - 1, 0, -1, h);
+			if (sn <= h) {
+				x = sx;
+				n = sn;
+			}
+		}
+	}
 	if (n > h) {
 		// the view is inside CamEdge further than its height (6-1's top, where Mario
 		// flies up to the warp): the original stops the camera on the edge it came
