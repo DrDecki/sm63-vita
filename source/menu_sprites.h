@@ -70,6 +70,11 @@ enum {
 	MS_ON_SEL,
 	MS_OFF_SEL,
 	MS_NEW,
+	// not in the original: the language's row in Options (lang.h), drawn like
+	// Mute Music and its ON / OFF (gfx/menu/lang*.png, added by hand)
+	MS_LANG,
+	MS_LANG_EN,
+	MS_LANG_ES,
 	MS_COUNT
 };
 
@@ -142,6 +147,9 @@ static const float menu_sprite_info[MS_COUNT][3] = {
 	{-20.25f, -12.38f, 0.8889f}, // ON_SEL
 	{-23.62f, -12.38f, 0.8889f}, // OFF_SEL
 	{-39.57f, 27.16f, 1.2889f}, // NEW
+	{-108.00f, -24.75f, 0.8889f}, // LANG (as MUTE_MUSIC: 192 x 44)
+	{-32.62f, -5.62f, 0.8889f}, // LANG_EN (58 x 11, centred)
+	{-32.62f, -5.62f, 0.8889f}, // LANG_ES
 };
 
 #endif

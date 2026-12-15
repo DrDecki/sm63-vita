@@ -78,6 +78,7 @@
 #include "mariocinema.h"
 #include "ambient.h"
 #include "controls.h"
+#include "lang.h"
 
 #define SCREEN_W 400
 #define SCREEN_H 240
@@ -111,9 +112,18 @@ static void dbgLine(const char *fmt, ...)
 	char line[96];
 	va_list a;
 	va_start(a, fmt);
-	vsnprintf(line, sizeof(line), fmt, a);
+	vsnprintf(line, sizeof(line), tr(fmt), a);
 	va_end(a);
-	printf("%-39.39s\n", line);
+	// 39 letters, padded with spaces: a Spanish letter is two bytes of UTF-8
+	// but one character on the console (cprintf turns it into the font's own)
+	int n = 0, letters = 0;
+	while (line[n] && letters < 39) {
+		n++;
+		while (((unsigned char)line[n] & 0xC0) == 0x80)
+			n++;
+		letters++;
+	}
+	cprintf("%.*s%*s\n", n, line, 39 - letters, "");
 }
 
 // the controls, on the bottom screen (Options can change them)
@@ -180,7 +190,7 @@ static bool startRoom(const char *id, float x, float y, int facing)
 	camY = room ? mario.y + room->origin_y - SCREEN_H / 2 : 0;
 	camSnap = true;
 	if (!ok)
-		printf("\x1b[31mCould not load room %s\x1b[0m\n", id);
+		cprintf("\x1b[31mCould not load room %s\x1b[0m\n", id);
 	return ok;
 }
 
@@ -392,7 +402,7 @@ static bool openTitle(C2D_SpriteSheet *marioSheet)
 	hudInit();
 	objectsSheet();
 	if (!ok || !*marioSheet)
-		printf("\x1b[31mCould not load the menus (%.1f MB free)\x1b[0m\n", linearSpaceFree() / 1048576.0f);
+		cprintf("\x1b[31mCould not load the menus (%.1f MB free)\x1b[0m\n", linearSpaceFree() / 1048576.0f);
 	return ok;
 }
 
@@ -411,43 +421,45 @@ int main(void)
 	C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
 	C2D_Prepare();
 	consoleInit(GFX_BOTTOM, NULL);
+	// the options first: the language picks the pictures loaded below (lang.h)
+	menuLoadOptions();
 
 	C3D_RenderTarget *top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
 	u32 sky = C2D_Color32(120, 180, 255, 255);
 	C2D_TextBuf pauseText = C2D_TextBufNew(64);
 
-	printf("Super Mario 63 3DS\n\n");
+	cprintf("Super Mario 63 3DS\n\n");
 	bool loaded = true;
 	C2D_SpriteSheet marioSheet = C2D_SpriteSheetLoad("romfs:/gfx/mario.t3x");
 	if (!marioSheet) {
-		printf("\x1b[31mCould not load Mario\x1b[0m\n");
+		cprintf("\x1b[31mCould not load Mario\x1b[0m\n");
 		loaded = false;
 	}
 	gameInit();
 	if (!hudInit()) {
-		printf("\x1b[31mCould not load the HUD\x1b[0m\n");
+		cprintf("\x1b[31mCould not load the HUD\x1b[0m\n");
 		loaded = false;
 	}
 	if (!objectsSheet()) {
-		printf("\x1b[31mCould not load the objects\x1b[0m\n");
+		cprintf("\x1b[31mCould not load the objects\x1b[0m\n");
 		loaded = false;
 	}
 	if (!pauseLoad())
-		printf("\x1b[31mCould not load the pause menu\x1b[0m\n");
+		cprintf("\x1b[31mCould not load the pause menu\x1b[0m\n");
 	if (!sound)
-		printf("No sound (is sdmc:/3ds/dspfirm.cdc there?)\n");
+		cprintf("No sound (is sdmc:/3ds/dspfirm.cdc there?)\n");
 
 	// the start of the original: the preloader (the root's frame 0), the disclaimer and
 	// the Runouw logo (frame 5), then the title (frame 6)
 	Screen screen = SCREEN_PRELOAD;
 	bool menuOk = false;
 	if (!preloaderOpen()) {
-		printf("\x1b[31mCould not load the preloader\x1b[0m\n");
+		cprintf("\x1b[31mCould not load the preloader\x1b[0m\n");
 		preloaderClose();
 		screen = SCREEN_MENU;
 		menuOk = menuOpen(true);
 		if (!menuOk)
-			printf("\x1b[31mCould not load the menus\x1b[0m\n");
+			cprintf("\x1b[31mCould not load the menus\x1b[0m\n");
 	}
 	const Room *room = NULL;
 	float ticks = 0;
@@ -491,11 +503,11 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					continue;
 				}
-				printf("\x1b[31mCould not load the disclaimer\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the disclaimer\x1b[0m\n");
 				screen = SCREEN_MENU;
 				menuOk = menuOpen(true);
 				if (!menuOk)
-					printf("\x1b[31mCould not load the menus\x1b[0m\n");
+					cprintf("\x1b[31mCould not load the menus\x1b[0m\n");
 				continue;
 			}
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
@@ -503,8 +515,8 @@ int main(void)
 			C2D_SceneBegin(top);
 			preloaderDraw();
 			C3D_FrameEnd(0);
-			printf("\x1b[2;0H%s\n", preloaderCanSkip() ? "A / START: skip    " : "                   ");
-			printf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
+			cprintf("\x1b[2;0H%s\n", preloaderCanSkip() ? tr("A / START: skip    ") : "                   ");
+			cprintf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
 			continue;
 		}
 		if (screen == SCREEN_MENU) {
@@ -520,7 +532,7 @@ int main(void)
 				break;
 			if (picked >= 0) {
 				menuClose();
-				printf(gameLoad(picked) ? "File %c loaded\n" : "File %c is new\n", 'A' + picked);
+				cprintf(gameLoad(picked) ? "File %c loaded\n" : "File %c is new\n", 'A' + picked);
 				// the file select sets CurrentPlayer = "Mario": Luigi only through C-4's
 				// Luigi Door (32 Star Coins). The menu's two brothers' buttons are left out:
 				// a Luigi picked there drew Mario's sprites in places
@@ -537,7 +549,7 @@ int main(void)
 						menuKeys = 0;
 						continue;
 					}
-					printf("\x1b[31mCould not load the intro movie\x1b[0m\n");
+					cprintf("\x1b[31mCould not load the intro movie\x1b[0m\n");
 				}
 				startFile();
 				room = worldRoom();
@@ -551,8 +563,8 @@ int main(void)
 			if (menuOk)
 				menuDraw();
 			C3D_FrameEnd(0);
-			printf("\x1b[2;0HCircle Pad / D-Pad: choose      \nA: confirm   B: back          \nSELECT on the title: quit       \n");
-			printf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
+			cprintf("\x1b[2;0HCircle Pad / D-Pad: choose      \nA: confirm   B: back          \nSELECT on the title: quit       \n");
+			cprintf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
 			continue;
 		}
 
@@ -596,7 +608,7 @@ int main(void)
 				pauseClose();
 				creditsStart();
 				if (!movieOpen(MOVIE_CREDITS_TEXT))
-					printf("\x1b[31mCould not load the credits' names\x1b[0m\n");
+					cprintf("\x1b[31mCould not load the credits' names\x1b[0m\n");
 				startCreditsRoom(&room);
 				screen = SCREEN_PLAY;
 				paused = false;
@@ -624,7 +636,7 @@ int main(void)
 				screen = SCREEN_MENU;
 				menuOk = menuOpen(true);
 				if (!menuOk)
-					printf("\x1b[31mCould not load the menus\x1b[0m\n");
+					cprintf("\x1b[31mCould not load the menus\x1b[0m\n");
 				ticks = 0;
 				menuKeys = 0;
 				consoleClear();
@@ -729,10 +741,12 @@ int main(void)
 			scoreDraw();
 			C3D_FrameEnd(0);
 			if (movieCurrent() == MOVIE_DISCLAIMER)
-				printf("\x1b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
-			else
-				printf("\x1b[2;0H%s\n%s: go on            \n", movieCanSkip() ? "START: skip    " : "                ",
-				       controlButtonName(controlKey(CT_POUND, 0) ? controlKey(CT_POUND, 0) : controlKey(CT_POUND, 1)));
+				cprintf("\x1b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
+			else {
+				cprintf("\x1b[2;0H%s\n", movieCanSkip() ? tr("START: skip    ") : "                ");
+				cprintf("%s: go on            \n",
+				        controlButtonName(controlKey(CT_POUND, 0) ? controlKey(CT_POUND, 0) : controlKey(CT_POUND, 1)));
+			}
 			continue;
 		}
 
@@ -762,9 +776,9 @@ int main(void)
 			}
 			if (star > 0) {
 				if (!startCourse(star))
-					printf("\x1b[31mCould not load room 1-1\x1b[0m\n");
+					cprintf("\x1b[31mCould not load room 1-1\x1b[0m\n");
 				if (worldMissingTiles())
-					printf("\x1b[31m%d tiles missing\x1b[0m\n", worldMissingTiles());
+					cprintf("\x1b[31m%d tiles missing\x1b[0m\n", worldMissingTiles());
 				room = worldRoom();
 				screen = SCREEN_PLAY;
 				paused = false;
@@ -779,8 +793,8 @@ int main(void)
 				selectDraw(marioSheet);
 			C3D_FrameEnd(0);
 			if (screen == SCREEN_SELECT) {
-				printf("\x1b[2;0HPick a star with Left / Right,\nthen press A.\n\nB: back to the castle    \n");
-				printf("\nFile %c is saved on the SD card\n(/3ds/sm63_3ds/file%c.bin).\n", 'A' + gameFile(), 'A' + gameFile());
+				cprintf("\x1b[2;0HPick a star with Left / Right,\nthen press A.\n\nB: back to the castle    \n");
+				cprintf("\nFile %c is saved on the SD card\n(/3ds/sm63_3ds/file%c.bin).\n", 'A' + gameFile(), 'A' + gameFile());
 			}
 			continue;
 		}
@@ -790,7 +804,7 @@ int main(void)
 			pauseKeys = 0;
 			pauseTicks = 0;
 			if (!pauseOpen(&mario, inCastle))
-				printf("\x1b[31mCould not load the pause menu\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the pause menu\x1b[0m\n");
 			down &= ~KEY_START;
 		}
 		if (paused) {
@@ -1082,7 +1096,7 @@ int main(void)
 					room = worldRoom();
 					break;
 				}
-				printf("\x1b[31mCould not load the intro movie 2\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the intro movie 2\x1b[0m\n");
 			}
 			if (worldTakeBowser3Film()) {
 				if (movieOpen(MOVIE_BOWSER3)) {
@@ -1094,7 +1108,7 @@ int main(void)
 					room = worldRoom();
 					break;
 				}
-				printf("\x1b[31mCould not load the Bowser 3 film\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the Bowser 3 film\x1b[0m\n");
 			}
 			// 8-E5-4's BackGFX: Bowser out of HP for 51 frames, gotoAndStop("BowserBattle2")
 			if (bowserTakeBattle2()) {
@@ -1108,7 +1122,7 @@ int main(void)
 					consoleClear();
 					break;
 				}
-				printf("\x1b[31mCould not load the Bowser 2 film\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the Bowser 2 film\x1b[0m\n");
 				startRoom("Castle", 450, 80, 1);
 				room = worldRoom();
 			}
@@ -1124,7 +1138,7 @@ int main(void)
 					consoleClear();
 					break;
 				}
-				printf("\x1b[31mCould not load the ending film\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the ending film\x1b[0m\n");
 				startRoom("BC-1", 0, 0, 0);
 				room = worldRoom();
 			}
@@ -1144,7 +1158,7 @@ int main(void)
 					consoleClear();
 					break;
 				}
-				printf("\x1b[31mCould not load the credits\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the credits\x1b[0m\n");
 				startRoom("BC-3", 0, 0, 0);
 				room = worldRoom();
 			}
@@ -1158,7 +1172,7 @@ int main(void)
 					room = worldRoom();
 					break;
 				}
-				printf("\x1b[31mCould not load the 9-08 film\x1b[0m\n");
+				cprintf("\x1b[31mCould not load the 9-08 film\x1b[0m\n");
 			}
 			cameraUpdate(&mario);
 			room = worldRoom();
@@ -1611,14 +1625,14 @@ int main(void)
 		}
 		if (!debugEnabled) {
 			if (fpsFrames == 0) {
-				printf("\x1b[2;0H");
+				cprintf("\x1b[2;0H");
 				printHelp();
 			}
 			continue;
 		}
 		if (fpsFrames % 4)
 			continue;
-		printf("\x1b[2;0H");
+		cprintf("\x1b[2;0H");
 		dbgLine("Room %-6s  %3d/%3d tiles  Star %d", room ? room->id : "-", worldTilesLoaded(),
 		       room ? room->tile_count : 0, game.starnum);
 		dbgLine("Mario: %7.1f, %7.1f", mario.x, mario.y);
