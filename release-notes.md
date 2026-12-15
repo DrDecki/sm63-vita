@@ -5,7 +5,10 @@ Fixes for v1.0.0.
 - Goombas, Bob-ombs, Koopas, Shy Guys, Bullies and penguins turn back at water as in the original; Goombas and Bob-ombs are knocked out in it, Shy Guys squashed, Koopas go into their shell and float (the underwater ones only slow down).
 - The debug teleport and Save & Exit let go of more pictures kept from room to room (the traps', Bowser's, the nozzles', the files read ahead), so a long play leaves fewer holes in memory.
 - Mario no longer gets stuck in the ground pound (only an enemy's hit or leaving the level got him out) when he pounds again right as the last one ends, as can happen after bouncing off a breakable box: the move starts over, as in the original. A pound under water no longer breaks boxes, unless Mario has the metal cap.
-- The camera no longer slips down and shows what is under the lava just before walking out of a room by its side (5-2 to 5-4 and back, among others).
+- The camera no longer slips down and shows what is under the lava just before walking out of a room by its side (5-2 to 5-4 and back, among others), nor under the ground at the left end of 4-1.
+- C-13 no longer shows a thin line of red under the floor.
+- 8-E5-1 and 8-E5-3 have the original's checkpoints: in 8-E5-3, a lost life no longer brings Mario back in the air over the way down to 8-E5-2.
+- A nozzle taken away on coming into a room (Bowser's first fight, among others) no longer shows on Mario's back for one frame.
 - The tutorial's first area no longer leads to Bowser's world when walking to the left: that way out never works in the original.
 - Debug mode: the bottom screen shows how long the last nozzle change took to load, to measure the small stop some see when switching nozzles.
 
