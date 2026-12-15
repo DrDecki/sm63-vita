@@ -44,6 +44,7 @@ float viewW = 400, viewH = 240;
 static float zoom = 100, zoom2 = 100;
 static float scale2; // _root.coursescale2, added to CameraZoom2
 static float maxOut = 50, maxIn = 200;
+static int zoomKeys; // CharCode: KeyPlus() (+1), KeyMinus() (-1)
 
 static struct {
 	const CameraZone *z;
@@ -153,6 +154,11 @@ void cameraUpdate(const Mario *m)
 		}
 	}
 
+	// CharCode, before the limits: CameraZoom += 2 while KeyPlus() is held (+ or
+	// PAGE UP), -= 2 while KeyMinus() is (- or PAGE DOWN)
+	if (running)
+		zoom += 2 * zoomKeys;
+
 	if (running) {
 		for (int i = 0; i < boxCount; i++) {
 			bool hit = body && b[0] <= boxes[i].x1 && b[2] >= boxes[i].x0 && b[1] <= boxes[i].y1 && b[3] >= boxes[i].y0;
@@ -177,6 +183,11 @@ void cameraUpdate(const Mario *m)
 	// coursescale2 = groundFriction(coursescale2, 3, 1.01)
 	float a = fmaxf(fabsf(scale2) - 3, 0) / 1.01f;
 	scale2 = scale2 < 0 ? -a : a;
+}
+
+void cameraZoomKeys(int dir)
+{
+	zoomKeys = dir;
 }
 
 void cameraZoomoutStar(void)

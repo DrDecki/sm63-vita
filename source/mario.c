@@ -344,15 +344,25 @@ void marioFindNozzles(Mario *m)
 	m->hasTurbo = (level && game.turboLevels >> level & 1) || game.saveFludd & 4;
 }
 
-// _root.ChangeFludd: the next nozzle found, from none to hover, rocket and turbo
-// port: D-Pad Up goes forward (as the original's key), Down backward (dir -1)
-static void changeFludd(Mario *m, int dir)
+// _root.ChangeFludd (SHIFT): the next nozzle found. The original goes from none
+// to hover, rocket, turbo and back to none; the port (asked for, v1.1) goes as
+// the pause menu shows them: none, hover (blue), turbo (grey), rocket (red)
+static Fludd nextNozzle(const Mario *m)
 {
+	static const Fludd order[] = { FLUDD_NONE, FLUDD_HOVER, FLUDD_TURBO, FLUDD_ROCKET };
 	bool has[] = { true, m->hasHover, m->hasRocket, m->hasTurbo };
-	Fludd f = m->fludd;
+	int i = 0;
+	while (order[i] != m->fludd)
+		i++;
 	do
-		f = (f + 4 + dir) % 4;
-	while (!has[f]);
+		i = (i + 1) % 4;
+	while (!has[order[i]]);
+	return order[i];
+}
+
+static void changeFludd(Mario *m)
+{
+	Fludd f = nextNozzle(m);
 	if (f != m->fludd)
 		sfxPlay(SFX_FLUDD_SWITCH);
 	m->fludd = f;
@@ -510,7 +520,7 @@ static void engine(Mario *m, const MarioInput *in)
 		m->canChangeFludd = false;
 	}
 	if (m->action == ACT_NONE && change && game.canSwitchFludd)
-		changeFludd(m, in->switchBack ? -1 : 1);
+		changeFludd(m);
 
 	if (!m->lastJump && in->jump)
 		m->jumpPress = 7;
@@ -2131,15 +2141,8 @@ void marioUpdate(Mario *m, const MarioInput *in)
 	colPassInvisible(game.invisible);
 	update(m, in);
 	colPassInvisible(false);
-	// the nozzles that changeFludd would put on next, either way (D-Pad Up / Down)
-	bool has[] = { true, m->hasHover, m->hasRocket, m->hasTurbo };
-	for (int dir = 1; dir >= -1; dir -= 2) {
-		int f = m->fludd;
-		do
-			f = (f + 4 + dir) % 4;
-		while (!has[f]);
-		marioWantNozzle(f);
-	}
+	// the nozzle that changeFludd would put on next
+	marioWantNozzle(nextNozzle(m));
 }
 
 // CharCode: CharHP <= 0 outside "Fall", "Respawn", "Faint", "Drown", "Pause", "none"

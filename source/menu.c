@@ -19,6 +19,7 @@
 #include "music.h"
 #include "sfx.h"
 #include "pause.h"
+#include "controls.h"
 
 #define OPTIONS_PATH "sdmc:/3ds/sm63_3ds/options.bin"
 // the title movie: frames 0 to 339, then its end (" star appears", 1035 to 1103),
@@ -230,16 +231,18 @@ static void say(const char *s)
 	messageTime = 96;
 }
 
+// options.bin: "Mute Music" (1 byte), then the controls (controls.h)
 static void loadOptions(void)
 {
 	FILE *f = fopen(OPTIONS_PATH, "rb");
-	unsigned char mute = 0;
+	unsigned char b[1 + CONTROLS_SAVE_SIZE];
+	int n = 0;
 	if (f) {
-		if (fread(&mute, 1, 1, f) != 1)
-			mute = 0;
+		n = fread(b, 1, sizeof(b), f);
 		fclose(f);
 	}
-	musicMute(mute);
+	musicMute(n >= 1 && b[0]);
+	controlsRead(b + 1, n - 1);
 }
 
 void menuSaveOptions(void)
@@ -249,8 +252,10 @@ void menuSaveOptions(void)
 	FILE *f = fopen(OPTIONS_PATH, "wb");
 	if (!f)
 		return;
-	unsigned char mute = musicMuted();
-	fwrite(&mute, 1, 1, f);
+	unsigned char b[1 + CONTROLS_SAVE_SIZE];
+	b[0] = musicMuted();
+	controlsWrite(b + 1);
+	fwrite(b, 1, sizeof(b), f);
 	fclose(f);
 }
 

@@ -17,6 +17,8 @@
 void cameraStart(const Room *room);
 // once per tick
 void cameraUpdate(const Mario *m);
+// the zoom buttons held (controls.h): +1 in, -1 out, 0 none
+void cameraZoomKeys(int dir);
 float cameraZoomTarget(void);      // _root.CameraZoom
 void cameraSetZoom(float zoom);
 void cameraSetMaxZoomIn(float zoom); // _root.Maxzoomin (200 when a room starts)

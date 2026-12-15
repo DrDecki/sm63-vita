@@ -77,6 +77,7 @@
 #include "balls.h"
 #include "mariocinema.h"
 #include "ambient.h"
+#include "controls.h"
 
 #define SCREEN_W 400
 #define SCREEN_H 240
@@ -88,32 +89,6 @@
 // catches up 50 ms at most.
 #define TICKS_PER_SECOND 32.0f
 #define MAX_FRAME_TIME 0.05f
-
-// Circle Pad values go up to about 156; stay clear of the resting drift
-#define PAD_DEADZONE 40
-
-static MarioInput readInput(void)
-{
-	u32 held = hidKeysHeld();
-	circlePosition cp;
-	hidCircleRead(&cp);
-
-	// walking is on the Circle Pad only: the D-Pad's Up and Down change nozzles
-	MarioInput in = {
-		.left = cp.dx < -PAD_DEADZONE,
-		.right = cp.dx > PAD_DEADZONE,
-		.jump = held & (KEY_A | KEY_B),
-		.down = cp.dy < -PAD_DEADZONE * 2,
-		.spin = held & KEY_X,
-		// R sprays like in Sunshine; L takes the place of Z in the original
-		.pound = held & KEY_L,
-		.fludd = held & KEY_R,
-		.switchFludd = held & (KEY_DUP | KEY_DDOWN),
-		.switchBack = (held & KEY_DDOWN) && !(held & KEY_DUP),
-		.up = cp.dy > PAD_DEADZONE * 2,
-	};
-	return in;
-}
 
 // the stage of the original is black: indoor rooms without a background
 // (the painting rooms of the castle among them) show black around the
@@ -141,10 +116,24 @@ static void dbgLine(const char *fmt, ...)
 	printf("%-39.39s\n", line);
 }
 
-// the controls, on the bottom screen
-#define HELP_TEXT "Circle Pad: walk, tap twice to run\nA / B: jump (again on landing for\n   double and triple jumps)\n" \
-	"Down: dive    X: spin\nL in the air: ground pound\nL in front of a sign: read it\n" \
-	"R: FLUDD   D-Pad Up/Down: nozzles\nSTART: pause\n"
+// the controls, on the bottom screen (Options can change them)
+static void printHelp(void)
+{
+	for (int c = 0; c < CT_COUNT; c++) {
+		u32 a = controlKey(c, 0), b = controlKey(c, 1);
+		char keys[40];
+		if (a && b)
+			snprintf(keys, sizeof(keys), "%s / %s", controlButtonName(a), controlButtonName(b));
+		else
+			snprintf(keys, sizeof(keys), "%s", a || b ? controlButtonName(a | b) : "-");
+		dbgLine("%-14s%s", controlName(c), keys);
+	}
+	dbgLine("START         Pause");
+	dbgLine("Walk twice quickly to run; jump again");
+	dbgLine("on landing: double and triple jumps.");
+	dbgLine("Pound in the air, read signs on the");
+	dbgLine("ground.");
+}
 
 typedef enum { SCREEN_MENU, SCREEN_MOVIE, SCREEN_SELECT, SCREEN_PLAY, SCREEN_PRELOAD } Screen;
 
@@ -713,7 +702,8 @@ int main(void)
 			if (movieCurrent() == MOVIE_DISCLAIMER)
 				printf("\x1b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
 			else
-				printf("\x1b[2;0H%s\nL: go on        \n", movieCanSkip() ? "START: skip    " : "                ");
+				printf("\x1b[2;0H%s\n%s: go on            \n", movieCanSkip() ? "START: skip    " : "                ",
+				       controlButtonName(controlKey(CT_POUND, 0) ? controlKey(CT_POUND, 0) : controlKey(CT_POUND, 1)));
 			continue;
 		}
 
@@ -863,7 +853,9 @@ int main(void)
 			}
 		}
 
-		MarioInput in = readInput();
+		int zoomKeys;
+		MarioInput in = controlsInput(&zoomKeys);
+		cameraZoomKeys(zoomKeys);
 		tickKeys |= down;
 		bool toTitle = false;
 		bool creditsEnd = false;
@@ -1584,8 +1576,10 @@ int main(void)
 			consoleClear();
 		}
 		if (!debugEnabled) {
-			if (fpsFrames == 0)
-				printf("\x1b[2;0H%s", HELP_TEXT);
+			if (fpsFrames == 0) {
+				printf("\x1b[2;0H");
+				printHelp();
+			}
 			continue;
 		}
 		if (fpsFrames % 4)
@@ -1614,7 +1608,7 @@ int main(void)
 		size_t aheadHeld;
 		aheadStats(&aheadHits, &aheadMisses, &aheadHeld);
 		dbgLine("Read ahead: %d ready %d not  %.1f MB", aheadHits, aheadMisses, aheadHeld / 1048576.0f);
-		printf("%s", HELP_TEXT);
+		printHelp();
 	}
 
 	menuClose();

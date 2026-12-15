@@ -28,6 +28,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "readahead.h"
+#include "controls.h"
 #include "movie.h"
 #include "anim.h"
 #include "intro_anim.h"
@@ -821,7 +822,7 @@ bool movieUpdate(u32 down)
 		}
 		return true;
 	}
-	bool z = down & KEY_L; // _root.KeyZ()
+	bool z = controlOn(down, CT_POUND); // _root.KeyZ(): L unless changed in Options
 	aheadFilm();
 	// "9-08 Cinema Clip": Skip goes to "end", StartChar("9-08", ...)
 	if (which == MOVIE_KAMEK && (down & KEY_START))

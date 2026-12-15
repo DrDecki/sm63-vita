@@ -6,7 +6,6 @@
 
 typedef struct {
 	bool left, right, jump, down, spin, pound, fludd, switchFludd;
-	bool switchBack; // port: D-Pad Down goes through the nozzles the other way
 	bool up; // doors and paintings
 } MarioInput;
 
