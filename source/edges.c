@@ -160,7 +160,10 @@ static float drawnBelow(float x, float y, float max)
 	while (d < max) {
 		int cy = (int)floorf((y + d) / DRAWN_CELL);
 		if (cy < 0 || cy >= dh || !(drawn[cy * ((dw + 7) / 8) + cx / 8] & (0x80 >> (cx & 7))))
-			break;
+			// a cell counts as drawn when most of it is: the drawing may stop
+			// anywhere in the last one (C-13 showed its background's red lava
+			// in a 2 pixel line under the room)
+			return fmaxf(d - DRAWN_CELL, 0);
 		d = (cy + 1) * DRAWN_CELL - y;
 	}
 	return fminf(d, max);
