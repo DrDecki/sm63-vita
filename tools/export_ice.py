@@ -1,4 +1,5 @@
-"""The ice of the rooms (their "Ice" layer), for source/ice_table.c.
+"""The ice of the rooms (their "Ice" layer), for source/ice_table.c and
+romfs/col/ice_<room>.bin (the bits, read with the room: v1.1).
 
 usage: export_ice.py <xfl_dir> <project_dir> [--puddle | --invis | --lava] <room>...
 
@@ -61,7 +62,8 @@ def main():
     if rooms and rooms[0] == '--invis':
         layer, name, rooms = None, 'invis', rooms[1:]
     here = os.path.dirname(os.path.abspath(__file__))
-    out = ['// Made by tools/export_ice.py, do not edit', '#include "ice.h"', '']
+    out = ['// Made by tools/export_ice.py, do not edit', '#include "ice.h"', '',
+           f'// the bits are romfs:/col/{name}_<room>.bin, read with the room (collision.c)']
     table = []
     for room in rooms:
         if layer is None:
@@ -87,11 +89,9 @@ def main():
         data = part.tobytes()
         cid = name + '_' + room.replace('-', '_').lower()
         ox, oy = meta['origin']
-        out.append(f'static const unsigned char {cid}[] = {{')
-        for i in range(0, len(data), 16):
-            out.append('\t' + ', '.join(str(b) for b in data[i:i + 16]) + ',')
-        out.append('};\n')
-        table.append(f'\t{{"{room}", {box[0] - ox}, {box[1] - oy}, {w}, {h}, {cid}}},')
+        with open(os.path.join(proj, 'romfs', 'col', cid + '.bin'), 'wb') as f:
+            f.write(data)
+        table.append(f'\t{{"{room}", {box[0] - ox}, {box[1] - oy}, {w}, {h}, NULL}},')
         print(f'{room}: {name} {w}x{h} at {box[0] - ox}, {box[1] - oy}')
     out.append(f'const IceMask {name}_masks[] = {{')
     out += table or ['\t{0},']

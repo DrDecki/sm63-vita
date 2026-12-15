@@ -36,6 +36,8 @@ typedef struct {
 
 static Mask solid, semi;
 static const IceMask *ice, *puddle, *invis, *lava;
+// the room's layers, their bits read from romfs:/col (ice.h)
+static IceMask layerMask[4];
 static bool passInvis;
 static struct { float x0, y0, x1, y1; bool used; } rects[MAX_RECTS];
 static int width, height, stride, originX, originY;
@@ -171,6 +173,9 @@ int colMaskBytes(void)
 			n += m->bw * m->bh * 2 + blocks * BLK_BYTES;
 		}
 	}
+	for (int k = 0; k < 4; k++)
+		if (layerMask[k].bits)
+			n += (layerMask[k].w + 7) / 8 * layerMask[k].h;
 	return n;
 }
 
@@ -187,10 +192,76 @@ static const char *solidPath(const Room *room)
 	return room->solid_path;
 }
 
+// the layers of ice.h: their tables, and the start of their files' names
+static const struct {
+	const IceMask *table;
+	const int *count;
+	const char *name;
+} layers[4] = {
+	{ ice_masks, &ice_mask_count, "ice" },
+	{ invis_masks, &invis_mask_count, "invis" },
+	{ lava_masks, &lava_mask_count, "lava" },
+	{ puddle_masks, &puddle_mask_count, "puddle" },
+};
+
+// the room's entry in a layer's table (NULL: none), and its file
+static const IceMask *layerEntry(int k, const Room *room, char *path, size_t len)
+{
+	for (int i = 0; i < *layers[k].count; i++) {
+		const IceMask *e = &layers[k].table[i];
+		if (strcmp(e->room, room->id))
+			continue;
+		int n = snprintf(path, len, "romfs:/col/%s_", layers[k].name);
+		for (const char *c = room->id; *c && n < (int)len - 5; c++)
+			path[n++] = *c == '-' ? '_' : (*c >= 'A' && *c <= 'Z' ? *c - 'A' + 'a' : *c);
+		snprintf(path + n, len - n, ".bin");
+		return e;
+	}
+	return NULL;
+}
+
+static void freeLayers(void)
+{
+	for (int k = 0; k < 4; k++) {
+		free((void *)layerMask[k].bits);
+		layerMask[k] = (IceMask){ 0 };
+	}
+	ice = invis = lava = puddle = NULL;
+}
+
+// v1.1: the layers were tables in the code (4.5 MB kept in memory the whole game)
+static const IceMask *loadLayer(int k, const Room *room)
+{
+	char path[48];
+	const IceMask *e = layerEntry(k, room, path, sizeof(path));
+	if (!e)
+		return NULL;
+	size_t want = (size_t)(e->w + 7) / 8 * e->h, size = 0;
+	void *bits = NULL;
+	if (!aheadTake(path, &bits, &size)) {
+		FILE *f = fopen(path, "rb");
+		bits = f ? malloc(want) : NULL;
+		size = bits ? fread(bits, 1, want, f) : 0;
+		if (f)
+			fclose(f);
+	}
+	if (size != want) {
+		free(bits);
+		return NULL;
+	}
+	layerMask[k] = *e;
+	layerMask[k].bits = bits;
+	return &layerMask[k];
+}
+
 void colPrefetch(const Room *room, int prio)
 {
 	aheadWant(solidPath(room), prio);
 	aheadWant(room->semi_path, prio);
+	char path[48];
+	for (int k = 0; k < 4; k++)
+		if (layerEntry(k, room, path, sizeof(path)))
+			aheadWant(path, prio);
 }
 
 bool colLoad(const Room *room)
@@ -207,22 +278,11 @@ bool colLoad(const Room *room)
 	colClearShapes();
 	loadMask(&solid, solidPath(room));
 	loadMask(&semi, room->semi_path);
-	ice = NULL;
-	for (int i = 0; i < ice_mask_count; i++)
-		if (!strcmp(ice_masks[i].room, room->id))
-			ice = &ice_masks[i];
-	invis = NULL;
-	for (int i = 0; i < invis_mask_count; i++)
-		if (!strcmp(invis_masks[i].room, room->id))
-			invis = &invis_masks[i];
-	lava = NULL;
-	for (int i = 0; i < lava_mask_count; i++)
-		if (!strcmp(lava_masks[i].room, room->id))
-			lava = &lava_masks[i];
-	puddle = NULL;
-	for (int i = 0; i < puddle_mask_count; i++)
-		if (!strcmp(puddle_masks[i].room, room->id))
-			puddle = &puddle_masks[i];
+	freeLayers();
+	ice = loadLayer(0, room);
+	invis = loadLayer(1, room);
+	lava = loadLayer(2, room);
+	puddle = loadLayer(3, room);
 	return solid.index != NULL;
 }
 
@@ -238,6 +298,7 @@ void colFree(void)
 {
 	freeMask(&solid);
 	freeMask(&semi);
+	freeLayers();
 }
 
 static bool test(const Mask *mask, float x, float y)

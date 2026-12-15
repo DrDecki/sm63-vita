@@ -1,8 +1,12 @@
 #ifndef ICE_H
 #define ICE_H
 
+#include <stddef.h>
+
 // A room's "Ice" layer: rows of (w + 7) / 8 bytes, MSB first, with its
-// top-left corner at (x, y) in the ActionScript coordinates
+// top-left corner at (x, y) in the ActionScript coordinates. The tables have no
+// bits: they are in romfs:/col/<layer>_<room>.bin (the room's id in lower case,
+// '-' as '_'), read with the room (collision.c)
 typedef struct {
 	const char *room;
 	int x, y, w, h;
