@@ -1173,19 +1173,28 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
         for i in range(0, len(piece_first), 16):
             fo.write('\t' + ', '.join(str(v) for v in piece_first[i:i + 16]) + ',\n')
         fo.write('};\n\n')
-        fo.write(f'// piece unit (u, v) -> movie point (a u + c v + tx, b u + d v + ty)\nstatic const AnimPart {name}_parts[] = {{\n')
+        # v1.1: the parts go to romfs:/film/<name>_parts.bin (AnimPart: u16, 2 bytes
+        # of padding, 7 floats, little-endian), read when the film starts (movie.c)
+        import struct
         starts = []
         n = 0
+        data = []
         for parts in frames:
             starts.append(n)
             for pi, rel, alpha in parts:
                 if piece_first[pi] == piece_first[pi + 1]:
                     continue
                 m = rel
-                fo.write(f'\t{{{pi}, {m.xx:.5f}f, {m.yx:.5f}f, {m.xy:.5f}f, {m.yy:.5f}f, {m.x0:.2f}f, {m.y0:.2f}f, {alpha:.3f}f}},\n')
+                vals = [float(f'{v:{p}}') for v, p in ((m.xx, '.5f'), (m.yx, '.5f'), (m.xy, '.5f'), (m.yy, '.5f'),
+                                                      (m.x0, '.2f'), (m.y0, '.2f'), (alpha, '.3f'))]
+                data.append(struct.pack('<H2x7f', pi, *vals))
                 n += 1
         starts.append(n)
-        fo.write('};\n\n')
+        os.makedirs(os.path.join(proj, 'romfs', 'film'), exist_ok=True)
+        with open(os.path.join(proj, 'romfs', 'film', f'{name}_parts.bin'), 'wb') as fb:
+            fb.write(b''.join(data))
+        fo.write(f'// the parts, piece unit (u, v) -> movie point (a u + c v + tx, b u + d v + ty): romfs:/film/{name}_parts.bin\n'
+                 f'// (AnimPart, little-endian), read when the film starts (movie.c)\n#define {N}_PARTS {n}\n\n')
         fo.write(f'// first part of each frame in {name}_parts\nstatic const unsigned short {name}_frames[{N}_FRAMES + 1] = {{\n')
         for i in range(0, len(starts), 16):
             fo.write('\t' + ', '.join(str(v) for v in starts[i:i + 16]) + ',\n')

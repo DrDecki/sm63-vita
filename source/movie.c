@@ -66,7 +66,7 @@ typedef struct {
 	int sheets, frames, pieces;
 	const AnimTile *tiles;
 	const unsigned short *pieceTiles;
-	const AnimPart *parts;
+	int partCount;                    // its parts: romfs:/film/<name>_parts.bin
 	const unsigned short *frameParts;
 	const AnimEvent *events;          // NULL: none
 	const unsigned char *pieceCourse; // pieces the quakes move
@@ -75,7 +75,7 @@ typedef struct {
 	const float *ray;                 // "5-1 Lava FG Ray" drawn after a piece (drawRay), NULL: none
 } MovieData;
 
-#define TILED(n, N) #n, N##_SHEETS, N##_FRAMES, N##_PIECES, n##_tiles, n##_piece_tiles, n##_parts, n##_frames
+#define TILED(n, N) #n, N##_SHEETS, N##_FRAMES, N##_PIECES, n##_tiles, n##_piece_tiles, N##_PARTS, n##_frames
 static const MovieData intro = { TILED(intro, INTRO), NULL, NULL, NULL };
 static const MovieData intro2[] = {
 	{ TILED(m2air, M2AIR), m2air_events, m2air_piece_course, NULL },
@@ -143,6 +143,10 @@ static int disclaimerHold;
 #define MUSIC_INTRO_MOVIE "romfs:/music/intro_movie.ogg"
 
 static const MovieData *cur;
+// v1.1: the film's parts, read when it starts (the films' were 4.9 MB of tables
+// in the code, kept in memory the whole game)
+static AnimPart *parts;
+_Static_assert(sizeof(AnimPart) == 32, "romfs:/film/*_parts.bin are 32 bytes a part");
 static Movie which;
 static int chapter;
 static C2D_SpriteSheet sheets[MAX_SHEETS];
@@ -180,6 +184,8 @@ static void loadClose(void)
 	free(subs);
 	free(images);
 	free(slots);
+	free(parts);
+	parts = NULL;
 	subs = NULL;
 	images = NULL;
 	slots = NULL;
@@ -240,7 +246,7 @@ static void streamSheets(void)
 	int last = frame + STREAM_AHEAD < cur->frames ? frame + STREAM_AHEAD : cur->frames - 1;
 	for (int f = frame; f <= last; f++)
 		for (int i = cur->frameParts[f]; i < cur->frameParts[f + 1]; i++) {
-			int pc = cur->parts[i].piece;
+			int pc = parts[i].piece;
 			for (int k = 0; k < cur->sheets; k++)
 				if (sheetFirst[k] < cur->pieceTiles[pc + 1] && sheetFirst[k + 1] > cur->pieceTiles[pc]) {
 					sheetWanted[k] = true;
@@ -273,8 +279,18 @@ static void streamSheets(void)
 // it starts, while the room or the film before it still plays: as many as the
 // budget of readahead.c holds (a sheet is 1 MB once unpacked)
 #define AHEAD_SHEETS 3
+static void partsPath(const MovieData *m, char *path, size_t len)
+{
+	snprintf(path, len, "romfs:/film/%s_parts.bin", m->name);
+}
+
 static void wantFirst(const MovieData *m, int prio)
 {
+	if (m) {
+		char path[64];
+		partsPath(m, path, sizeof path);
+		aheadWant(path, prio);
+	}
 	for (int k = 0; m && k < m->sheets && k < AHEAD_SHEETS; k++) {
 		char path[64];
 		snprintf(path, sizeof path, "romfs:/gfx/%s%d.t3x", m->name, k);
@@ -341,7 +357,21 @@ static bool load(const MovieData *m)
 	quakeX = quakeY = rumble = volStep = 0;
 	rumbleNum = 0;
 	msgCount = 0;
-	if (m->sheets > MAX_SHEETS)
+	if (m->sheets > MAX_SHEETS || m->frameParts[m->frames] != m->partCount)
+		return false;
+	char path[64];
+	partsPath(m, path, sizeof path);
+	size_t want = m->partCount * sizeof(AnimPart), size = 0;
+	void *data = NULL;
+	if (!aheadTake(path, &data, &size)) {
+		FILE *f = fopen(path, "rb");
+		data = f ? malloc(want ? want : 1) : NULL;
+		size = data ? fread(data, 1, want, f) : 0;
+		if (f)
+			fclose(f);
+	}
+	parts = data;
+	if (size != want)
 		return false;
 	stream = m->sheets > MAX_LOADED;
 	int n = m->pieceTiles[m->pieces];
@@ -1101,7 +1131,7 @@ void movieDraw(void)
 		return;
 	streamSheets();
 	for (int i = cur->frameParts[frame]; i < cur->frameParts[frame + 1]; i++) {
-		const AnimPart *p = &cur->parts[i];
+		const AnimPart *p = &parts[i];
 		float sx = hypotf(p->a, p->b), det = p->a * p->d - p->b * p->c;
 		float sy = sx > 0 ? det / sx : 0;
 		float angle = atan2f(p->b, p->a);
