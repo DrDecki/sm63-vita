@@ -357,6 +357,10 @@ int pauseUpdate(u32 down, Mario *m)
 	}
 	if (frame < IN_FRAMES)
 		frame++;
+	if (remapActive()) {
+		remapUpdate(down);
+		return PAUSE_OPEN;
+	}
 	if (debugEnabled && !debugOn && (down & (KEY_X | KEY_Y)) && (hidKeysHeld() & (KEY_X | KEY_Y)) == (KEY_X | KEY_Y)) {
 		debugOn = true;
 		return PAUSE_OPEN;
@@ -434,10 +438,6 @@ int pauseUpdate(u32 down, Mario *m)
 			frame = 0;
 			return PAUSE_DEBUG_WARP;
 		}
-		return PAUSE_OPEN;
-	}
-	if (remapActive()) {
-		remapUpdate(down);
 		return PAUSE_OPEN;
 	}
 	if (down & KEY_START) {
