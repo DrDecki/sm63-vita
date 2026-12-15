@@ -1108,6 +1108,10 @@ static void changeRoom(Mario *m, float *camX, float *camY)
 		m->hasRocket = m->hasTurbo = false;
 		m->fludd = FLUDD_HOVER;
 	}
+	// a nozzle taken away above is not drawn on the first frame of the room
+	// either (shownFludd only follows on Mario's next update)
+	if (m->fludd == FLUDD_NONE)
+		m->shownFludd = FLUDD_NONE;
 	// StartChar puts the point (camX, camY) of the room in the middle of the stage
 	*camX = cx + next->origin_x - 200;
 	*camY = cy + next->origin_y - 120;
