@@ -57,6 +57,11 @@ def parse(body):
     m = re.search(r'StartClip\._x = _root\.Course\.BackGFX\.(\w+)\._x', body)
     if m:
         z['restart'] = m.group(1)
+    # 8-E5-3: the point itself (StartClip._y = 63; StartClip._x = -1337)
+    mx = re.search(r'StartClip\._x = ' + NUM + r'\s*;', body)
+    my = re.search(r'StartClip\._y = ' + NUM + r'\s*;', body)
+    if mx and my:
+        z['restart'] = (float(mx.group(1)), float(my.group(1)))
     m = re.search(r'Char\.yspeed = ' + NUM + r'\s*;?\s*(?:$|\n|_root|\})', body)
     if m:
         z['sety'], z['vy'] = True, float(m.group(1))
@@ -150,7 +155,7 @@ def zones(x, room):
                     after.insert(0, sub)
                     inner = inner[:n.start()] + inner[send:]
                 z = parse(inner)
-                if z['restart']:
+                if isinstance(z['restart'], str):
                     # 8-13 to 8-15's warp1 moves StartClip to a restart3 they
                     # don't have (undefined, so it stays where it is)
                     z['restart'] = named.get(z['restart'])

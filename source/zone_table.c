@@ -113,5 +113,8 @@ const WindZone wind_zones[] = {
 	{"M3-3", -939.44f, -532.98f, -791.46f, -489.42f, ZONE_CONVEYOR, 0.0f, 1.0f, 2.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, false, 0.0f, 0.0f, 0.0f, 1.0f},
 	{"M3-3", -938.29f, -677.28f, -790.31f, -633.72f, ZONE_CONVEYOR, 0.0f, 1.0f, 2.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, false, 0.0f, 0.0f, 0.0f, 1.0f},
 	{"M3-3", -1100.5f, -612.28f, -952.51f, -568.72f, ZONE_CONVEYOR, 0.0f, 1.0f, -2.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, false, 0.0f, 0.0f, 0.0f, 1.0f},
+	{"8-E5-3", -1361.8f, -433.18f, -1231.4f, 223.08f, 0, 0.0f, 1.0f, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, true, -1337.0f, 63.0f, 0.0f, 1.0f},
+	{"8-E5-3", 630.03f, -476.67f, 760.47f, 218.07f, 0, 0.0f, 1.0f, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, true, 685.0f, 0.0f, 0.0f, 1.0f},
+	{"8-E5-1", 657.78f, -315.94f, 788.22f, 172.44f, 0, 0.0f, 1.0f, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 0.0f, 0.0f, false, 1.0f, 0, 9999, true, 717.0f, -136.0f, 0.0f, 1.0f},
 };
-const int wind_zone_count = 111;
+const int wind_zone_count = 114;
