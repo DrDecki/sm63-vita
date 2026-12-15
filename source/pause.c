@@ -15,6 +15,7 @@
 #include "score.h"
 #include "powerups.h"
 #include "sfx.h"
+#include "remap.h"
 
 #define IN_FRAMES 13
 
@@ -28,7 +29,7 @@ typedef struct {
 } Item;
 
 enum { A_MAP = 1, A_FLUDD, A_OPTIONS, A_EXIT, A_BACK, A_HOVER, A_NONE_NOZZLE, A_ROCKET, A_TURBO, A_MUTE, A_EXIT_LEVEL, A_QUIT,
-       A_MAP_UP, A_MAP_DOWN, A_TO_SHINES, A_TO_COINS };
+       A_MAP_UP, A_MAP_DOWN, A_TO_SHINES, A_TO_COINS, A_CONTROLS };
 
 static C2D_SpriteSheet sheet;
 static C2D_TextBuf textBuf;
@@ -162,6 +163,8 @@ static void layout(const Mario *m)
 		break;
 	case PG_OPTIONS:
 		add(PS_MUTE_MUSIC, -0.35f, -50.55f, A_MUTE);
+		// port: where the original has its quality buttons (y -2.35)
+		add(PS_CONTROLS, -0.35f, -2.35f, A_CONTROLS);
 		break;
 	case PG_EXIT:
 		add(PS_EXIT_LEVEL_BTN, 0.1f, -53.6f, A_EXIT_LEVEL);
@@ -433,6 +436,10 @@ int pauseUpdate(u32 down, Mario *m)
 		}
 		return PAUSE_OPEN;
 	}
+	if (remapActive()) {
+		remapUpdate(down);
+		return PAUSE_OPEN;
+	}
 	if (down & KEY_START) {
 		closing = true;
 		return PAUSE_OPEN;
@@ -502,6 +509,9 @@ int pauseUpdate(u32 down, Mario *m)
 	case A_MUTE:
 		musicMute(!musicMuted());
 		menuSaveOptions();
+		break;
+	case A_CONTROLS:
+		remapOpen();
 		break;
 	case A_EXIT_LEVEL:
 		if (exitLevelOff())
@@ -749,4 +759,5 @@ void pauseDraw(const Mario *m)
 	C2D_ViewReset();
 	if (debugOn)
 		debugDraw();
+	remapDraw();
 }

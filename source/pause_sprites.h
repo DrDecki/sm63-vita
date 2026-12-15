@@ -70,6 +70,7 @@ enum {
 	PS_ON,
 	PS_OFF,
 	PS_EXIT_LEVEL_OFF,
+	PS_CONTROLS,
 	PS_COUNT
 };
 
@@ -142,6 +143,7 @@ static const float pause_sprite_info[PS_COUNT][3] = {
 	{-11.25f, -5.62f, 0.8889f}, // ON
 	{-14.62f, -5.62f, 0.8889f}, // OFF
 	{-73.64f, -16.36f, 0.9778f}, // EXIT_LEVEL_OFF
+	{-108.00f, -24.75f, 0.8889f}, // CONTROLS
 };
 
 #endif

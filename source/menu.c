@@ -20,6 +20,7 @@
 #include "sfx.h"
 #include "pause.h"
 #include "controls.h"
+#include "remap.h"
 
 #define OPTIONS_PATH "sdmc:/3ds/sm63_3ds/options.bin"
 // the title movie: frames 0 to 339, then its end (" star appears", 1035 to 1103),
@@ -810,13 +811,22 @@ int menuUpdate(u32 down)
 		storyUpdate(down);
 		break;
 	case SCR_OPTIONS:
-		if (down & (KEY_UP | KEY_DOWN))
-			cursor ^= 1;
-		buttonUpdate(&backBtn, cursor == 1, 100, 125, 10, 100, 130);
+		// port: Mute Music, Controls (remap.h), Back
+		if (remapActive()) {
+			remapUpdate(down);
+			break;
+		}
+		if (down & KEY_UP)
+			cursor = (cursor + 2) % 3;
+		if (down & KEY_DOWN)
+			cursor = (cursor + 1) % 3;
+		buttonUpdate(&backBtn, cursor == 2, 100, 125, 10, 100, 130);
 		if (down & KEY_A) {
 			if (cursor == 0) {
 				musicMute(!musicMuted());
 				menuSaveOptions();
+			} else if (cursor == 1) {
+				remapOpen();
 			} else {
 				buttonPress(&backBtn);
 				go(SCR_MAIN);
@@ -1044,8 +1054,12 @@ void menuDraw(void)
 			piece(MS_MUTE_MUSIC, 0, -49.9f, s, 0, 1);
 			piece(MS_ON, 74.75f * s, -49.9f - 10.1f * s, s, 0, musicMuted() ? 1 : 0.3f);
 			piece(MS_OFF, 75.7f * s, -49.9f + 8.05f * s, s, 0, musicMuted() ? 0.3f : 1);
+			// "Controls" where the original has its quality buttons (y -1.7)
+			s = cursor == 1 ? 1.05f + 0.03f * sinf(tick / 5.0f) : 1;
+			piece(MS_CONTROLS, 0, -1.7f, s, 0, 1);
 			piece(MS_BACK, backBtn.X, backBtn.y, backBtn.xscale / 100, backBtn.rot, 1);
 			C2D_ViewReset();
+			remapDraw();
 		} else if (scr == SCR_EXTRAS) {
 			drawExtras();
 		} else if (scr == SCR_CREDITS) {

@@ -61,6 +61,7 @@ enum {
 	MS_CR_ARROW,
 	MS_CR_ARROW_HL,
 	MS_CR_TITLE,
+	MS_CONTROLS,
 	MS_COUNT
 };
 
@@ -124,6 +125,7 @@ static const float menu_sprite_info[MS_COUNT][3] = {
 	{-12.98f, -6.92f, 1.1556f}, // CR_ARROW
 	{-12.98f, -6.92f, 1.1556f}, // CR_ARROW_HL
 	{-61.88f, -101.25f, 0.8889f}, // CR_TITLE
+	{-108.00f, -24.75f, 0.8889f}, // CONTROLS
 };
 
 #endif

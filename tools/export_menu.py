@@ -15,6 +15,8 @@ import xflrender as X
 import export_objects as E
 
 SCREEN_SCALE = 400 / 450
+# not in the original: "Controls" in Options, made like "Menu - Mute Music" (controls_button())
+CONTROLS = 'Menu - Controls'
 S = 'Menu/Menu Folder/Story/'
 U = 'Menu/Menu Folder/Universal Stuff/'
 DIGITS = 'Menu File Star Text'
@@ -76,6 +78,7 @@ PIECES = [
     ('CR_ARROW_HL', 'Credits Arrow Upfd', 2, 1.3, ()),
     # its title: the static text "Credits" of that frame ('#': a text, see text_piece())
     ('CR_TITLE', '#' + U + 'Menu (Main Clip)', 4, 1, ('Credits',)),
+    ('CONTROLS', CONTROLS, 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
 ]
 
 
@@ -160,6 +163,7 @@ PAUSE = [
     # frame 3: "Exit Level" greyed out while TotalStars == 0 (its AdjustColorFilter
     # saturation -100; the glow and the blur are left out)
     ('EXIT_LEVEL_OFF', 'Pause New Exit Button', 2, 1.1, ()),
+    ('CONTROLS', CONTROLS, 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
 ]
 GREY = {'EXIT_LEVEL_OFF'}
 
@@ -180,6 +184,65 @@ SCORE = [
 ]
 # the buttons' texts: an inner white glow (GlowFilter inner, #FFFFFF) over their colour
 INNER_GLOW = {'SAVE_TXT', 'NOSAVE_TXT', 'EXIT_TXT'}
+
+
+def controls_button(x):
+    """"Menu - Controls": a copy of "Menu - Mute Music" (its red ground, filters and
+    place) with "Controls" for its text. The text of 'Menu - "Mute Music"' is Arial
+    Bold drawn as shapes (its M is 346 twips wide and 357.5 tall: Arial Bold at 500
+    twips, base line at y 176.5, centred on 0): the same here from Liberation Sans
+    Bold (Arial's measures), as an Edge of fill #FF0000"""
+    import copy
+    from lxml import etree
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.basePen import BasePen
+    font = TTFont('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf')
+    gs, cmap = font.getGlyphSet(), font.getBestCmap()
+    k = 500 / font['head'].unitsPerEm
+    out = []
+
+    class Pen(BasePen):
+        def __init__(self, dx):
+            super().__init__(gs)
+            self.dx = dx
+
+        def pt(self, p):
+            return '%.2f %.2f' % (self.dx + p[0] * k, 176.5 - p[1] * k)
+
+        def _moveTo(self, p):
+            out.append('!' + self.pt(p))
+            self.start = p
+
+        def _lineTo(self, p):
+            out.append('|' + self.pt(p))
+
+        def _qCurveToOne(self, c, p):
+            out.append('[' + self.pt(c) + ' ' + self.pt(p))
+
+        def _closePath(self):
+            if self._getCurrentPoint() != self.start:
+                out.append('|' + self.pt(self.start))
+
+    text = 'Controls'
+    width = sum(gs[cmap[ord(ch)]].width for ch in text) * k
+    dx = -width / 2
+    for ch in text:
+        g = gs[cmap[ord(ch)]]
+        g.draw(Pen(dx))
+        dx += g.width * k
+    label = 'Menu - "Controls"'
+    xml = (f'<DOMSymbolItem xmlns="{X.NS[1:-1]}" name=\'{label}\'><timeline><DOMTimeline name=\'{label}\'><layers>'
+           '<DOMLayer name="Layer 1"><frames><DOMFrame index="0"><elements><DOMShape><fills><FillStyle index="1">'
+           '<SolidColor color="#FF0000"/></FillStyle></fills><edges><Edge fillStyle1="1" edges="' + ''.join(out) +
+           '"/></edges></DOMShape></elements></DOMFrame></frames></DOMLayer></layers></DOMTimeline></timeline></DOMSymbolItem>')
+    x.cache[label] = etree.fromstring(xml)
+    x.symbols[label] = x.symbols['Menu - "Mute Music"']
+    root = copy.deepcopy(x.symbol('Menu - Mute Music'))
+    for el in root.iter(X.NS + 'DOMSymbolInstance'):
+        if el.get('libraryItemName') == 'Menu - "Mute Music"':
+            el.set('libraryItemName', label)
+    x.cache[CONTROLS] = root
+    x.symbols[CONTROLS] = x.symbols['Menu - Mute Music']
 
 
 def export(x, proj, name, prefix, pieces):
@@ -247,6 +310,7 @@ def export_credits_list(x, proj):
 
 def main():
     x = X.XFL(sys.argv[1])
+    controls_button(x)
     proj = sys.argv[2]
     only = sys.argv[3:]
     if not only or 'menu' in only:
