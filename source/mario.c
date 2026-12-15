@@ -308,7 +308,9 @@ static void rotationCode(Mario *m)
 		m->xspeed += fmaxf(fminf(sinf(ground / DEG), 0.5f), -0.5f) * 0.3f;
 	m->rotation += (ground / 2 - m->rotation) / 2;
 	if (fabsf(ground) > 25 && m->ice) {
-		if (m->iceDive)
+		// port: not while he holds a Shine ("Star"): the original's CharRotationCode
+		// doesn't look, and the dive ended the pose (7-6: hit by a Koopa during it)
+		if (m->iceDive && m->action != ACT_STAR)
 			m->action = ACT_DIVE;
 		m->iceDive = true;
 	} else {

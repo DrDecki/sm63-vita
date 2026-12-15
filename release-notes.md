@@ -8,6 +8,7 @@ Fixes for v1.0.0.
 - The camera no longer slips down and shows what is under the lava just before walking out of a room by its side (5-2 to 5-4 and back, among others), nor under the ground at the left end of 4-1.
 - C-13 no longer shows a thin line of red under the floor.
 - 8-E5-1 and 8-E5-3 have the original's checkpoints: in 8-E5-3, a lost life no longer brings Mario back in the air over the way down to 8-E5-2.
+- An icy slope no longer ends Mario's pose with a Shine (he could then be hit by an enemy during it, in 7-6).
 - A nozzle taken away on coming into a room (Bowser's first fight, among others) no longer shows on Mario's back for one frame.
 - The tutorial's first area no longer leads to Bowser's world when walking to the left: that way out never works in the original.
 - Debug mode: the bottom screen shows how long the last nozzle change took to load, to measure the small stop some see when switching nozzles.
