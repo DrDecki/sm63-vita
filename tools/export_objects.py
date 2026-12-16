@@ -227,7 +227,7 @@ def recolor(png, ct):
     return out.getvalue()
 
 
-def render(x, name, frame, scale=1, skip=(), play=False, offset=0, texts=False):
+def render(x, name, frame, scale=1, skip=(), play=False, offset=0, texts=False, filters=False, layout=False):
     rec = cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None)
     ctx = cairo.Context(rec)
     ctx.scale(scale, scale)
@@ -240,6 +240,8 @@ def render(x, name, frame, scale=1, skip=(), play=False, offset=0, texts=False):
         r = X.Renderer(x, skip_entities=False, nearest=scale == 1, skip_names=skip, play_clips=play)
         r.clip_offset = offset
         r.texts = texts
+        r.flash_filters = filters
+        r.text_layout = layout
         r.symbol(ctx, name, frame)
     ex, ey, ew, eh = rec.ink_extents()
     if ew < 0 or ex < -10000:

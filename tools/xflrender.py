@@ -7,6 +7,7 @@ import struct, zlib
 import sys, os, re, glob, json, math
 from lxml import etree
 import cairo
+import flashfilters as FF
 
 NS = '{http://ns.adobe.com/xfl/2008/}'
 GRAD_HALF = 819.2  # Flash gradients span 32768 twips
@@ -386,6 +387,8 @@ class Renderer:
         self.clip_offset = 0          # 'flash': frames the clips have played before (a clip seen later on)
         self.texts = False            # draw static texts (Liberation Sans for Arial), see text()
         self.hard_bitmaps = False     # bitmap edges not smoothed, like Flash: two side by side leave no seam
+        self.flash_filters = False    # draw the instances' filters (glow, bevel...), see flashfilters.py
+        self.text_layout = False      # texts: from the field's left, centred lines centred (not done before)
 
     def fill_source(self, ctx, fs):
         if self.mask:
@@ -551,6 +554,11 @@ class Renderer:
                     drawn = True
                 if name not in self.x.symbols:
                     self.x.warn('missing symbol'); continue
+                fl = self.filter_list(el)
+                if fl:
+                    pm = ctx.get_matrix()
+                    px = math.sqrt(abs(pm.xx * pm.yy - pm.xy * pm.yx))
+                    ctx.push_group()
                 ctx.save(); ctx.transform(m)
                 alpha, tint = 1.0, None
                 col = el.find(NS + 'color/' + NS + 'Color')
@@ -574,6 +582,8 @@ class Renderer:
                 elif name.split('/')[-1] in RANDOM_FRAMES and not self.mask:
                     frame = int(abs(m.x0 * 7 + m.y0 * 13)) % RANDOM_FRAMES[name.split('/')[-1]]
                 adj = el.find(NS + 'filters/' + NS + 'AdjustColorFilter')
+                if fl:
+                    adj = None  # done with the other filters, in their order
                 if adj is not None and (self.mask or not any(adj.get(k) for k in ('brightness', 'contrast', 'saturation', 'hue'))):
                     adj = None
                 if adj is not None:
@@ -596,6 +606,8 @@ class Renderer:
                         if adj is not None:
                             self.adjusted(ctx, adj)
                         ctx.restore()
+                        if fl:
+                            self.filtered(ctx, fl, px)
                         continue
                     if tint:
                         # blend towards the tint color while keeping the drawn alpha
@@ -608,13 +620,75 @@ class Renderer:
                 if adj is not None:
                     self.adjusted(ctx, adj)
                 ctx.restore()
+                if fl:
+                    self.filtered(ctx, fl, px)
             elif tag in ('DOMStaticText', 'DOMDynamicText', 'DOMInputText'):
                 if self.texts and not self.mask:
-                    self.text(ctx, el)
+                    fl = self.filter_list(el)
+                    if fl:
+                        pm = ctx.get_matrix()
+                        px = math.sqrt(abs(pm.xx * pm.yy - pm.xy * pm.yx))
+                        ctx.push_group()
+                    self.text(ctx, el, outline=not fl)
+                    if fl:
+                        self.filtered(ctx, fl, px)
                 else:
                     self.x.warn('text ignored')
             else:
                 self.x.warn('element:' + tag)
+
+    def filter_list(self, el):
+        """The filters of an element drawn with flashfilters.py: [(kind, attributes)]"""
+        if not self.flash_filters or self.mask:
+            return []
+        fe = el.find(NS + 'filters')
+        if fe is None:
+            return []
+        out = []
+        for f in fe:
+            k = f.tag.replace(NS, '')
+            if k in FF.KINDS and f.get('isEnabled') != 'false':
+                out.append((k, dict(f.attrib)))
+        return out if any(k != 'AdjustColorFilter' for k, a in out) else []
+
+    def filtered(self, ctx, fl, px):
+        """The group pushed for an element's filters: made into pixels (device
+        pixels, with room for the glows), filtered, then drawn"""
+        import numpy as np
+        pat = ctx.pop_group()
+        surf = pat.get_surface()
+        ex, ey, ew, eh = surf.ink_extents()
+        if ew <= 0 or eh <= 0 or ew > 20000 or eh > 20000:
+            return
+        pad = FF.margin(fl, px)
+        x0, y0 = math.floor(ex) - pad, math.floor(ey) - pad
+        w, h = math.ceil(ex + ew) + pad - x0, math.ceil(ey + eh) + pad - y0
+        img = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        c = cairo.Context(img)
+        c.set_source_surface(surf, -x0, -y0)
+        c.paint()
+        img.flush()
+        st = img.get_stride()
+        a = np.ndarray((h, st // 4, 4), dtype=np.uint8, buffer=img.get_data())[:, :w]
+        f = a[..., [2, 1, 0, 3]].astype(np.float32) / 255
+        f = FF.apply(f, fl, px)
+        q = (np.clip(f[..., [2, 1, 0, 3]], 0, 1) * 255 + 0.5).astype(np.uint8)
+        ys, xs = np.nonzero(q[..., 3])
+        if not len(ys):
+            return
+        cy0, cy1, cx0, cx1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        w, h = int(cx1 - cx0), int(cy1 - cy0)
+        img = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        st = img.get_stride()
+        np.ndarray((h, st // 4, 4), dtype=np.uint8, buffer=img.get_data())[:, :w] = q[cy0:cy1, cx0:cx1]
+        img.mark_dirty()
+        x0, y0 = x0 + int(cx0), y0 + int(cy0)
+        out = cairo.SurfacePattern(img)
+        out.set_matrix(pat.get_matrix().multiply(cairo.Matrix(1, 0, 0, 1, -x0, -y0)))
+        ctx.save()
+        ctx.set_source(out)
+        ctx.paint()
+        ctx.restore()
 
     def adjusted(self, ctx, adj):
         """The group pushed for an AdjustColorFilter: its pixels changed, then drawn"""
@@ -624,7 +698,7 @@ class Renderer:
         ctx.set_source(pat)
         ctx.paint()
 
-    def text(self, ctx, el):
+    def text(self, ctx, el, outline=True):
         """A text field: its runs word-wrapped in the field's width, left aligned,
         with Flash's 2 pixel gutter. A black GlowFilter becomes an outline."""
         ctx.save()
@@ -648,7 +722,7 @@ class Renderer:
                     if w:
                         words.append((w, size, 'Bold' in face, rgba, sp))
         glow = None
-        for f in el.iter(NS + 'GlowFilter'):
+        for f in (el.iter(NS + 'GlowFilter') if outline else ()):
             if f.get('color', '#FF0000') == '#000000' and float(f.get('strength', 1)) > 0:
                 glow = float(f.get('blurX', 6))
 
@@ -672,10 +746,15 @@ class Renderer:
             cur.append(w); x += a
         lines.append(cur)
         y = 2
+        left = float(el.get('left', 0)) if self.text_layout else 0
+        a0 = el.find('.//' + NS + 'DOMTextAttrs')
+        centred = self.text_layout and a0 is not None and a0.get('alignment') == 'center'
         for line in lines:
             size = max([w[1] for w in line] or [12])
             y += size * 0.905
-            x = 2
+            x = 2 + left
+            if centred:
+                x = left + (float(el.get('width', 0)) - sum(adv(w[0], w[1], w[2], w[4]) for w in line)) / 2
             for w, sz, bold, rgba, sp in line:
                 font(sz, bold)
                 for ch in w:
