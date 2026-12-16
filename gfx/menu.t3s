@@ -1,5 +1,7 @@
 --atlas -f rgba8888 -z auto
 menu/bg.png
+menu/hill.png
+menu/logo.png
 menu/start.png
 menu/story_btn.png
 menu/options_btn.png
@@ -58,3 +60,9 @@ menu/cr_arrow.png
 menu/cr_arrow_hl.png
 menu/cr_title.png
 menu/controls.png
+menu/file_bg_b.png
+menu/file_bg_c.png
+menu/file_bg_d.png
+menu/on_sel.png
+menu/off_sel.png
+menu/new.png

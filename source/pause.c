@@ -16,6 +16,8 @@
 #include "powerups.h"
 #include "sfx.h"
 #include "remap.h"
+#include "hud.h"
+#include "coins.h"
 
 #define IN_FRAMES 13
 
@@ -35,9 +37,17 @@ static C2D_SpriteSheet sheet;
 static C2D_TextBuf textBuf;
 static Page page;
 static int frame;      // 0 to IN_FRAMES: fading in, back to 0 when closing
+static int coinSpin;   // "Gold Coin Animation" plays on while paused
+// "Pause New - Transition": a page's button plays it; frames 1 to 7 white (alpha 0)
+// to black, the new page on frame 8, back to white (alpha 0) on frame 13
+static int transTick;
+static Page transTo;
 static bool closing;
 static int cursor;
 static float scale[12];
+// "Menu - Mute Music" (and Controls, made like it): _alpha 50 and _xscale 75, 100 both
+// when chosen
+static float fade[12];
 static Item items[12];
 static int itemCount;
 static bool castle;
@@ -240,8 +250,10 @@ static void go(Page p, const Mario *m)
 		mapOpen();
 	page = p;
 	layout(m);
-	for (int i = 0; i < 12; i++)
+	for (int i = 0; i < 12; i++) {
 		scale[i] = i < itemCount && items[i].action == A_EXIT_LEVEL && exitLevelOff() ? 90 : 100;
+		fade[i] = 100;
+	}
 	// start on the page's own things, else on the button that was pressed
 	cursor = 0;
 }
@@ -277,6 +289,7 @@ bool pauseOpen(const Mario *m, bool inCastle)
 	castle = inCastle;
 	frame = 0;
 	closing = false;
+	transTick = 0;
 	go(PG_DEFAULT, m);
 	return sheet != NULL;
 }
@@ -347,6 +360,13 @@ static void mapUpdate(u32 down)
 		mapHold = 0;
 }
 
+// Trans(a): the page changes under the transition
+static void trans(Page p)
+{
+	transTo = p;
+	transTick = 1;
+}
+
 int pauseUpdate(u32 down, Mario *m)
 {
 	if (closing) {
@@ -357,6 +377,15 @@ int pauseUpdate(u32 down, Mario *m)
 	}
 	if (frame < IN_FRAMES)
 		frame++;
+	coinSpin++;
+	if (transTick > 0) {
+		// _parent.clicked: nothing else is pressed meanwhile
+		if (++transTick == 8)
+			go(transTo, m);
+		if (transTick >= 13)
+			transTick = 0;
+		return PAUSE_OPEN;
+	}
 	if (remapActive()) {
 		remapUpdate(down);
 		return PAUSE_OPEN;
@@ -462,7 +491,13 @@ int pauseUpdate(u32 down, Mario *m)
 		// "Pause New SStoSC" / "SCtoSS": the page shown greys its own button
 		if ((a == A_TO_SHINES && !mapCoinsPage) || (a == A_TO_COINS && mapCoinsPage))
 			sc = 75;
+		float al = 100;
+		if (a == A_MUTE || a == A_CONTROLS) {
+			sc = i == cursor ? 100 : 75;
+			al = i == cursor ? 100 : 50;
+		}
 		scale[i] += (sc - scale[i]) / 2;
+		fade[i] += (al - fade[i]) / 2;
 	}
 	if (page == PG_MAP)
 		mapUpdate(down);
@@ -470,17 +505,17 @@ int pauseUpdate(u32 down, Mario *m)
 		if (page == PG_DEFAULT)
 			closing = true;
 		else
-			go(PG_DEFAULT, m);
+			trans(PG_DEFAULT);
 		return PAUSE_OPEN;
 	}
 	if (!(down & KEY_A))
 		return PAUSE_OPEN;
 	switch (items[cursor].action) {
-	case A_MAP: go(PG_MAP, m); break;
-	case A_FLUDD: go(PG_FLUDD, m); break;
-	case A_OPTIONS: go(PG_OPTIONS, m); break;
-	case A_EXIT: go(PG_EXIT, m); break;
-	case A_BACK: go(PG_DEFAULT, m); break;
+	case A_MAP: trans(PG_MAP); break;
+	case A_FLUDD: trans(PG_FLUDD); break;
+	case A_OPTIONS: trans(PG_OPTIONS); break;
+	case A_EXIT: trans(PG_EXIT); break;
+	case A_BACK: trans(PG_DEFAULT); break;
 	case A_TO_SHINES:
 	case A_TO_COINS:
 		if (mapCoinsPage != (items[cursor].action == A_TO_COINS)) {
@@ -544,13 +579,6 @@ static void text(const char *s, float x, float y, float sc, u32 color, float wra
 		C2D_DrawText(&t, flags, MENU_X(x) + 1, MENU_Y(y) + 1, 0.5f, sc, sc, shadow);
 		C2D_DrawText(&t, flags, MENU_X(x), MENU_Y(y), 0.5f, sc, sc, color);
 	}
-}
-
-static void number(int n, float x, float y, float alpha)
-{
-	char s[16];
-	snprintf(s, sizeof(s), "%d", n);
-	text(s, x, y, 0.62f, C2D_Color32(255, 255, 255, (u8)(alpha * 255)), 0);
 }
 
 // a piece of the Star Map, cut to the mask of "Pause New Clip"
@@ -648,25 +676,17 @@ void pauseDraw(const Mario *m)
 	float al = 0.07f + 0.93f * t, dy = 20 * (1 - t);
 	animFitStage(dy * MENU_K * 0.9f);
 	piece(PS_BACKDROP, 0, 0, 1, al);
-	u32 white = C2D_Color32(255, 255, 255, (u8)(al * 255));
 	switch (page) {
 	case PG_DEFAULT: {
-		// the counters at the top ("Pause New Clip", frame "default")
-		piece(PS_SHINE, -221.25f, -144.35f, 1, al);
-		number(game.shines, -165, -142, al);
-		piece(PS_STAR_COIN, -130.75f, -138.2f, 0.75f, al);
-		number(game.starCoins, -75, -142, al);
-		piece(PS_LIVES, 81.15f, -134.9f, 1, al);
-		number(game.lives, 103, -142, al);
-		piece(PS_COIN, 117.45f, -139.45f, 1, al);
-		number(game.coins, 152, -142, al);
+		// the counters at the top: drawn after, where the HUD has them (hudDrawCounters)
 		piece(PS_PAUSED, 0, -97.35f, 1, al);
-		// _root.Playinglevel and the star's name and description
-		text(levelName(), 0, -67, 0.62f, white, 0);
-		if (!castle) {
-			text(selectStarName(game.starnum), 0, -43, 0.5f, C2D_Color32(255, 230, 120, (u8)(al * 255)), 0);
-			text(selectStarDescription(game.starnum), 0, -19, 0.4f, white, 380);
-		}
+		// level (#FFCC00), star (#FFCC00) and desc (#FFFF7D): _root.Playinglevel and
+		// StarNameArray / StarDescArray[Starnamenum]; Starnamenum 0 in the castle
+		text(levelName(), 0, -67, 0.62f, C2D_Color32(0xFF, 0xCC, 0x00, (u8)(al * 255)), 0);
+		text(castle ? "No Star Selected" : selectStarName(game.starnum), 0, -43, 0.5f,
+		     C2D_Color32(0xFF, 0xCC, 0x00, (u8)(al * 255)), 0);
+		text(castle ? "You are within the Castle Grounds" : selectStarDescription(game.starnum), 0, -19, 0.4f,
+		     C2D_Color32(0xFF, 0xFF, 0x7D, (u8)(al * 255)), 380);
 		break;
 	}
 	case PG_MAP: {
@@ -750,13 +770,28 @@ void pauseDraw(const Mario *m)
 			piece(PS_EXIT_LEVEL_OFF, it->x, it->y, s, al * 0.75f);
 			continue;
 		}
-		piece(id, it->x, it->y, s, al);
+		float fa = al * fade[i] / 100;
+		piece(id, it->x, it->y, s, fa);
 		if (id == PS_MUTE_MUSIC) {
-			piece(PS_ON, it->x + 74.75f * s, it->y - 10.1f * s, s, al * (musicMuted() ? 1 : 0.3f));
-			piece(PS_OFF, it->x + 75.7f * s, it->y + 8.05f * s, s, al * (musicMuted() ? 0.3f : 1));
+			// "On" / "Off": frame 4 for the one chosen (Mode), else frame 2
+			piece(musicMuted() ? PS_ON_SEL : PS_ON, it->x + 74.75f * s, it->y - 10.1f * s, s, fa);
+			piece(musicMuted() ? PS_OFF : PS_OFF_SEL, it->x + 75.7f * s, it->y + 8.05f * s, s, fa);
 		}
 	}
+	if (transTick > 0) {
+		// the transition's shape: the whole stage, its colour tweened
+		float k = transTick <= 7 ? (transTick - 1) / 6.0f : (13 - transTick) / 5.0f;
+		u8 c = (u8)(255 * (1 - k));
+		C2D_DrawRectSolid(MENU_X(-225), MENU_Y(-150), 0.5f, 450 * MENU_K, 300 * MENU_K, C2D_Color32(c, c, c, (u8)(255 * k * al)));
+	}
 	C2D_ViewReset();
+	if (page == PG_DEFAULT && !debugOn) {
+		// "Pause New Clip" has the counters where the HUD has them: the HUD's own,
+		// moving in with the clip
+		C2D_ViewTranslate(0, dy * MENU_K * 0.9f);
+		hudDrawCounters(coinsCollected(), 400, al, coinSpin);
+		C2D_ViewReset();
+	}
 	if (debugOn)
 		debugDraw();
 	remapDraw();

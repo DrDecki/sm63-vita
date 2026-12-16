@@ -14,6 +14,7 @@
 #include "title_anim.h"
 #include "titlestar_anim.h"
 #include "menu_sprites.h"
+#include "menubg_sprites.h"
 #include "credits_list.h"
 #include "game.h"
 #include "music.h"
@@ -43,10 +44,11 @@ typedef struct {
 	bool cl;
 } Button;
 
-static C2D_SpriteSheet titleSheet, titleStarSheet, menuSheet;
+static C2D_SpriteSheet titleSheet, titleStarSheet, menuSheet, menubgSheet;
 static C2D_TextBuf textBuf;
 static Scr scr, next;
 static int tick, fadeOut, fadeIn, result;
+static float optScale[2], optAlpha[2];  // Options: Mute Music, Controls
 static int titleFrame;
 static float startScale, startAlpha, startWave;
 static int startCount;
@@ -207,6 +209,70 @@ static void piece(int id, float x, float y, float s, float rot, float alpha)
 	animDrawPiece(menuSheet, id, menu_sprite_info[id], x, y, s, s, rot, alpha);
 }
 
+// "Menu Background Clip": its hills ("Menu BG Hills BG", "Menu BG Hills Close BG")
+// and its three ground blocks ("Menu BG Grass RMP") move left a little every frame;
+// a block that leaves on the left comes back on the right as another one (RMP())
+static float hillsX, closeX, grassX[3];
+static int grassFrame[3], rmpNum, rmpLast;
+
+static int bgRmp(void)
+{
+	int last2 = rmpLast;
+	rmpLast = rmpNum;
+	rmpNum = rand() % 20 + 1;
+	for (int i = 0; i < 5; i++) {
+		if (rmpNum == rmpLast || rmpNum == last2)
+			rmpNum = rand() % 20 + 1;
+		else
+			break;
+	}
+	return rmpNum;
+}
+
+static void bgInit(void)
+{
+	static const float x0[3] = { -107.4f, 117.6f, 342.6f };
+	rmpNum = rmpLast = 1;
+	hillsX = closeX = 0;
+	for (int i = 0; i < 3; i++) {
+		grassX[i] = x0[i];
+		grassFrame[i] = bgRmp();
+	}
+}
+
+static void bgUpdate(void)
+{
+	// the far hills: _xscale 75 (mid undefined)
+	hillsX -= 0.75f / 2;
+	if (hillsX <= -300 * 0.75f)
+		hillsX += 300 * 0.75f;
+	closeX -= 1.5f / 2;
+	if (closeX <= -1000)
+		closeX += 1000;
+	for (int i = 0; i < 3; i++) {
+		grassX[i] -= 2;
+		if (grassX[i] <= -345) {
+			grassX[i] += 225 * 3;
+			grassFrame[i] = bgRmp();
+		}
+	}
+}
+
+static void bgDraw(void)
+{
+	// "Clouds" layer (and the outline), then "Hills", then "RGL"
+	piece(MS_BG, 0, 0, 1, 0, 1);
+	static const float tile[4] = { -327.5f, -27.5f, 272.45f, 572.5f };
+	for (int i = 0; i < 4; i++)
+		piece(MS_HILL, hillsX + tile[i] * 0.75f, 97.95f + 0.1f * 0.75f, 0.75f, 0, 1);
+	piece(MS_HILL, closeX + 465.7f, 84, 1.25f, 0, 1);
+	if (menubgSheet)
+		for (int i = 0; i < 3; i++) {
+			int id = MB_GRASS_1 + grassFrame[i] - 1;
+			animDrawPiece(menubgSheet, id, menubg_sprite_info[id], grassX[i], 50.5f, 1.0006f, 1, 0, 1);
+		}
+}
+
 // a piece inside a button: (cx, cy) in the button, at scale cs
 static void child(const Button *b, float bx, int id, float cx, float cy, float cs, float alpha)
 {
@@ -291,6 +357,8 @@ static void enter(Scr s)
 		break;
 	case SCR_OPTIONS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);
+		for (int i = 0; i < 2; i++)
+			optScale[i] = optAlpha[i] = 100;
 		break;
 	case SCR_EXTRAS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);
@@ -320,6 +388,8 @@ bool menuOpen(bool title)
 	titleSheet = C2D_SpriteSheetLoad("romfs:/gfx/title.t3x");
 	titleStarSheet = C2D_SpriteSheetLoad("romfs:/gfx/titlestar.t3x");
 	menuSheet = C2D_SpriteSheetLoad("romfs:/gfx/menu.t3x");
+	menubgSheet = C2D_SpriteSheetLoad("romfs:/gfx/menubg.t3x");
+	bgInit();
 	transSheet = C2D_SpriteSheetLoad("romfs:/gfx/menutrans.t3x");
 	trans = TRANS_NONE;
 	if (!textBuf)
@@ -354,11 +424,13 @@ void menuClose(void)
 		C2D_SpriteSheetFree(titleStarSheet);
 	if (menuSheet)
 		C2D_SpriteSheetFree(menuSheet);
+	if (menubgSheet)
+		C2D_SpriteSheetFree(menubgSheet);
 	if (transSheet)
 		C2D_SpriteSheetFree(transSheet);
 	if (creditsSheet)
 		C2D_SpriteSheetFree(creditsSheet);
-	titleSheet = titleStarSheet = menuSheet = transSheet = creditsSheet = NULL;
+	titleSheet = titleStarSheet = menuSheet = menubgSheet = transSheet = creditsSheet = NULL;
 }
 
 static void go(Scr s)
@@ -749,6 +821,8 @@ static void debugCode(void)
 int menuUpdate(u32 down)
 {
 	tick++;
+	if (scr != SCR_TITLE)
+		bgUpdate();
 	debugCode();
 	if (messageTime > 0)
 		messageTime--;
@@ -821,8 +895,14 @@ int menuUpdate(u32 down)
 		if (down & KEY_DOWN)
 			cursor = (cursor + 1) % 3;
 		buttonUpdate(&backBtn, cursor == 2, 100, 125, 10, 100, 130);
+		for (int i = 0; i < 2; i++) {
+			optScale[i] += ((cursor == i ? 100 : 75) - optScale[i]) / 2;
+			optAlpha[i] += ((cursor == i ? 100 : 50) - optAlpha[i]) / 2;
+		}
 		if (down & KEY_A) {
 			if (cursor == 0) {
+				// onMouseDown: _xscale = 110, then back
+				optScale[0] = 110;
 				musicMute(!musicMuted());
 				menuSaveOptions();
 			} else if (cursor == 1) {
@@ -845,36 +925,22 @@ int menuUpdate(u32 down)
 	return -2;
 }
 
-static void drawLogo(float scale, float y)
-{
-	// the logo of the title movie, where it sits still (frame 100: scale 1 at y -10)
-	int f = 100;
-	for (int i = title_frames[f]; i < title_frames[f + 1]; i++) {
-		if (title_parts[i].piece != TITLE_LOGO_PIECE)
-			continue;
-		AnimPart p = title_parts[i];
-		p.a *= scale; p.b *= scale; p.c *= scale; p.d *= scale;
-		p.tx *= scale;
-		p.ty = (p.ty + 10) * scale + y;
-		animDraw(titleSheet, &p, 1, 1);
-	}
-}
-
 static void drawFile(int i)
 {
 	const Button *b = &fileBtn[i];
-	float s = b->xscale / 100;
 	float bx = b->X;
 	bool box = copying && hlFile == i;
 	if (box) {
 		child(b, bx, MS_COPY_TO, 0, 0, 1, 1);
 	} else {
-		child(b, bx, MS_FILE_BG, 0, 0, 0.75f, 1);
+		// each file its own ground (the filters of frames 2 to 5 of "Menu Story File  Button")
+		static const int fileBg[4] = { MS_FILE_BG, MS_FILE_BG_B, MS_FILE_BG_C, MS_FILE_BG_D };
+		child(b, bx, fileBg[i], 0, 0, 0.75f, 1);
 		child(b, bx, MS_FILE_A + i, 0, 0, b->txt / 100, 1);
 	}
 	if (!fileUsed[i]) {
-		float a = b->rot * (float)M_PI / 180;
-		text("New", MENU_X(bx - 30 * s * sinf(a)), MENU_Y(b->y + 30 * s * cosf(a)) - 4, 0.6f * s, C2D_Color32(255, 255, 255, 255));
+		// "Menu File Emblems" frame 35 (no stars in the file): "NEW!"
+		child(b, bx, MS_NEW, 0, 0, 1, 1);
 		return;
 	}
 	// "Menu File Bowser Key": gotoAndStop(2 + the keys got)
@@ -1035,13 +1101,17 @@ void menuDraw(void)
 		if (titleFrame < 14)
 			C2D_DrawRectSolid(0, 0, 0.5f, 400, 240, C2D_Color32(0, 0, 0, (u8)((14 - titleFrame) * 255 / 14)));
 	} else {
-		piece(MS_BG, 0, 0, 1, 0, 1);
+		bgDraw();
 		if (scr == SCR_MAIN) {
-			drawLogo(0.6f, -65.3f);
+			// all of the stage, as in the other screens: the logo isn't cut at the top
+			animFitStage(0);
+			// 'Title: "Super Mario Sunshine 128"' (with its glows), scale 0.6 at y -65.3
+			piece(MS_LOGO, 0, -65.3f, 0.6f, 0, 1);
 			for (int i = 0; i < 3; i++) {
 				const Button *b = &mainBtn[i];
 				piece(mainPiece[i], b->X, b->y, b->xscale / 100, b->rot, 1);
 			}
+			C2D_ViewReset();
 		} else if (scr == SCR_STORY) {
 			// the files fill the stage to its edges: all of it is shown
 			animFitStage(0);
@@ -1050,13 +1120,14 @@ void menuDraw(void)
 		} else if (scr == SCR_OPTIONS) {
 			animFitStage(0);
 			piece(MS_OPTIONS_TITLE, -95.9f, -113.05f, 2.2017f, 0, 1);
-			float s = cursor == 0 ? 1.05f + 0.03f * sinf(tick / 5.0f) : 1;
-			piece(MS_MUTE_MUSIC, 0, -49.9f, s, 0, 1);
-			piece(MS_ON, 74.75f * s, -49.9f - 10.1f * s, s, 0, musicMuted() ? 1 : 0.3f);
-			piece(MS_OFF, 75.7f * s, -49.9f + 8.05f * s, s, 0, musicMuted() ? 0.3f : 1);
-			// "Controls" where the original has its quality buttons (y -1.7)
-			s = cursor == 1 ? 1.05f + 0.03f * sinf(tick / 5.0f) : 1;
-			piece(MS_CONTROLS, 0, -1.7f, s, 0, 1);
+			// "Menu - Mute Music": _xscale 75 and _alpha 50, 100 both when chosen;
+			// "On" / "Off": frame 4 for the one chosen (Mode), else frame 2
+			float s = optScale[0] / 100, a = optAlpha[0] / 100;
+			piece(MS_MUTE_MUSIC, 0, -49.9f, s, 0, a);
+			piece(musicMuted() ? MS_ON_SEL : MS_ON, 74.75f * s, -49.9f - 10.1f * s, s, 0, a);
+			piece(musicMuted() ? MS_OFF : MS_OFF_SEL, 75.7f * s, -49.9f + 8.05f * s, s, 0, a);
+			// "Controls" (made like Auto Quality) where the original has its quality buttons (y -1.7)
+			piece(MS_CONTROLS, 0, -1.7f, optScale[1] / 100, 0, optAlpha[1] / 100);
 			piece(MS_BACK, backBtn.X, backBtn.y, backBtn.xscale / 100, backBtn.rot, 1);
 			C2D_ViewReset();
 			remapDraw();

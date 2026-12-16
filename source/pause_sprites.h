@@ -16,11 +16,7 @@ enum {
 	PS_BACK_BTN,
 	PS_RETURN_BTN,
 	PS_EXIT_LEVEL_BTN,
-	PS_SHINE,
-	PS_STAR_COIN,
 	PS_COIN,
-	PS_LIVES,
-	PS_RED_SILVER,
 	PS_HOVER_ON,
 	PS_HOVER_OFF,
 	PS_ROCKET_ON,
@@ -71,29 +67,27 @@ enum {
 	PS_OFF,
 	PS_EXIT_LEVEL_OFF,
 	PS_CONTROLS,
+	PS_ON_SEL,
+	PS_OFF_SEL,
 	PS_COUNT
 };
 
 // top-left corner of each picture in its symbol, and pixels per unit
 static const float pause_sprite_info[PS_COUNT][3] = {
 	{-225.00f, -150.75f, 0.8889f}, // BACKDROP
-	{-63.00f, -18.00f, 0.8889f}, // PAUSED
-	{-56.25f, -12.86f, 1.2444f}, // STAR_MAP
-	{-39.38f, -11.25f, 1.2444f}, // FLUDD
-	{-55.45f, -14.46f, 1.2444f}, // OPTIONS
-	{-34.55f, -10.45f, 1.2444f}, // EXIT
+	{-64.12f, -19.12f, 0.8889f}, // PAUSED
+	{-57.05f, -13.66f, 1.2444f}, // STAR_MAP
+	{-40.18f, -12.05f, 1.2444f}, // FLUDD
+	{-56.25f, -15.27f, 1.2444f}, // OPTIONS
+	{-35.36f, -11.25f, 1.2444f}, // EXIT
 	{-61.36f, -18.41f, 0.9778f}, // STAR_BTN
-	{-61.36f, -19.43f, 0.9778f}, // OPTIONS_BTN
+	{-62.39f, -21.48f, 0.9778f}, // OPTIONS_BTN
 	{-62.39f, -17.39f, 0.9778f}, // FLUDD_BTN
 	{-61.36f, -19.43f, 0.9778f}, // EXIT_BTN
 	{-61.36f, -19.43f, 0.9778f}, // BACK_BTN
 	{-75.68f, -16.36f, 0.9778f}, // RETURN_BTN
 	{-73.64f, -16.36f, 0.9778f}, // EXIT_LEVEL_BTN
-	{0.00f, 0.00f, 0.8889f}, // SHINE
-	{0.00f, 0.00f, 0.6667f}, // STAR_COIN
 	{-7.88f, -9.00f, 0.8889f}, // COIN
-	{-39.38f, -7.88f, 0.8889f}, // LIVES
-	{-49.50f, -25.88f, 0.8889f}, // RED_SILVER
 	{-16.63f, -20.54f, 1.0222f}, // HOVER_ON
 	{-16.63f, -21.52f, 1.0222f}, // HOVER_OFF
 	{-16.63f, -20.54f, 1.0222f}, // ROCKET_ON
@@ -130,20 +124,22 @@ static const float pause_sprite_info[PS_COUNT][3] = {
 	{-57.38f, -4.50f, 0.8889f}, // MAP_M3_KNOWN
 	{-7.88f, -7.88f, 0.8889f}, // STA_NO
 	{-7.88f, -7.88f, 0.8889f}, // STA_YES
-	{-7.88f, -7.88f, 0.8889f}, // STA_ALL
+	{-10.12f, -10.12f, 0.8889f}, // STA_ALL
 	{-9.00f, -9.00f, 0.8889f}, // SC_NO
 	{-9.00f, -9.00f, 0.8889f}, // SC_YES
-	{-13.85f, -6.92f, 1.1556f}, // ARROW
-	{-13.85f, -6.92f, 1.1556f}, // ARROW_HL
+	{-15.58f, -9.52f, 1.1556f}, // ARROW
+	{-15.58f, -9.52f, 1.1556f}, // ARROW_HL
 	{-16.88f, -16.88f, 1.2444f}, // TO_SC
-	{-16.88f, -16.88f, 0.8889f}, // TO_SC_OFF
+	{-16.88f, -18.00f, 0.8889f}, // TO_SC_OFF
 	{-16.88f, -16.88f, 1.2444f}, // TO_SS
 	{-16.88f, -16.88f, 0.8889f}, // TO_SS_OFF
 	{-108.00f, -24.75f, 0.8889f}, // MUTE_MUSIC
-	{-11.25f, -5.62f, 0.8889f}, // ON
-	{-14.62f, -5.62f, 0.8889f}, // OFF
+	{-12.38f, -6.75f, 0.8889f}, // ON
+	{-15.75f, -6.75f, 0.8889f}, // OFF
 	{-73.64f, -16.36f, 0.9778f}, // EXIT_LEVEL_OFF
 	{-108.00f, -24.75f, 0.8889f}, // CONTROLS
+	{-20.25f, -12.38f, 0.8889f}, // ON_SEL
+	{-23.62f, -12.38f, 0.8889f}, // OFF_SEL
 };
 
 #endif

@@ -12,6 +12,8 @@ void coinsUpdate(Mario *m);
 void coinsDraw(float camX, float camY);
 // the spinning coin next to the counter, at screen coordinates
 void coinsDrawIcon(float x, float y);
+// the same at a frame of its own (the pause's counters: the game is stopped)
+void coinsDrawIconFrame(float x, float y, int tick, float alpha);
 // _root.Coins
 int coinsCollected(void);
 // a coin that bounces out of a defeated enemy, at the original code's coordinates

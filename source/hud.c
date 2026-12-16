@@ -272,12 +272,17 @@ static void drawText(const char *s, u32 flags, float x, float y, float scale, u3
 	C2D_DrawText(&text, flags | C2D_WithColor, x, y, 0.5f, scale, scale, color);
 }
 
+// the pause draws the counters again over its backdrop ("Pause New Clip" has
+// them where the HUD has them): its fade, and the coin turning while the game waits
+static float countersAlpha = 1;
+static int countersSpin = -1;
+
 static void counter(float eqX, float eqY, float numX, float numY, int value)
 {
 	const float scale = 0.6f, eqScale = scale * 22 / 16;
 	char s[16];
 	snprintf(s, sizeof(s), "%d", value);
-	u32 shadow = C2D_Color32(0, 0, 0, 128), white = C2D_Color32(255, 255, 255, 255);
+	u32 shadow = C2D_Color32(0, 0, 0, (u8)(128 * countersAlpha)), white = C2D_Color32(255, 255, 255, (u8)(255 * countersAlpha));
 	float ex = eqX + 65.5f + 6.5f, ey = eqY - 3 * 22 / 16.0f;
 	drawText("=", C2D_AlignCenter, ex + 2, ey + 2, eqScale, shadow);
 	drawText("=", C2D_AlignCenter, ex, ey, eqScale, white);
@@ -300,13 +305,16 @@ static void drawCounters(int coins, float screenW)
 	float right = screenW - 450;
 
 	// Shine Sprites and Star Coins, top left
-	objectsDrawIcon(ICON_SHINE, 3.95f, ROW_Y - 16, 1, 1); // 32 pixels high, from its corner
+	objectsDrawIcon(ICON_SHINE, 3.95f, ROW_Y - 16, 1, countersAlpha); // 32 pixels high, from its corner
 	rowCounter(-36.05f, 45.3f, game.shines);
-	objectsDrawIcon(ICON_STAR_COIN_HUD, 94.45f + 12, ROW_Y, 1, 1);
+	objectsDrawIcon(ICON_STAR_COIN_HUD, 94.45f + 12, ROW_Y, 1, countersAlpha);
 	rowCounter(55.3f, 136.65f, game.starCoins);
 
 	// coins, top right
-	coinsDrawIcon(right + 342.65f, ROW_Y + 0.35f);
+	if (countersSpin >= 0)
+		coinsDrawIconFrame(right + 342.65f, ROW_Y + 0.35f, countersSpin, countersAlpha);
+	else
+		coinsDrawIcon(right + 342.65f, ROW_Y + 0.35f);
 	rowCounter(right + 282.8f, right + 364.15f, coins);
 
 	// "Redcoins and Silver Stars appear HUD clip" (its y -12.05 is ROW_Y here):
@@ -314,15 +322,15 @@ static void drawCounters(int coins, float screenW)
 	// Silver Stars alone, frame 3 the red coins alone, frame 4 nothing
 	float x = right + 421.7f;
 	if (game.redCoins > 0 && game.silverStars > 0) {
-		objectsDrawIcon(ICON_RED_COIN, x - 13.55f, ROW_Y - 5, 1, 1);
+		objectsDrawIcon(ICON_RED_COIN, x - 13.55f, ROW_Y - 5, 1, countersAlpha);
 		rowCounter(x - 73.4f, x + 7.95f, game.redCoins);
-		objectsDrawSprite(obj_anim_silver_star[0], x - 36.5f, ROW_Y + 24.75f);
+		objectsDrawSpriteAlpha(obj_anim_silver_star[0], x - 36.5f, ROW_Y + 24.75f, 1, countersAlpha);
 		counter(x - 89.4f, ROW_Y - 9.7f + 25, x - 8.05f, ROW_Y - 7.1f + 25, game.silverStars);
 	} else if (game.silverStars > 0) {
-		objectsDrawSprite(obj_anim_silver_star[0], x - 20.5f, ROW_Y - 0.25f);
+		objectsDrawSpriteAlpha(obj_anim_silver_star[0], x - 20.5f, ROW_Y - 0.25f, 1, countersAlpha);
 		rowCounter(x - 73.4f, x + 7.95f, game.silverStars);
 	} else if (game.redCoins > 0) {
-		objectsDrawIcon(ICON_RED_COIN, x - 13.55f, ROW_Y, 1, 1);
+		objectsDrawIcon(ICON_RED_COIN, x - 13.55f, ROW_Y, 1, countersAlpha);
 		rowCounter(x - 73.4f, x + 7.95f, game.redCoins);
 	}
 }
@@ -337,7 +345,9 @@ static void drawLives(float screenW)
 		return;
 	// on the same line as the other counters, like they are moved here
 	float x = 306.35f + (screenW - 450) * 0.75f;
-	piece(HUD_LIVES, x - 38.85f, ROW_Y - 8, NULL);
+	C2D_ImageTint t;
+	C2D_AlphaImageTint(&t, countersAlpha);
+	piece(HUD_LIVES, x - 38.85f, ROW_Y - 8, countersAlpha < 1 ? &t : NULL);
 	rowCounter(x - 83.55f, x - 2.2f, game.lives);
 }
 
@@ -402,4 +412,15 @@ void hudDraw(const Mario *m, int coins, float screenW, float screenH)
 	char num[8];
 	snprintf(num, sizeof(num), "%d", (int)floorf(waterPercent + 0.5f));
 	outlinedText(num, ox, oy - 12.3f - 7);
+}
+
+void hudDrawCounters(int coins, float screenW, float alpha, int spin)
+{
+	countersAlpha = alpha;
+	countersSpin = spin;
+	C2D_TextBufClear(textBuf);
+	drawCounters(coins, screenW);
+	drawLives(screenW);
+	countersAlpha = 1;
+	countersSpin = -1;
 }

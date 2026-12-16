@@ -3,7 +3,7 @@
 rendered on its own into gfx/menu/ (atlas gfx/menu.t3s), and source/menu_sprites.h
 with where each piece's pixels sit in the symbol's own coordinates.
 
-usage: export_menu.py <xfl_dir> <project_dir>
+usage: export_menu.py <xfl_dir> <project_dir> [menu|pause|score|menubg ...]
 
 Pieces are drawn at the scale the game shows them biggest (the 450x300 stage is
 drawn 400 wide), so they aren't blurred by the 3DS.
@@ -23,7 +23,12 @@ DIGITS = 'Menu File Star Text'
 
 # id, symbol, frame, biggest scale it is shown at, library items left out
 PIECES = [
-    ('BG', U + 'BG/Menu Background Clip', 0, 1, ()),
+    # "Menu Background Clip": the sky and clouds here; its hills ("BG Hills Vectored",
+    # at its biggest, the close one's 1.25) and ground blocks (MENUBG) scroll in menu.c
+    ('BG', U + 'BG/Menu Background Clip', 0, 1, (U + 'BG/Menu BG Grass RMP', U + 'BG/Menu BG Hills BG', U + 'BG/Menu BG Hills Close BG')),
+    ('HILL', 'Course Items-PL/Backgrounds/BG Hills Vectored', 0, 1.25, ()),
+    # the logo of the main menu (frame 1 of "Menu (Main Clip)": scale 0.6 at y -65.3), its glows
+    ('LOGO', 'Xtra/Title: "Super Mario Sunshine 128"', 0, 0.6, ()),
     ('START', 'Menu/Start Text', 0, 1.3, ()),
     ('STORY_BTN', S + 'Menu Story Button 2', 0, 1.25, ()),
     ('OPTIONS_BTN', 'Menu/Menu Folder/Options/Menu-Options Button', 0, 1.25, ()),
@@ -51,11 +56,11 @@ PIECES = [
     ('DELETE', S + 'Menu-Story-Delete', 0, 1.25, ()),
     ('CANCEL', S + 'Menu-Story-Cancel', 0, 1.25, ()),
     ('MUTE_MUSIC', 'Menu - Mute Music', 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
-    ('ON', 'Menu -  "On"', 0, 1, ()),
+    ('ON', 'Menu -  "On"', 1, 1, ()),
     ('RED', 'Menu/Menu Folder/Menu Red Transition', 9, 1, (S + 'Menu Delete Yes', S + 'Menu Delete No', S + 'Menu Red Transition Text')),
     ('YES', S + 'Menu Delete Yes', 0, 1.3, ()),
     ('NO', S + 'Menu Delete No', 0, 1.3, ()),
-    ('OFF', 'Menu -  "Off"', 0, 1, ()),
+    ('OFF', 'Menu -  "Off"', 1, 1, ()),
 ] + [(f'DIGIT_{i}', S + DIGITS, i, 0.75 * 1.45, ()) for i in range(10)] + [
     # "Extras" (frame 3 of "Menu (Main Clip)"): its title, the Credits button and
     # the Sound Test; the Level Designer and "Share levels at" are left out (no editor)
@@ -79,7 +84,96 @@ PIECES = [
     # its title: the static text "Credits" of that frame ('#': a text, see text_piece())
     ('CR_TITLE', '#' + U + 'Menu (Main Clip)', 4, 1, ('Credits',)),
     ('CONTROLS', CONTROLS, 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
+    # the files' grounds B to D (FILE_BG is A's): "Menu Button BG" with the filters
+    # of frames 3 to 5 of "Menu Story File  Button"
+    ('FILE_BG_B', U + 'Menu Button BG', 0, 0.75 * 1.45, ()),
+    ('FILE_BG_C', U + 'Menu Button BG', 0, 0.75 * 1.45, ()),
+    ('FILE_BG_D', U + 'Menu Button BG', 0, 0.75 * 1.45, ()),
+    # "NEW!" (frame 35 of "Menu File Emblems", a file with no stars), its static text alone
+    # "On" / "Off": frame 2 as they are, 4 the one chosen (Mode); 3 (under the pointer) unused
+    ('ON_SEL', 'Menu -  "On"', 3, 1, ()),
+    ('OFF_SEL', 'Menu -  "Off"', 3, 1, ()),
+    ('NEW', S + 'Menu File Emblems', 34, 1.45, ('Menu File Bowser Key', 'Menu File Emblems Coins', 'Menu File Emblems Stars')),
 ]
+TEXT_PIECES = {'NEW'}  # drawn with their static texts (laid out from the field's left, centred)
+
+# the ground blocks of the menu's backdrop ("Menu BG Grass RMP", frames 1 to 20: a
+# random one each time a block comes back on the right), their own sheet
+MENUBG = [(f'GRASS_{i + 1}', U + 'BG/Menu BG Grass RMP', i, 1, ()) for i in range(20)]
+
+# Pieces drawn on their own whose filters are on the instance that places them:
+# id -> (parent symbol, library item of the instance, which one of them)
+MAIN = U + 'Menu (Main Clip)'
+FILE = S + 'Menu Story File  Button'
+PARENT = {
+    'START': ('Menu/Start Button', 'Menu/Start Text', 0),
+    'STORY_BTN': (MAIN, S + 'Menu Story Button 2', 0),
+    'OPTIONS_BTN': (MAIN, 'Menu/Menu Folder/Options/Menu-Options Button', 0),
+    'EXTRAS_BTN': (MAIN, 'Menu/Menu Folder/Extras/Menu-Extra Button', 0),
+    'STORY_TITLE': (MAIN, S + 'Menu-Story Button', 0),
+    'OPTIONS_TITLE': (MAIN, 'Menu/Menu Folder/Options/Menu- Options Button 2', 0),
+    'EXTRAS_TITLE': (MAIN, 'Menu/Menu Folder/Extras/Menu Extra Button 2', 0),
+    'FILE_BG': (FILE, U + 'Menu Button BG', 1),
+    'FILE_BG_B': (FILE, U + 'Menu Button BG', 2),
+    'FILE_BG_C': (FILE, U + 'Menu Button BG', 3),
+    'FILE_BG_D': (FILE, U + 'Menu Button BG', 4),
+    'FILE_A': (FILE, S + 'Menu Story File A Text', 0),
+    'FILE_B': (FILE, S + 'Menu Story File B Text', 0),
+    'FILE_C': (FILE, S + 'Menu Story File C Text', 0),
+    'FILE_D': (FILE, S + 'Menu Story File D Text', 0),
+    'COPY_TO': (FILE, S + 'Menu File Select Box', 0),
+    'PLAY_TEXT': (S + 'Menu-Story-Play-Create', S + 'Menu Story Play-Create Text', 0),
+    'CREATE_TEXT': (S + 'Menu-Story-Play-Create', S + 'Menu Story Play-Create Text', 0),
+    'ST_BOX': (MAIN, 'Menu - SoundTest Box', 0),
+    'ON': ('Menu - Mute Music', 'Menu -  "On"', 0),
+    'OFF': ('Menu - Mute Music', 'Menu -  "Off"', 0),
+    'ON_SEL': ('Menu - Mute Music', 'Menu -  "On"', 0),
+    'OFF_SEL': ('Menu - Mute Music', 'Menu -  "Off"', 0),
+    'PAUSED': ('Pause New Clip', 'Pause - "Paused"', 0),
+    'STAR_MAP': ('Pause New Clip', 'Pause New "Star Map"', 0),
+    'FLUDD': ('Pause New Clip', 'Pause New "Fludd"', 0),
+    'OPTIONS': ('Pause New Clip', 'Pause New "Options"', 0),
+    'EXIT': ('Pause New Clip', 'Pause New "Exit"', 0),
+    'ARROW': ('Pause New Clip', 'Pause New SMA', 0),
+    'ARROW_HL': ('Pause New Clip', 'Pause New SMA', 0),
+}
+PARENT.update({f'DIGIT_{i}': (S + 'Menu File Emblems Coins', S + DIGITS, 0) for i in range(10)})
+# the score screens' (export(..., 'score')): their own table, as ids repeat
+SCORE_PARENT = {
+    'SAVE': ('Save Message', 'Menu/Highscores Save & Continue', 0),
+    'SAVE_HL': ('Save Message', 'Menu/Highscores Save & Continue', 0),
+    'NOSAVE': ('Save Message', 'Menu/Highscores No Save', 0),
+    'NOSAVE_HL': ('Save Message', 'Menu/Highscores No Save', 0),
+    'EXIT': ('Menu/Highscores Screen', 'Menu/Highscores Savexit', 0),
+    'EXIT_HL': ('Menu/Highscores Screen', 'Menu/Highscores Savexit', 0),
+    'SAVE_TXT': ('Menu/Highscores Save & Continue', 'Menu/Highscores Save Text', 0),
+    'NOSAVE_TXT': ('Menu/Highscores No Save', "Menu/Highscores Don't Save text", 0),
+    'EXIT_TXT': ('Menu/Highscores Savexit', 'Menu/Highscores Savexit twxt', 0),
+}
+
+
+def wrapped(x, pid, sym, parent):
+    """A symbol holding one instance of sym, at its own place, with the filters of
+    the instance that places it in the original (parent: see PARENT)"""
+    import copy
+    from lxml import etree
+    psym, item, nth = parent
+    found = [el for el in x.symbol(X.norm(psym)).iter(X.NS + 'DOMSymbolInstance')
+             if X.norm(el.get('libraryItemName')) == X.norm(item)]
+    flt = found[nth].find(X.NS + 'filters')
+    name = '~' + pid
+    root = etree.fromstring(f'<DOMSymbolItem xmlns="{X.NS[1:-1]}"><timeline><DOMTimeline><layers><DOMLayer><frames>'
+                            '<DOMFrame index="0"><elements><DOMSymbolInstance/></elements></DOMFrame>'
+                            '</frames></DOMLayer></layers></DOMTimeline></timeline></DOMSymbolItem>')
+    inst = next(root.iter(X.NS + 'DOMSymbolInstance'))
+    inst.set('libraryItemName', sym)
+    inst.set('symbolType', 'graphic')
+    inst.set('loop', 'single frame')
+    if flt is not None:
+        inst.append(copy.deepcopy(flt))
+    x.cache[name] = root
+    x.symbols[name] = x.symbols[X.norm(psym)]
+    return name
 
 
 def text_piece(x, sym, frame, scale, chars):
@@ -123,11 +217,8 @@ PAUSE = [
     ('BACK_BTN', 'Pause New Back Button', 0, 1.1, ()),
     ('RETURN_BTN', 'Pause New Return Button', 0, 1.1, ()),
     ('EXIT_LEVEL_BTN', 'Pause New Exit Button', 0, 1.1, ()),
-    ('SHINE', '@' + C + 'Starry Stuff/Shine Sprite', 0, 1, ()),
-    ('STAR_COIN', '@' + C + 'Coin: Star Folder/Star Coin', 0, 0.75, ()),
+    # the counters at the top are the HUD's (hud.c); the coin for the Star Map's records
     ('COIN', C + 'Coin: Yellow Folder/Gold Coin Animation', 0, 1, ()),
-    ('LIVES', 'HUD Lives Clip (Invisible if on tutorial)', 0, 1, ()),
-    ('RED_SILVER', 'Char/   HUD CLIPS (& BITS)/Redcoins and Silver Stars appear HUD clip', 0, 1, ()),
     ('HOVER_ON', 'Char/  Fludd CLIPS/Hover Fludd Code Box', 0, 1.15, ()),
     ('HOVER_OFF', 'Char/  Fludd CLIPS/Hover Fludd Code Box', 1, 1.15, ()),
     ('ROCKET_ON', 'Char/  Fludd CLIPS/Rocket Fludd Code Box', 0, 1.15, ()),
@@ -158,12 +249,14 @@ PAUSE = [
     ('TO_SS', 'Pause New SCtoSS', 1, 1.4, ()),
     ('TO_SS_OFF', 'Pause New SCtoSS', 2, 1, ()),
     ('MUTE_MUSIC', 'Menu - Mute Music', 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
-    ('ON', 'Menu -  "On"', 0, 1, ()),
-    ('OFF', 'Menu -  "Off"', 0, 1, ()),
+    ('ON', 'Menu -  "On"', 1, 1, ()),
+    ('OFF', 'Menu -  "Off"', 1, 1, ()),
     # frame 3: "Exit Level" greyed out while TotalStars == 0 (its AdjustColorFilter
     # saturation -100; the glow and the blur are left out)
     ('EXIT_LEVEL_OFF', 'Pause New Exit Button', 2, 1.1, ()),
     ('CONTROLS', CONTROLS, 0, 1, ('Menu -  "On"', 'Menu -  "Off"')),
+    ('ON_SEL', 'Menu -  "On"', 3, 1, ()),
+    ('OFF_SEL', 'Menu -  "Off"', 3, 1, ()),
 ]
 GREY = {'EXIT_LEVEL_OFF'}
 
@@ -182,13 +275,12 @@ SCORE = [
     ('EXIT_TXT', H + 'Savexit twxt', 0, 1.25 * 1.15, ()),
     ('COIN', C + 'Coin: Yellow Folder/Gold Coin Animation', 0, 1, ()),
 ]
-# the buttons' texts: an inner white glow (GlowFilter inner, #FFFFFF) over their colour
-INNER_GLOW = {'SAVE_TXT', 'NOSAVE_TXT', 'EXIT_TXT'}
 
 
 def controls_button(x):
-    """"Menu - Controls": a copy of "Menu - Mute Music" (its red ground, filters and
-    place) with "Controls" for its text. The text of 'Menu - "Mute Music"' is Arial
+    """"Menu - Controls": a copy of "Menu - Auto Quality" (its blue ground, filters
+    and place: the same as Mute Music's) with "Controls" for its text, in Auto
+    Quality's text colour (#6600FF). The text of 'Menu - "Mute Music"' is Arial
     Bold drawn as shapes (its M is 346 twips wide and 357.5 tall: Arial Bold at 500
     twips, base line at y 176.5, centred on 0): the same here from Liberation Sans
     Bold (Arial's measures), as an Edge of fill #FF0000"""
@@ -233,19 +325,20 @@ def controls_button(x):
     label = 'Menu - "Controls"'
     xml = (f'<DOMSymbolItem xmlns="{X.NS[1:-1]}" name=\'{label}\'><timeline><DOMTimeline name=\'{label}\'><layers>'
            '<DOMLayer name="Layer 1"><frames><DOMFrame index="0"><elements><DOMShape><fills><FillStyle index="1">'
-           '<SolidColor color="#FF0000"/></FillStyle></fills><edges><Edge fillStyle1="1" edges="' + ''.join(out) +
+           '<SolidColor color="#6600FF"/></FillStyle></fills><edges><Edge fillStyle1="1" edges="' + ''.join(out) +
            '"/></edges></DOMShape></elements></DOMFrame></frames></DOMLayer></layers></DOMTimeline></timeline></DOMSymbolItem>')
     x.cache[label] = etree.fromstring(xml)
-    x.symbols[label] = x.symbols['Menu - "Mute Music"']
-    root = copy.deepcopy(x.symbol('Menu - Mute Music'))
+    x.symbols[label] = x.symbols['Menu - "Auto Quality"']
+    root = copy.deepcopy(x.symbol('Menu - Auto Quality'))
     for el in root.iter(X.NS + 'DOMSymbolInstance'):
-        if el.get('libraryItemName') == 'Menu - "Mute Music"':
+        if el.get('libraryItemName') == 'Menu - "Auto Quality"':
             el.set('libraryItemName', label)
+            el.find(X.NS + 'matrix/' + X.NS + 'Matrix').set('tx', '-23.45')  # centred as Mute Music's
     x.cache[CONTROLS] = root
-    x.symbols[CONTROLS] = x.symbols['Menu - Mute Music']
+    x.symbols[CONTROLS] = x.symbols['Menu - Auto Quality']
 
 
-def export(x, proj, name, prefix, pieces):
+def export(x, proj, name, prefix, pieces, parents=PARENT):
     os.makedirs(os.path.join(proj, 'gfx', name), exist_ok=True)
     rows = []
     for pid, sym, frame, big, skip, *crop in pieces:
@@ -253,8 +346,16 @@ def export(x, proj, name, prefix, pieces):
         if sym.startswith('#'):
             png, x0, y0 = text_piece(x, X.norm(sym[1:]), frame, sc, skip[0])
         else:
-            png, x0, y0, w, h = E.render(x, '@' + X.norm(sym[1:]) if sym.startswith('@') else X.norm(sym), frame, sc,
-                                         tuple(s if s.startswith('Menu -') else X.norm(s) for s in skip))
+            sname = '@' + X.norm(sym[1:]) if sym.startswith('@') else X.norm(sym)
+            if pid in parents:
+                # the frame is given to the wrapped instance (a graphic, single frame)
+                sname = wrapped(x, pid, sname, parents[pid])
+                inst = next(x.symbol(sname).iter(X.NS + 'DOMSymbolInstance'))
+                inst.set('firstFrame', str(frame))
+                frame = 0
+            png, x0, y0, w, h = E.render(x, sname, frame, sc,
+                                         tuple(s if s.startswith('Menu -') else X.norm(s) for s in skip),
+                                         texts=pid in TEXT_PIECES, filters=True, layout=pid in TEXT_PIECES)
         im = Image.open(io.BytesIO(png)).convert('RGBA')
         if crop:
             # only what shows through a mask
@@ -263,14 +364,6 @@ def export(x, proj, name, prefix, pieces):
                    min(im.width, round(cx1 * sc - x0)), min(im.height, round(cy1 * sc - y0)))
             im = im.crop(box)
             x0, y0 = x0 + box[0], y0 + box[1]
-        if pid in INNER_GLOW:
-            from PIL import ImageFilter
-            a = im.getchannel('A')
-            core = a.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1))
-            white = Image.new('RGBA', im.size, (255, 255, 255, 255))
-            white.putalpha(core)
-            im.alpha_composite(white)
-            im.putalpha(a)
         if pid in GREY:
             a = im.getchannel('A')
             im = im.convert('L').convert('RGBA')
@@ -317,8 +410,10 @@ def main():
         export(x, proj, 'menu', 'MS', PIECES)
     if not only or 'pause' in only:
         export(x, proj, 'pause', 'PS', PAUSE)
+    if not only or 'menubg' in only:
+        export(x, proj, 'menubg', 'MB', MENUBG)
     if not only or 'score' in only:
-        export(x, proj, 'score', 'SC', SCORE)
+        export(x, proj, 'score', 'SC', SCORE, SCORE_PARENT)
     if not only or 'menu' in only:
         export_credits_list(x, proj)
 

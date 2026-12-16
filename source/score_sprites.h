@@ -18,14 +18,14 @@ enum {
 
 // top-left corner of each picture in its symbol, and pixels per unit
 static const float score_sprite_info[SC_COUNT][3] = {
-	{-51.30f, -20.70f, 1.1111f}, // SAVE
-	{-52.20f, -21.60f, 1.1111f}, // SAVE_HL
-	{-60.30f, -20.70f, 1.1111f}, // NOSAVE
-	{-62.10f, -21.60f, 1.1111f}, // NOSAVE_HL
-	{-63.00f, -20.70f, 1.1111f}, // EXIT
-	{-64.80f, -21.60f, 1.1111f}, // EXIT_HL
-	{-45.39f, -15.65f, 1.2778f}, // SAVE_TXT
-	{-57.13f, -11.74f, 1.2778f}, // NOSAVE_TXT
+	{-54.00f, -23.40f, 1.1111f}, // SAVE
+	{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+	{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+	{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+	{-65.70f, -23.40f, 1.1111f}, // EXIT
+	{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+	{-45.39f, -14.87f, 1.2778f}, // SAVE_TXT
+	{-57.13f, -10.96f, 1.2778f}, // NOSAVE_TXT
 	{-59.48f, -10.17f, 1.2778f}, // EXIT_TXT
 	{-7.88f, -9.00f, 0.8889f}, // COIN
 };

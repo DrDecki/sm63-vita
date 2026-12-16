@@ -249,3 +249,9 @@ void coinsDrawIcon(float x, float y)
 	if (sheet)
 		drawFrame(obj_anim_coin_spin[spinTick % 16], x, y, 1);
 }
+
+void coinsDrawIconFrame(float x, float y, int tick, float alpha)
+{
+	if (sheet)
+		drawFrame(obj_anim_coin_spin[tick % 16], x, y, alpha);
+}
