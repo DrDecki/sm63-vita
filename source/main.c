@@ -294,18 +294,47 @@ static void creditsWorld(float midX, float midY)
 	sfxQuiet(false);
 }
 
-// "Life Lost Animation": a black screen, an explosion, and the lives going down by one
+// "Life Lost Animation" (59 frames, at the middle of the screen): black, going dark
+// red (#660000, frames 15 to 27, easing out) and back (27 to 37, easing in); the
+// head, "=" and the lives, one fewer from frame 27; explosions from frame 14 to
+// 47 (here the Bob-omb's, at half size and alpha 0.5, where the original's
+// clips start); a black cover going away (0 to 9) and coming back (49 to 58)
 static void drawLifeLost(C2D_TextBuf buf, int frame)
 {
-	C2D_DrawRectSolid(0, 0, 0.5f, SCREEN_W, SCREEN_H, C2D_Color32(0, 0, 0, 255));
-	if (frame >= 13 && frame < 26)
-		objectsDrawSprite(obj_anim_bomb_explode[frame - 13], SCREEN_W / 2, SCREEN_H / 2 + 10);
-	char text[32];
-	snprintf(text, sizeof(text), "Mario  x %d", frame < 27 ? game.lives + 1 : game.lives);
-	C2D_Text t;
-	C2D_TextParse(&t, buf, text);
-	C2D_TextOptimize(&t);
-	C2D_DrawText(&t, C2D_WithColor | C2D_AlignCenter, SCREEN_W / 2, SCREEN_H / 2 + 40, 0.5f, 0.8f, 0.8f, C2D_Color32(255, 255, 255, 255));
+	(void)buf;
+	float red = 0;
+	if (frame >= 15 && frame < 27) {
+		float t = (frame - 15) / 12.0f;
+		red = t + t * (1 - t);
+	} else if (frame >= 27 && frame < 37) {
+		float t = (frame - 27) / 10.0f;
+		red = 1 - t * t;
+	}
+	C2D_DrawRectSolid(0, 0, 0.5f, SCREEN_W, SCREEN_H, C2D_Color32((u8)(0x66 * red), 0, 0, 255));
+	float cx = SCREEN_W / 2, cy = SCREEN_H / 2;
+	hudDrawLifeLost(cx, cy, frame < 27 ? game.lives + 1 : game.lives);
+	// (first frame, x, y, scale): the explosion clips of layers 1 to 12
+	static const float booms[][4] = {
+		{14, 3.35f, 9.35f, 2.26f}, {14, -31.45f, 1.15f, 2.17f}, {15, -26.65f, -0.65f, 1.6f}, {15, -5.25f, -5.65f, 1},
+		{15, -1.45f, 11.15f, 2.17f}, {16, -1.45f, 1.15f, 2.17f}, {16, -21.45f, 18.15f, 2.17f}, {16, -21.45f, -11.85f, 2.17f},
+		{17, -15.25f, 14.35f, 1}, {17, -11.45f, -1.85f, 2.17f}, {17, -8.65f, 9.35f, 2.26f}, {17, -41.45f, 11.15f, 2.07f},
+		{18, -5.65f, -11.65f, 1}, {18, 4.35f, 18.35f, 1.4f}, {18, 4.35f, -11.65f, 1.55f}, {18, 1.65f, 1.7f, 2.57f},
+		{19, -12.25f, 26.35f, 1}, {19, -35.45f, 19.15f, 2.17f}, {19, 1.65f, 1.7f, 2.47f},
+		{20, 1.65f, 1.75f, 2.23f}, {20, -25.45f, -0.85f, 2.4f},
+		{21, -16.6f, 6.35f, 1}, {21, 3.4f, 16.35f, 1.43f}, {21, -16.6f, -22.6f, 1.07f},
+	};
+	C2D_ImageTint half;
+	C2D_AlphaImageTint(&half, 0.5f);
+	for (unsigned i = 0; i < sizeof(booms) / sizeof(booms[0]); i++) {
+		int k = frame - (int)booms[i][0];
+		if (k < 0 || k >= 12 || frame >= 47)
+			continue;
+		float sc = booms[i][3] * 0.5f;
+		objectsDrawSpriteEx(obj_anim_bomb_explode[k], cx + booms[i][1], cy + booms[i][2], sc, sc, 0, &half);
+	}
+	float black = frame < 9 ? 1 - frame / 9.0f : frame >= 49 ? fminf((frame - 49) / 9.0f, 1) : 0;
+	if (black > 0)
+		C2D_DrawRectSolid(0, 0, 0.5f, SCREEN_W, SCREEN_H, C2D_Color32(0, 0, 0, (u8)(255 * black)));
 }
 
 // "Mario (none) Respawn": nothing for 14 frames, then (motion and shape tweens to

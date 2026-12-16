@@ -424,3 +424,20 @@ void hudDrawCounters(int coins, float screenW, float alpha, int spin)
 	countersAlpha = 1;
 	countersSpin = -1;
 }
+
+void hudDrawLifeLost(float cx, float cy, int lives)
+{
+	// "Life Lost Animation" layer 9: "Mario Lives" at (-55.85, -6.55), "=" (22) at
+	// (-100.55, -13.6) and lives (32, twice the HUD's) at (-19.2, -21)
+	C2D_TextBufClear(textBuf);
+	piece(HUD_LIVES, cx - 55.85f, cy - 6.55f, NULL);
+	const float eqScale = 0.6f * 22 / 16, scale = 1.2f;
+	u32 shadow = C2D_Color32(0, 0, 0, 128), white = C2D_Color32(255, 255, 255, 255);
+	float ex = cx - 100.55f + 65.5f + 6.5f, ey = cy - 13.6f + 4.45f - 3 * 22 / 16.0f;
+	drawText("=", C2D_AlignCenter, ex + 2, ey + 2, eqScale, shadow);
+	drawText("=", C2D_AlignCenter, ex, ey, eqScale, white);
+	char s[16];
+	snprintf(s, sizeof(s), "%d", lives);
+	drawText(s, 0, cx - 19.2f + 2, cy - 21 + 2.9f + 2, scale, shadow);
+	drawText(s, 0, cx - 19.2f, cy - 21 + 2.9f, scale, white);
+}
