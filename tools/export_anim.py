@@ -117,7 +117,7 @@ ANIMS = [
     # the start of the game (the root's frame 5, after the preloader): the disclaimer,
     # then the Runouw logo; its frame 63 waits 64 frames (code), 340 goes on to "Title"
     ('disclaimer', 'Preloader (after) Disclaimers', 0, 340, {'Copdy'}, {}, True, {
-        'flatten': True, 'hide': ('Website Link Button',)}),
+        'flatten': True, 'hide': ('Website Link Button',), 'morph_matrix': True}),
     ('credits4', 'Cinema End', 4166, 4425, {'Layer 12', 'Layer 1', 'Guide: Layer 1', 'Layer 16', 'Layer 17', 'Layer 7'}, {}, True, {
         'flatten': True, 'solid': True}),
 ]
@@ -258,7 +258,14 @@ def frame_states(x, layer, f):
                 # the first shape whole, the next one fading in over it: what both
                 # cover stays opaque (a cross-fade of the two showed through: the
                 # dome of the castle's explosion, Cinema End Castle xplode)
-                out = [(els, {}, alpha_of(els[0]), k)] if els else []
+                ov = {}
+                if OPTS.get('morph_matrix') and len(els) == len(els1) == 1 and \
+                        els[0].tag == els1[0].tag == NS + 'DOMShape':
+                    # the first shape also goes to the next one's matrix, as the morph
+                    # does (the Runouw logo's black: its edge sweeps out of the stage)
+                    ma, mb = X.matrix_of(els[0]), X.matrix_of(els1[0])
+                    ov[els[0]] = cairo.Matrix(*[a + (b - a) * t for a, b in zip(ma, mb)])
+                out = [(els, ov, alpha_of(els[0]), k)] if els else []
                 return out + [(els1, {}, alpha_of(els1[0]) * t, k + 1)]
             # going see-through: a cross-fade
             return [(els, {}, alpha_of(els[0]) * (1 - t), k), (els1, {}, alpha_of(els1[0]) * t, k + 1)]
