@@ -1,7 +1,7 @@
 Changes since v1.0.1.
 
 - Options > Controls (on the title's menus, and in the pause menu's Options): every action can be given to other buttons (A, B, X, Y, L, R, SELECT, the D-Pad, the Circle Pad, and ZL and ZR on a New 3DS), two buttons an action. Pick an action with A, then press the button; a button already used by another action is moved after a yes. X clears a place, Y puts every button back as it was. START stays on the pause menu. The bottom screen lists the buttons.
-- One button goes round the nozzles found: none, Hover (blue), Turbo (grey), Rocket (red), and back to none (D-Pad Up at first; D-Pad Down no longer goes the other way).
+- One button goes round the nozzles found, as the original's SHIFT key: none, Hover, Rocket, Turbo, and back to none (D-Pad Up at first; D-Pad Down no longer goes the other way).
 - Zoom, as the original's + and - keys: ZR zooms in and ZL out while held on a New 3DS (D-Pad Right and Left on an Old 3DS or 2DS), within the room's limits, as in the original: up to twice as close, and out to half in most courses (less in the castle's rooms).
 - Less memory taken: the rooms' ice, lava, wet-ground and vanish-cap walls (4.5 MB) and the films' moves (4.9 MB) were kept in memory the whole game; they are now read from the game's files when a room or a film starts.
 

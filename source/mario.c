@@ -344,20 +344,16 @@ void marioFindNozzles(Mario *m)
 	m->hasTurbo = (level && game.turboLevels >> level & 1) || game.saveFludd & 4;
 }
 
-// _root.ChangeFludd (SHIFT): the next nozzle found. The original goes from none
-// to hover, rocket, turbo and back to none; the port (asked for, v1.1) goes as
-// the pause menu shows them: none, hover (blue), turbo (grey), rocket (red)
+// _root.ChangeFludd (SHIFT): the next nozzle found, from none to hover, rocket,
+// turbo and back to none
 static Fludd nextNozzle(const Mario *m)
 {
-	static const Fludd order[] = { FLUDD_NONE, FLUDD_HOVER, FLUDD_TURBO, FLUDD_ROCKET };
 	bool has[] = { true, m->hasHover, m->hasRocket, m->hasTurbo };
-	int i = 0;
-	while (order[i] != m->fludd)
-		i++;
+	Fludd f = m->fludd;
 	do
-		i = (i + 1) % 4;
-	while (!has[order[i]]);
-	return order[i];
+		f = (f + 1) % 4;
+	while (!has[f]);
+	return f;
 }
 
 static void changeFludd(Mario *m)
