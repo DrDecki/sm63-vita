@@ -48,6 +48,9 @@ void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloo
 // view from going down once he falls into it (room pixels), until he's on the
 // ground again or comes back.
 bool edgesCamInside(float x, float y);
+// (x, y) and all up to up pixels above it in CamEdge: inside a wall of it, not
+// just under its edge
+bool edgesCamWall(float x, float y, float up);
 // The view can't go through a band of CamEdge either: a target past it (6-6's
 // left side, where Mario lands from 6-2's cannon) stops where the band starts,
 // seen from where the view is now (camX, camY: top-left, room pixels)

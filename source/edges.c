@@ -128,6 +128,16 @@ bool edgesCamInside(float x, float y)
 	return hit(0, x, y);
 }
 
+bool edgesCamWall(float x, float y, float up)
+{
+	if (!masks[0][0])
+		return false;
+	for (float d = 0; d <= up; d += EDGE_CELL)
+		if (!hit(0, x, y - d))
+			return false;
+	return true;
+}
+
 // The original keeps its 550x400 view out of CamEdge by limiting the camera's
 // speed to 1 pixel when the next step would enter it, then pushing back what
 // is left. Here the view is smoothed toward Mario (/6) every frame, so the same

@@ -1396,6 +1396,11 @@ int main(void)
 			// (2 bounces, or 300 frames: falling into the void, it stays up there)
 			if (following && mario.action == ACT_LAVA)
 				stepY = 0;
+			// Mario standing inside a wall of CamEdge (through C-10's left wall): the
+			// original's camera is kept out of it a pixel at a time and stays where it is
+			if (following && !mario.air &&
+			    edgesCamWall(mario.x + room->origin_x, mario.y - mario.tall / 2 + room->origin_y, vh / 2))
+				stepX = stepY = 0;
 			if (camMax > 0) {
 				stepX = fmaxf(-camMax, fminf(camMax, stepX));
 				stepY = fmaxf(-camMax, fminf(camMax, stepY));
