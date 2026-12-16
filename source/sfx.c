@@ -1,5 +1,5 @@
 // Sound effects: every one of them is loaded at start (about 1 MB of 16 bit
-// mono PCM at 22050 Hz) and played on DSP channels 2 to 7, taking turns.
+// mono PCM at 22050 Hz) and played on DSP channels 2 to 17, taking turns.
 // Channel 1 holds the one loop, FLUDD's spray (or C-13's volcano, which is
 // only loaded while it loops: sfxLazy). The long sounds of the last film (the
 // castle blowing up, Bowser's rage) are loaded when played and let go once done.
@@ -16,7 +16,9 @@
 #define RATE 22050
 #define LOOP_CHANNEL 1
 #define FIRST 2
-#define VOICES 6
+// v1.1: 16 voices (6 before): Flash plays up to 32 sounds at once, and "Coin
+// (Small)" is almost 3 seconds long: the preloader's coins cut each other short
+#define VOICES 16
 
 static s16 *data[SFX_COUNT];
 static u32 length[SFX_COUNT]; // in samples
@@ -25,8 +27,8 @@ static int voiceSfx[VOICES]; // what each voice plays
 static int next;
 static bool ready, looping;
 
-// the ambient loops (sfxAmbient): channels 8 and 9
-#define AMBIENT_CHANNEL 8
+// the ambient loops (sfxAmbient): channels 18 and 19
+#define AMBIENT_CHANNEL 18
 #define AMBIENTS 2
 static int ambSfx[AMBIENTS] = { -1, -1 };
 static ndspWaveBuf ambBuf[AMBIENTS];
