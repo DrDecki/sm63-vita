@@ -334,5 +334,347 @@
   "es": "\n\nEl icono de 3DS lo dibujó ",
   "it": "\n\nL'icona 3DS è stata disegnata da ",
   "de": "\n\nDas 3DS-Icon wurde gezeichnet von "
+ },
+ {
+  "en": "Red Coin Map",
+  "fr": "Pièces rouges",
+  "it": "Monete rosse",
+  "de": "Rote Münzen"
+ },
+ {
+  "en": "You Are\nHere",
+  "fr": "Tu es\nici",
+  "it": "Tu sei\nqui",
+  "de": "Du bist\nhier"
+ },
+ {
+  "en": "You are\nHere",
+  "fr": "Tu es\nici",
+  "it": "Tu sei\nqui",
+  "de": "Du bist\nhier"
+ },
+ {
+  "en": "Zooming In and Out",
+  "fr": "Zoom avant et arrière",
+  "it": "Zoom avanti e indietro",
+  "de": "Rein- und Rauszoomen"
+ },
+ {
+  "en": "Minus",
+  "fr": "Moins",
+  "it": "Meno",
+  "de": "Minus"
+ },
+ {
+  "en": "Plus",
+  "fr": "Plus",
+  "it": "Più",
+  "de": "Plus"
+ },
+ {
+  "en": "You Can Stomp by pressing\nin the air.  Try it to break open these\nblocks over here.",
+  "fr": "Charge au sol en appuyant sur\nen l'air.  Essaie pour casser ces\nblocs par ici.",
+  "it": "Fai lo Schianto premendo\nin aria.  Provalo per rompere questi\nblocchi qui.",
+  "de": "Stampfe, indem du in der\nLuft drückst. Zerbrich damit diese\nBlöcke hier."
+ },
+ {
+  "en": "BEWARE\nOF FALLING\nOBJECTS",
+  "fr": "ATTENTION\nAUX CHUTES\nD'OBJETS",
+  "it": "ATTENTI\nALLA CADUTA\nDI OGGETTI",
+  "de": "VORSICHT\nVOR FALLENDEN\nOBJEKTEN"
+ },
+ {
+  "en": "Wing Cap",
+  "fr": "Casquette ailée",
+  "it": "Berretto Ala",
+  "de": "Flügelkappe"
+ },
+ {
+  "en": "Metal Cap",
+  "fr": "Casquette de métal",
+  "it": "Berretto Metallo",
+  "de": "Metallkappe"
+ },
+ {
+  "en": "Jump on the Box to Reveal F.L.U.D.D.",
+  "fr": "Saute sur la caisse pour révéler J.E.T.",
+  "it": "Salta sulla scatola per rivelare SPLAC 3000.",
+  "de": "Spring auf die Kiste für Dreckweg 08/17."
+ },
+ {
+  "en": "If you Run out of Water:",
+  "fr": "Si tu n'as plus d'eau :",
+  "it": "Se finisci l'acqua:",
+  "de": "Kein Wasser mehr?"
+ },
+ {
+  "en": "Snowman's Land:\n(Top View)",
+  "fr": "Royaume des Neiges :\n(vue de dessus)",
+  "it": "Terra Innevata:\n(vista dall'alto)",
+  "de": "Frostbeulen Frust:\n(Draufsicht)"
+ },
+ {
+  "en": "The\nSnowman",
+  "fr": "Le\nBonhomme",
+  "it": "Il\nPupazzo",
+  "de": "Der\nSchneemann"
+ },
+ {
+  "en": "More\nMountains",
+  "fr": "Autres\nmontagnes",
+  "it": "Altre\nmontagne",
+  "de": "Mehr\nBerge"
+ },
+ {
+  "en": "Mountains",
+  "fr": "Montagnes",
+  "it": "Montagne",
+  "de": "Berge"
+ },
+ {
+  "en": "Ice Maze",
+  "fr": "Dédale gelé",
+  "it": "Labirinto",
+  "de": "Eislabyrinth"
+ },
+ {
+  "en": "Chief Chilly",
+  "fr": "Givros",
+  "it": "Gran Ghiaccio",
+  "de": "König Schüttelfrost"
+ },
+ {
+  "en": "Forest",
+  "fr": "Forêt",
+  "it": "Foresta",
+  "de": "Wald"
+ },
+ {
+  "en": "Toad's\nFortress",
+  "fr": "Forteresse\nde Toad",
+  "it": "Fortezza\ndi Toad",
+  "de": "Toads\nFestung"
+ },
+ {
+  "en": "Bully's\nTower",
+  "fr": "Tour du\nVoyou",
+  "it": "Torre del\nBronco",
+  "de": "Bully-\nTurm"
+ },
+ {
+  "en": "Lava\nWheel",
+  "fr": "Roue de\nlave",
+  "it": "Ruota di\nlava",
+  "de": "Lava-\nrad"
+ },
+ {
+  "en": "Steps",
+  "fr": "Marches",
+  "it": "Gradini",
+  "de": "Stufen"
+ },
+ {
+  "en": "The Volcano",
+  "fr": "Le volcan",
+  "it": "Il vulcano",
+  "de": "Der Vulkan"
+ },
+ {
+  "en": "Lethal Lava\nLand\n(Top View)",
+  "fr": "Laves\nFatales\n(vue de dessus)",
+  "it": "Landa della\nlava letale\n(vista dall'alto)",
+  "de": "Lava\nLagune\n(Draufsicht)"
+ },
+ {
+  "en": "Move",
+  "fr": "Bouger",
+  "it": "Muovi",
+  "de": "Laufen"
+ },
+ {
+  "en": "Controls",
+  "fr": "Commandes",
+  "it": "Comandi",
+  "de": "Steuerung"
+ },
+ {
+  "en": "Actions",
+  "fr": "Actions",
+  "it": "Azioni",
+  "de": "Aktionen"
+ },
+ {
+  "en": "Break these Orange\nBoxes by Spin Attacking Them with",
+  "fr": "Casse ces caisses orange\npar l'attaque toupie\navec",
+  "it": "Rompi le casse arancioni\ncon l'Attacco Rotante\ncon",
+  "de": "Zerbrich die orangen Kisten\nper Drehattacke\nmit"
+ },
+ {
+  "en": "Welcome to the Mushroom\nKingdom!  The First thing you need\nto know is how to move (Arrow\nKeys), and how to read...",
+  "fr": "Bienvenue au Royaume\nChampignon ! La première chose à\nsavoir : comment bouger (touches\nfléchées), et comment lire...",
+  "it": "Benvenuto nel Regno dei\nFunghi! La prima cosa da sapere\nè come muoversi (tasti freccia)\ne come leggere...",
+  "de": "Willkommen im Pilz-\nKönigreich! Zuerst musst du wissen,\nwie man sich bewegt (Pfeil-\ntasten) und wie man..."
+ },
+ {
+  "en": "...signs by  pressing 'Z'.  Try\nreading that sign over there.",
+  "fr": "...les panneaux avec 'Z'.  Lis\ndonc ce panneau là-bas.",
+  "it": "...i cartelli premendo 'Z'.  Prova\na leggere quel cartello laggiù.",
+  "de": "...Schilder mit 'Z' liest.  Lies\nmal das Schild dort drüben."
+ },
+ {
+  "en": "Map of Bomb-Omb Battlefield",
+  "fr": "Carte de Bataille de Bob-omb",
+  "it": "Mappa di Battaglia di Bob-ombe",
+  "de": "Karte von Bob-ombs Bombenberg"
+ },
+ {
+  "en": "Sky",
+  "fr": "Ciel",
+  "it": "Cielo",
+  "de": "Himmel"
+ },
+ {
+  "en": "Mount\nBomb-omb",
+  "fr": "Mont\nBob-omb",
+  "it": "Monte\nBob-omba",
+  "de": "Bob-omb-\nBerg"
+ },
+ {
+  "en": "Chomp\nRock",
+  "fr": "Rocher\nChomp",
+  "it": "Roccia\nChomp",
+  "de": "Chomp-\nFelsen"
+ },
+ {
+  "en": "Entrance",
+  "fr": "Entrée",
+  "it": "Ingresso",
+  "de": "Eingang"
+ },
+ {
+  "en": "East\nChamber",
+  "fr": "Salle\nest",
+  "it": "Sala\nest",
+  "de": "Ost-\nkammer"
+ },
+ {
+  "en": "West\nChamber",
+  "fr": "Salle\nouest",
+  "it": "Sala\novest",
+  "de": "West-\nkammer"
+ },
+ {
+  "en": "Cable\nRoom",
+  "fr": "Salle du\ncâble",
+  "it": "Sala del\ncavo",
+  "de": "Seilbahn-\nraum"
+ },
+ {
+  "en": "East Tower\nChamber",
+  "fr": "Salle de la\ntour est",
+  "it": "Sala della\ntorre est",
+  "de": "Ostturm-\nkammer"
+ },
+ {
+  "en": "Basement",
+  "fr": "Sous-sol",
+  "it": "Seminterrato",
+  "de": "Keller"
+ },
+ {
+  "en": "Triple Jump",
+  "fr": "Triple saut",
+  "it": "Triplo salto",
+  "de": "Dreisprung"
+ },
+ {
+  "en": "Jump!",
+  "fr": "Saute !",
+  "it": "Salta!",
+  "de": "Spring!"
+ },
+ {
+  "en": "Run",
+  "fr": "Cours",
+  "it": "Corri",
+  "de": "Renn"
+ },
+ {
+  "en": "Try Spin Attacking it\nby Pressing",
+  "fr": "Fais-lui l'attaque\ntoupie avec",
+  "it": "Prova l'Attacco\nRotante con",
+  "de": "Probier die Dreh-\nattacke mit"
+ },
+ {
+  "en": "Invisibility Cap",
+  "fr": "Casquette d'invisibilité",
+  "it": "Cappello dell'Invisibilità",
+  "de": "Tarnkappe"
+ },
+ {
+  "en": "Collect it, and\ntravel through\ncertain walls!",
+  "fr": "Prends-la, et\ntraverse\ncertains murs !",
+  "it": "Prendilo, e\nattraversa\ncerti muri!",
+  "de": "Nimm sie, und\ngeh durch\nmanche Wände!"
+ },
+ {
+  "en": "Triple Jump or Dive, and the Fly\nthrough the Sky!",
+  "fr": "Triple saut ou plongeon, puis vole\ndans le ciel !",
+  "it": "Triplo salto o tuffo, e poi vola\nnel cielo!",
+  "de": "Dreisprung oder Hechtsprung, dann\nflieg durch den Himmel!"
+ },
+ {
+  "en": "Become impervious to the elements!\nPass through Fire and Lava, and\nsink in Water.",
+  "fr": "Deviens insensible aux éléments !\nTraverse feu et lave, et\ncoule dans l'eau.",
+  "it": "Diventa immune agli elementi!\nAttraversa fuoco e lava, e\naffonda nell'acqua.",
+  "de": "Trotze allen Elementen!\nGeh durch Feuer und Lava, und\nsinke im Wasser."
+ },
+ {
+  "en": "Press\nto 'Hover'\nupwards.\nBut be careful\nnot to run\nout of\nWater.",
+  "fr": "Appuie\npour planer\nvers le haut.\nMais attention\nà ne pas\nmanquer\nd'eau.",
+  "it": "Premi\nper librarti\nin alto.\nMa attento a\nnon restare\nsenza\nacqua.",
+  "de": "Drücke\nzum Schweben\nnach oben.\nAber pass auf,\ndass dir das\nWasser nicht\nausgeht."
+ },
+ {
+  "en": "Hover\nF.L.U.D.D.",
+  "fr": "Aérobuse\nJ.E.T.",
+  "it": "Spruzzoplano\nSPLAC 3000",
+  "de": "Schwebe-Düse\nDreckweg 08/17"
+ },
+ {
+  "en": "just jump into a lake, or\ncollect a Water Bottle:",
+  "fr": "saute dans un lac, ou\nprends une bouteille d'eau :",
+  "it": "tuffati in un lago, o\nprendi una bottiglia d'acqua:",
+  "de": "spring in einen See, oder\nnimm eine Wasserflasche:"
+ },
+ {
+  "en": "Turbo\nF.L.U.D.D",
+  "fr": "Turbobuse\nJ.E.T.",
+  "it": "Spruzzoturbo\nSPLAC 3000",
+  "de": "Turbo-Düse\nDreckweg 08/17"
+ },
+ {
+  "en": "Turbo Fludd is an\naddition to Fludd;\nby pressing\n,\nyou can blast\nforwards with\ntremendous\nspeeds, making\ntraveling, on land\nand in water,\nquick and easy.",
+  "fr": "La Turbobuse\ncomplète le J.E.T. ;\navec\n,\ntu fonces\nen avant à une\nvitesse folle,\net voyager sur\nterre et dans\nl'eau devient\nrapide et facile.",
+  "it": "Lo Spruzzoturbo\ncompleta lo SPLAC;\npremendo\n,\nsfrecci in\navanti a\nvelocità\nincredibili, e\nviaggiare su terra\ne in acqua è\nfacile e veloce.",
+  "de": "Die Turbo-Düse\nergänzt Dreckweg;\nmit\n,\nschießt du mit\nenormem Tempo\nnach vorne. So\nreist du an Land\nund im Wasser\nschnell und\nleicht."
+ },
+ {
+  "en": "Rocket Fludd is\nthe final\naddition to\nFludd,  press\nand hold\nto\nrocket upwards\nat awesome\nspeeds,\nreaching new\nheights!",
+  "fr": "La Catabuse est\nle dernier\najout au\nJ.E.T. : garde\nappuyé\npour\nt'envoler vers\nle haut\nà toute vitesse\nvers de nouveaux\nsommets !",
+  "it": "Lo Spruzzorazzo\nè l'ultima\naggiunta allo\nSPLAC: tieni\npremuto\nper\nschizzare in alto\na velocità\nincredibili,\nverso nuove\nvette!",
+  "de": "Die Raketen-Düse\nist die letzte\nErgänzung zu\nDreckweg: halte\ngedrückt,\num\nnach oben zu\nschießen, mit\nTempo,\nzu neuen\nHöhen!"
+ },
+ {
+  "en": "Rocket\nF.L.U.D.D",
+  "fr": "Catabuse\nJ.E.T.",
+  "it": "Spruzzorazzo\nSPLAC 3000",
+  "de": "Raketen-Düse\nDreckweg 08/17"
+ },
+ {
+  "en": "Locate the 5 Silver Stars",
+  "fr": "Trouve les 5 étoiles d'argent",
+  "it": "Trova le 5 Stelle d'argento",
+  "de": "Finde die 5 Silbersterne"
  }
 ]

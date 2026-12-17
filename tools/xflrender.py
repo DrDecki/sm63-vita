@@ -373,6 +373,19 @@ NOT_DRAWN = ('Toad Button Z', 'hitTest Box', 'Cinema Toad',
 # static texts drawn in another language: the text (lines joined with '\n') -> its translation,
 # or (translation, size factor)
 TRANSLATE = {}
+# a translated centred text is centred on the English lines it replaces (the
+# middle of their block, or of a field that doesn't grow with its text, and of
+# their height); otherwise it starts where they did
+TRANSLATE_CENTRE = [False]
+
+
+def centre_shift(en_lines, lines, adv, field=None):
+    """(x shift of each line, y shift) that put the lines on the middle of en_lines
+    (of the field, when it is that wide)"""
+    width = lambda line: sum(adv(w[0], w[1], w[2], w[4]) for w in line)
+    height = lambda ls: sum(max([w[1] for w in l] or [12]) * 1.117 + 2 for l in ls)
+    block = field or max(width(l) for l in en_lines)
+    return [(block - width(l)) / 2 for l in lines], (height(en_lines) - height(lines)) / 2
 
 
 class Renderer:
@@ -711,8 +724,8 @@ class Renderer:
         width = float(el.get('width', 1000))
         if el.get('autoExpand') == 'true':  # the field grows with its text: no wrapping
             width = 1e9
-        words = []  # (text, size, bold, rgba, spacing); '\n' breaks the line
         runs = list(el.iter(NS + 'DOMTextRun'))
+        translated = False
         whole = ''.join(r.findtext(NS + 'characters') or '' for r in runs).replace('\r', '\n')
         if whole in TRANSLATE and runs and isinstance(TRANSLATE[whole], list):
             # another language, run by run: [(text, bold, size factor)], the first one's look
@@ -728,6 +741,7 @@ class Renderer:
                         a.set('size', '%g' % (float(a.get('size', 12)) * k))
                 new.append(run)
             runs = new
+            translated = True
         elif whole in TRANSLATE and runs:
             # another language (retext.py): one run, the first one's look
             import copy
@@ -740,20 +754,7 @@ class Renderer:
             if a is not None and k != 1:
                 a.set('size', '%g' % (float(a.get('size', 12)) * k))
             runs = [run]
-        for run in runs:
-            a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')
-            chars = run.findtext(NS + 'characters') or ''
-            size = float(a.get('size', 12)) if a is not None else 12
-            face = a.get('face', '') if a is not None else ''
-            c = a.get('fillColor', '#000000') if a is not None else '#000000'
-            rgba = (int(c[1:3], 16) / 255, int(c[3:5], 16) / 255, int(c[5:7], 16) / 255, float(a.get('alpha', 1)) if a is not None else 1)
-            sp = float(a.get('letterSpacing', 0)) if a is not None else 0
-            for k, line in enumerate(chars.replace('\r', '\n').split('\n')):
-                if k:
-                    words.append(('\n', size, False, rgba, sp))
-                for w in re.split(r'( )', line):
-                    if w:
-                        words.append((w, size, 'Bold' in face, rgba, sp))
+            translated = True
         glow = None
         for f in (el.iter(NS + 'GlowFilter') if outline else ()):
             if f.get('color', '#FF0000') == '#000000' and float(f.get('strength', 1)) > 0:
@@ -767,27 +768,58 @@ class Renderer:
         def adv(w, size, bold, sp):
             font(size, bold)
             return ctx.text_extents(w).x_advance + sp * len(w)
-        lines, cur, x = [], [], 0
-        for w in words:
-            if w[0] == '\n':
-                lines.append(cur); cur, x = [], 0; continue
-            a = adv(w[0], w[1], w[2], w[4])
-            if x + a > width - 4 and cur and w[0] != ' ':
-                lines.append(cur); cur, x = [], 0
-                if w[0] == ' ':
-                    continue
-            cur.append(w); x += a
-        lines.append(cur)
+
+        def make_lines(runs):
+            words = []  # (text, size, bold, rgba, spacing); '\n' breaks the line
+            for run in runs:
+                a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')
+                chars = run.findtext(NS + 'characters') or ''
+                size = float(a.get('size', 12)) if a is not None else 12
+                face = a.get('face', '') if a is not None else ''
+                c = a.get('fillColor', '#000000') if a is not None else '#000000'
+                rgba = (int(c[1:3], 16) / 255, int(c[3:5], 16) / 255, int(c[5:7], 16) / 255, float(a.get('alpha', 1)) if a is not None else 1)
+                sp = float(a.get('letterSpacing', 0)) if a is not None else 0
+                for k, line in enumerate(chars.replace('\r', '\n').split('\n')):
+                    if k:
+                        words.append(('\n', size, False, rgba, sp))
+                    for w in re.split(r'( )', line):
+                        if w:
+                            words.append((w, size, 'Bold' in face, rgba, sp))
+            lines, cur, x = [], [], 0
+            for w in words:
+                if w[0] == '\n':
+                    lines.append(cur); cur, x = [], 0; continue
+                a = adv(w[0], w[1], w[2], w[4])
+                if x + a > width - 4 and cur and w[0] != ' ':
+                    lines.append(cur); cur, x = [], 0
+                    if w[0] == ' ':
+                        continue
+                cur.append(w); x += a
+            lines.append(cur)
+            return lines
+
+        lines = make_lines(runs)
+        a0 = el.find('.//' + NS + 'DOMTextAttrs')
+        if translated and TRANSLATE_CENTRE[0] and not self.text_layout and a0 is not None and a0.get('alignment') == 'center':
+            # centred on the English lines, which Flash centred in their field
+            en_lines = make_lines(list(el.iter(NS + 'DOMTextRun')))
+            dx, dy = centre_shift(en_lines, lines, adv, None if el.get('autoExpand') == 'true' else width - 4)
+        else:
+            dx = dy = None
         y = 2
         left = float(el.get('left', 0)) if self.text_layout else 0
         a0 = el.find('.//' + NS + 'DOMTextAttrs')
         centred = self.text_layout and a0 is not None and a0.get('alignment') == 'center'
-        for line in lines:
+        if dy is not None:
+            y += dy
+        for n, line in enumerate(lines):
             size = max([w[1] for w in line] or [12])
             y += size * 0.905
             x = 2 + left
             if centred:
                 x = left + (float(el.get('width', 0)) - sum(adv(w[0], w[1], w[2], w[4]) for w in line)) / 2
+            elif dx is not None:
+                x += dx[n]
             for w, sz, bold, rgba, sp in line:
                 font(sz, bold)
                 for ch in w:
