@@ -1154,7 +1154,9 @@ def export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, 
         lp, _ = collect(xl, symbol, f0, f1, skip)
         shown = SHOWN
         assert len(lp) == len(pieces), (name, lang, len(lp), len(pieces))
-        moved = {pi for pi in set(owners) if refs(xl, lp[pi][3], xl.retexted) or texts_in(xl, lp[pi][3], xl.translate)}
+        # (a group of the film's own symbol redrawn by retext.py: its XML changed)
+        moved = {pi for pi in set(owners) if refs(xl, lp[pi][3], xl.retexted) or texts_in(xl, lp[pi][3], xl.translate)
+                 or [etree.tostring(e) for e in lp[pi][3]] != [etree.tostring(e) for e in pieces[pi][3]]}
         X.TRANSLATE.clear()
         X.TRANSLATE.update(xl.translate)
         recs = {}
@@ -1345,12 +1347,37 @@ FILM_TEXT = {
         'and Sora Ltd.  However, this game is not\npublished, nor endorsed by them.',
         'Super Mario 63 is a non-profit fangame\nbased off of various games published\nby Nintendo under the Mario franchise.']},
         {'maxw': 370})],
+    # the credits' cards (one group a card on its "Credit Text" layer, a copy at each
+    # of its keyframes): their lines, names kept; the card of Mario Party Advance /
+    # Sega / Namco is left as it is (its lines mix two sizes)
+    'creditstext': [('Cinema End', 'arial', {
+        29: ['Super Mario 63 Credits'], 54: ['Super Mario 63 Credits'], 306: ['Super Mario 63 Credits'], 342: ['Super Mario 63 Credits'],
+        343: ['Developer - Runouw'], 370: ['Developer - Runouw'], 665: ['Developer - Runouw'], 694: ['Developer - Runouw'],
+        695: ["Rips from Super Mario World 2:\nYoshi's Island:\nShy-Guy - A.J. Nitro\nGrass and Jungle -  anthonycv\nGoonies and Skelegoonies -  Cheeseman\nVegetation -  EdpR"], 1000: ["Rips from Super Mario World 2:\nYoshi's Island:\nShy-Guy - A.J. Nitro\nGrass and Jungle -  anthonycv\nGoonies and Skelegoonies -  Cheeseman\nVegetation -  EdpR"], 1029: ["Rips from Super Mario World 2:\nYoshi's Island:\nShy-Guy - A.J. Nitro\nGrass and Jungle -  anthonycv\nGoonies and Skelegoonies -  Cheeseman\nVegetation -  EdpR"],
+        1030: ["Rips from Super Mario World 2:\nYoshi's Island (cont.):\nBullet Bills - Raccoon Sam\nKamek - Sonik\nVarious Stuff - Tonberry 2k\nVarious Rocks -  Touch Fuzzy Get Dizzy\nSnow and Cave - YI Fanatic"], 1056: ["Rips from Super Mario World 2:\nYoshi's Island (cont.):\nBullet Bills - Raccoon Sam\nKamek - Sonik\nVarious Stuff - Tonberry 2k\nVarious Rocks -  Touch Fuzzy Get Dizzy\nSnow and Cave - YI Fanatic"], 1313: ["Rips from Super Mario World 2:\nYoshi's Island (cont.):\nBullet Bills - Raccoon Sam\nKamek - Sonik\nVarious Stuff - Tonberry 2k\nVarious Rocks -  Touch Fuzzy Get Dizzy\nSnow and Cave - YI Fanatic"], 1338: ["Rips from Super Mario World 2:\nYoshi's Island (cont.):\nBullet Bills - Raccoon Sam\nKamek - Sonik\nVarious Stuff - Tonberry 2k\nVarious Rocks -  Touch Fuzzy Get Dizzy\nSnow and Cave - YI Fanatic"],
+        1339: ['Rips from Super Princess Peach:\nPrincess Peach - Jackster\nBowser, King Boo, Toads, Enemies - Ragey'], 1366: ['Rips from Super Princess Peach:\nPrincess Peach - Jackster\nBowser, King Boo, Toads, Enemies - Ragey'], 1460: ['Rips from Super Princess Peach:\nPrincess Peach - Jackster\nBowser, King Boo, Toads, Enemies - Ragey'], 1481: ['Rips from Super Princess Peach:\nPrincess Peach - Jackster\nBowser, King Boo, Toads, Enemies - Ragey'],
+        1654: ['Rips and Edits from Mario & Luigi\nSuperstar Saga\nMario and Lugi - Bacon, Rogulgot, A.J. Nitro'], 1684: ['Rips and Edits from Mario & Luigi\nSuperstar Saga\nMario and Lugi - Bacon, Rogulgot, A.J. Nitro'], 1917: ['Rips and Edits from Mario & Luigi\nSuperstar Saga\nMario and Lugi - Bacon, Rogulgot, A.J. Nitro'], 1943: ['Rips and Edits from Mario & Luigi\nSuperstar Saga\nMario and Lugi - Bacon, Rogulgot, A.J. Nitro'],
+        2257: ['Custom Graphics\nBullies - Anthiflo\nVarious Items - ZinDinTimeYUM\nFludd - Flare'], 2284: ['Custom Graphics\nBullies - Anthiflo\nVarious Items - ZinDinTimeYUM\nFludd - Flare'], 2473: ['Custom Graphics\nBullies - Anthiflo\nVarious Items - ZinDinTimeYUM\nFludd - Flare'], 2496: ['Custom Graphics\nBullies - Anthiflo\nVarious Items - ZinDinTimeYUM\nFludd - Flare'],
+        2497: ["Songs Ripped from Super Mario 64:\nIntroduction, Bob-Omb Battlefield, Snowman's Land, Hazy\nMaze Cave, Koopa's Theme, Invisibility Cap, Metal Cap,\nClassic Boss Encounter, Credits Theme"], 2521: ["Songs Ripped from Super Mario 64:\nIntroduction, Bob-Omb Battlefield, Snowman's Land, Hazy\nMaze Cave, Koopa's Theme, Invisibility Cap, Metal Cap,\nClassic Boss Encounter, Credits Theme"], 2615: ["Songs Ripped from Super Mario 64:\nIntroduction, Bob-Omb Battlefield, Snowman's Land, Hazy\nMaze Cave, Koopa's Theme, Invisibility Cap, Metal Cap,\nClassic Boss Encounter, Credits Theme"], 2638: ["Songs Ripped from Super Mario 64:\nIntroduction, Bob-Omb Battlefield, Snowman's Land, Hazy\nMaze Cave, Koopa's Theme, Invisibility Cap, Metal Cap,\nClassic Boss Encounter, Credits Theme"],
+        2639: ['Ripped\nfrom Super\nSmash\nBros.\nSeries:\nRainbow Ride\nMushroom\nKingdom\nTerror Theme'], 2660: ['Ripped\nfrom Super\nSmash\nBros.\nSeries:\nRainbow Ride\nMushroom\nKingdom\nTerror Theme'], 2854: ['Ripped\nfrom Super\nSmash\nBros.\nSeries:\nRainbow Ride\nMushroom\nKingdom\nTerror Theme'], 2878: ['Ripped\nfrom Super\nSmash\nBros.\nSeries:\nRainbow Ride\nMushroom\nKingdom\nTerror Theme'],
+        2879: ["Songs Ripped from Super Mario Galaxy:\nSecret Course Theme #2, Boo's Mansion, Lethal Lava Land,\nBowser's Trap, Boss Encounter, Floater Land, Bowser\nBattle, Escape from Bowser's Castle"], 2903: ["Songs Ripped from Super Mario Galaxy:\nSecret Course Theme #2, Boo's Mansion, Lethal Lava Land,\nBowser's Trap, Boss Encounter, Floater Land, Bowser\nBattle, Escape from Bowser's Castle"], 3053: ["Songs Ripped from Super Mario Galaxy:\nSecret Course Theme #2, Boo's Mansion, Lethal Lava Land,\nBowser's Trap, Boss Encounter, Floater Land, Bowser\nBattle, Escape from Bowser's Castle"], 3078: ["Songs Ripped from Super Mario Galaxy:\nSecret Course Theme #2, Boo's Mansion, Lethal Lava Land,\nBowser's Trap, Boss Encounter, Floater Land, Bowser\nBattle, Escape from Bowser's Castle"],
+        3079: ['Title Screen Remix -\nmariomusicmaker1'], 3105: ['Title Screen Remix -\nmariomusicmaker1'], 3306: ['Title Screen Remix -\nmariomusicmaker1'], 3329: ['Title Screen Remix -\nmariomusicmaker1'],
+        3330: ['File Select Remix -\nHouseMasta'], 3353: ['File Select Remix -\nHouseMasta'], 3455: ['File Select Remix -\nHouseMasta'], 3476: ['File Select Remix -\nHouseMasta'],
+        3477: ['Secret Course Theme #1\nm477zorz'], 3500: ['Secret Course Theme #1\nm477zorz'], 3616: ['Secret Course Theme #1\nm477zorz'], 3638: ['Secret Course Theme #1\nm477zorz'],
+        3639: ["Bowser's Trap/Castle Remix:\nParagonX9"], 3664: ["Bowser's Trap/Castle Remix:\nParagonX9"], 3764: ["Bowser's Trap/Castle Remix:\nParagonX9"], 3785: ["Bowser's Trap/Castle Remix:\nParagonX9"],
+        3786: ['Made in Flash Professional 8\nby Runouw'], 3808: ['Made in Flash Professional 8\nby Runouw'], 3938: ['Made in Flash Professional 8\nby Runouw'], 3960: ['Made in Flash Professional 8\nby Runouw'],
+    }, {'only': (7, 0), 'maxw': 'widest'}), ('Cinema End', ['arial', 'italic', 'arial', 'arial'], {
+        3961: ['Special thanks to Nintendo (and with small\nmentions to HAL Lab, Sora Ltd, SEGA, and\nNamco), without them, this Fan-Game\nwould not be possible.'], 3989: ['Special thanks to Nintendo (and with small\nmentions to HAL Lab, Sora Ltd, SEGA, and\nNamco), without them, this Fan-Game\nwould not be possible.'], 4112: ['Special thanks to Nintendo (and with small\nmentions to HAL Lab, Sora Ltd, SEGA, and\nNamco), without them, this Fan-Game\nwould not be possible.'], 4140: ['Special thanks to Nintendo (and with small\nmentions to HAL Lab, Sora Ltd, SEGA, and\nNamco), without them, this Fan-Game\nwould not be possible.'],
+    }, {'only': (7, 0), 'maxw': 'widest'})],
 }
 # the films' texts (static and dynamic: xflrender.TRANSLATE), translated whole
 FILM_STATIC = {
     'intro': ['Mushroom Kingdom', 'Toad:   Mario should be arriving any minute now for his Surprise Party!'],
     'credits4': ['The End'],
+    'creditstext': ['Rips from Super Mario 64:\n\nVarious Textures - Raccoon Sam\n\nSound Effects - The Trasher'],
 }
+# languages whose sheets of a film are kept as they are (made by hand)
+FILM_KEEP = {'creditstext': ['es']}  # López Tutoriales's
 LANGS = ['fr', 'es', 'it', 'de']  # lang.h's order, English left out
 
 
@@ -1363,7 +1390,9 @@ def load_lang(xfl, lang, film):
     x = X.XFL(xfl)
     x.retexted = set()
     # a short text (one line) keeps the English one's width at most: letters made smaller
-    x.translate = {en: (words[en], min(1, R.static_width(en) / R.static_width(words[en])) if len(en) < 30 else 1)
+    # (a list: run by run, [text, bold, size factor])
+    x.translate = {en: [tuple(r) for r in words[en]] if isinstance(words[en], list) else
+                   (words[en], min(1, R.static_width(en) / R.static_width(words[en])) if len(en) < 30 else 1)
                    for en in FILM_STATIC.get(film, []) if words.get(en) and words[en] != en}
     for sym, fname, frames, opt in FILM_TEXT.get(film, []):
         n = X.norm(sym)
@@ -1403,7 +1432,7 @@ def main():
                 if a[0] not in FILM_TEXT and a[0] not in FILM_STATIC:
                     continue
                 LANG_XS.clear()
-                LANG_XS.update({lang: load_lang(args[0], lang, a[0]) for lang in LANGS})
+                LANG_XS.update({lang: load_lang(args[0], lang, a[0]) for lang in LANGS if lang not in FILM_KEEP.get(a[0], ())})
             export(x, proj, *a)
 
 

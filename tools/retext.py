@@ -20,10 +20,11 @@ ITC, the original's (not free, so not in the repository: give its path with
 --matisse or MATISSE_ITC; the pictures in gfx/ were made with Matisse ITC Std
 Regular; without it, a free font of a like look, tools/fonts/).
 """
-import copy, io, os, re
+import copy, io, os, re, zlib
 import cairo
 import numpy as np
 from PIL import Image
+from lxml import etree
 from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
@@ -199,6 +200,11 @@ def only_view(sym, frame, only, keep_box=None):
                     (tag == 'DOMShape' and not any(sub is k for k in keep)):
                 if sub is not el and sub.getparent() is not None:
                     sub.getparent().remove(sub)
+    for layer in new.iter(X.NS + 'DOMLayer'):
+        # no masks: the element is seen whole
+        layer.attrib.pop('parentLayerIndex', None)
+        if layer.get('layerType') == 'mask':
+            layer.set('layerType', 'guide')
     if keep_box:
         for sh in keep:
             for e in list(sh.find(X.NS + 'edges')):
@@ -322,6 +328,8 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
                     (d * (q[0] - tx) - c * (q[1] - ty)) / det, (-b * (q[0] - tx) + a * (q[1] - ty)) / det)
             es = ''.join(edges(tr, f, ox, oy, kx, k, spacing, post) for tr, ox, oy, kx, k, f in place)
             el = sh.find(X.NS + 'edges')
+            # what the shape held (films tell their pieces apart by it: export_anim.signature())
+            was = '%08x' % (zlib.crc32(etree.tostring(el)) & 0xffffffff)
             kept = [e for e in el if keep_strokes and e.get('fillStyle0') is None and e.get('fillStyle1') is None]
             writing = [e for e in el if e not in kept]
             if keep_box:
@@ -348,5 +356,6 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
             if strokes:
                 edge.set('strokeStyle', max(strokes, key=strokes.get))
             edge.set('edges', es)
+            edge.set('retextOf', was)
             el.append(edge)
     x.cache[name] = new
