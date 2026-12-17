@@ -1,0 +1,3830 @@
+[
+ {
+  "en": "\n\n\nEASY\nPATH",
+  "fr": "\n\n\nCHEMIN\nFACILE"
+ },
+ {
+  "en": "\n\n\nHARD\nPATH",
+  "fr": "\n\n\nCHEMIN\nDIFFICILE"
+ },
+ {
+  "en": "\nFile %c is saved on the SD card\n(/3ds/sm63_3ds/file%c.bin).\n",
+  "fr": "\nLe fichier %c est sur la carte SD\n(/3ds/sm63_3ds/file%c.bin).\n"
+ },
+ {
+  "en": "\nHazy Maze Cave\n\nEntrance Area",
+  "fr": "\nCaverne brumeuse\n\nEntrée"
+ },
+ {
+  "en": "\nVersion %s    \nBuild %s    \n",
+  "fr": "\nVersion %s    \nBuild %s    \n"
+ },
+ {
+  "en": "\u001b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n",
+  "fr": "\u001b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n"
+ },
+ {
+  "en": "\u001b[2;0H%s\nL: go on        \n",
+  "fr": "\u001b[2;0H%s\nL : continuer   \n"
+ },
+ {
+  "en": "\u001b[2;0HCircle Pad / D-Pad: choose      \nA: confirm   B: back          \nSELECT on the title: quit       \n",
+  "fr": "\u001b[2;0HStick / Croix : choisir         \nA : valider   B : retour        \nSELECT au titre : quitter       \n"
+ },
+ {
+  "en": "\u001b[2;0HPick a star with Left / Right,\nthen press A.\n\nB: back to the castle    \n",
+  "fr": "\u001b[2;0HChoisis une étoile (Gauche/Droite)\npuis appuie sur A.\n\nB : retour au château    \n"
+ },
+ {
+  "en": "\u001b[31m%d tiles missing\u001b[0m\n",
+  "fr": "\u001b[31m%d tuiles manquantes\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31m%d tiles of %s missing\u001b[0m\n",
+  "fr": "\u001b[31m%d tuiles de %s manquantes\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load Mario\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger Mario\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load a credits film\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger un film du générique\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load a movie\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger un film\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load room %s\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger la salle %s\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load room 1-1\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger la salle 1-1\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the 9-08 film\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le film de 9-08\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the Bowser 2 film\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le film de Bowser 2\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the Bowser 3 film\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le film de Bowser 3\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the HUD\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le HUD\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the credits\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le générique\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the credits' names\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger les noms du générique\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the disclaimer\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger l'avertissement\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the ending film\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le film de fin\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the intro movie\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger l'intro\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the intro movie 2\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger l'intro 2\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the menus\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger les menus\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the menus (%.1f MB free)\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger les menus (%.1f Mo libres)\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the objects\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger les objets\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the pause menu\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger le menu pause\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mCould not load the preloader\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger l'écran de chargement\u001b[0m\n"
+ },
+ {
+  "en": "\u001b[31mRoom %s isn't there yet\u001b[0m\n",
+  "fr": "\u001b[31mLa salle %s n'existe pas encore\u001b[0m\n"
+ },
+ {
+  "en": " Bowser:  ....THE Meteor of ULTAMITE DESTRUCTION....",
+  "fr": " Bowser :  ....LE Météore de la DESTRUCTION ULTIME...."
+ },
+ {
+  "en": " Bowser:  ....to crash down into Princess Peach's Castle incinerating the entire pitiful landscape into a raging Inferno...",
+  "fr": " Bowser :  ....qui va s'écraser sur le château de la Princesse Peach et transformer tout ce paysage pitoyable en un Enfer déchaîné..."
+ },
+ {
+  "en": " Bowser:  ...as an Apocalyptic Explosion completely Obliterates and Eradicates the entire Mushroom Kingdom...",
+  "fr": " Bowser :  ...tandis qu'une Explosion Apocalyptique Anéantira et Rayera de la carte tout le Royaume Champignon..."
+ },
+ {
+  "en": " It's just a perfect idea!!!!",
+  "fr": " C'est l'idée parfaite !!!!"
+ },
+ {
+  "en": "\"<i> I'm gonna get some Ice Cream in Snowman's Land</i>\"",
+  "fr": "\"<i> Je vais aller manger une glace au Pays du Bonhomme de neige</i>\""
+ },
+ {
+  "en": "'Switch' to the Secret Room",
+  "fr": "Un « interrupteur » vers la salle secrète"
+ },
+ {
+  "en": "(Bowser): Congratulations, Mario! Unfortunately for you, my Warp Pipe <b>disables</b> Fludd, so Hovering here is <i>useless</i>!! Mwahahaha!",
+  "fr": "(Bowser) : Félicitations, Mario ! Pas de chance pour toi, mon Tuyau <b>désactive</b> J.E.T., alors planer ici est <i>inutile</i> !! Mwahahaha !"
+ },
+ {
+  "en": "(Hint:  If you get hurt, collect 5 coins to heal 1 health)",
+  "fr": "(Astuce : si tu es blessé, ramasse 5 pièces pour regagner 1 point de vie)"
+ },
+ {
+  "en": "(Hint:  Jumping twice in a row makes you jump higher)",
+  "fr": "(Astuce : sauter deux fois de suite fait sauter plus haut)"
+ },
+ {
+  "en": "(Hint: Hit this switch to open the Windows)",
+  "fr": "(Astuce : frappe cet interrupteur pour ouvrir les fenêtres)"
+ },
+ {
+  "en": "(Hint: Hit this switch to open the Windows) ",
+  "fr": "(Astuce : frappe cet interrupteur pour ouvrir les fenêtres) "
+ },
+ {
+  "en": "(Hint: Press <b>C</b> to use Fludd)",
+  "fr": "(Astuce : appuie sur <b>C</b> pour utiliser J.E.T.)"
+ },
+ {
+  "en": "(Hint: Press <b>UP</b> to swim upwards)",
+  "fr": "(Astuce : appuie sur <b>HAUT</b> pour nager vers le haut)"
+ },
+ {
+  "en": "(Hint: Press <b>Up</b> to enter a door)",
+  "fr": "(Astuce : appuie sur <b>Haut</b> pour entrer dans une porte)"
+ },
+ {
+  "en": "(Now <b>Ram</b> into King Boo using Turbo Fludd!)",
+  "fr": "(Maintenant, <b>fonce</b> sur le Roi Boo avec le J.E.T. Turbo !)"
+ },
+ {
+  "en": "(Remember: <b>X</b> is Spin Attack, and <b>DOWN</b> while airborne dives forward)",
+  "fr": "(Rappel : <b>X</b> fait la toupie, et <b>BAS</b> en l'air fait plonger en avant)"
+ },
+ {
+  "en": "(Singing) Spider-Toad! Spider-Toad!",
+  "fr": "(Il chante) Spider-Toad ! Spider-Toad !"
+ },
+ {
+  "en": "*runs off laughing*",
+  "fr": "*s'enfuit en riant*"
+ },
+ {
+  "en": "-fatal-error-occured-.........-forced-shut-down-of-system-........-error-M3W2-occured-",
+  "fr": "-erreur-fatale-survenue-.........-arrêt-forcé-du-système-........-erreur-M3W2-survenue-"
+ },
+ {
+  "en": "-games-released-are-spin-offs-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-",
+  "fr": "-jeux-sortis-sont-des-dérivés-d'autres-titres-f-f-précédents-si-bien-que-le-nombre-qui-représente-ce-nouveau-jeu-est-si-grand-qu'il-"
+ },
+ {
+  "en": "-it-even-overtakes-the-normal-letter-name-of-final-fantasy-in-terms-of-length-and-number-of-characters Fantasy...",
+  "fr": "-dépasse-même-le-nom-normal-en-lettres-de-final-fantasy-en-longueur-et-en-nombre-de-caractères Fantasy..."
+ },
+ {
+  "en": "...  Oh! And before I forget...",
+  "fr": "...  Oh ! Et avant que j'oublie..."
+ },
+ {
+  "en": "... But this room apparently only is Night-time....",
+  "fr": "... Mais apparemment, dans cette salle il fait toujours nuit...."
+ },
+ {
+  "en": ".... I thought it was the <b>FINAL</b> Fantasy, meaning the LAST...... <i>EVER</i> .......",
+  "fr": ".... Je pensais que c'était le <b>DERNIER</b> Fantasy, le DERNIER...... de <i>TOUS</i> ......."
+ },
+ {
+  "en": ".... Ugghhh..... You know about the 2008 Economic Crash?",
+  "fr": ".... Pfff..... Tu as entendu parler de la crise économique de 2008 ?"
+ },
+ {
+  "en": "....*gulp*...............*gulp*................*gulp*...........",
+  "fr": "....*glouglou*...............*glouglou*................*glouglou*..........."
+ },
+ {
+  "en": ".....\"Princess Peach!\"  I pull out Princess Peach and uses her as a Shield to oncoming attacks!",
+  "fr": ".....\"Princesse Peach !\"  Je sors la Princesse Peach et je m'en sers comme bouclier contre les attaques !"
+ },
+ {
+  "en": "........*pant....*pant*....",
+  "fr": "........*halète....*halète*...."
+ },
+ {
+  "en": "..........*gulp*..........*gulp*..............*gulp*..................",
+  "fr": "..........*glouglou*..........*glouglou*..............*glouglou*.................."
+ },
+ {
+  "en": "............... Don't you?!",
+  "fr": "............... Pas toi ?!"
+ },
+ {
+  "en": "...........................................................................Sorry.....",
+  "fr": "...........................................................................Désolé....."
+ },
+ {
+  "en": "..........................................How did I end up here?!?!?!",
+  "fr": "..........................................Comment j'ai atterri ici ?!?!?!"
+ },
+ {
+  "en": "..........................You know,",
+  "fr": "..........................Tu sais,"
+ },
+ {
+  "en": "........................<b>So</b>.......<b>High</b>.......<b>Up</b>.......",
+  "fr": "........................<b>Si</b>.......<b>Haut</b>.......<b>Perché</b>......."
+ },
+ {
+  "en": "......................My only hint was to \"Do a Barrel Roll!\" .................... What does that Mean!?!?!",
+  "fr": "......................Mon seul indice était « Fais un tonneau ! » .................... Qu'est-ce que ça veut dire !?!?!"
+ },
+ {
+  "en": ".....................NO WAI!!!",
+  "fr": ".....................C'EST PAS VRAI !!!"
+ },
+ {
+  "en": "....................<b>Wait a minute</b>!!!  If I'm underwater, then <i>how</i> can I talk?!?",
+  "fr": "....................<b>Attends une minute</b> !!!  Si je suis sous l'eau, <i>comment</i> je peux parler ?!?"
+ },
+ {
+  "en": "....................What?!?!  You think it is easy altering the Laws of Physics, like Gravity?!?!?  How 'bout you try?!?",
+  "fr": "....................Quoi ?!?!  Tu crois que c'est facile de changer les lois de la physique, comme la gravité ?!?!?  T'as qu'à essayer, toi ?!?"
+ },
+ {
+  "en": "..................Not Again!!!!",
+  "fr": "..................Pas encore !!!!"
+ },
+ {
+  "en": "..................Oh Hi,",
+  "fr": "..................Oh salut,"
+ },
+ {
+  "en": "..................Oh Hi,Luigi!...........",
+  "fr": "..................Oh salut, Luigi !..........."
+ },
+ {
+  "en": "..................Oh Hi,Mario!...........",
+  "fr": "..................Oh salut, Mario !..........."
+ },
+ {
+  "en": "..............I just.......... don't............ <i>feel</i> like it...",
+  "fr": "..............Je n'ai juste.......... pas............ <i>envie</i>..."
+ },
+ {
+  "en": "............The Bully-Toad War (initials are B.T.W.) started and has been raging on for sometime now....",
+  "fr": "............La guerre Brutos-Toads (en abrégé G.B.T.) a éclaté et fait rage depuis un bon moment maintenant...."
+ },
+ {
+  "en": "...........He never returned......",
+  "fr": "...........Il n'est jamais revenu......"
+ },
+ {
+  "en": "...........Help Me I'm Drowning!!!!!!!.............*gulp*.........",
+  "fr": "...........Au secours, je me noie !!!!!!!.............*glouglou*........."
+ },
+ {
+  "en": "...........I never realized how large this Iceblock Maze really was!",
+  "fr": "...........Je n'avais jamais réalisé à quel point ce labyrinthe de glace était grand !"
+ },
+ {
+  "en": "...........Look!!!",
+  "fr": "...........Regarde !!!"
+ },
+ {
+  "en": "..........HENRY!!!!!",
+  "fr": "..........HENRY !!!!!"
+ },
+ {
+  "en": "..........WHAT??     You think that I'm just <i>pretending</i> I'm Mewtwo!?!?!",
+  "fr": "..........QUOI ??     Tu crois que je fais juste <i>semblant</i> d'être Mewtwo !?!?!"
+ },
+ {
+  "en": ".........Wii!!!!!!",
+  "fr": ".........Youpiii !!!!!!"
+ },
+ {
+  "en": "........But with the arrival of these 5 Shine Sprites, somehow the Bullies have turned evil.",
+  "fr": "........Mais avec l'arrivée de ces 5 Soleils, les Brutos sont devenus méchants, on ne sait comment."
+ },
+ {
+  "en": "........Could you go over there and check out what's going on?",
+  "fr": "........Tu pourrais aller voir là-bas ce qui se passe ?"
+ },
+ {
+  "en": "........I Said <b>Tremble</b>!!!!!              .....For I am MEWTWO!!!!",
+  "fr": "........J'ai dit <b>Tremble</b> !!!!!              .....Car je suis MEWTWO !!!!"
+ },
+ {
+  "en": "........It's location was passed down through generations, but eventually it got lost.",
+  "fr": "........Son emplacement s'est transmis de génération en génération, mais il a fini par se perdre."
+ },
+ {
+  "en": "........That I'm <i>not really</i> the MASTER OF THE POKE-UNIVERSE?!?!?!",
+  "fr": "........Que je ne suis <i>pas vraiment</i> le MAÎTRE DU POKÉ-UNIVERS ?!?!?!"
+ },
+ {
+  "en": "........You know..................",
+  "fr": "........Tu sais.................."
+ },
+ {
+  "en": ".......<i>I can barely stand it!</i>........",
+  "fr": ".......<i>Je n'en peux plus !</i>........"
+ },
+ {
+  "en": ".......<i>Lousy Bush...</i>",
+  "fr": ".......<i>Satané buisson...</i>"
+ },
+ {
+  "en": ".......<i>Whew!</i> ...........It's <i>so</i> <b>hot</b> here!...",
+  "fr": ".......<i>Pfiou !</i> ...........Il fait <i>tellement</i> <b>chaud</b> ici !..."
+ },
+ {
+  "en": ".......<i>Why Did I even take that Sling Star!!</i>........",
+  "fr": ".......<i>Pourquoi j'ai pris cette Étoile Lance-pierre !!</i>........"
+ },
+ {
+  "en": ".......Ah Well.......",
+  "fr": ".......Bah......."
+ },
+ {
+  "en": ".......Aren't you surprised by how we got Water to blatantly ignore Gravity?!",
+  "fr": ".......Ça ne t'étonne pas qu'on ait réussi à faire ignorer la gravité à l'eau ?!"
+ },
+ {
+  "en": ".......Because the Bully-Toad War ended, this place has been slowly returning to normal.",
+  "fr": ".......Depuis la fin de la guerre Brutos-Toads, cet endroit redevient peu à peu normal."
+ },
+ {
+  "en": ".......Because the War ended, I'm no longer needed to run the Cannons.",
+  "fr": ".......Comme la guerre est finie, on n'a plus besoin de moi pour les canons."
+ },
+ {
+  "en": ".......He'll give you something to do..... because right now, YOU'RE DISTRACTING ME!!",
+  "fr": ".......Il te donnera quelque chose à faire..... parce que là, TU ME DÉCONCENTRES !!"
+ },
+ {
+  "en": ".......Head the other direction....  Something's up at the Volcano.....",
+  "fr": ".......Va dans l'autre direction....  Il se passe quelque chose au volcan....."
+ },
+ {
+  "en": ".......How 'bout you start another war... just for me????",
+  "fr": ".......Et si tu lançais une autre guerre... rien que pour moi ????"
+ },
+ {
+  "en": ".......However, this sand doesn't seem to be any <i>normal</i> sand..........",
+  "fr": ".......Mais ce sable n'a pas l'air d'être du sable <i>normal</i>.........."
+ },
+ {
+  "en": ".......I was told to deliver this letter to General Pepper, Commander-in-Cheif of the Cornerian Defense Forces.....",
+  "fr": ".......On m'a chargé de remettre cette lettre au Général Pepper, commandant en chef des forces de défense de Corneria....."
+ },
+ {
+  "en": ".......I'm Scared......",
+  "fr": ".......J'ai peur......"
+ },
+ {
+  "en": ".......I'm sorry, but there's nothing I can help you with.........",
+  "fr": ".......Désolé, mais je ne peux rien faire pour toi........."
+ },
+ {
+  "en": ".......If you need something, please talk to our General inside this Fortress.",
+  "fr": ".......Si tu as besoin de quelque chose, parle à notre Général dans cette forteresse."
+ },
+ {
+  "en": ".......Oh Hi!  Are you a new recruit?",
+  "fr": ".......Oh salut !  Tu es une nouvelle recrue ?"
+ },
+ {
+  "en": ".......Right now, we're in the middle of a War;  can't you see?",
+  "fr": ".......En ce moment, on est en pleine guerre ;  tu ne vois pas ?"
+ },
+ {
+  "en": ".......Something's been going on with the Volcano recently....",
+  "fr": ".......Il se passe quelque chose avec le volcan ces derniers temps...."
+ },
+ {
+  "en": ".......There is a Secret Passage way in this fortress......",
+  "fr": ".......Il y a un passage secret dans cette forteresse......"
+ },
+ {
+  "en": ".......Tremble at the face of my all powerful <i>PSYCHIC ABILITIES!!</i>",
+  "fr": ".......Tremble devant mes <i>POUVOIRS PSYCHIQUES</i> tout-puissants !!"
+ },
+ {
+  "en": ".......Wow!!........",
+  "fr": ".......Waouh !!........"
+ },
+ {
+  "en": ".......You aren't?   Well then, go inside and talk to General Todd.",
+  "fr": ".......Non ?   Alors entre et va parler au Général Todd."
+ },
+ {
+  "en": ".......You can see the Iceblock Maze from here!",
+  "fr": ".......D'ici, on voit le labyrinthe de glace !"
+ },
+ {
+  "en": ".......You know, Running up and down stairs is great exercise......",
+  "fr": ".......Tu sais, monter et descendre les escaliers, c'est un super exercice......"
+ },
+ {
+  "en": ".......You're probably wondering how we got Water to float on the sides of the walls, right?",
+  "fr": ".......Tu te demandes sûrement comment on a fait flotter l'eau sur les murs, hein ?"
+ },
+ {
+  "en": ".......a Platypus!!!!!.........Yeah..... I'm a Platypus in a Toad Costume!!!",
+  "fr": ".......un ornithorynque !!!!!.........Ouais..... Je suis un ornithorynque déguisé en Toad !!!"
+ },
+ {
+  "en": "......But I have no idea what a Corneria is!!",
+  "fr": "......Mais je n'ai aucune idée de ce qu'est Corneria !!"
+ },
+ {
+  "en": "......But I haven't yet confirmed that...",
+  "fr": "......Mais je ne l'ai pas encore vérifié..."
+ },
+ {
+  "en": "......Go Away!!",
+  "fr": "......Va-t'en !!"
+ },
+ {
+  "en": "......I'm here to investigate the water quality at the Castle.....",
+  "fr": "......Je suis ici pour contrôler la qualité de l'eau du château....."
+ },
+ {
+  "en": "......I'm out of a job!!!",
+  "fr": "......Je suis au chômage !!!"
+ },
+ {
+  "en": "......It's a perfect idea!!!!",
+  "fr": "......C'est l'idée parfaite !!!!"
+ },
+ {
+  "en": "......Nope, the secret's not on this wall!",
+  "fr": "......Non, le secret n'est pas sur ce mur !"
+ },
+ {
+  "en": "......One of our Toad sqaudrons managed to inflitrate the Bully Tower;  he found this <b>Key</b>, it in doing so, got himself badly injured.",
+  "fr": "......Une de nos escouades de Toads a réussi à infiltrer la tour des Brutos ;  il a trouvé cette <b>clé</b>, mais il a été gravement blessé."
+ },
+ {
+  "en": "......Yay!  The war is over!",
+  "fr": "......Youpi !  La guerre est finie !"
+ },
+ {
+  "en": "......Yesterday, I was bored, so I decided to buy that new Final Fantasy game",
+  "fr": "......Hier, je m'ennuyais, alors j'ai acheté le nouveau Final Fantasy"
+ },
+ {
+  "en": "......You can continue right towards the gaint Snowman.......",
+  "fr": "......Tu peux continuer à droite vers le Bonhomme de neige géant......."
+ },
+ {
+  "en": ".....AAaaAAAaaa..... AAaaAAAAaaA!!!!",
+  "fr": ".....AAaaAAAaaa..... AAaaAAAAaaA !!!!"
+ },
+ {
+  "en": ".....Did you know that you could also talk to Toads like me with the Z button?",
+  "fr": ".....Tu savais que tu pouvais aussi parler aux Toads comme moi avec le bouton Z ?"
+ },
+ {
+  "en": ".....I have no idea where the Secret of the Fortress is...",
+  "fr": ".....Je n'ai aucune idée d'où est le secret de la forteresse..."
+ },
+ {
+  "en": ".....I keep pressing the UP button, but my character can't jump...",
+  "fr": ".....J'appuie sans arrêt sur HAUT, mais mon personnage ne saute pas..."
+ },
+ {
+  "en": ".....I'd move away from this Evil painting, but I'm <i>Paralyzed with Fright</i>!!!",
+  "fr": ".....Je m'éloignerais bien de ce tableau maléfique, mais je suis <i>paralysé de peur</i> !!!"
+ },
+ {
+  "en": ".....It's part of my role at the Aquatics Sanitary Society!!",
+  "fr": ".....Ça fait partie de mon rôle à la Société d'Hygiène Aquatique !!"
+ },
+ {
+  "en": ".....My House has been buried in snow!!",
+  "fr": ".....Ma maison est ensevelie sous la neige !!"
+ },
+ {
+  "en": ".....You can take that Sling Star to get up into the mountains or....",
+  "fr": ".....Tu peux prendre cette Étoile Lance-pierre pour monter dans les montagnes ou...."
+ },
+ {
+  "en": ".....Zzzz...Zzzzz..Zzzz",
+  "fr": ".....Zzzz...Zzzzz..Zzzz"
+ },
+ {
+  "en": "....<i>Just</i> being able to <i>stand</i> here makes my life <i>feel complete</i>...",
+  "fr": "....Rien que de <i>pouvoir</i> <i>être</i> ici, ma vie me <i>semble complète</i>..."
+ },
+ {
+  "en": "....Although, with 32 Shine Sprites, you can get rid of that evil spell...",
+  "fr": "....Mais avec 32 Soleils, tu peux te débarrasser de ce sortilège maléfique..."
+ },
+ {
+  "en": "....But there are several different cloud paintings!  Which one is it?!?!",
+  "fr": "....Mais il y a plusieurs tableaux de nuages !  Lequel est-ce ?!?!"
+ },
+ {
+  "en": "....For the past several years, the Bullies and Toads have lived peacefully among each other.",
+  "fr": "....Depuis des années, les Brutos et les Toads vivaient en paix les uns avec les autres."
+ },
+ {
+  "en": "....However, you better be careful in there.  It <i>is</i> a maze;  an <i>icy</i> one too.",
+  "fr": "....Mais fais attention là-dedans.  C'est <i>vraiment</i> un labyrinthe ;  et <i>glacé</i> en plus."
+ },
+ {
+  "en": "....Huh?......",
+  "fr": "....Hein ?......"
+ },
+ {
+  "en": "....I COMMAND YOU TO OBEY ME NOW!!!!!!!",
+  "fr": "....JE T'ORDONNE DE M'OBÉIR IMMÉDIATEMENT !!!!!!!"
+ },
+ {
+  "en": "....I think there is a secret passageway right above the Hazy Maze Cave painting...",
+  "fr": "....Je crois qu'il y a un passage secret juste au-dessus du tableau de la Caverne brumeuse..."
+ },
+ {
+  "en": "....I'm mad that I'm not a playable character...",
+  "fr": "....Ça m'énerve de ne pas être un personnage jouable..."
+ },
+ {
+  "en": "....I've been waiting here for about 12 hours...",
+  "fr": "....J'attends ici depuis environ 12 heures..."
+ },
+ {
+  "en": "....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-",
+  "fr": "....Il devrait vraiment s'appeler Final-mais-pas-vraiment-final-parce-qu'on-sortira-sans-aucun-doute-encore-et-encore-des-suites-alors-que-la-moitié-des-"
+ },
+ {
+  "en": "....Mine didn't get first, in fact, no <b>Pun in Ten did</b>....",
+  "fr": "....La mienne n'a pas été première, en fait, aucun <b>jeu de mots n'a gagné</b>...."
+ },
+ {
+  "en": "....Oh No!!!!....",
+  "fr": "....Oh non !!!!...."
+ },
+ {
+  "en": "....Our excavational teams haven't yet dug up this temple structure here....",
+  "fr": "....Nos équipes de fouilles n'ont pas encore déterré ce temple...."
+ },
+ {
+  "en": "....TELEPORT!!!!",
+  "fr": "....TÉLÉPORTATION !!!!"
+ },
+ {
+  "en": "....Take that!! Evil Bullies....",
+  "fr": "....Prenez ça !! Méchants Brutos...."
+ },
+ {
+  "en": "....The Left Flank just got hit by a Bob-Omb!!!!",
+  "fr": "....Le flanc gauche vient d'être touché par un Bob-omb !!!!"
+ },
+ {
+  "en": "....WEEEEEEEEEE!!!!!",
+  "fr": "....YOUPIIIIIIIII !!!!!"
+ },
+ {
+  "en": "....Well, I had all my money placed in those stocks.....",
+  "fr": "....Eh bien, j'avais placé tout mon argent dans ces actions....."
+ },
+ {
+  "en": "....Why am I not a playable character!?!?!",
+  "fr": "....Pourquoi je ne suis pas un personnage jouable !?!?!"
+ },
+ {
+  "en": "....Wow!!!...............",
+  "fr": "....Waouh !!!..............."
+ },
+ {
+  "en": "....er... I mean.......",
+  "fr": "....euh... je veux dire......."
+ },
+ {
+  "en": "...<b>No</b>! Of Course Not! I'm not scared!!....",
+  "fr": "...<b>Non</b> ! Bien sûr que non ! Je n'ai pas peur !!...."
+ },
+ {
+  "en": "...<b>Oh!!</b>..... You scared me for a second...",
+  "fr": "...<b>Oh !!</b>..... Tu m'as fait peur une seconde..."
+ },
+ {
+  "en": "...All, but me and a few Toads, ran away.",
+  "fr": "...Tout le monde s'est enfui, sauf moi et quelques Toads."
+ },
+ {
+  "en": "...And so I decided to sumbit 10 jokes, so that I'd have 10 times more likely to win.",
+  "fr": "...Alors j'ai décidé d'envoyer 10 blagues, pour avoir 10 fois plus de chances de gagner."
+ },
+ {
+  "en": "...And when all 5 letters glow, you <b>heal 1 HP!!!</b>",
+  "fr": "...Et quand les 5 lettres brillent, tu <b>regagnes 1 PV !!!</b>"
+ },
+ {
+  "en": "...Aw Darn it.........Not again........ I ran out of <i>Pokemon Power!!</i>",
+  "fr": "...Oh zut.........Encore........ Je suis à court de <i>Poké-pouvoir !!</i>"
+ },
+ {
+  "en": "...Bowser is just beyond this door...",
+  "fr": "...Bowser est juste derrière cette porte..."
+ },
+ {
+  "en": "...Bowser must be hiding upstairs...",
+  "fr": "...Bowser doit se cacher à l'étage..."
+ },
+ {
+  "en": "...But I also heard you could hold the button down while in the air so that you can glide down slower and farther...",
+  "fr": "...Mais j'ai aussi entendu dire qu'en gardant le bouton appuyé en l'air, on peut planer plus lentement et plus loin..."
+ },
+ {
+  "en": "...But I think an end is in sight!!!! You see......",
+  "fr": "...Mais je crois que la fin est proche !!!! Tu vois......"
+ },
+ {
+  "en": "...But when the results were released....",
+  "fr": "...Mais quand les résultats sont sortis...."
+ },
+ {
+  "en": "...Did you know that when you collect a Yellow Coin, one of the letters on POWER glows...",
+  "fr": "...Tu savais que quand tu ramasses une pièce jaune, une des lettres de POWER s'allume..."
+ },
+ {
+  "en": "...FFMMDCCCLXXXVIII.... That is the two-thousand eight-hundred and ninety-eighth game in the series!?!?!",
+  "fr": "...FFMMDCCCLXXXVIII.... C'est le deux mille huit cent quatre-vingt-dix-huitième jeu de la série !?!?!"
+ },
+ {
+  "en": "...Gee, Thanks for ruining my life...",
+  "fr": "...Merci de m'avoir gâché la vie..."
+ },
+ {
+  "en": "...Hello %s, How are you?",
+  "fr": "...Bonjour %s, comment ça va ?"
+ },
+ {
+  "en": "...Hopefully now that your starting to restore the Shine Sprites to the Castle, some of the Toads will come back.",
+  "fr": "...Maintenant que tu commences à ramener les Soleils au château, j'espère que certains Toads vont revenir."
+ },
+ {
+  "en": "...Huh?  You mean we are both standing 100's of feet off the ground on a floating cloud?!?!",
+  "fr": "...Hein ?  Tu veux dire qu'on est tous les deux à des centaines de mètres du sol sur un nuage flottant ?!?!"
+ },
+ {
+  "en": "...Huh?.......Who are you?!",
+  "fr": "...Hein ?.......Qui es-tu ?!"
+ },
+ {
+  "en": "...I heard that there's a hidden door somewhere here.",
+  "fr": "...J'ai entendu dire qu'il y a une porte cachée quelque part ici."
+ },
+ {
+  "en": "...I heard the Castle is <b>full</b> of Secrets...",
+  "fr": "...J'ai entendu dire que le château est <b>plein</b> de secrets..."
+ },
+ {
+  "en": "...I'LL SHOW YOU!!!!",
+  "fr": "...JE VAIS TE MONTRER !!!!"
+ },
+ {
+  "en": "...I'm Jealous of you...",
+  "fr": "...Je suis jaloux de toi..."
+ },
+ {
+  "en": "...Just Kidding!!!!",
+  "fr": "...Je rigole !!!!"
+ },
+ {
+  "en": "...The last thing he said to me was:",
+  "fr": "...La dernière chose qu'il m'a dite, c'était :"
+ },
+ {
+  "en": "...What... What you say??",
+  "fr": "...Quoi... Qu'est-ce que tu dis ??"
+ },
+ {
+  "en": "...YOUR'RE MY HERO!!",
+  "fr": "...TU ES MON HÉROS !!"
+ },
+ {
+  "en": "...You dare Challange the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!",
+  "fr": "...Tu oses défier le tout-puissant <b>MEWTWO</b> dans un Poké-match ?!?!?!"
+ },
+ {
+  "en": "...You're my Hero!",
+  "fr": "...Tu es mon héros !"
+ },
+ {
+  "en": "...keeps on pretending that he's James Bond!!",
+  "fr": "...continue de faire comme s'il était James Bond !!"
+ },
+ {
+  "en": "...making jumping over difficult obstacles much easier, or even possible in the first place!",
+  "fr": "...ce qui rend les obstacles difficiles bien plus faciles à franchir, ou même possibles tout court !"
+ },
+ {
+  "en": "1-Up (lives: %d)",
+  "fr": "1-Up (vies : %d)"
+ },
+ {
+  "en": "2nd Toad:   .........NO!!! Everyone!! WE have to run around in Circles!!!!",
+  "fr": "2e Toad :   .........NON !!! Tout le monde !! On doit COURIR EN ROND !!!!"
+ },
+ {
+  "en": "3DS Icon by simoncadieux18",
+  "fr": "Icône 3DS par simoncadieux18"
+ },
+ {
+  "en": "3DS Port by Renalee5",
+  "fr": "Portage 3DS par Renalee5"
+ },
+ {
+  "en": "<b>.....................Why Aren't you Laughing?!?!?</b>",
+  "fr": "<b>.....................Pourquoi tu ne ris pas ?!?!?</b>"
+ },
+ {
+  "en": "<b>.............SHADOW BALL!!!!!!!!!!!!!!!!!!!!!!!!!!!!</b>",
+  "fr": "<b>.............BALL'OMBRE !!!!!!!!!!!!!!!!!!!!!!!!!!!!</b>"
+ },
+ {
+  "en": "<b>.......I touched a flame, and so I'm uncontrollably hopping and running around!!</b>",
+  "fr": "<b>.......J'ai touché une flamme, alors je saute et je cours partout sans pouvoir m'arrêter !!</b>"
+ },
+ {
+  "en": "<b>.......So that when Bowser's Meteor comes........ I can run all the way......... to Bowser's Castle ....</b>",
+  "fr": "<b>.......Comme ça, quand le Météore de Bowser arrivera........ je pourrai courir jusqu'au........ château de Bowser ....</b>"
+ },
+ {
+  "en": "<b>......You know..... just in case you fail....</b>",
+  "fr": "<b>......Tu sais..... au cas où tu échouerais....</b>"
+ },
+ {
+  "en": "<b>.....WHAT???... What did you say?!?!</b>",
+  "fr": "<b>.....QUOI ???... Qu'est-ce que tu as dit ?!?!</b>"
+ },
+ {
+  "en": "<b>....Ahhh!!!</b>",
+  "fr": "<b>....Ahhh !!!</b>"
+ },
+ {
+  "en": "<b>....Right now...... I'm exercising.....</b>",
+  "fr": "<b>....En ce moment...... je fais du sport.....</b>"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b> Hi Mario!",
+  "fr": "<b><i>Eddie : </i></b> Salut Mario !"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b> I'll keep watch over the Shine Sprite Orb as you go retrieve more of the Shine Sprites....",
+  "fr": "<b><i>Eddie : </i></b> Je vais surveiller l'Orbe des Soleils pendant que tu vas chercher d'autres Soleils...."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b> Oh well!  Just go right through this door!",
+  "fr": "<b><i>Eddie : </i></b> Bon !  Passe juste par cette porte !"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b> There must be lots of Shine Sprites hidden in the Castle...",
+  "fr": "<b><i>Eddie : </i></b> Il doit y avoir plein de Soleils cachés dans le château..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b> Wow!  We've collected quite a few Shine Sprites...",
+  "fr": "<b><i>Eddie : </i></b> Waouh !  On a récupéré pas mal de Soleils..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>....  ...... ...   .... ",
+  "fr": "<b><i>Eddie : </i></b>....  ...... ...   .... "
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>..... That is, before Bowser came.",
+  "fr": "<b><i>Eddie : </i></b>..... Enfin, avant que Bowser arrive."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>.........It's so Dark in here ...... ",
+  "fr": "<b><i>Eddie : </i></b>.........Il fait si sombre ici ...... "
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>Amazing!  We've collected a lot of Shine Sprites...",
+  "fr": "<b><i>Eddie : </i></b>Incroyable !  On a récupéré beaucoup de Soleils..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>But there is still more to go before we can stop Bowser's evil plan.",
+  "fr": "<b><i>Eddie : </i></b>Mais il reste du chemin avant de pouvoir arrêter le plan maléfique de Bowser."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>For our next Shine Sprite, I thought I saw a door on the Left Side of the Main Room...",
+  "fr": "<b><i>Eddie : </i></b>Pour le prochain Soleil, j'ai cru voir une porte sur le côté gauche de la salle principale..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>Go over there; I'll stay here and make sure Kamek or Bowser doesn't do anything to the Shine Sprite we have...",
+  "fr": "<b><i>Eddie : </i></b>Vas-y ; je reste ici pour que Kamek ou Bowser ne touchent pas au Soleil qu'on a..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a suprise for the Party...",
+  "fr": "<b><i>Eddie : </i></b>C'est plus rapide... T'inquiète, on l'avait fait installer comme surprise pour la fête..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>Just jump into it and press X to Spin around and blast up to the top!",
+  "fr": "<b><i>Eddie : </i></b>Saute dedans et appuie sur X pour tourner et filer jusqu'en haut !"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>Now we just need enough to overrule the spells Bowser just placed on the Castle...",
+  "fr": "<b><i>Eddie : </i></b>Maintenant, il nous en faut assez pour briser les sorts que Bowser vient de jeter sur le château..."
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>OK, Give me the Shine Sprite;",
+  "fr": "<b><i>Eddie : </i></b>OK, donne-moi le Soleil ;"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>There! Whenever you collect a Shine Sprite, it should automatically place itself here!",
+  "fr": "<b><i>Eddie : </i></b>Voilà ! Chaque fois que tu récupères un Soleil, il viendra se placer ici tout seul !"
+ },
+ {
+  "en": "<b><i>Eddie: </i></b>Up this elevator;  actually, you know what, take the Sling Star over there.",
+  "fr": "<b><i>Eddie : </i></b>Prends cet ascenseur ;  en fait, tu sais quoi, prends plutôt l'Étoile Lance-pierre là-bas."
+ },
+ {
+  "en": "<b><i>Never gonna    Give    you   up!  </b></i>",
+  "fr": "<b><i>Never gonna    Give    you   up!  </b></i>"
+ },
+ {
+  "en": "<b><i>Never gonna    Let   you   down!    </b></i>",
+  "fr": "<b><i>Never gonna    Let   you   down!    </b></i>"
+ },
+ {
+  "en": "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'SHIFT'</b> to switch between the different Fludds you have collected!  Go on!  Press it!",
+  "fr": "<b><i>Oh là là...</b></i>  Avec le J.E.T. Planeur, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'SHIFT'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !"
+ },
+ {
+  "en": "<b>AAAAAHHHHH!!!!!!!!!!</b>",
+  "fr": "<b>AAAAAHHHHH !!!!!!!!!!</b>"
+ },
+ {
+  "en": "<b>AAAAaaaAaAAaChCHCHCHOOOOOO!!!!!!</b>",
+  "fr": "<b>AAAAaaaAaAAaTCHTCHTCHOUMMMMM !!!!!!</b>"
+ },
+ {
+  "en": "<b>Apocalypse is coming!!    Run!!!        Run before it's too late!!!!!!!!</b>",
+  "fr": "<b>L'apocalypse arrive !!    Fuyez !!!        Fuyez avant qu'il ne soit trop tard !!!!!!!!</b>"
+ },
+ {
+  "en": "<b>Are you trying to annoy me?</b>",
+  "fr": "<b>Tu essaies de m'énerver ?</b>"
+ },
+ {
+  "en": "<b>Go defeat him and save this Castle!</b>",
+  "fr": "<b>Va le vaincre et sauve ce château !</b>"
+ },
+ {
+  "en": "<b>Henry:</b> <i>For saving me, I'll let you keep that Star Coin I was trapped with...</i>",
+  "fr": "<b>Henry :</b> <i>Pour m'avoir sauvé, je te laisse la Pièce Étoile avec laquelle j'étais coincé...</i>"
+ },
+ {
+  "en": "<b>Henry:</b> <i>Thank you Luigi for saving me from being stuck in wall.</i>",
+  "fr": "<b>Henry :</b> <i>Merci Luigi de m'avoir sorti de ce mur.</i>"
+ },
+ {
+  "en": "<b>Henry:</b> <i>Thank you Mario for saving me from being stuck in wall.</i>",
+  "fr": "<b>Henry :</b> <i>Merci Mario de m'avoir sorti de ce mur.</i>"
+ },
+ {
+  "en": "<b>I can't here a word you are saying over the roar of the Lava Wheel!!</b>",
+  "fr": "<b>Je n'entends pas un mot de ce que tu dis avec le grondement de la roue de lave !!</b>"
+ },
+ {
+  "en": "<b>NNNOOOOOOOO!!!!!!!!!!</b>",
+  "fr": "<b>NNNOOOOOOOON !!!!!!!!!!</b>"
+ },
+ {
+  "en": "<b>No Mario!  Go Left and read that Sign!</b>",
+  "fr": "<b>Non Mario !  Va à gauche et lis ce panneau !</b>"
+ },
+ {
+  "en": "<b>Nonsense!</b>",
+  "fr": "<b>N'importe quoi !</b>"
+ },
+ {
+  "en": "<b>Obama!!  Obama!!</b>",
+  "fr": "<b>Obama !!  Obama !!</b>"
+ },
+ {
+  "en": "<b>We need you to finally end this War.</b>\n<i>(Plus, you get to keep the Shine Sprite)</i>",
+  "fr": "<b>On a besoin de toi pour enfin mettre fin à cette guerre.</b>\n<i>(Et en plus, tu gardes le Soleil)</i>"
+ },
+ {
+  "en": "<b>We're All Gonna DIE!!!</b>",
+  "fr": "<b>On va tous MOURIR !!!</b>"
+ },
+ {
+  "en": "<b>What is Bowser doing with that Meteor of his!!?!?!?</b>",
+  "fr": "<b>Qu'est-ce que Bowser fabrique avec son Météore !!?!?!?</b>"
+ },
+ {
+  "en": "<b>YES!!!</b>",
+  "fr": "<b>OUI !!!</b>"
+ },
+ {
+  "en": "<i>(Shouting):</i>  <b>Oh... Why Hello There!</b>",
+  "fr": "<i>(En criant) :</i>  <b>Oh... Mais bonjour !</b>"
+ },
+ {
+  "en": "<i>*singing*</i>:  <b><i>I'm standing Underwater</i></b>!!",
+  "fr": "<i>*chante*</i> :  <b><i>Je suis debout sous l'eau</i></b> !!"
+ },
+ {
+  "en": "<i>Oooooooooooohh!</i>",
+  "fr": "<i>Ooooooooooooooh !</i>"
+ },
+ {
+  "en": "???: ...Mario...",
+  "fr": "??? : ...Mario..."
+ },
+ {
+  "en": "???: Finally you're awake!",
+  "fr": "??? : Enfin, tu es réveillé !"
+ },
+ {
+  "en": "???: I've been trying to wake you up for 4 hours now!",
+  "fr": "??? : Ça fait 4 heures que j'essaie de te réveiller !"
+ },
+ {
+  "en": "???: Mario... Wake up!",
+  "fr": "??? : Mario... Réveille-toi !"
+ },
+ {
+  "en": "???: My Name is Eddie!",
+  "fr": "??? : Je m'appelle Eddie !"
+ },
+ {
+  "en": "A / START: skip    ",
+  "fr": "A / START : passer    "
+ },
+ {
+  "en": "A 3rd Toad:   ....Oh My Goomba!!   WE'RE ALL GONNA DIE!!!",
+  "fr": "Un 3e Toad :   ....Oh mon Goomba !!   ON VA TOUS MOURIR !!!"
+ },
+ {
+  "en": "A 3rd Toad: Then it's the very first time Mario squashed Bowser's Plan, not one of the many insignificant times after...",
+  "fr": "Un 3e Toad : Alors c'est la toute première fois que Mario a déjoué le plan de Bowser, pas une des nombreuses fois insignifiantes d'après..."
+ },
+ {
+  "en": "A Ghostly Green light glows from the other side of the door, but ithe door won't open.",
+  "fr": "Une lumière verte fantomatique brille de l'autre côté de la porte, mais la porte ne s'ouvre pas."
+ },
+ {
+  "en": "A Long time ago, Wet-Dry World suffered from Global Warming, and the lower City sunk from rising water-levels.  Using the Cannon, find the lost city and the Red-Coins inside it.",
+  "fr": "Il y a longtemps, le Monde trempé-séché a subi le réchauffement climatique, et la ville basse a été engloutie par la montée des eaux.  Avec le canon, trouve la cité perdue et les pièces rouges qu'elle cache."
+ },
+ {
+  "en": "A Secret passage lies hidden inside the Blue Toad's Fortress... if only you could find it..",
+  "fr": "Un passage secret est caché dans la forteresse des Toads bleus... si seulement tu pouvais le trouver.."
+ },
+ {
+  "en": "A Sling-Star has appeared.",
+  "fr": "Une Étoile Lance-pierre est apparue."
+ },
+ {
+  "en": "A Toad:    AAAHHH!!!",
+  "fr": "Un Toad :    AAAHHH !!!"
+ },
+ {
+  "en": "A Toad: Congratulations, Mario, I didn't think you could've done it, but you did.",
+  "fr": "Un Toad : Félicitations, Mario, je ne pensais pas que tu y arriverais, mais tu l'as fait."
+ },
+ {
+  "en": "A Toad: I just finished setting up the banners inside the Castle...",
+  "fr": "Un Toad : Je viens de finir d'installer les banderoles dans le château..."
+ },
+ {
+  "en": "A Toad: Well, that's kind of ironic, since this was supposed to be a surprise party for Mario...",
+  "fr": "Un Toad : Eh bien, c'est un peu ironique, vu que c'était censé être une fête surprise pour Mario..."
+ },
+ {
+  "en": "A Toad: What's that noise?",
+  "fr": "Un Toad : C'est quoi ce bruit ?"
+ },
+ {
+  "en": "A Toad:......Mario is still a half-an-hour away;  that should be enough time...",
+  "fr": "Un Toad :......Mario est encore à une demi-heure d'ici ;  ça devrait nous laisser assez de temps..."
+ },
+ {
+  "en": "A cold breeze whips through the castle.  Why? Because you unlocked a Door leading to a Frosty New Course.",
+  "fr": "Un vent glacé traverse le château.  Pourquoi ? Parce que tu as ouvert une porte vers un nouveau niveau gelé."
+ },
+ {
+  "en": "A platform has appeareed.",
+  "fr": "Une plateforme est apparue."
+ },
+ {
+  "en": "Above it, it says POWER....",
+  "fr": "Au-dessus, c'est écrit POWER...."
+ },
+ {
+  "en": "After all these years, I finally see you again.",
+  "fr": "Après toutes ces années, je te revois enfin."
+ },
+ {
+  "en": "All you can see is a small outline for the doorframe...",
+  "fr": "On ne voit que le contour de l'encadrement de la porte..."
+ },
+ {
+  "en": "And My B-neutral would be \"Princess Peach\" where I pull out Princess Peach and uses her as a Shield to oncoming attacks!",
+  "fr": "Et mon B neutre serait « Princesse Peach » : je sors la Princesse Peach et je m'en sers comme bouclier contre les attaques !"
+ },
+ {
+  "en": "And My B-neutral would be.....dot dot dot....",
+  "fr": "Et mon B neutre serait.....point point point...."
+ },
+ {
+  "en": "And now thy're all gone!!!",
+  "fr": "Et maintenant ils sont tous partis !!!"
+ },
+ {
+  "en": "And so I have no idea where it is!",
+  "fr": "Alors je n'ai aucune idée d'où il est !"
+ },
+ {
+  "en": "And so my legs won't move...................<i>(Help Me!)</i>....",
+  "fr": "Du coup, mes jambes ne bougent plus...................<i>(Au secours !)</i>...."
+ },
+ {
+  "en": "And so the clock has lots of weird, strange properties to it, almost as if there is an entire world inside it!",
+  "fr": "Et cette horloge a plein de propriétés bizarres, comme s'il y avait un monde entier à l'intérieur !"
+ },
+ {
+  "en": "And the other floods it.",
+  "fr": "Et l'autre l'inonde."
+ },
+ {
+  "en": "And then you come here and Destroyed all my Dreams!",
+  "fr": "Et là, tu arrives et tu détruis tous mes rêves !"
+ },
+ {
+  "en": "And you just saved me!!!",
+  "fr": "Et tu viens de me sauver !!!"
+ },
+ {
+  "en": "Another Room has opened in the Castle!",
+  "fr": "Une autre salle s'est ouverte dans le château !"
+ },
+ {
+  "en": "Another Room in the Upper Castle Hallway has opened up! You should go check it out.",
+  "fr": "Une autre salle s'est ouverte dans le couloir du haut du château ! Tu devrais aller voir."
+ },
+ {
+  "en": "Another Toad:   ....What is this talk about a Meteor?!?!!!",
+  "fr": "Un autre Toad :   ....C'est quoi cette histoire de météore ?!?!!!"
+ },
+ {
+  "en": "Another Toad:  ...Then what was that, Eddie!!!..",
+  "fr": "Un autre Toad :  ...Alors c'était quoi, Eddie !!!.."
+ },
+ {
+  "en": "Another Toad: But Bowser has been defeated many times already, not just once...",
+  "fr": "Un autre Toad : Mais Bowser a déjà été vaincu plein de fois, pas une seule..."
+ },
+ {
+  "en": "Another Toad: Hey!  How about we have that Party now?",
+  "fr": "Un autre Toad : Hé !  Et si on faisait la fête maintenant ?"
+ },
+ {
+  "en": "Are you sure you want to\nDelete File %c?",
+  "fr": "Veux-tu vraiment\neffacer le fichier %c ?"
+ },
+ {
+  "en": "Aren't elevators so fun?!?!",
+  "fr": "Les ascenseurs, c'est trop amusant, non ?!?!"
+ },
+ {
+  "en": "Around <i>the Steps</i> lie 8 Red Coins,  but can you even touch them without burning yourself?",
+  "fr": "Autour <i>des marches</i> se trouvent 8 pièces rouges, mais peux-tu seulement les toucher sans te brûler ?"
+ },
+ {
+  "en": "As long as you are reading this sign, the flames cannot touch you.\n\nYep... It doesn't make sense, but it works.",
+  "fr": "Tant que tu lis ce panneau, les flammes ne peuvent pas te toucher.\n\nOui... Ça n'a aucun sens, mais ça marche."
+ },
+ {
+  "en": "BEWARE OF FALLING PLATFORMS!",
+  "fr": "ATTENTION AUX PLATEFORMES QUI TOMBENT !"
+ },
+ {
+  "en": "Basement Shine Sprite",
+  "fr": "Le Soleil du sous-sol"
+ },
+ {
+  "en": "Battle with King Bob-omb",
+  "fr": "Combat contre le Roi Bob-omb"
+ },
+ {
+  "en": "Be Careful,\nDon't Fall!",
+  "fr": "Attention,\nne tombe pas !"
+ },
+ {
+  "en": "Before Bowser came and stole all the Shine Sprites.......",
+  "fr": "Avant que Bowser vienne voler tous les Soleils......."
+ },
+ {
+  "en": "Before Bowser came, this place was full of Toads running all over the place.",
+  "fr": "Avant l'arrivée de Bowser, cet endroit grouillait de Toads qui couraient partout."
+ },
+ {
+  "en": "Big Boo's Balcony",
+  "fr": "Le balcon du Grand Boo"
+ },
+ {
+  "en": "Big Boo's Library is just above you.\nBut Since ghosts can float, no material path to it was built...",
+  "fr": "La bibliothèque du Grand Boo est juste au-dessus de toi.\nMais comme les fantômes flottent, aucun chemin n'y a été construit..."
+ },
+ {
+  "en": "Big Boo: Mwahaha! Welcome to my Mansion, Mario.  Come on up to my Balcony, IF YOU CAN GET THERE!!  I've locked all the doors that you 'humans' need to get up to my balcony. MWAHHAAHA!",
+  "fr": "Grand Boo : Mwahaha ! Bienvenue dans mon manoir, Mario.  Monte donc sur mon balcon, SI TU PEUX Y ARRIVER !!  J'ai verrouillé toutes les portes dont vous, les « humains », avez besoin pour y monter. MWAHHAAHA !"
+ },
+ {
+  "en": "Blast off to the Lonely Mushroom",
+  "fr": "Décollage vers le champignon solitaire"
+ },
+ {
+  "en": "Bob-Omb Battlefield:\n(Course #1)",
+  "fr": "Bataille Bob-omb :\n(Niveau n° 1)"
+ },
+ {
+  "en": "Bob-Omb Battlefield:\nSecret of the Mountain",
+  "fr": "Bataille Bob-omb :\nLe secret de la montagne"
+ },
+ {
+  "en": "Bob-omb Battle Field",
+  "fr": "Bataille Bob-omb"
+ },
+ {
+  "en": "Bob-omb Battlefield",
+  "fr": "Bataille Bob-omb"
+ },
+ {
+  "en": "Bobomb Battlefield",
+  "fr": "Bataille Bob-omb"
+ },
+ {
+  "en": "Boo's Mansion",
+  "fr": "Manoir de Boo"
+ },
+ {
+  "en": "Boo's Mansion\n(Course #4)",
+  "fr": "Manoir de Boo\n(Niveau n° 4)"
+ },
+ {
+  "en": "Boo's Mansion:\nSecret of the Library",
+  "fr": "Manoir de Boo :\nLe secret de la bibliothèque"
+ },
+ {
+  "en": "Boos Mansion",
+  "fr": "Manoir de Boo"
+ },
+ {
+  "en": "Bosers Trap 2",
+  "fr": "Piège de Bowser 2"
+ },
+ {
+  "en": "Boss Theme",
+  "fr": "Thème du boss"
+ },
+ {
+  "en": "Both Green & Golden lights shimmer from the other side of this door, however, something is preventing you from opening it.",
+  "fr": "Des lumières verte et dorée scintillent de l'autre côté de cette porte, mais quelque chose t'empêche de l'ouvrir."
+ },
+ {
+  "en": "Bowser was just about to experiment on me!  I'm so glad I could get away before I get mutated...",
+  "fr": "Bowser allait faire des expériences sur moi !  Je suis si content d'avoir pu m'échapper avant d'être muté..."
+ },
+ {
+  "en": "Bowser's Castle\n(The Final Challange)",
+  "fr": "Château de Bowser\n(L'épreuve finale)"
+ },
+ {
+  "en": "Bowser's First Trap\n(In the Dark World)",
+  "fr": "Le premier piège de Bowser\n(Dans le Monde des ténèbres)"
+ },
+ {
+  "en": "Bowser's Key 1: %s",
+  "fr": "Clé de Bowser 1 : %s"
+ },
+ {
+  "en": "Bowser's Key 2: %s",
+  "fr": "Clé de Bowser 2 : %s"
+ },
+ {
+  "en": "Bowser's Key 3: %s",
+  "fr": "Clé de Bowser 3 : %s"
+ },
+ {
+  "en": "Bowser's Second Trap\n(The Ancient Fortress)",
+  "fr": "Le deuxième piège de Bowser\n(L'ancienne forteresse)"
+ },
+ {
+  "en": "Bowser's Trap\n(In the Dark World)",
+  "fr": "Le piège de Bowser\n(Dans le Monde des ténèbres)"
+ },
+ {
+  "en": "Bowser:    ......You have 2 Days left to decide............",
+  "fr": "Bowser :    ......Vous avez 2 jours pour vous décider............"
+ },
+ {
+  "en": "Bowser:    However, your dear Princess was wise enough to join sides with me....",
+  "fr": "Bowser :    Votre chère Princesse a d'ailleurs eu la sagesse de se ranger de mon côté...."
+ },
+ {
+  "en": "Bowser:    Join me, or meet your DEMISE!!!!",
+  "fr": "Bowser :    Rejoignez-moi, ou périssez !!!!"
+ },
+ {
+  "en": "Bowser:  ... ...  The End has come, you worthless pile of pixelized sludge...",
+  "fr": "Bowser :  ... ...  La fin est arrivée, tas de bouillie pixélisée sans valeur..."
+ },
+ {
+  "en": "Bowser:  ... ...  Your entire World will meet it's firey demise!!!",
+  "fr": "Bowser :  ... ...  Votre monde tout entier va périr dans les flammes !!!"
+ },
+ {
+  "en": "Bowser:  ... ...An utter Extermination of the WORLD!!!!",
+  "fr": "Bowser :  ... ...L'extermination totale du MONDE !!!!"
+ },
+ {
+  "en": "Bowser:  ... All the worthless creatures of Mushroom Kingdom will perish amidst an engulfing pyrotechnic Inferno!!!",
+  "fr": "Bowser :  ... Toutes les créatures minables du Royaume Champignon périront dans un Enfer pyrotechnique dévorant !!!"
+ },
+ {
+  "en": "Bowser:  ... except for my specially fortified Castle, of which resides a defensive Force Field.......",
+  "fr": "Bowser :  ... sauf mon château spécialement fortifié, protégé par un champ de force......."
+ },
+ {
+  "en": "Bowser:  ...those loyal Koopa's of which were protected within my Castle...",
+  "fr": "Bowser :  ...ces fidèles Koopas qui auront été protégés dans mon château..."
+ },
+ {
+  "en": "Bowser:  ...will expand out and rule all of the Mushroom Kingdom, with me as the Supreme Ruler!!!!!",
+  "fr": "Bowser :  ...s'étendront et régneront sur tout le Royaume Champignon, avec moi comme Souverain Suprême !!!!!"
+ },
+ {
+  "en": "Bowser:  Now, with the Orb of Power I have gotten, my dream of ruling the World will finally Succeed!!",
+  "fr": "Bowser :  Maintenant, avec l'Orbe de Pouvoir que j'ai obtenu, mon rêve de régner sur le monde va enfin se réaliser !!"
+ },
+ {
+  "en": "Bowser:  The Orb of Power will grant me unimaginable magical abilities, allowing me to summon a meteor ....",
+  "fr": "Bowser :  L'Orbe de Pouvoir me donnera des pouvoirs magiques inimaginables, qui me permettront d'invoquer un météore ...."
+ },
+ {
+  "en": "Bowser:  Then, after my Meteor purged it of all the miserable creatures it now has, my Master Race of Koopa's...",
+  "fr": "Bowser :  Puis, quand mon météore l'aura purgé de toutes ses misérables créatures, ma race supérieure de Koopas..."
+ },
+ {
+  "en": "Bowser:  You will suffer the molten madness about to be summoned upon this powerless kingdom!!",
+  "fr": "Bowser :  Vous allez subir la folie en fusion qui va s'abattre sur ce royaume sans défense !!"
+ },
+ {
+  "en": "Bowser: ......  *pant* .... *pant*  ........  ... You put up a good fight.....",
+  "fr": "Bowser : ......  *halète* .... *halète*  ........  ... Tu t'es bien battu....."
+ },
+ {
+  "en": "Bowser: ...... But none the less,  just a battle won't stop my Master Plan!!",
+  "fr": "Bowser : ...... Mais quoi qu'il en soit,  une simple bataille n'arrêtera pas mon grand plan !!"
+ },
+ {
+  "en": "Bowser: ....ATTENTION MUSHROOM KINGDOM!!!!!!!",
+  "fr": "Bowser : ....ATTENTION, ROYAUME CHAMPIGNON !!!!!!!"
+ },
+ {
+  "en": "Bowser: ....But I'm glad you've arrived!",
+  "fr": "Bowser : ....Mais je suis content que tu sois arrivé !"
+ },
+ {
+  "en": "Bowser: ....I can settle our bitter rivalry once and for all!!!",
+  "fr": "Bowser : ....Je vais pouvoir régler notre vieille rivalité une bonne fois pour toutes !!!"
+ },
+ {
+  "en": "Bowser: ....I may have kidnapped your Dear Princess Peach....",
+  "fr": "Bowser : ....J'ai peut-être enlevé ta chère Princesse Peach...."
+ },
+ {
+  "en": "Bowser: ....I still have the Orb of Power!!!",
+  "fr": "Bowser : ....J'ai toujours l'Orbe de Pouvoir !!!"
+ },
+ {
+  "en": "Bowser: ....In a few short days, you will no longer be alive!!",
+  "fr": "Bowser : ....Dans quelques jours, vous ne serez plus de ce monde !!"
+ },
+ {
+  "en": "Bowser: ....Now that I have the Ancient Orb of Power in my Control, I have the ability to Summon a Meteor....",
+  "fr": "Bowser : ....Maintenant que l'ancien Orbe de Pouvoir est sous mon contrôle, j'ai le pouvoir d'invoquer un météore...."
+ },
+ {
+  "en": "Bowser: ....Soon, all of Mushroom Kingdom will be a smoldering pile of molten rubble....",
+  "fr": "Bowser : ....Bientôt, tout le Royaume Champignon ne sera plus qu'un tas de décombres en fusion fumants...."
+ },
+ {
+  "en": "Bowser: ....This is King Bowser, lord of the Koopa's, and soon-to-be Supreme Ruler of the World!",
+  "fr": "Bowser : ....Ici le Roi Bowser, seigneur des Koopas, et bientôt Souverain Suprême du monde !"
+ },
+ {
+  "en": "Bowser: ....You see, the Final step is about to begin!!!!!",
+  "fr": "Bowser : ....Vois-tu, l'étape finale est sur le point de commencer !!!!!"
+ },
+ {
+  "en": "Bowser: ....and may have taken over the Castle....",
+  "fr": "Bowser : ....et j'ai peut-être pris le château...."
+ },
+ {
+  "en": "Bowser: ....but until now, I wasn't able to take over YOU!!",
+  "fr": "Bowser : ....mais jusqu'ici, je n'avais pas réussi à TE vaincre !!"
+ },
+ {
+  "en": "Bowser: ....every pitiful rock and tree shall burn and disintegrate in scorching heat....",
+  "fr": "Bowser : ....chaque rocher et chaque arbre pitoyables brûleront et se désintégreront dans une chaleur ardente...."
+ },
+ {
+  "en": "Bowser: ....exterminating the entire Mushroom Kingdom With it!",
+  "fr": "Bowser : ....exterminant avec lui tout le Royaume Champignon !"
+ },
+ {
+  "en": "Bowser: ...During the Apocalypse, she'll be at the only safe place left on this Planet,  at MY Castle!!",
+  "fr": "Bowser : ...Pendant l'apocalypse, elle sera au seul endroit sûr qui restera sur cette planète,  dans MON château !!"
+ },
+ {
+  "en": "Bowser: ...So you finally arrived...",
+  "fr": "Bowser : ...Alors tu es enfin arrivé..."
+ },
+ {
+  "en": "Bowser: ...THE Meteor of Ultamite Destruction that, in 2 days, will Crash into the Castle....",
+  "fr": "Bowser : ...LE Météore de la Destruction Ultime qui, dans 2 jours, s'écrasera sur le château...."
+ },
+ {
+  "en": "Bowser: A wimp like you could never dive into my tail to grab it and swing me around by pressing Right and Left repeatedly!",
+  "fr": "Bowser : Une mauviette comme toi ne pourra jamais plonger sur ma queue pour l'attraper et me faire tourner en appuyant sur Droite et Gauche à répétition !"
+ },
+ {
+  "en": "Bowser: Forget about Mario, there's now way he can even get into the Castle.",
+  "fr": "Bowser : Oublie Mario, il ne pourra jamais entrer dans le château."
+ },
+ {
+  "en": "Bowser: Gwaahhhhh......",
+  "fr": "Bowser : Gwaahhhhh......"
+ },
+ {
+  "en": "Bowser: Ha that robot was just a diversion!!",
+  "fr": "Bowser : Ha, ce robot n'était qu'une diversion !!"
+ },
+ {
+  "en": "Bowser: Hahaha!! Mario, You think by appearing here that you'd be able to stop my Master Plan!!",
+  "fr": "Bowser : Hahaha !! Mario, tu crois qu'en venant ici tu pourras arrêter mon grand plan !!"
+ },
+ {
+  "en": "Bowser: Hahaha!! Mario, You think that you can actually stop my Master Plan!!",
+  "fr": "Bowser : Hahaha !! Mario, tu crois vraiment pouvoir arrêter mon grand plan !!"
+ },
+ {
+  "en": "Bowser: Here it is... The Shine Sprite Orb!",
+  "fr": "Bowser : Le voici... L'Orbe des Soleils !"
+ },
+ {
+  "en": "Bowser: I can go straight ahead to the next step in my Master Plan... which is to ..... DESTROY YOU!",
+  "fr": "Bowser : Je peux passer directement à l'étape suivante de mon grand plan... qui est de ..... TE DÉTRUIRE !"
+ },
+ {
+  "en": "Bowser: I was getting worried you caught onto my plan, and was trying to stop me;  but of course ",
+  "fr": "Bowser : Je commençais à craindre que tu aies découvert mon plan et que tu essaies de m'arrêter ;  mais bien sûr "
+ },
+ {
+  "en": "Bowser: I was worried that you were too weak to reach me....",
+  "fr": "Bowser : J'avais peur que tu sois trop faible pour arriver jusqu'à moi...."
+ },
+ {
+  "en": "Bowser: I've retrieved what I needed down here, and was just about to leave when you showed up.",
+  "fr": "Bowser : J'ai récupéré ce dont j'avais besoin ici, et j'allais partir quand tu es arrivé."
+ },
+ {
+  "en": "Bowser: It's too late Mario;  the Meteor is fully charged and ready to launch!!!   Soon, it will crash into Peach's Castle and decimate the World!!!  You Can Not Do Anything To Stop Me Now!!!!!",
+  "fr": "Bowser : C'est trop tard, Mario ;  le météore est chargé à bloc et prêt à être lancé !!!   Bientôt, il s'écrasera sur le château de Peach et dévastera le monde !!!  Tu ne peux plus rien faire pour m'arrêter !!!!!"
+ },
+ {
+  "en": "Bowser: Kamek, DESTROY IT NOW!!!!!",
+  "fr": "Bowser : Kamek, DÉTRUIS-LE TOUT DE SUITE !!!!!"
+ },
+ {
+  "en": "Bowser: Kamek, get rid of Mario!",
+  "fr": "Bowser : Kamek, débarrasse-toi de Mario !"
+ },
+ {
+  "en": "Bowser: Kamek, status report!",
+  "fr": "Bowser : Kamek, rapport de situation !"
+ },
+ {
+  "en": "Bowser: Let the Invasion... BEGIN!!",
+  "fr": "Bowser : Que l'invasion... COMMENCE !!"
+ },
+ {
+  "en": "Bowser: Muwahhahhaha! Then the plan should succeed.",
+  "fr": "Bowser : Mouhahahaha ! Alors le plan devrait réussir."
+ },
+ {
+  "en": "Bowser: Mwahaha! Mario, you thought I was foolish enough to give you the Key to the Basement that easily?",
+  "fr": "Bowser : Mwahaha ! Mario, tu croyais que j'étais assez bête pour te donner la clé du sous-sol aussi facilement ?"
+ },
+ {
+  "en": "Bowser: Now, with all the Magic of Kamek's and the Orb of Power within me...",
+  "fr": "Bowser : Maintenant, avec toute la magie de Kamek et l'Orbe de Pouvoir en moi..."
+ },
+ {
+  "en": "Bowser: Perfect, everything is going according to plan...",
+  "fr": "Bowser : Parfait, tout se déroule comme prévu..."
+ },
+ {
+  "en": "Bowser: Perfect... Let phase 1 of my Master Plan, the Invasion, begin!!",
+  "fr": "Bowser : Parfait... Que la phase 1 de mon grand plan, l'invasion, commence !!"
+ },
+ {
+  "en": "Bowser: Right now... I'll start the search for It...........",
+  "fr": "Bowser : Maintenant... je vais commencer à le chercher..........."
+ },
+ {
+  "en": "Bowser: The Meteor is almost ready to launch.",
+  "fr": "Bowser : Le météore est presque prêt à être lancé."
+ },
+ {
+  "en": "Bowser: The entire Castle is now locked up....",
+  "fr": "Bowser : Tout le château est maintenant verrouillé...."
+ },
+ {
+  "en": "Bowser: The key you have is cursed!   It will warp you far away from the Castle!  Mwahahahahaha!!!",
+  "fr": "Bowser : La clé que tu as est maudite !   Elle va t'envoyer loin du château !  Mwahahahahaha !!!"
+ },
+ {
+  "en": "Bowser: Too bad, Mario, the Meteor is just minutes away from crashing into the planet!!",
+  "fr": "Bowser : Dommage, Mario, le météore va s'écraser sur la planète dans quelques minutes !!"
+ },
+ {
+  "en": "Bowser: Tough Luck! Looks like the Princess isn't here... Gwa ha ha!! Go ahead! Just try to grab me by the tail!",
+  "fr": "Bowser : Pas de chance ! On dirait que la Princesse n'est pas là... Gwa ha ha !! Vas-y ! Essaie donc de m'attraper par la queue !"
+ },
+ {
+  "en": "Bowser: With this, I have control of this Castle!",
+  "fr": "Bowser : Avec ça, je contrôle ce château !"
+ },
+ {
+  "en": "Bowser: Your Castle mine, Princess!",
+  "fr": "Bowser : Ton château est à moi, Princesse !"
+ },
+ {
+  "en": "Bowser: your ignorance has lead you straight into another trap of mine.  Now, with you here,",
+  "fr": "Bowser : ton ignorance t'a mené tout droit dans un autre de mes pièges.  Maintenant que tu es là,"
+ },
+ {
+  "en": "Bowsers Castle",
+  "fr": "Château de Bowser"
+ },
+ {
+  "en": "Bowsers Plan",
+  "fr": "Le plan de Bowser"
+ },
+ {
+  "en": "Bowsers Theme",
+  "fr": "Thème de Bowser"
+ },
+ {
+  "en": "Bowsers Trap",
+  "fr": "Piège de Bowser"
+ },
+ {
+  "en": "Buried deep in the upper mountains of Snowman's Land lies an Igloo;  it may be small on the outside, but inside, ... well, that's a secret.",
+  "fr": "Enfoui en haut des montagnes du Pays du Bonhomme de neige se trouve un igloo ;  il est peut-être petit de l'extérieur, mais à l'intérieur, ... eh bien, c'est un secret."
+ },
+ {
+  "en": "But <b>Beware:</b>  The Lava Wheel can easily pull you into the lava, resulting in an <b>Instant Death.....</b>",
+  "fr": "Mais <b>attention :</b>  la roue de lave peut facilement t'entraîner dans la lave, ce qui signifie une <b>mort instantanée.....</b>"
+ },
+ {
+  "en": "But I can't seem to find it!",
+  "fr": "Mais je n'arrive pas à le trouver !"
+ },
+ {
+  "en": "But none the less, I am still enjoying that game thoroughly, so I have no other complaints...",
+  "fr": "Mais malgré tout, j'adore toujours ce jeu, alors je ne me plains pas..."
+ },
+ {
+  "en": "But the thing is, this hallway is <b>Vertical</b>!!",
+  "fr": "Mais le truc, c'est que ce couloir est <b>vertical</b> !!"
+ },
+ {
+  "en": "Bwahahahahaha!! Mario, you may have made it this far in my trap, but you'll never get past my Evil Elevator!!",
+  "fr": "Bwahahahahaha !! Mario, tu es peut-être arrivé jusqu'ici dans mon piège, mais tu ne passeras jamais mon ascenseur maléfique !!"
+ },
+ {
+  "en": "By collecting enough Star Coins, you can unlock stuff for the Level Designer!!",
+  "fr": "En récupérant assez de Pièces Étoiles, tu peux débloquer des choses pour l'éditeur de niveaux !!"
+ },
+ {
+  "en": "CONGRATULATIONS!\nYou have obtained the Bowser Key that unlocks the Basement of the Castle!",
+  "fr": "FÉLICITATIONS !\nTu as obtenu la clé de Bowser qui ouvre le sous-sol du château !"
+ },
+ {
+  "en": "Can Only Copy into an Empty File..",
+  "fr": "On ne peut copier que dans un fichier vide.."
+ },
+ {
+  "en": "Can't Copy an Empty File",
+  "fr": "Impossible de copier un fichier vide"
+ },
+ {
+  "en": "Captain Falcon: \"FALCON PAAAUUUWWNCH!!!!\"\nMe: \"Go! Princess Peach Shield!!\"",
+  "fr": "Captain Falcon : « FALCON PAAAUUUWWNCH !!!! »\nMoi : « Vas-y ! Bouclier Princesse Peach !! »"
+ },
+ {
+  "en": "Carpet Instructions:\n1) Stand atop the Carpet\n2) Stay on the Carpet\n3) Access New Locations and Items",
+  "fr": "Mode d'emploi du tapis :\n1) Monte sur le tapis\n2) Reste sur le tapis\n3) Accède à de nouveaux lieux et objets"
+ },
+ {
+  "en": "Castle Grounds",
+  "fr": "Jardins du château"
+ },
+ {
+  "en": "Castle Grounds\nPeach's Garden",
+  "fr": "Jardins du château\nLe jardin de Peach"
+ },
+ {
+  "en": "Castle Grounds:\nBackyard",
+  "fr": "Jardins du château :\nL'arrière-cour"
+ },
+ {
+  "en": "Castle Grounds:\nOutside the Castle",
+  "fr": "Jardins du château :\nDevant le château"
+ },
+ {
+  "en": "Castle Secret Star",
+  "fr": "Étoile secrète du château"
+ },
+ {
+  "en": "Castle Secret Star:\nA Galaxy of Stars",
+  "fr": "Étoile secrète du château :\nUne galaxie d'étoiles"
+ },
+ {
+  "en": "Castle Secret Star:\nFrosty Fludd",
+  "fr": "Étoile secrète du château :\nJ.E.T. givré"
+ },
+ {
+  "en": "Castle Secret Star:\nJolly Roger Bay",
+  "fr": "Étoile secrète du château :\nBaie des pirates"
+ },
+ {
+  "en": "Castle Secret Star:\nSecret of the Mushroom",
+  "fr": "Étoile secrète du château :\nLe secret du champignon"
+ },
+ {
+  "en": "Castle Secret Star:\nSecret of the Sky",
+  "fr": "Étoile secrète du château :\nLe secret du ciel"
+ },
+ {
+  "en": "Castle Secret Star:\nThe Cave of Empuzzlement",
+  "fr": "Étoile secrète du château :\nLa grotte des énigmes"
+ },
+ {
+  "en": "Castle Secret Star:\nThwomp's Castle",
+  "fr": "Étoile secrète du château :\nLe château de Thwomp"
+ },
+ {
+  "en": "Castle Secret Star:\nTropical Island",
+  "fr": "Étoile secrète du château :\nL'île tropicale"
+ },
+ {
+  "en": "Cave-in Ahead",
+  "fr": "Éboulement devant"
+ },
+ {
+  "en": "Cheats: A changes, L/R/Left/Right pick, B back, X rooms",
+  "fr": "Triches : A change, L/R/Gauche/Droite choisit, B retour, X salles"
+ },
+ {
+  "en": "Chief Chilly",
+  "fr": "Chef Frisquet"
+ },
+ {
+  "en": "Circle Pad: walk, tap twice to run\nA / B: jump (again on landing for\n   double and triple jumps)\nDown: dive    X: spin\nL in the air: ground pound\nL in front of a sign: read it\nR: FLUDD   D-Pad Up/Down: nozzles\nSTART: pause\n",
+  "fr": "Stick : marcher, deux fois pour courir\nA / B : sauter (encore en atterrissant\n   pour les doubles et triples sauts)\nBas : plonger    X : toupie\nL en l'air : charge au sol\nL devant un panneau : le lire\nR : J.E.T.   Croix Haut/Bas : buses\nSTART : pause\n"
+ },
+ {
+  "en": "Collect the 8 Red Coins",
+  "fr": "Ramasse les 8 pièces rouges"
+ },
+ {
+  "en": "Confucius says: \"Good things happen to those who wait.\"",
+  "fr": "Confucius a dit : « Tout vient à point à qui sait attendre. »"
+ },
+ {
+  "en": "Congratulations!  You have all the Star Coins in Super Mario 63, so your reward is entrance into the <b>Mush-Room</b>!  Sincerely, Runouw....",
+  "fr": "Félicitations !  Tu as toutes les Pièces Étoiles de Super Mario 63, alors ta récompense, c'est l'entrée dans la <b>Salle-Champignon</b> !  Bien à toi, Runouw...."
+ },
+ {
+  "en": "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....",
+  "fr": "Félicitations ! Tu as débloqué tous les Soleils du jeu sauf un.  Mais je doute que tu trouves le dernier.  Il est si bien caché qu'il faudra pouvoir sauter par-dessus des cascades pour l'avoir.  Oh, au fait, le canon devant le château est débloqué...."
+ },
+ {
+  "en": "Cruiser Crossin' the Rainbow",
+  "fr": "Croisière sur l'arc-en-ciel"
+ },
+ {
+  "en": "Currently In: Pit Room\n<- Entrance Room\n-> Bottomless Pit\nV Side Room\n^ Upper Hazy Maze Cave",
+  "fr": "Tu es ici : salle du gouffre\n<- Salle d'entrée\n-> Gouffre sans fond\nV Salle latérale\n^ Caverne brumeuse (haut)"
+ },
+ {
+  "en": "DANGER!\n\nToxic Maze Below",
+  "fr": "DANGER !\n\nLabyrinthe toxique en dessous"
+ },
+ {
+  "en": "DANGER!\nBottomless Pit Ahead",
+  "fr": "DANGER !\nGouffre sans fond devant"
+ },
+ {
+  "en": "DANGER!\nFalling Rocks",
+  "fr": "DANGER !\nChutes de pierres"
+ },
+ {
+  "en": "DESTROYED IT!!!!",
+  "fr": "DÉTRUIT !!!!"
+ },
+ {
+  "en": "Debug mode on (X+Y in the pause menu)",
+  "fr": "Mode débogage activé (X+Y dans le menu pause)"
+ },
+ {
+  "en": "Did you know that by pressing X, you can preform a Spin Attack?",
+  "fr": "Tu savais qu'en appuyant sur X, tu peux faire une attaque toupie ?"
+ },
+ {
+  "en": "Did you know that jumping ontop of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>...",
+  "fr": "Tu savais que sauter sur la tête d'un Bill Balle peut le détruire ?  Mais surtout, ça te donne aussi un <b>élan vers le haut</b>..."
+ },
+ {
+  "en": "Did you know that there is a secret passage near the Snowman's Land painting?",
+  "fr": "Tu savais qu'il y a un passage secret près du tableau du Pays du Bonhomme de neige ?"
+ },
+ {
+  "en": "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Firey Castle, over a Sea of Lava 100 miles wide!",
+  "fr": "Tu savais que toucher les flammes ou la lave te fait rebondir très haut ?  Bon, tu le sais sûrement déjà, puisque tu es sur cette plateforme dans un château de feu, au-dessus d'une mer de lave de 150 km de large !"
+ },
+ {
+  "en": "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that wheterh or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?",
+  "fr": "Si je sais où est le secret de la montagne ?  Eh bien, c'est un secret ; c'est même tellement secret que le fait que je le sache ou non est aussi un secret !  Au fait, cette discussion doit aussi rester secrète... Compris ?"
+ },
+ {
+  "en": "Does whatever a Spider-Toad can!",
+  "fr": "Il fait tout ce que fait un Spider-Toad !"
+ },
+ {
+  "en": "Don't Forget!!!\n\n <b>Spin Attack is your friend!!</b>",
+  "fr": "N'oublie pas !!!\n\n <b>L'attaque toupie est ton amie !!</b>"
+ },
+ {
+  "en": "Don't Look Down!",
+  "fr": "Ne regarde pas en bas !"
+ },
+ {
+  "en": "Eddie:    ......I'm sure that Bowser is just making all that stuff up....",
+  "fr": "Eddie :    ......Je suis sûr que Bowser invente tout ça...."
+ },
+ {
+  "en": "Eddie:    .....Mario can stop Bowser before any harm is done!!",
+  "fr": "Eddie :    .....Mario peut arrêter Bowser avant qu'il fasse du mal !!"
+ },
+ {
+  "en": "Eddie:    .....Well, even if the Meteor isn't a bluff, we have Mario on our side.....",
+  "fr": "Eddie :    .....Et même si le météore n'est pas du bluff, on a Mario de notre côté....."
+ },
+ {
+  "en": "Eddie:    ....We don't need you, you COWARD!!!",
+  "fr": "Eddie :    ....On n'a pas besoin de toi, LÂCHE !!!"
+ },
+ {
+  "en": "Eddie:    EVERYBODY CALM DOWN!!!!!!",
+  "fr": "Eddie :    TOUT LE MONDE SE CALME !!!!!!"
+ },
+ {
+  "en": "Eddie:   .......We have to join Bowser!!!",
+  "fr": "Eddie :   .......On doit rejoindre Bowser !!!"
+ },
+ {
+  "en": "Eddie:   .......What the...... The Princess would never do that!!",
+  "fr": "Eddie :   .......Quoi... La Princesse ne ferait jamais ça !!"
+ },
+ {
+  "en": "Eddie:   ...She'd never betray the Toads or Mushroom Kingdom!",
+  "fr": "Eddie :   ...Elle ne trahirait jamais les Toads ni le Royaume Champignon !"
+ },
+ {
+  "en": "Eddie:  .....Then we must find a different way to get into Bowser's Castle....",
+  "fr": "Eddie :  .....Alors on doit trouver un autre moyen d'entrer dans le château de Bowser...."
+ },
+ {
+  "en": "Eddie:  ....Grrr.....But now, how are you supposed to reach Bowser?!?",
+  "fr": "Eddie :  ....Grrr.....Mais comment tu vas atteindre Bowser maintenant ?!?"
+ },
+ {
+  "en": "Eddie:  ....Sneak him in?...",
+  "fr": "Eddie :  ....Le faire entrer en douce ?..."
+ },
+ {
+  "en": "Eddie:  But I'm overjoyed that you are back and......",
+  "fr": "Eddie :  Mais je suis tellement content que tu sois revenu et......"
+ },
+ {
+  "en": "Eddie:  I was wondering why you were taking so long in that underground fortress...",
+  "fr": "Eddie :  Je me demandais pourquoi tu mettais autant de temps dans cette forteresse souterraine..."
+ },
+ {
+  "en": "Eddie:  Mario!!! You're back!!!",
+  "fr": "Eddie :  Mario !!! Tu es revenu !!!"
+ },
+ {
+  "en": "Eddie:  Or did he?",
+  "fr": "Eddie :  Ou alors ?"
+ },
+ {
+  "en": "Eddie: ... The next Key!?!?!?!?",
+  "fr": "Eddie : ... La clé suivante !?!?!?!?"
+ },
+ {
+  "en": "Eddie: .....What Was THAT!?!?!?!?!",
+  "fr": "Eddie : .....C'était QUOI, ÇA !?!?!?!?!"
+ },
+ {
+  "en": "Eddie: Almost every Toad ran away, abandoning the Castle. . .",
+  "fr": "Eddie : Presque tous les Toads se sont enfuis et ont abandonné le château. . ."
+ },
+ {
+  "en": "Eddie: Also, the Shine Sprite Orb must've been broken, since Mushroom Kingdom is now shrouded in darkness!",
+  "fr": "Eddie : Et l'Orbe des Soleils a dû être brisé, puisque le Royaume Champignon est maintenant plongé dans les ténèbres !"
+ },
+ {
+  "en": "Eddie: Bowser destroyed them all!",
+  "fr": "Eddie : Bowser les a tous détruits !"
+ },
+ {
+  "en": "Eddie: Come on Mario, lets go put the Shine Sprite in the Castle!",
+  "fr": "Eddie : Allez Mario, allons mettre le Soleil dans le château !"
+ },
+ {
+  "en": "Eddie: If this one was just sitting there, then that means Bowser didn't destroy them all, but just scattered them!",
+  "fr": "Eddie : Si celui-là traînait là, alors Bowser ne les a pas tous détruits, il les a juste dispersés !"
+ },
+ {
+  "en": "Eddie: Right after Kamek got you, the battle went completely downhill.",
+  "fr": "Eddie : Juste après que Kamek t'a eu, la bataille a complètement mal tourné."
+ },
+ {
+  "en": "Eddie: That means that there is probably some hope for saving the Castle and rescuing Princess Peach!",
+  "fr": "Eddie : Ça veut dire qu'il y a sûrement de l'espoir pour sauver le château et la Princesse Peach !"
+ },
+ {
+  "en": "Eddie: Wait... I thought they were all lost forever!",
+  "fr": "Eddie : Attends... Je croyais qu'ils étaient tous perdus à jamais !"
+ },
+ {
+  "en": "Eddie: We were all outnumbered...",
+  "fr": "Eddie : On était tous en infériorité numérique..."
+ },
+ {
+  "en": "Eddie: What is it Mario?",
+  "fr": "Eddie : Qu'y a-t-il, Mario ?"
+ },
+ {
+  "en": "Eddie: Wow, a Shine Sprite!",
+  "fr": "Eddie : Waouh, un Soleil !"
+ },
+ {
+  "en": "Eddie: Yay!!!!  WE DID IT!!!",
+  "fr": "Eddie : Youpi !!!!  ON A RÉUSSI !!!"
+ },
+ {
+  "en": "Edie: .....Mario will then be able to fly over all those obstacles!!",
+  "fr": "Eddie : .....Alors Mario pourra survoler tous ces obstacles !!"
+ },
+ {
+  "en": "Edie: .....We can use the Super Sling Star that is locked in the uppermost tower!!",
+  "fr": "Eddie : .....On peut utiliser la Super Étoile Lance-pierre enfermée dans la plus haute tour !!"
+ },
+ {
+  "en": "Edie: .....Yes!!!",
+  "fr": "Eddie : .....Oui !!!"
+ },
+ {
+  "en": "Edie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!",
+  "fr": "Eddie : Mario, il faut vite récupérer assez de Soleils pour briser le sort et atteindre l'Étoile Lance-pierre !!"
+ },
+ {
+  "en": "Emergency Exit",
+  "fr": "Sortie de secours"
+ },
+ {
+  "en": "Endless Stairs",
+  "fr": "L'escalier sans fin"
+ },
+ {
+  "en": "Ever since Bowser attacked the Castle, he scared away all the Toads.......",
+  "fr": "Depuis que Bowser a attaqué le château, il a fait fuir tous les Toads......."
+ },
+ {
+  "en": "Excavating the 8 Red Coins",
+  "fr": "Déterre les 8 pièces rouges"
+ },
+ {
+  "en": "File %c is new\n",
+  "fr": "Le fichier %c est nouveau\n"
+ },
+ {
+  "en": "File %c loaded\n",
+  "fr": "Fichier %c chargé\n"
+ },
+ {
+  "en": "File Select",
+  "fr": "Choix du fichier"
+ },
+ {
+  "en": "Find the Hidden 8 Red-Coins in the Mansion",
+  "fr": "Trouve les 8 pièces rouges cachées dans le manoir"
+ },
+ {
+  "en": "Find the pool hidden in Hazy Maze Cave and recover the Shine Sprite.",
+  "fr": "Trouve le bassin caché dans la Caverne brumeuse et récupère le Soleil."
+ },
+ {
+  "en": "Five Silver Stars are hidden around this place... Now to find them....",
+  "fr": "Cinq étoiles d'argent sont cachées par ici... Reste à les trouver...."
+ },
+ {
+  "en": "Floater Land",
+  "fr": "Le pays flottant"
+ },
+ {
+  "en": "For some reason, an old, cranky rich geezer decided to buy a giant floating house,  and he's left a Shine Sprite in there.",
+  "fr": "Pour une raison inconnue, un vieux riche grincheux a décidé d'acheter une maison volante géante,  et il y a laissé un Soleil."
+ },
+ {
+  "en": "For some unknown reason, when 8 different Red Coins come together, a Shine Sprite is formed...  Nobody understands why, but it works, so take advantage of it.",
+  "fr": "Pour une raison mystérieuse, quand 8 pièces rouges se réunissent, un Soleil se forme...  Personne ne sait pourquoi, mais ça marche, alors profites-en."
+ },
+ {
+  "en": "From the other side of this door, you can almost hear the sound of a Shine Sprite...",
+  "fr": "De l'autre côté de cette porte, on entendrait presque le son d'un Soleil..."
+ },
+ {
+  "en": "Get a Grip!  This ghostly Shine Sprite has been gobbled up by the Ghost's secret room.  By getting to the Ghostly Golden and Ghostly Green switches, by golly, you might get the garment, but be on the guard from the gruesome ghosts.",
+  "fr": "Accroche-toi !  Ce Soleil fantôme a été englouti par la salle secrète des fantômes.  En atteignant les interrupteurs Or fantôme et Vert fantôme, fichtre, tu pourrais faire fortune, mais fais gaffe aux fantômes affreux."
+ },
+ {
+  "en": "Ghost: GAAHH! You've activated 1 of the 2 Ghostly Switches!  Now you might be able to steal our locked up Star!",
+  "fr": "Fantôme : GAAHH ! Tu as activé 1 des 2 interrupteurs fantômes !  Maintenant tu pourrais voler l'étoile qu'on garde enfermée !"
+ },
+ {
+  "en": "Ghost: Mario, DO NOT Activate this Ghostly Golden Switch, or else Bad things will befall you!",
+  "fr": "Fantôme : Mario, N'ACTIVE PAS cet interrupteur Or fantôme, sinon il t'arrivera des malheurs !"
+ },
+ {
+  "en": "Ghost: Mario, DO NOT Activate this Ghostly Green Switch, or else Bad things will befall you!",
+  "fr": "Fantôme : Mario, N'ACTIVE PAS cet interrupteur Vert fantôme, sinon il t'arrivera des malheurs !"
+ },
+ {
+  "en": "Ghost: NOO!!  The Second Ghost Switch has been activated!  Quick! Ghost Squad assemble at the East Tower Chamber!",
+  "fr": "Fantôme : NOON !!  Le deuxième interrupteur fantôme a été activé !  Vite ! Escouade fantôme, rassemblement dans la salle de la tour Est !"
+ },
+ {
+  "en": "Giant spooky staircase.....<i> Very original Bowser!</i>",
+  "fr": "Un escalier géant qui fait peur.....<i> Très original, Bowser !</i>"
+ },
+ {
+  "en": "Go to the right and explore that sliver of mountainistic mountainside!",
+  "fr": "Va à droite et explore ce bout de flanc de montagne montagneux !"
+ },
+ {
+  "en": "Great! You now have enough Shine Sprites to access the last room of the Basement!  Hopefully Bowser is hiding in there.",
+  "fr": "Super ! Tu as maintenant assez de Soleils pour accéder à la dernière salle du sous-sol !  Avec un peu de chance, Bowser s'y cache."
+ },
+ {
+  "en": "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with Minus)",
+  "fr": "Ha ha ! Tu ne verras jamais ce qui t'attend ! (Essaie d'éloigner la caméra avec Moins)"
+ },
+ {
+  "en": "Haha!!  You can't knock me off this platform now that I have Bowser's Shine Sprite!",
+  "fr": "Haha !!  Tu ne peux pas me faire tomber de cette plateforme maintenant que j'ai le Soleil de Bowser !"
+ },
+ {
+  "en": "Have you been to the <b>Tidal Isles</b> yet?",
+  "fr": "Tu es déjà allé aux <b>Îles des marées</b> ?"
+ },
+ {
+  "en": "Have you tried out the Endless Stairs yet?",
+  "fr": "Tu as déjà essayé l'escalier sans fin ?"
+ },
+ {
+  "en": "Hazy Maze Cave",
+  "fr": "Caverne brumeuse"
+ },
+ {
+  "en": "Hazy Maze Cave\n(Course #3)",
+  "fr": "Caverne brumeuse\n(Niveau n° 3)"
+ },
+ {
+  "en": "Hazy Maze Cave\nSide Room",
+  "fr": "Caverne brumeuse\nSalle latérale"
+ },
+ {
+  "en": "Hazy Maze Cave - Haze",
+  "fr": "Caverne brumeuse - Brume"
+ },
+ {
+  "en": "He <i>'Claims'</i> that there is a secret passage that leads to this room.",
+  "fr": "Il <i>« prétend »</i> qu'un passage secret mène à cette salle."
+ },
+ {
+  "en": "Heh, you fell into my trap. If you want to get this Shine Sprite you will have to throw me off of this platform.",
+  "fr": "Héhé, tu es tombé dans mon piège. Si tu veux ce Soleil, il va falloir me jeter de cette plateforme."
+ },
+ {
+  "en": "Hello, %s",
+  "fr": "Bonjour, %s"
+ },
+ {
+  "en": "Here in Tall Tall Mountain, anyone who can climb all the way to the top deserves a reward.  Your reward... is a Shine Sprite...",
+  "fr": "Ici, à la Trop haute montagne, celui qui grimpe jusqu'au sommet mérite une récompense.  Ta récompense... c'est un Soleil..."
+ },
+ {
+  "en": "Here, give me some of your Invisibility Cap, and I'll be able to walk through these bars.",
+  "fr": "Tiens, donne-moi un peu de ta Casquette d'invisibilité, et je pourrai passer à travers ces barreaux."
+ },
+ {
+  "en": "Highscore:  %d",
+  "fr": "Record :  %d"
+ },
+ {
+  "en": "Hint: Press Z in the air to ground pound!",
+  "fr": "Astuce : appuie sur Z en l'air pour faire une charge au sol !"
+ },
+ {
+  "en": "Hover",
+  "fr": "Planeur"
+ },
+ {
+  "en": "Hover Fludd also can be used to regain balance if you slip off a Platform high in the air.  Also, if you run out of Water, but aren't anywhere near a River or Pool, you can refill your water by collecting a 'Water Bottle' like the one on that Mushroom over there.",
+  "fr": "Le J.E.T. Planeur sert aussi à retrouver l'équilibre si tu glisses d'une plateforme en hauteur.  Et si tu n'as plus d'eau loin de toute rivière ou de tout bassin, tu peux faire le plein en ramassant une « bouteille d'eau » comme celle sur ce champignon là-bas."
+ },
+ {
+  "en": "Hover, Rocket and Turbo nozzles",
+  "fr": "Buses Planeur, Fusée et Turbo"
+ },
+ {
+  "en": "However, after Bowser invaded the castle, 5 Silver Stars have gotten themselves trapped within our Lava Wheel.",
+  "fr": "Mais depuis que Bowser a envahi le château, 5 étoiles d'argent se sont retrouvées coincées dans notre roue de lave."
+ },
+ {
+  "en": "However, all the rooms and places are wildly different;  this room doesn't even exist in Super Mario 64!",
+  "fr": "Mais toutes les salles et tous les lieux sont complètement différents ;  cette salle n'existe même pas dans Super Mario 64 !"
+ },
+ {
+  "en": "However, since I have a REALLY REALLY short memory span...",
+  "fr": "Mais comme j'ai une mémoire VRAIMENT VRAIMENT courte..."
+ },
+ {
+  "en": "Hungry",
+  "fr": "Faim"
+ },
+ {
+  "en": "Hungry Hungry",
+  "fr": "Faim Faim"
+ },
+ {
+  "en": "Hungry Hungry Hungry",
+  "fr": "Faim Faim Faim"
+ },
+ {
+  "en": "Hungry Hungry Hungry Hungry",
+  "fr": "Faim Faim Faim Faim"
+ },
+ {
+  "en": "Hungry Hungry Hungry Hungry Hungry",
+  "fr": "Faim Faim Faim Faim Faim"
+ },
+ {
+  "en": "Hungry Hungry Hungry Hungry Hungry Hungry",
+  "fr": "Faim Faim Faim Faim Faim Faim"
+ },
+ {
+  "en": "Hunting for Red-Coins",
+  "fr": "À la chasse aux pièces rouges"
+ },
+ {
+  "en": "Hzy Maze Cave:\nSecret of the Lake",
+  "fr": "Caverne brumeuse :\nLe secret du lac"
+ },
+ {
+  "en": "I am a Toad...",
+  "fr": "Je suis un Toad..."
+ },
+ {
+  "en": "I can hardly believe that you've collected %d Shine Sprites already.",
+  "fr": "J'ai du mal à croire que tu as déjà récupéré %d Soleils."
+ },
+ {
+  "en": "I can't believe you beat King Bob-Omb in a Battle!!",
+  "fr": "Je n'arrive pas à croire que tu as battu le Roi Bob-omb en combat !!"
+ },
+ {
+  "en": "I could ride this thing all day!!",
+  "fr": "Je pourrais faire un tour là-dessus toute la journée !!"
+ },
+ {
+  "en": "I heard that Big Boo always keeps a Shine Sprite up on his balcony...  If only all those doors weren't locked, then you'd be able to reach the top easily!  Oh wait, even with the doors unlocked, it'll still be a challenge...",
+  "fr": "Il paraît que le Grand Boo garde toujours un Soleil sur son balcon...  Si toutes ces portes n'étaient pas verrouillées, tu pourrais monter facilement !  Oh, attends, même avec les portes ouvertes, ce serait quand même difficile..."
+ },
+ {
+  "en": "I heard that there's a Secret Hallway around here.",
+  "fr": "J'ai entendu dire qu'il y a un couloir secret par ici."
+ },
+ {
+  "en": "I heard that underneath a painting of clouds is a secret....",
+  "fr": "J'ai entendu dire qu'un secret se cache sous un tableau de nuages...."
+ },
+ {
+  "en": "I heard the Princess got it imported over from some strange magical place.",
+  "fr": "Il paraît que la Princesse l'a fait venir d'un étrange endroit magique."
+ },
+ {
+  "en": "I just <i>Love</i> leaning over railings!",
+  "fr": "J'<i>adore</i> me pencher par-dessus les rambardes !"
+ },
+ {
+  "en": "I just <i>Love</i> this large, panoramic window!",
+  "fr": "J'<i>adore</i> cette grande fenêtre panoramique !"
+ },
+ {
+  "en": "I just got a copy of Super Smash Bros. Brawl yesterday!",
+  "fr": "Je viens d'acheter Super Smash Bros. Brawl hier !"
+ },
+ {
+  "en": "I keep forgetting where the Secret Passage is once I find it!!",
+  "fr": "J'oublie toujours où est le passage secret une fois que je l'ai trouvé !!"
+ },
+ {
+  "en": "I mean, Come On! .......",
+  "fr": "Enfin, quoi ! ......."
+ },
+ {
+  "en": "I mean, well.......",
+  "fr": "Enfin, bon......."
+ },
+ {
+  "en": "I once looked up to you, %s",
+  "fr": "Avant, je t'admirais, %s"
+ },
+ {
+  "en": "I thought you were a nice person!!",
+  "fr": "Je croyais que tu étais quelqu'un de gentil !!"
+ },
+ {
+  "en": "I wonder where it's aimed at...",
+  "fr": "Je me demande ce qu'il vise..."
+ },
+ {
+  "en": "I wonder why Princess Peach even ordered this slide to be built in the first place.",
+  "fr": "Je me demande bien pourquoi la Princesse Peach a fait construire ce toboggan."
+ },
+ {
+  "en": "I'd never be able to do that...",
+  "fr": "Je n'y arriverais jamais..."
+ },
+ {
+  "en": "I'm <i>not</i> entering Hazy Maze Cave!!",
+  "fr": "Je n'entre <i>pas</i> dans la Caverne brumeuse !!"
+ },
+ {
+  "en": "I'm absolutely sure it's in this hallway;",
+  "fr": "Je suis absolument sûr qu'il est dans ce couloir ;"
+ },
+ {
+  "en": "I'm investigating this area for a secret Passageway.",
+  "fr": "J'inspecte cette zone pour trouver un passage secret."
+ },
+ {
+  "en": "I'm kind of sad, right now....",
+  "fr": "Je suis un peu triste, en ce moment...."
+ },
+ {
+  "en": "I'm not even a Toad!!! .......I'm just disguised as one....... I'm really a.......",
+  "fr": "Je ne suis même pas un Toad !!! .......Je suis juste déguisé....... En fait, je suis un......."
+ },
+ {
+  "en": "I'm not really drowning;  You see...",
+  "fr": "Je ne suis pas vraiment en train de me noyer ;  tu vois..."
+ },
+ {
+  "en": "I've been trapped in <b>Bowser's Secret Lab</b> for 3 years!  I'm finally rescued!!",
+  "fr": "J'étais enfermé dans le <b>laboratoire secret de Bowser</b> depuis 3 ans !  Enfin libre !!"
+ },
+ {
+  "en": "I've been trapped in here for over 9,000 years!!!!!!",
+  "fr": "Je suis coincé ici depuis plus de 9 000 ans !!!!!!"
+ },
+ {
+  "en": "If it was a Doorway, or just even a Hallway, it would at least make sense.",
+  "fr": "Si c'était une porte, ou même juste un couloir, ce serait logique au moins."
+ },
+ {
+  "en": "If you are reading this sign, then you are standing on a Trapdoor.",
+  "fr": "Si tu lis ce panneau, c'est que tu es sur une trappe."
+ },
+ {
+  "en": "If you can get them all, we'll let you keep them!",
+  "fr": "Si tu arrives à toutes les récupérer, on te les laisse !"
+ },
+ {
+  "en": "If you stomp, it'll reveal a secret passageway to a secret course....",
+  "fr": "Si tu tapes du pied, ça révélera un passage secret vers un niveau secret...."
+ },
+ {
+  "en": "If you touch a spinning heart at a fast speed, they can heal you...  In fact, they are better than coins, since they never run out.",
+  "fr": "Si tu touches un cœur qui tourne à grande vitesse, il peut te soigner...  En fait, c'est mieux que les pièces, parce qu'ils ne s'épuisent jamais."
+ },
+ {
+  "en": "In this land, Goomba's and Bob-Ombs have always been rivals.  Ontop of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?",
+  "fr": "Dans ce pays, Goombas et Bob-ombs ont toujours été rivaux.  Au sommet du mont Bob-omb, le Roi attend les challengers, mais les Goombas n'ont jamais été assez forts.  Es-tu prêt à risquer un combat contre le Roi Bob-omb ?"
+ },
+ {
+  "en": "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use SHIFT to switch easily.",
+  "fr": "Dans cette énigme, il faut passer souvent du J.E.T. Turbo au J.E.T. Fusée ; pour aller plus vite, utilise SHIFT pour changer facilement."
+ },
+ {
+  "en": "In: Vertical Hallway\n<- Goomba Pit\nV Side Room\n^ Pit Room",
+  "fr": "Ici : couloir vertical\n<- Fosse aux Goombas\nV Salle latérale\n^ Salle du gouffre"
+ },
+ {
+  "en": "Inside the Castle Walls",
+  "fr": "Dans les murs du château"
+ },
+ {
+  "en": "Inside the Castle:\nHall Staircase",
+  "fr": "Dans le château :\nEscalier du hall"
+ },
+ {
+  "en": "Inside the Castle:\nMain Hall",
+  "fr": "Dans le château :\nHall principal"
+ },
+ {
+  "en": "Inside the Castle:\nUpper Hallway",
+  "fr": "Dans le château :\nCouloir du haut"
+ },
+ {
+  "en": "Inside the Pyramid",
+  "fr": "Dans la pyramide"
+ },
+ {
+  "en": "Into the Volcano",
+  "fr": "Dans le volcan"
+ },
+ {
+  "en": "Invincibility",
+  "fr": "Invincibilité"
+ },
+ {
+  "en": "Invisiblility",
+  "fr": "Invisibilité"
+ },
+ {
+  "en": "Island in the Sky",
+  "fr": "L'île dans le ciel"
+ },
+ {
+  "en": "It can be used to launch enemies near you far away, or break blocks in your path.",
+  "fr": "Elle sert à envoyer valser les ennemis proches, ou à casser les blocs sur ton chemin."
+ },
+ {
+  "en": "It is one of the few Safe Haven's here in Lethal Lava Land ever since the Bully-Toad War started.",
+  "fr": "C'est l'un des rares refuges du Pays de la lave mortelle depuis le début de la guerre Brutos-Toads."
+ },
+ {
+  "en": "It is very creepy... you walk up it, and there is <i>no end!!</i>",
+  "fr": "Il fait vraiment peur... tu le montes, et il n'y a <i>pas de fin !!</i>"
+ },
+ {
+  "en": "It looks so hard even REACHING him!",
+  "fr": "Rien que l'ATTEINDRE a l'air si dur !"
+ },
+ {
+  "en": "It seems as if this door leads outside, but unfortunatly, it's locked",
+  "fr": "On dirait que cette porte mène dehors, mais malheureusement, elle est verrouillée"
+ },
+ {
+  "en": "It serves no realistic purpose, since it's 1-way.",
+  "fr": "Il ne sert à rien en vrai, puisqu'il est à sens unique."
+ },
+ {
+  "en": "It's Silver, it's in a Star shape, and it's in the Sky!  Yay!",
+  "fr": "Elle est en argent, elle a la forme d'une étoile, et elle est dans le ciel !  Youpi !"
+ },
+ {
+  "en": "It's a door that almost perfectly camouflages itself against a wall.",
+  "fr": "C'est une porte qui se camoufle presque parfaitement dans le mur."
+ },
+ {
+  "en": "It's a lovely place, with beaches, waves, sunken treasure, and lots of tropical fish!!",
+  "fr": "C'est un endroit charmant, avec des plages, des vagues, des trésors engloutis et plein de poissons tropicaux !!"
+ },
+ {
+  "en": "It's kind of sad...",
+  "fr": "C'est un peu triste..."
+ },
+ {
+  "en": "Jump in the cannon and blast off! (Hint: There's a secret hidden directly upwards)",
+  "fr": "Saute dans le canon et décolle ! (Astuce : un secret est caché juste au-dessus)"
+ },
+ {
+  "en": "Just 1 more Shine Sprite before Bowser's spell on the Endless Staircase is broken!",
+  "fr": "Plus qu'un Soleil avant que le sort de Bowser sur l'escalier sans fin soit brisé !"
+ },
+ {
+  "en": "Just Kidding!!!!",
+  "fr": "Je rigole !!!!"
+ },
+ {
+  "en": "Kamek:  @#$%%#@@  I should've known Bowser couldn't handle that much Power...",
+  "fr": "Kamek :  @#$%%#@@  J'aurais dû savoir que Bowser ne supporterait pas autant de puissance..."
+ },
+ {
+  "en": "Kamek:  And I practically told him where the Orb of Power is!  And this is how he repays me?!?!?!??!",
+  "fr": "Kamek :  Et c'est pratiquement moi qui lui ai dit où était l'Orbe de Pouvoir !  Et c'est comme ça qu'il me remercie ?!?!?!??!"
+ },
+ {
+  "en": "Kamek:  Gah!! Mario!  What are you doing here!!  You may be Bowser's Enemy and Bowser may now be my Enemy,",
+  "fr": "Kamek :  Gah !! Mario !  Qu'est-ce que tu fais ici !!  Tu es peut-être l'ennemi de Bowser et Bowser est peut-être maintenant mon ennemi,"
+ },
+ {
+  "en": "Kamek:  He has kicked me out of his high ranking officers..... in other words,  he Fired his teacher!!",
+  "fr": "Kamek :  Il m'a renvoyé de ses officiers de haut rang..... autrement dit,  il a viré son professeur !!"
+ },
+ {
+  "en": "Kamek:  I have helped Bowser in devising his Master Plan, or technically, my Master Plan!!",
+  "fr": "Kamek :  J'ai aidé Bowser à concevoir son grand plan, ou plutôt, MON grand plan !!"
+ },
+ {
+  "en": "Kamek:  I raised him from a baby!!  That's it, Bowser!!!!  I will defeat you!",
+  "fr": "Kamek :  Je l'ai élevé depuis qu'il est bébé !!  Ça suffit, Bowser !!!!  Je vais te vaincre !"
+ },
+ {
+  "en": "Kamek:  I'll offer you and Peach a ride out of here.",
+  "fr": "Kamek :  Je vous propose, à Peach et à toi, de vous emmener loin d'ici."
+ },
+ {
+  "en": "Kamek:  Not just take it over, but actually blow it up with that Meteor he's planning on summoning!!",
+  "fr": "Kamek :  Pas seulement le prendre, mais carrément le faire exploser avec le météore qu'il compte invoquer !!"
+ },
+ {
+  "en": "Kamek:  The Orb of Power must've posessed him;  he's trying to destroy the entire planet!!",
+  "fr": "Kamek :  L'Orbe de Pouvoir a dû le posséder ;  il essaie de détruire la planète entière !!"
+ },
+ {
+  "en": "Kamek:  There.  We need to get out of here fast! The whole place will start to explode!",
+  "fr": "Kamek :  Voilà.  Il faut partir d'ici vite ! Tout va exploser !"
+ },
+ {
+  "en": "Kamek:  You have always treated me like scum,  and now you're gonna get it!",
+  "fr": "Kamek :  Tu m'as toujours traité comme un moins que rien,  et maintenant tu vas le payer !"
+ },
+ {
+  "en": "Kamek: *gasp*  That's it!!  We will reverse Bowser's force field!",
+  "fr": "Kamek : *souffle*  J'ai trouvé !!  On va inverser le champ de force de Bowser !"
+ },
+ {
+  "en": "Kamek: ...",
+  "fr": "Kamek : ..."
+ },
+ {
+  "en": "Kamek: And now that the meteor is close enough, theres no way to stop it!",
+  "fr": "Kamek : Et maintenant que le météore est assez proche, impossible de l'arrêter !"
+ },
+ {
+  "en": "Kamek: Bowser's Castle has been obliterated, yet nothing else is scathed.",
+  "fr": "Kamek : Le château de Bowser a été rayé de la carte, mais rien d'autre n'a été touché."
+ },
+ {
+  "en": "Kamek: Gah! Luigi What are you doing here?!? You might mess up my Master's plans, so I'll have to kill you now!",
+  "fr": "Kamek : Gah ! Luigi, qu'est-ce que tu fais ici ?!? Tu pourrais gâcher les plans de mon maître, alors je vais devoir t'éliminer tout de suite !"
+ },
+ {
+  "en": "Kamek: Gah! Mario What are you doing here?!? You might mess up my Master's plans, so I'll have to kill you now!",
+  "fr": "Kamek : Gah ! Mario, qu'est-ce que tu fais ici ?!? Tu pourrais gâcher les plans de mon maître, alors je vais devoir t'éliminer tout de suite !"
+ },
+ {
+  "en": "Kamek: Hold On Mario!!!!",
+  "fr": "Kamek : Tiens bon, Mario !!!!"
+ },
+ {
+  "en": "Kamek: I can't believe Master Bowser!!!!! ...!!! .. !!",
+  "fr": "Kamek : Je n'en reviens pas, Maître Bowser !!!!! ...!!! .. !!"
+ },
+ {
+  "en": "Kamek: I have helped you save Mushroom Kingdom; however, that doesn't mean we aren't enemies...",
+  "fr": "Kamek : Je t'ai aidé à sauver le Royaume Champignon ; mais ça ne veut pas dire qu'on n'est plus ennemis..."
+ },
+ {
+  "en": "Kamek: I helped him when he needed to borrow my Magic to create the Airship, and command all the forces for him!!! ....",
+  "fr": "Kamek : Je l'ai aidé quand il avait besoin de ma magie pour créer l'aéronef, et j'ai commandé toutes ses troupes pour lui !!! ...."
+ },
+ {
+  "en": "Kamek: I've wasted enough time here. So I'll leave you trapped here with my Big Bully!",
+  "fr": "Kamek : J'ai perdu assez de temps ici. Je te laisse enfermé avec mon Gros Bruto !"
+ },
+ {
+  "en": "Kamek: I've wasted enough time here. So I'll leave you trapped here with my goomba's!",
+  "fr": "Kamek : J'ai perdu assez de temps ici. Je te laisse enfermé avec mes Goombas !"
+ },
+ {
+  "en": "Kamek: It's Orb of Power that wants the world to be destroyed forever!",
+  "fr": "Kamek : C'est l'Orbe de Pouvoir qui veut que le monde soit détruit à jamais !"
+ },
+ {
+  "en": "Kamek: Mario is lying unconcious outside the Castle; he shouldn't wake up for a few hours.",
+  "fr": "Kamek : Mario gît inconscient devant le château ; il ne devrait pas se réveiller avant quelques heures."
+ },
+ {
+  "en": "Kamek: Master Bowser, the Toads have retreated, and Peach has been captured...",
+  "fr": "Kamek : Maître Bowser, les Toads ont battu en retraite, et Peach a été capturée..."
+ },
+ {
+  "en": "Kamek: Normally, Bowser would never want to destroy the entire planet!  He just wants to rule it!",
+  "fr": "Kamek : Normalement, Bowser ne voudrait jamais détruire toute la planète !  Il veut juste la gouverner !"
+ },
+ {
+  "en": "Kamek: The Airship is loaded and ready for attack, Master Bowser...",
+  "fr": "Kamek : L'aéronef est chargé et prêt à attaquer, Maître Bowser..."
+ },
+ {
+  "en": "Kamek: The Orb of Power has taken control of him!",
+  "fr": "Kamek : L'Orbe de Pouvoir a pris le contrôle de lui !"
+ },
+ {
+  "en": "Kamek: The Shine Sprites will drift around aimlessly. Eventually they will be lost forever...",
+  "fr": "Kamek : Les Soleils vont errer sans but. Ils finiront par être perdus à jamais..."
+ },
+ {
+  "en": "Kamek: Then the explosion of the meteor will be trapped in Bowser's Castle...",
+  "fr": "Kamek : Alors l'explosion du météore restera enfermée dans le château de Bowser..."
+ },
+ {
+  "en": "Kamek: Until we meet again, Mario.... Good-bye....",
+  "fr": "Kamek : À la prochaine, Mario.... Adieu...."
+ },
+ {
+  "en": "Kamek: Well, we'll see about that...",
+  "fr": "Kamek : C'est ce qu'on va voir..."
+ },
+ {
+  "en": "Kamek: What should we do with Mario?  He's bound to interfere...",
+  "fr": "Kamek : Que fait-on de Mario ?  Il va forcément s'en mêler..."
+ },
+ {
+  "en": "Kamek: Yes, Sir.",
+  "fr": "Kamek : Oui, chef."
+ },
+ {
+  "en": "Kamek: but that does not make you my ally! You will still perish at the might of my Magic!!!",
+  "fr": "Kamek : mais ça ne fait pas de toi mon allié ! Tu périras quand même sous la puissance de ma magie !!!"
+ },
+ {
+  "en": "Kamek:The Battle has been won.",
+  "fr": "Kamek : La bataille est gagnée."
+ },
+ {
+  "en": "Koopa: Who's that over there?",
+  "fr": "Koopa : C'est qui, là-bas ?"
+ },
+ {
+  "en": "Left Leads to Tutorial\nRight Leads to Castle",
+  "fr": "À gauche : tutoriel\nÀ droite : château"
+ },
+ {
+  "en": "Let alone pwning him, like you did!",
+  "fr": "Alors le défoncer comme tu l'as fait !"
+ },
+ {
+  "en": "Lethal Lava Land",
+  "fr": "Pays de la lave mortelle"
+ },
+ {
+  "en": "Lethal Lava Land\n(Course #5)",
+  "fr": "Pays de la lave mortelle\n(Niveau n° 5)"
+ },
+ {
+  "en": "Lethal Lava Land:\nInside the Volcano",
+  "fr": "Pays de la lave mortelle :\nDans le volcan"
+ },
+ {
+  "en": "Lethal Lava Land:\nSecret of the Fortress",
+  "fr": "Pays de la lave mortelle :\nLe secret de la forteresse"
+ },
+ {
+  "en": "Level Designer Room\n\n\nJump into a painting to enter and create your very own level!",
+  "fr": "Salle de l'éditeur de niveaux\n\n\nSaute dans un tableau pour entrer et créer ton propre niveau !"
+ },
+ {
+  "en": "Located under the Side Room, there exists a Maze so Toxic, no non-metallic creature could survive.  ",
+  "fr": "Sous la salle latérale se trouve un labyrinthe si toxique qu'aucune créature non métallique ne pourrait y survivre.  "
+ },
+ {
+  "en": "Look before you go up that hill! Time it carefully...!",
+  "fr": "Regarde bien avant de monter cette colline ! Choisis bien ton moment...!"
+ },
+ {
+  "en": "Look! It's a <i>Water Bottle</i>! Collect it to restore some of your water back.",
+  "fr": "Regarde ! Une <i>bouteille d'eau</i> ! Ramasse-la pour récupérer un peu d'eau."
+ },
+ {
+  "en": "Made a different way up there!  Via SLINGSTAR!!!",
+  "fr": "Je suis monté par un autre chemin !  En ÉTOILE LANCE-PIERRE !!"
+ },
+ {
+  "en": "Make your way across this wacky world of Chronoic Chaos.",
+  "fr": "Traverse ce monde loufoque du Chaos Chronique."
+ },
+ {
+  "en": "Mario... I remember you... You can't grab me and throw me this time, so I'll destroy you with my bombs!!",
+  "fr": "Mario... Je me souviens de toi... Cette fois, tu ne pourras pas m'attraper et me lancer, alors je vais te détruire avec mes bombes !!"
+ },
+ {
+  "en": "Maybe there's a way into that cage (perhaps from above).",
+  "fr": "Il y a peut-être un moyen d'entrer dans cette cage (par le haut ?)."
+ },
+ {
+  "en": "Metal Cap",
+  "fr": "Casquette de métal"
+ },
+ {
+  "en": "Metal Cap Theme",
+  "fr": "Thème de la Casquette de métal"
+ },
+ {
+  "en": "Mushroom Kingdom\n(Tutorial)",
+  "fr": "Royaume Champignon\n(Tutoriel)"
+ },
+ {
+  "en": "Mushroom Kingdom (Tutorial)",
+  "fr": "Royaume Champignon (tutoriel)"
+ },
+ {
+  "en": "Mushroom Kingdom 2",
+  "fr": "Royaume Champignon 2"
+ },
+ {
+  "en": "Mwahahahaha!!!! What are you doing in my Lair!?",
+  "fr": "Mwahahahaha !!!! Qu'est-ce que tu fais dans mon repaire !?"
+ },
+ {
+  "en": "My B-Side would be.... um..... \"Kart!\"  Similar to that fat Wario guy's bike move thingy.",
+  "fr": "Mon B côté serait.... euh..... « Kart ! »  Comme le truc de moto de ce gros Wario."
+ },
+ {
+  "en": "My B-Up would be........ Hmmmmm...... I don't know.... well,",
+  "fr": "Mon B haut serait........ Hmmmmm...... Je ne sais pas.... bon,"
+ },
+ {
+  "en": "My B-down would be \"Mushroom\" where I grow large and strong for a few seconds",
+  "fr": "Mon B bas serait « Champignon » : je deviens grand et fort pendant quelques secondes"
+ },
+ {
+  "en": "My best friend, Henry, somehow disappeared in this room,",
+  "fr": "Mon meilleur ami, Henry, a mystérieusement disparu dans cette salle,"
+ },
+ {
+  "en": "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.",
+  "fr": "Près du labyrinthe de glace, le Chef Frisquet attend quiconque ose le défier..  Qui sait, la récompense est peut-être un Soleil."
+ },
+ {
+  "en": "New",
+  "fr": "Nouveau"
+ },
+ {
+  "en": "New Highscore!",
+  "fr": "Nouveau record !"
+ },
+ {
+  "en": "New Toad:  ......It looks as if he just escaped from Bowser's clutches with the next Key.",
+  "fr": "Nouveau Toad :  ......On dirait qu'il vient d'échapper aux griffes de Bowser avec la clé suivante."
+ },
+ {
+  "en": "Next...time...I'll...be...stronger...........",
+  "fr": "La...prochaine...fois...je...serai...plus...fort..........."
+ },
+ {
+  "en": "No sound (is sdmc:/3ds/dspfirm.cdc there?)\n",
+  "fr": "Pas de son (sdmc:/3ds/dspfirm.cdc est-il là ?)\n"
+ },
+ {
+  "en": "None",
+  "fr": "Aucun"
+ },
+ {
+  "en": "Now it feels empty and secluded.",
+  "fr": "Maintenant, c'est vide et isolé."
+ },
+ {
+  "en": "O RLY?",
+  "fr": "Ah bon ?"
+ },
+ {
+  "en": "OMG!  To the left is a Huge Maze!!  This gonna be so impossible!!  There are enemies, moving platforms, and -- Oh No -- Dead Ends!!!   AHHH!!!",
+  "fr": "OMG !  À gauche, il y a un énorme labyrinthe !!  Ça va être impossible !!  Il y a des ennemis, des plateformes mobiles et -- Oh non -- des impasses !!!   AHHH !!!"
+ },
+ {
+  "en": "Off",
+  "fr": "Non"
+ },
+ {
+  "en": "Oh No! The Castle's Basement Drain has been opened! All the water will now be drained out!",
+  "fr": "Oh non ! La bonde du sous-sol du château est ouverte ! Toute l'eau va se vider !"
+ },
+ {
+  "en": "Oh No! The Castle's Lake Drain has been opened!  Now Water is going to be flooding in! Swim! Swim! Before you drown!",
+  "fr": "Oh non ! La bonde du lac du château est ouverte !  L'eau va tout inonder ! Nage ! Nage ! Avant de te noyer !"
+ },
+ {
+  "en": "Oh well, I can still get out of here...    ...",
+  "fr": "Bon, je peux quand même sortir d'ici...    ..."
+ },
+ {
+  "en": "Oh!  Mario!  You can pause the game by pressing <b>P</b>.  There, you can change settings, view stuff you've collected, and switch FLUDD power-ups.",
+  "fr": "Oh !  Mario !  Tu peux mettre le jeu en pause avec <b>P</b>.  Là, tu peux changer les réglages, voir ce que tu as récupéré et changer de buse du J.E.T."
+ },
+ {
+  "en": "On",
+  "fr": "Oui"
+ },
+ {
+  "en": "One of them drains out all the Water",
+  "fr": "L'un vide toute l'eau"
+ },
+ {
+  "en": "Outskirts of Bowser's Castle:\nKamek's Castle",
+  "fr": "Abords du château de Bowser :\nLe château de Kamek"
+ },
+ {
+  "en": "Outskirts of Castle Grounds\n(Tutorial #2)",
+  "fr": "Abords des jardins du château\n(Tutoriel n° 2)"
+ },
+ {
+  "en": "Over 9,000 Years ago.........",
+  "fr": "Il y a plus de 9 000 ans........."
+ },
+ {
+  "en": "Peach The Cake for Mario is still sittting in the Fridge?  We'll need heat it up for when Mario gets here....",
+  "fr": "Peach, le gâteau pour Mario est toujours au frigo ?  Il faudra le réchauffer pour l'arrivée de Mario...."
+ },
+ {
+  "en": "Peach: \"NO!! NOT A FALCON PUNCH!!!   AAAAAAAAAHHHHH!!!!!11!!!!111!\"",
+  "fr": "Peach : « NON !! PAS UN FALCON PUNCH !!!   AAAAAAAAAHHHHH !!!!!11!!!!111! »"
+ },
+ {
+  "en": "Peach: \"NO!! NOT A FALCON PUNCH!!!   AAAAAAAAAHHHHH!!!!!11!!!!111!oneoneone!\"",
+  "fr": "Peach : « NON !! PAS UN FALCON PUNCH !!!   AAAAAAAAAHHHHH !!!!!11!!!!111!unununun ! »"
+ },
+ {
+  "en": "Peach: Ahhh!!  What is going on??",
+  "fr": "Peach : Ahhh !!  Qu'est-ce qui se passe ??"
+ },
+ {
+  "en": "Peach: I have the cake already made, let's go inside and enjoy...",
+  "fr": "Peach : Le gâteau est prêt, entrons en profiter..."
+ },
+ {
+  "en": "Peach: Mario!  Are you coming?...",
+  "fr": "Peach : Mario !  Tu viens ?..."
+ },
+ {
+  "en": "Peach: Mario, you always get here so fast... we weren't expecting your another 30 minutes!",
+  "fr": "Peach : Mario, tu arrives toujours si vite... on ne t'attendait pas avant une demi-heure !"
+ },
+ {
+  "en": "Peach: Now that Bowser has been destroyed, we can save Mushroom Kingdom.",
+  "fr": "Peach : Maintenant que Bowser est vaincu, on peut sauver le Royaume Champignon."
+ },
+ {
+  "en": "Peach: Thank You, Mario, for saving me...",
+  "fr": "Peach : Merci, Mario, de m'avoir sauvée..."
+ },
+ {
+  "en": "Power-ups last 30 s, as most of the game's stars",
+  "fr": "Bonus : 30 s, comme la plupart des étoiles du jeu"
+ },
+ {
+  "en": "Power-ups: give (A), B back, X cheats",
+  "fr": "Bonus : donner (A), B retour, X triches"
+ },
+ {
+  "en": "Press L to close",
+  "fr": "L pour fermer"
+ },
+ {
+  "en": "Press L to continue",
+  "fr": "L pour continuer"
+ },
+ {
+  "en": "Purple Coin Theme",
+  "fr": "Thème des pièces violettes"
+ },
+ {
+  "en": "Rainbow Ride",
+  "fr": "Course arc-en-ciel"
+ },
+ {
+  "en": "Rainbow Ride:\n(Course #7)",
+  "fr": "Course arc-en-ciel :\n(Niveau n° 7)"
+ },
+ {
+  "en": "Rainbow Ride:\nSecret of the Triangle Tower",
+  "fr": "Course arc-en-ciel :\nLe secret de la tour triangulaire"
+ },
+ {
+  "en": "Raindbow Ride",
+  "fr": "Course arc-en-ciel"
+ },
+ {
+  "en": "Red Coins can be tricky, but did you know that they can actually flip you off (the platform)?",
+  "fr": "Les pièces rouges peuvent être piégeuses, mais tu savais qu'elles peuvent même te faire basculer (de la plateforme) ?"
+ },
+ {
+  "en": "Red Coins in the Underwater City",
+  "fr": "Pièces rouges dans la cité engloutie"
+ },
+ {
+  "en": "Red-Coins of the Summit and Skies",
+  "fr": "Pièces rouges du sommet et des cieux"
+ },
+ {
+  "en": "Red-Hot Red-Coins",
+  "fr": "Pièces rouges brûlantes"
+ },
+ {
+  "en": "Remixed by HouseMasta (see credits)",
+  "fr": "Remix de HouseMasta (voir générique)"
+ },
+ {
+  "en": "Remixed by ParagonX9  (see Credits)",
+  "fr": "Remix de ParagonX9  (voir générique)"
+ },
+ {
+  "en": "Remixed by m477zorz (see Credits)",
+  "fr": "Remix de m477zorz (voir générique)"
+ },
+ {
+  "en": "Ride the magic rainbow carpets all the way to beautiful blue sky and across fluffy clouds of cotton candy and golden concoctions of sweet riches to the magical floating ship in the sky!",
+  "fr": "Monte sur les tapis arc-en-ciel magiques jusqu'au beau ciel bleu, à travers des nuages de barbe à papa et des mélanges dorés de douces richesses, jusqu'au navire magique flottant dans le ciel !"
+ },
+ {
+  "en": "Ripped from Super Mario 64",
+  "fr": "Tiré de Super Mario 64"
+ },
+ {
+  "en": "Ripped from Super Mario Galaxy",
+  "fr": "Tiré de Super Mario Galaxy"
+ },
+ {
+  "en": "Ripped from Super Smash Bros Brawl",
+  "fr": "Tiré de Super Smash Bros Brawl"
+ },
+ {
+  "en": "Ripped from Super Smash Bros Melee",
+  "fr": "Tiré de Super Smash Bros Melee"
+ },
+ {
+  "en": "Ripped from Super Smash Bros. Brawl",
+  "fr": "Tiré de Super Smash Bros. Brawl"
+ },
+ {
+  "en": "Ripped from Super Smash Bros. Melee",
+  "fr": "Tiré de Super Smash Bros. Melee"
+ },
+ {
+  "en": "Rocket",
+  "fr": "Fusée"
+ },
+ {
+  "en": "Rooms: go there (A), B back, L/R ten at a time, X power-ups",
+  "fr": "Salles : y aller (A), B retour, L/R par dix, X bonus"
+ },
+ {
+  "en": "Run! Run... Run!!!!",
+  "fr": "Cours ! Cours... Cours !!!!"
+ },
+ {
+  "en": "START: skip    ",
+  "fr": "START : passer    "
+ },
+ {
+  "en": "Scale the Mountain",
+  "fr": "Escalade la montagne"
+ },
+ {
+  "en": "Search high and low for these hidden red coins.",
+  "fr": "Cherche partout ces pièces rouges cachées."
+ },
+ {
+  "en": "Secret Course",
+  "fr": "Niveau secret"
+ },
+ {
+  "en": "Shhh! You are in Princess Peach's secret passageway of secrets, secretly used to secretly travel secretly from room to room in secretistical secretism.",
+  "fr": "Chut ! Tu es dans le passage secret des secrets de la Princesse Peach, secrètement utilisé pour voyager secrètement de salle en salle dans le plus secret des secrets."
+ },
+ {
+  "en": "Shifting Sand Land",
+  "fr": "Désert des sables mouvants"
+ },
+ {
+  "en": "Shifting Sand Land\n(Mini Course #1)",
+  "fr": "Désert des sables mouvants\n(Mini-niveau n° 1)"
+ },
+ {
+  "en": "Shine Sprite < %d >: %s",
+  "fr": "Soleil < %d > : %s"
+ },
+ {
+  "en": "Shines: %d   Star Coins: %d   (saved with the game)",
+  "fr": "Soleils : %d   Pièces Étoiles : %d   (sauvé avec le jeu)"
+ },
+ {
+  "en": "Shines: %d/%d    Star Coins: %d/3",
+  "fr": "Soleils : %d/%d    Pièces Étoiles : %d/3"
+ },
+ {
+  "en": "Shines: %d/%d    Star Coins: %d/6",
+  "fr": "Soleils : %d/%d    Pièces Étoiles : %d/6"
+ },
+ {
+  "en": "Shining Atop the Ancient Pyramid",
+  "fr": "Brillant au sommet de l'ancienne pyramide"
+ },
+ {
+  "en": "Silver Stars in the Skies",
+  "fr": "Étoiles d'argent dans les cieux"
+ },
+ {
+  "en": "Since the Shine Sprites are starting to return to the Castle, most of the Toads are returning too.",
+  "fr": "Comme les Soleils commencent à revenir au château, la plupart des Toads reviennent aussi."
+ },
+ {
+  "en": "Sinking Sand Land",
+  "fr": "Désert des sables mouvants"
+ },
+ {
+  "en": "Snowman's Land",
+  "fr": "Pays du Bonhomme de neige"
+ },
+ {
+  "en": "Snowman's Land\n(Course #2)",
+  "fr": "Pays du Bonhomme de neige\n(Niveau n° 2)"
+ },
+ {
+  "en": "Snowman's Land, as you can tell by the name, is named after the giant Snowman here.  On such an important landmark must lie a Shine Sprite.",
+  "fr": "Le Pays du Bonhomme de neige, comme son nom l'indique, doit son nom au Bonhomme de neige géant qui s'y trouve.  Sur un monument aussi important, il doit y avoir un Soleil."
+ },
+ {
+  "en": "Snowman's Land:\nInside the Igloo",
+  "fr": "Pays du Bonhomme de neige :\nDans l'igloo"
+ },
+ {
+  "en": "Snowman's Land:\nThe Secret of the Igloo",
+  "fr": "Pays du Bonhomme de neige :\nLe secret de l'igloo"
+ },
+ {
+  "en": "Snowmans Land",
+  "fr": "Pays du Bonhomme de neige"
+ },
+ {
+  "en": "So you say you've collected %d Shine Sprites already....",
+  "fr": "Alors tu dis que tu as déjà récupéré %d Soleils...."
+ },
+ {
+  "en": "Some of the Red Coins are cursed, so that you'll need some Ancient Magic to reach some of them...",
+  "fr": "Certaines pièces rouges sont maudites, il te faudra une magie ancienne pour en atteindre quelques-unes..."
+ },
+ {
+  "en": "Somehwere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears.",
+  "fr": "Quelque part au-dessus de nous flottent ces 8 pièces bordeaux.  Si tu les récupères toutes, un Soleil apparaît."
+ },
+ {
+  "en": "Sometimes, a Shine Sprite can break down into 5 Silver Stars and get scattered throughout the land.  You'll have to collect all 5 fragments, to recover it...",
+  "fr": "Parfois, un Soleil se brise en 5 étoiles d'argent qui s'éparpillent dans la région.  Il faut récupérer les 5 fragments pour le reconstituer..."
+ },
+ {
+  "en": "Sorry, but Bowser has locked up this passage-way.",
+  "fr": "Désolé, mais Bowser a verrouillé ce passage."
+ },
+ {
+  "en": "Star (invincible)",
+  "fr": "Étoile (invincible)"
+ },
+ {
+  "en": "Star Coin < %d >: %s",
+  "fr": "Pièce Étoile < %d > : %s"
+ },
+ {
+  "en": "Swing across along the Giant Pendelums to reach this Shine Sprite.",
+  "fr": "Balance-toi sur les pendules géants pour atteindre ce Soleil."
+ },
+ {
+  "en": "Tall Tall Mountain",
+  "fr": "Trop haute montagne"
+ },
+ {
+  "en": "Tall Tall Mountain\n(Course #6)",
+  "fr": "Trop haute montagne\n(Niveau n° 6)"
+ },
+ {
+  "en": "Tall Tall Mountain:\nSecret of the Mountainside",
+  "fr": "Trop haute montagne :\nLe secret du flanc de montagne"
+ },
+ {
+  "en": "Terror Theme",
+  "fr": "Thème de la terreur"
+ },
+ {
+  "en": "Thank You!",
+  "fr": "Merci !"
+ },
+ {
+  "en": "Thank You!!!",
+  "fr": "Merci !!!"
+ },
+ {
+  "en": "That Blue-Brick tower t0 the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...",
+  "fr": "Cette tour de briques bleues à droite a un petit rebord plein de secrets, mais il est trop haut sans le J.E.T. Fusée..."
+ },
+ {
+  "en": "That Toad over there near the Tall Tall Mountain Painting...",
+  "fr": "Ce Toad là-bas, près du tableau de la Trop haute montagne..."
+ },
+ {
+  "en": "That clock over there is unsually large....",
+  "fr": "Cette horloge là-bas est anormalement grande...."
+ },
+ {
+  "en": "The 5 Secrets of the Shallows and Sky",
+  "fr": "Les 5 secrets des hauts-fonds et du ciel"
+ },
+ {
+  "en": "The <b>Intense Heat</b> inside the Volcano is too hot for Fludd;  the water is evaporating away.",
+  "fr": "La <b>chaleur intense</b> dans le volcan est trop forte pour le J.E.T. ;  l'eau s'évapore."
+ },
+ {
+  "en": "The Ancent Pyramid of Shifting Sand Land is the burial site of the Koopa Pharoah, Yuuzgonadai.",
+  "fr": "L'ancienne pyramide du Désert des sables mouvants est le tombeau du pharaon Koopa, Yuuzgonadai."
+ },
+ {
+  "en": "The Backyard of the Castle has opened up.  Maybe you can visit Peach's Garden; there might be a Shine Sprite there.",
+  "fr": "L'arrière-cour du château est ouverte.  Tu pourrais visiter le jardin de Peach ; il y a peut-être un Soleil."
+ },
+ {
+  "en": "The Blocks!!!",
+  "fr": "Les blocs !!!"
+ },
+ {
+  "en": "The Bully's Door is unlocked!  But we don't have anybody else to infiltrate",
+  "fr": "La porte des Brutos est ouverte !  Mais on n'a plus personne à infiltrer"
+ },
+ {
+  "en": "The Bully's Tower",
+  "fr": "La tour des Brutos"
+ },
+ {
+  "en": "The Bully-Toad War (abbreviated as: B.T.W.) is reaching it's climax!  The Blue Toad's now have the key to victory, but can you help them achieve it?",
+  "fr": "La guerre Brutos-Toads (en abrégé : G.B.T.) atteint son paroxysme !  Les Toads bleus ont maintenant la clé de la victoire, mais peux-tu les aider à l'obtenir ?"
+ },
+ {
+  "en": "The Caged Shine Sprite",
+  "fr": "Le Soleil en cage"
+ },
+ {
+  "en": "The Current of the Lava spins it so that we can generate power!",
+  "fr": "Le courant de la lave la fait tourner pour produire de l'énergie !"
+ },
+ {
+  "en": "The Deadly Toxic Maze",
+  "fr": "Le labyrinthe toxique mortel"
+ },
+ {
+  "en": "The Edge of \nMushroom Kingdom",
+  "fr": "Le bout du \nRoyaume Champignon"
+ },
+ {
+  "en": "The Endless Staircase is no more!  You can finally go and defeat Bowser once and for all.",
+  "fr": "L'escalier sans fin n'est plus !  Tu peux enfin aller vaincre Bowser une bonne fois pour toutes."
+ },
+ {
+  "en": "The Final Battle",
+  "fr": "Le combat final"
+ },
+ {
+  "en": "The Five Silver Stars",
+  "fr": "Les cinq étoiles d'argent"
+ },
+ {
+  "en": "The Flippin' Red Coins",
+  "fr": "Les pièces rouges basculantes"
+ },
+ {
+  "en": "The Floating Mansion in the Sky",
+  "fr": "Le manoir flottant dans le ciel"
+ },
+ {
+  "en": "The Gaps between this platform and the next is pretty large;  You'd have to be quite creative as to how you get across.  Might I recommend Diving;  It is dangerous, reckless, and increases your distance and overall pace by a ton;  or perhaps slowly gliding across with Spin Attack?  There's even using the enemies themselves to hop across, and also Triple Jumping!",
+  "fr": "L'écart entre cette plateforme et la suivante est assez grand ;  il faudra être créatif pour traverser.  Je te conseille le plongeon ;  c'est dangereux, téméraire, et ça augmente énormément ta distance et ta vitesse ;  ou alors planer doucement avec l'attaque toupie ?  Tu peux même te servir des ennemis pour sauter, ou faire un triple saut !"
+ },
+ {
+  "en": "The Iceblock Maze",
+  "fr": "Le labyrinthe de glace"
+ },
+ {
+  "en": "The Invisible Cap turns Luigi invisible, so he can travel through certain walls.",
+  "fr": "La Casquette d'invisibilité rend Luigi invisible, pour traverser certains murs."
+ },
+ {
+  "en": "The Invisible Cap turns Mario invisible, so he can travel through certain walls.",
+  "fr": "La Casquette d'invisibilité rend Mario invisible, pour traverser certains murs."
+ },
+ {
+  "en": "The Lava Wheel",
+  "fr": "La roue de lave"
+ },
+ {
+  "en": "The Library floats above your head in the Main Room... Just imagine what awaits inside it.",
+  "fr": "La bibliothèque flotte au-dessus de ta tête dans la salle principale... Imagine ce qui t'attend à l'intérieur."
+ },
+ {
+  "en": "The Mansion is empty...\n The Shine Sprite you are looking for must be in the Basement!",
+  "fr": "Le manoir est vide...\n Le Soleil que tu cherches doit être au sous-sol !"
+ },
+ {
+  "en": "The Mansion is empty...\n The Shine Sprite you are looking for must be in the Basement!  You can get there from the Shack outside",
+  "fr": "Le manoir est vide...\n Le Soleil que tu cherches doit être au sous-sol !  On y accède par la cabane dehors"
+ },
+ {
+  "en": "The Maze of Red Coins",
+  "fr": "Le labyrinthe des pièces rouges"
+ },
+ {
+  "en": "The Meteor",
+  "fr": "Le météore"
+ },
+ {
+  "en": "The Pit of the Pendelums",
+  "fr": "La fosse aux pendules"
+ },
+ {
+  "en": "The Red Coins of the Mountain",
+  "fr": "Les pièces rouges de la montagne"
+ },
+ {
+  "en": "The Same Toad:   .......Meter of Ultamite Destruction?!?!?!?!?!?",
+  "fr": "Le même Toad :   .......Météore de la Destruction Ultime ?!?!?!?!?!?"
+ },
+ {
+  "en": "The Secret of the Fortress",
+  "fr": "Le secret de la forteresse"
+ },
+ {
+  "en": "The Secret of the Igloo",
+  "fr": "Le secret de l'igloo"
+ },
+ {
+  "en": "The Secret of the Lake",
+  "fr": "Le secret du lac"
+ },
+ {
+  "en": "The Secret of the Library",
+  "fr": "Le secret de la bibliothèque"
+ },
+ {
+  "en": "The Secret of the Mountain",
+  "fr": "Le secret de la montagne"
+ },
+ {
+  "en": "The Secret of the Mountainside",
+  "fr": "Le secret du flanc de montagne"
+ },
+ {
+  "en": "The Secret of the Triangle Tower",
+  "fr": "Le secret de la tour triangulaire"
+ },
+ {
+  "en": "The Secret to Tall Tall Mountain... remains hidden near a Waterfall.  search around there and maybe you'll find it.",
+  "fr": "Le secret de la Trop haute montagne... reste caché près d'une cascade.  Cherche par là et tu le trouveras peut-être."
+ },
+ {
+  "en": "The Shine Sprite glows brightly from on top of the Pyramid, but how to get there?",
+  "fr": "Le Soleil brille en haut de la pyramide, mais comment y arriver ?"
+ },
+ {
+  "en": "The Snowmans Head",
+  "fr": "La tête du Bonhomme de neige"
+ },
+ {
+  "en": "The Toad's Lava-Wheel, which power's their Lava Castle, appears to have Silver Stars in it!",
+  "fr": "La roue de lave des Toads, qui alimente leur château de lave, semble contenir des étoiles d'argent !"
+ },
+ {
+  "en": "The Top of the Clock",
+  "fr": "Le sommet de l'horloge"
+ },
+ {
+  "en": "The Top of the Town",
+  "fr": "Le haut de la ville"
+ },
+ {
+  "en": "The Underground Lake",
+  "fr": "Le lac souterrain"
+ },
+ {
+  "en": "The Volcano has been rather volatile recently, perhaps due to a Shine Sprite?",
+  "fr": "Le volcan est plutôt agité ces derniers temps, peut-être à cause d'un Soleil ?"
+ },
+ {
+  "en": "The back door is locked, you need 10 Shine Sprites to unlock it.",
+  "fr": "La porte de derrière est verrouillée, il faut 10 Soleils pour l'ouvrir."
+ },
+ {
+  "en": "The door is locked.  You can't get in...",
+  "fr": "La porte est verrouillée.  Tu ne peux pas entrer..."
+ },
+ {
+  "en": "The ground I'm standing on is the tiles used for the bottom floor of the Castle,",
+  "fr": "Le sol sur lequel je suis, ce sont les dalles du rez-de-chaussée du château,"
+ },
+ {
+  "en": "The name's Bond, James Bond.",
+  "fr": "Mon nom est Bond, James Bond."
+ },
+ {
+  "en": "The old elevator here was expanded about a month ago...",
+  "fr": "Le vieil ascenseur a été agrandi il y a environ un mois..."
+ },
+ {
+  "en": "The outskirts of the Mushroom Kingdom (also known here as Tutorial #2)",
+  "fr": "Les abords du Royaume Champignon (aussi appelés ici Tutoriel n° 2)"
+ },
+ {
+  "en": "The room on the far right side of the Castle has been unlocked!",
+  "fr": "La salle tout à droite du château est ouverte !"
+ },
+ {
+  "en": "There are <b>Switches up there...</b>",
+  "fr": "Il y a des <b>interrupteurs là-haut...</b>"
+ },
+ {
+  "en": "There is no other side to this door, so it won't open!",
+  "fr": "Il n'y a rien de l'autre côté de cette porte, alors elle ne s'ouvre pas !"
+ },
+ {
+  "en": "There is your 16 Star Coin prize!!  Go on!  Run up to it and embrace it!",
+  "fr": "Voilà ta récompense des 16 Pièces Étoiles !!  Vas-y !  Cours la prendre dans tes bras !"
+ },
+ {
+  "en": "There must be a way to <i>Stomp</i> underwater, but how?",
+  "fr": "Il doit y avoir un moyen de <i>charger au sol</i> sous l'eau, mais comment ?"
+ },
+ {
+  "en": "There was an <b>Invisible Platform</b> here all along;  ...   ..   .... Good-Bye",
+  "fr": "Il y avait une <b>plateforme invisible</b> ici depuis le début ;  ...   ..   .... Au revoir"
+ },
+ {
+  "en": "There we go ....     ...        ..  .....   ..  ....  .   .......  ..  .  Oh!   Too Much Invisibility!",
+  "fr": "Et voilà ....     ...        ..  .....   ..  ....  .   .......  ..  .  Oh !   Trop d'invisibilité !"
+ },
+ {
+  "en": "There's no such thing as a Secret Passage in Princess Peach's Castle!",
+  "fr": "Il n'existe aucun passage secret dans le château de la Princesse Peach !"
+ },
+ {
+  "en": "Theres an island in the sky; journey upwards, past turbulent winds, past flying koopas, past even a butterfly(!!!), to reach the Floating Island in the Sky",
+  "fr": "Il y a une île dans le ciel ; monte, au-delà des vents violents, des Koopas volants, et même d'un papillon (!!!), pour atteindre l'île flottante dans le ciel"
+ },
+ {
+  "en": "They are broken!!!!!",
+  "fr": "Ils sont cassés !!!!!"
+ },
+ {
+  "en": "This Door is Locked!",
+  "fr": "Cette porte est verrouillée !"
+ },
+ {
+  "en": "This Door is Locked! Maybe there's a key somewhere nearby",
+  "fr": "Cette porte est verrouillée ! Il y a peut-être une clé dans le coin"
+ },
+ {
+  "en": "This Door is also Locked! There should be another Key somewhere here.",
+  "fr": "Cette porte aussi est verrouillée ! Il devrait y avoir une autre clé par ici."
+ },
+ {
+  "en": "This File is already Empty",
+  "fr": "Ce fichier est déjà vide"
+ },
+ {
+  "en": "This door is locked!",
+  "fr": "Cette porte est verrouillée !"
+ },
+ {
+  "en": "This door is locked.  You need 1 Shine Sprite to open it.",
+  "fr": "Cette porte est verrouillée.  Il faut 1 Soleil pour l'ouvrir."
+ },
+ {
+  "en": "This door is locked; you need a key from Bowser to open it!",
+  "fr": "Cette porte est verrouillée ; il faut une clé de Bowser pour l'ouvrir !"
+ },
+ {
+  "en": "This door won't open with just any number of Shine Sprites....  You'll need a <i>special</i> Shine Sprite to get through",
+  "fr": "Cette porte ne s'ouvre pas avec n'importe quel nombre de Soleils....  Il te faut un Soleil <i>spécial</i> pour passer"
+ },
+ {
+  "en": "This elevator was getting way too crowded, so we....",
+  "fr": "Cet ascenseur devenait bien trop bondé, alors on...."
+ },
+ {
+  "en": "This game, even though it doesn't seem like it, uses a lot of textures ripped from Nintendo's Super Mario 64.",
+  "fr": "Même si ça ne se voit pas, ce jeu utilise beaucoup de textures tirées de Super Mario 64 de Nintendo."
+ },
+ {
+  "en": "This here looks like one powerful Sling Star...",
+  "fr": "Ça m'a l'air d'être une Étoile Lance-pierre puissante..."
+ },
+ {
+  "en": "This is Big Boo's GIANT Cable Room.  Be careful not to slip.",
+  "fr": "Voici la salle des câbles GÉANTS du Grand Boo.  Attention à ne pas glisser."
+ },
+ {
+  "en": "This is a Painting Room; kind of bare, except for the fact there is a whole WORLD inside that painting over there.  Go under it and press UP to Jump into it.",
+  "fr": "Voici une salle à tableaux ; assez vide, sauf qu'il y a un MONDE entier dans ce tableau là-bas.  Mets-toi dessous et appuie sur HAUT pour sauter dedans."
+ },
+ {
+  "en": "This is our Lava-Wheel!!",
+  "fr": "Voici notre roue de lave !!"
+ },
+ {
+  "en": "This part of the game isn't in this version of the port yet.",
+  "fr": "Cette partie du jeu n'est pas encore dans cette version du portage."
+ },
+ {
+  "en": "This room always makes me feel sad.",
+  "fr": "Cette salle me rend toujours triste."
+ },
+ {
+  "en": "This wall tile existed all over the place in the Castle from Super Mario 64",
+  "fr": "Ces dalles murales étaient partout dans le château de Super Mario 64"
+ },
+ {
+  "en": "Tick Tock Clock",
+  "fr": "Horloge tic-tac"
+ },
+ {
+  "en": "Tick-Tock Clock\n(Mini Course #3)",
+  "fr": "Horloge tic-tac\n(Mini-niveau n° 3)"
+ },
+ {
+  "en": "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!",
+  "fr": "À l'est du Pays du Bonhomme de neige trône une majestueuse sculpture de glace..  Mais attends !!  Il y a un Soleil dedans !!"
+ },
+ {
+  "en": "To use a Sling Star, jump in and preform the Spin Attack to blast off!",
+  "fr": "Pour utiliser une Étoile Lance-pierre, saute dedans et fais l'attaque toupie pour décoller !"
+ },
+ {
+  "en": "Toad on the Left:  .....That means that we can get to the final rooms of the Castle and save the Princess!!!",
+  "fr": "Toad de gauche :  .....Ça veut dire qu'on peut atteindre les dernières salles du château et sauver la Princesse !!!"
+ },
+ {
+  "en": "Toad on the Right:  .....Bowser must've locked up the Princess inside his own castle,  Bowser's Castle!",
+  "fr": "Toad de droite :  .....Bowser a dû enfermer la Princesse dans son propre château, le château de Bowser !"
+ },
+ {
+  "en": "Toad on the Right:  ....But Bowser isn't foolish enough to just leave the Princess inside her own Castle!",
+  "fr": "Toad de droite :  ....Mais Bowser n'est pas assez bête pour laisser la Princesse dans son propre château !"
+ },
+ {
+  "en": "Toad to Left:    .... Even I don't think Mario is that good!!",
+  "fr": "Toad de gauche :    .... Même moi, je ne crois pas que Mario soit si fort !!"
+ },
+ {
+  "en": "Toad to Left:    ........ I'll take refuge at Bowser's Castle, just in case!!!!",
+  "fr": "Toad de gauche :    ........ Je vais me réfugier au château de Bowser, au cas où !!!!"
+ },
+ {
+  "en": "Toad to Left:  .... They have guards around every corner and every gate....",
+  "fr": "Toad de gauche :  .... Il y a des gardes à chaque coin et à chaque porte...."
+ },
+ {
+  "en": "Toad to Left:  ......!!!!... You look exhausted!!!",
+  "fr": "Toad de gauche :  ......!!!!... Tu as l'air épuisé !!!"
+ },
+ {
+  "en": "Toad to Left:  ......it's utterly impossible to sneak in....",
+  "fr": "Toad de gauche :  ......il est absolument impossible d'entrer en douce...."
+ },
+ {
+  "en": "Toad to Left:  .....The only way in is through the air;  far above the gates and towers....",
+  "fr": "Toad de gauche :  .....Le seul moyen d'entrer, c'est par les airs ;  bien au-dessus des portes et des tours...."
+ },
+ {
+  "en": "Toad to Left:  ....No... Just last month, me and my family went to on a vacation to Bowser's Castle...",
+  "fr": "Toad de gauche :  ....Non... Le mois dernier, ma famille et moi sommes partis en vacances au château de Bowser..."
+ },
+ {
+  "en": "Toad to Right:    ......But didn't you hear Bowser?!?!   He has this Orb of Power or something!!",
+  "fr": "Toad de droite :    ......Mais tu n'as pas entendu Bowser ?!?!   Il a cet Orbe de Pouvoir ou un truc du genre !!"
+ },
+ {
+  "en": "Toad to Right: .....The Sling Star!!!!",
+  "fr": "Toad de droite : .....L'Étoile Lance-pierre !!!!"
+ },
+ {
+  "en": "Toad:  ....Mario is Bowser's archenemy;  Bowser would never let Mario get that close to stopping him.",
+  "fr": "Toad :  ....Mario est l'ennemi juré de Bowser ;  Bowser ne laisserait jamais Mario s'approcher assez pour l'arrêter."
+ },
+ {
+  "en": "Toad:  ....The guards at the gate around Bowser's Castle would let in a Toad or Goomba...",
+  "fr": "Toad :  ....Les gardes aux portes du château de Bowser laisseraient entrer un Toad ou un Goomba..."
+ },
+ {
+  "en": "Toad:  ....but if Mario shows up, they would obviously refuse to let him in...",
+  "fr": "Toad :  ....mais si Mario se présente, ils refuseraient évidemment de le laisser entrer..."
+ },
+ {
+  "en": "Toads on the Left: No!  That's not it!  We're here to celebrate the day Mario defeated Bowser...",
+  "fr": "Toads de gauche : Non !  Ce n'est pas ça !  On est là pour fêter le jour où Mario a vaincu Bowser..."
+ },
+ {
+  "en": "Toads: Woah!  Mario you surprised me!...",
+  "fr": "Toads : Waouh !  Mario, tu m'as surpris !..."
+ },
+ {
+  "en": "Top of the Castle:\nStar Room",
+  "fr": "Haut du château :\nSalle de l'étoile"
+ },
+ {
+  "en": "Top of the Castle:\nThe Staircase",
+  "fr": "Haut du château :\nL'escalier"
+ },
+ {
+  "en": "Travel to the empty Basement and collect the lonely Shine Sprite there...  Don't worry about finding that poor thing, it's just sitting out there in the open... It's not as if it's a trap or anything...",
+  "fr": "Va dans le sous-sol vide et récupère le Soleil solitaire qui s'y trouve...  Pas de souci pour le trouver, il traîne là, bien en vue... Ce n'est pas comme si c'était un piège ou quoi..."
+ },
+ {
+  "en": "Trekking for 8 Red-Coins",
+  "fr": "Expédition pour 8 pièces rouges"
+ },
+ {
+  "en": "Tricky Triangles",
+  "fr": "Triangles traîtres"
+ },
+ {
+  "en": "Turbo",
+  "fr": "Turbo"
+ },
+ {
+  "en": "Um.... Sorry about that....",
+  "fr": "Euh.... Désolé pour ça...."
+ },
+ {
+  "en": "Under the Castle:\nBasement",
+  "fr": "Sous le château :\nSous-sol"
+ },
+ {
+  "en": "Unlock Everything: %s",
+  "fr": "Tout débloquer : %s"
+ },
+ {
+  "en": "Use the 'Rocket Fludd' to\n Blast upwards and access\nmany hidden secrets!",
+  "fr": "Utilise le « J.E.T. Fusée » pour\n t'envoler et atteindre\nplein de secrets cachés !"
+ },
+ {
+  "en": "Utilize the prowess of thus Cannon to facilitate one's approach upon the golden disk awaiting atop mycelium.",
+  "fr": "Use de la puissance de ce canon afin de faciliter ton approche du disque doré qui attend au sommet du mycélium."
+ },
+ {
+  "en": "Vanish Cap (invisible)",
+  "fr": "Casquette d'invisibilité"
+ },
+ {
+  "en": "W00T!! Yeah!!  75% of the Shne Sprites completed!  I hope you're doing the same thing with Star Coins...",
+  "fr": "OUAIS !! Ouais !!  75 % des Soleils trouvés !  J'espère que tu fais pareil avec les Pièces Étoiles..."
+ },
+ {
+  "en": "WARNING: HEAVY MACHINERY IN OPERATION HERE.  WE ARE NOT LIABLE FOR ANY INJURIES THAT MAY OCCUR.",
+  "fr": "ATTENTION : MACHINES LOURDES EN SERVICE.  NOUS DÉCLINONS TOUTE RESPONSABILITÉ EN CAS DE BLESSURE."
+ },
+ {
+  "en": "Welcome to Frosty Fludd.  Be careful not to slip on the Ice.",
+  "fr": "Bienvenue au J.E.T. givré.  Attention à ne pas glisser sur la glace."
+ },
+ {
+  "en": "Welcome to Wet-Dry World! It's named as thus due to the fact the Water Level will raise and lower with a touch of of a switch.  And to help you travel through the water faster, you can use Turbo Fludd! Ohh? Where's Turbo Fludd?",
+  "fr": "Bienvenue au Monde trempé-séché ! Il s'appelle ainsi parce que le niveau de l'eau monte et descend d'une simple pression sur un interrupteur.  Et pour nager plus vite, tu peux utiliser le J.E.T. Turbo ! Ohh ? Où est le J.E.T. Turbo ?"
+ },
+ {
+  "en": "Welcome to the <b>Magma Maze</b>!  Let's see if you can navigate these passages of Lava, Enemies and Water before you lose your mind!",
+  "fr": "Bienvenue dans le <b>labyrinthe de magma</b> !  Voyons si tu peux traverser ces passages de lave, d'ennemis et d'eau sans devenir fou !"
+ },
+ {
+  "en": "Welcome to the Toad Fortress!!!",
+  "fr": "Bienvenue à la forteresse des Toads !!!"
+ },
+ {
+  "en": "Welcome to the windswept, grassy hills of the Secret of the Sky!  Eight Red Coins can be found along here, and in the sky above.  Be sure to find them all.",
+  "fr": "Bienvenue sur les collines herbeuses balayées par le vent du Secret du ciel !  Huit pièces rouges se trouvent par ici, et dans le ciel au-dessus.  Trouve-les toutes."
+ },
+ {
+  "en": "Wet Dry World",
+  "fr": "Monde trempé-séché"
+ },
+ {
+  "en": "Wet-Dry World",
+  "fr": "Monde trempé-séché"
+ },
+ {
+  "en": "Wet-Dry World\n(Mini Course #2)",
+  "fr": "Monde trempé-séché\n(Mini-niveau n° 2)"
+ },
+ {
+  "en": "Wet-Dry World is called Wet-Dry World for a reason, use that to reach the top.",
+  "fr": "Le Monde trempé-séché porte ce nom pour une bonne raison, sers-t'en pour atteindre le sommet."
+ },
+ {
+  "en": "Whenever you get hurt by an attack, your HP is displayed on the top of the screen in a Pie shape.",
+  "fr": "Quand une attaque te blesse, tes PV s'affichent en haut de l'écran sous forme de camembert."
+ },
+ {
+  "en": "Whoever said math can't hurt is dead wrong;  these Triangles will flip, murder, squish, rotate, bite and scratch you until you're dead!  Well, maybe not all of those, but you get the idea...",
+  "fr": "Qui a dit que les maths ne font pas mal se trompe lourdement ;  ces triangles vont te retourner, t'assassiner, t'écraser, te faire tourner, te mordre et te griffer jusqu'à ce que mort s'ensuive !  Bon, peut-être pas tout ça, mais tu as compris l'idée..."
+ },
+ {
+  "en": "Why are you staring at me?!?!?!?",
+  "fr": "Pourquoi tu me regardes comme ça ?!?!?!?"
+ },
+ {
+  "en": "Why didn't Runouw (the developer) program me to be able to Jump?!?!",
+  "fr": "Pourquoi Runouw (le développeur) ne m'a pas programmé pour sauter ?!?!"
+ },
+ {
+  "en": "Wing Cap",
+  "fr": "Casquette ailée"
+ },
+ {
+  "en": "With all the other Toads returning, this place is starting to feel lively again! ",
+  "fr": "Avec le retour des autres Toads, cet endroit redevient vivant ! "
+ },
+ {
+  "en": "Word is that the entrance is above a Staircase of somekind, and it drops off here.",
+  "fr": "Il paraît que l'entrée est au-dessus d'un genre d'escalier, et qu'elle arrive ici."
+ },
+ {
+  "en": "Wow!  I'm really impressed...",
+  "fr": "Waouh !  Je suis vraiment impressionné..."
+ },
+ {
+  "en": "Wow!!",
+  "fr": "Waouh !!"
+ },
+ {
+  "en": "Wow!! The 'Secret of the Mushroom' is Full of 1-UP Mushrooms!\n\n Can you find them all?\n\n (Pokeshroom! Gotcha Catch 'Em All! Pokeshroom!)",
+  "fr": "Waouh !! Le « Secret du champignon » est plein de Champignons 1-UP !\n\n Peux-tu tous les trouver ?\n\n (Pokéchampi ! Attrapez-les tous ! Pokéchampi !)"
+ },
+ {
+  "en": "Wow!!! Look how huge that Snowman is!!",
+  "fr": "Waouh !!! Regarde comme ce Bonhomme de neige est énorme !!"
+ },
+ {
+  "en": "X: start with the nozzles\nfound here",
+  "fr": "X : commencer avec les buses\ntrouvées ici"
+ },
+ {
+  "en": "X: start without\nany nozzle",
+  "fr": "X : commencer sans\naucune buse"
+ },
+ {
+  "en": "YES!! Finally I see someone else in the Castle other than me!!",
+  "fr": "OUI !! Enfin quelqu'un d'autre que moi dans le château !!"
+ },
+ {
+  "en": "YES!!!!",
+  "fr": "OUI !!!!"
+ },
+ {
+  "en": "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting yiou barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!",
+  "fr": "Youpi ! Le J.E.T. Turbo ! Il te permet de foncer à travers les ennemis en les écartant, pour passer en force des endroits très difficiles.  Et le meilleur, c'est que tu es (presque) invincible !"
+ },
+ {
+  "en": "You can not Stomp on blocks underwater;  hmmm...  Maybe if the block wasn't underwater, you could break it.",
+  "fr": "On ne peut pas charger au sol sur les blocs sous l'eau ;  hmmm...  Si le bloc n'était pas sous l'eau, tu pourrais peut-être le casser."
+ },
+ {
+  "en": "You can run by double tapping Right or Left.\nIn the air you can press Down to Lunge or Dive forwards\nAlso, while on ducking/crouching on the ground, you can backflip off the ground by quickly pressing Up and back.",
+  "fr": "Tu peux courir en appuyant deux fois sur Droite ou Gauche.\nEn l'air, appuie sur Bas pour plonger en avant.\nAccroupi au sol, tu peux faire un salto arrière en appuyant vite sur Haut et en arrière."
+ },
+ {
+  "en": "You can take this Warp-Pipe to Princess Peaches Castle\n(Get on top of it and press down to enter)",
+  "fr": "Ce tuyau mène au château de la Princesse Peach\n(Monte dessus et appuie sur Bas pour entrer)"
+ },
+ {
+  "en": "You can use this Warp-Pipe to return to Castle.",
+  "fr": "Tu peux prendre ce tuyau pour retourner au château."
+ },
+ {
+  "en": "You could go either Right ot the Cruising Ship, or Left, to the Floating Mansion in the Sky.",
+  "fr": "Tu peux aller à droite vers le navire de croisière, ou à gauche, vers le manoir flottant dans le ciel."
+ },
+ {
+  "en": "You got Boo's Key to the Staircase",
+  "fr": "Tu as obtenu la clé de Boo de l'escalier"
+ },
+ {
+  "en": "You got Boo's Key to the West Tower (a.k.a. The Cable Room).",
+  "fr": "Tu as obtenu la clé de Boo de la tour Ouest (alias la salle des câbles)."
+ },
+ {
+  "en": "You got a Star Coin!",
+  "fr": "Tu as obtenu une Pièce Étoile !"
+ },
+ {
+  "en": "You have 1 of Bowser's Keys!  There should be 3 more inside the Main Hall!",
+  "fr": "Tu as 1 des clés de Bowser !  Il doit en rester 3 dans le hall principal !"
+ },
+ {
+  "en": "You have 15 Shine Sprites! But have you gone back and earned more Stars in the previous courses yet?",
+  "fr": "Tu as 15 Soleils ! Mais es-tu retourné gagner plus d'étoiles dans les niveaux précédents ?"
+ },
+ {
+  "en": "You have 2 Bowser Keys!  The Cannon is now unlocked!  Use it to reach the upper story!",
+  "fr": "Tu as 2 clés de Bowser !  Le canon est débloqué !  Utilise-le pour atteindre l'étage !"
+ },
+ {
+  "en": "You have 3 Bowser Keys!  One more!",
+  "fr": "Tu as 3 clés de Bowser !  Plus qu'une !"
+ },
+ {
+  "en": "You have all 4 Bowser Keys!",
+  "fr": "Tu as les 4 clés de Bowser !"
+ },
+ {
+  "en": "You have collected %d Star Coins.",
+  "fr": "Tu as récupéré %d Pièces Étoiles."
+ },
+ {
+  "en": "You have collected your First Star Coin!!",
+  "fr": "Tu as récupéré ta première Pièce Étoile !!"
+ },
+ {
+  "en": "You just jump into it and press X to Spin around and blast up!!",
+  "fr": "Saute dedans et appuie sur X pour tourner et décoller !!"
+ },
+ {
+  "en": "You know, swimming is <b>great</b> exercise, you should try it!",
+  "fr": "Tu sais, la natation, c'est un <b>super</b> exercice, tu devrais essayer !"
+ },
+ {
+  "en": "You know....",
+  "fr": "Tu sais...."
+ },
+ {
+  "en": "You need a special <b>Red Shine Sprite</b> to open this door!",
+  "fr": "Il te faut un <b>Soleil rouge</b> spécial pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 16 Star Coins (Star COINS, not Shine Sprites) to unlock this door!",
+  "fr": "Il te faut 16 Pièces Étoiles en tout (des PIÈCES Étoiles, pas des Soleils) pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 2 Shines Sprites to unlock this door!",
+  "fr": "Il te faut 2 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 20 Shine Sprites to unlock this door!",
+  "fr": "Il te faut 20 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 24 Shine Sprites to unlock this door!",
+  "fr": "Il te faut 24 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 3 Shines Sprites to unlock this door!",
+  "fr": "Il te faut 3 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 32 Shine Sprites to unlock this door",
+  "fr": "Il te faut 32 Soleils en tout pour ouvrir cette porte"
+ },
+ {
+  "en": "You need a total of 32 Star Coins (Star COINS, not Shine Sprites) to unlock this door!",
+  "fr": "Il te faut 32 Pièces Étoiles en tout (des PIÈCES Étoiles, pas des Soleils) pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 48 Star Coins (Star COINS, not Shine Sprites) to unlock this door!",
+  "fr": "Il te faut 48 Pièces Étoiles en tout (des PIÈCES Étoiles, pas des Soleils) pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 5 Shines Sprites to unlock this door!",
+  "fr": "Il te faut 5 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 5 Star Coins (Star COINS, not Shine Sprites) to unlock this door!",
+  "fr": "Il te faut 5 Pièces Étoiles en tout (des PIÈCES Étoiles, pas des Soleils) pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 64 Star Coins (Star COINS, not Shine Sprites) to unlock this door!",
+  "fr": "Il te faut 64 Pièces Étoiles en tout (des PIÈCES Étoiles, pas des Soleils) pour ouvrir cette porte !"
+ },
+ {
+  "en": "You need a total of 8 Shine Sprites to unlock this door!",
+  "fr": "Il te faut 8 Soleils en tout pour ouvrir cette porte !"
+ },
+ {
+  "en": "You now have enough Shine Sprites to open another door;  maybe this one will lead to Bowser.",
+  "fr": "Tu as maintenant assez de Soleils pour ouvrir une autre porte ;  peut-être que celle-ci mène à Bowser."
+ },
+ {
+  "en": "You see, I found this Sumbit-Your-Joke contest on the internet...",
+  "fr": "Tu vois, j'ai trouvé ce concours « Envoie ta blague » sur Internet..."
+ },
+ {
+  "en": "You see....",
+  "fr": "Tu vois...."
+ },
+ {
+  "en": "Your First Shine Sprite! Yay!",
+  "fr": "Ton premier Soleil ! Youpi !"
+ },
+ {
+  "en": "Your are not my Rival!  Go Away and bring Mario!",
+  "fr": "Tu n'es pas mon rival !  Va-t'en et ramène Mario !"
+ },
+ {
+  "en": "got",
+  "fr": "obtenue"
+ },
+ {
+  "en": "no",
+  "fr": "non"
+ },
+ {
+  "en": "not got",
+  "fr": "non obtenue"
+ },
+ {
+  "en": "yes",
+  "fr": "oui"
+ },
+ {
+  "en": "Room %-6s  %3d/%3d tiles  Star %d",
+  "fr": "Salle %-6s  %3d/%3d tuiles  Étoile %d"
+ },
+ {
+  "en": "Speed: %6.2f, %6.2f",
+  "fr": "Vitesse : %6.2f, %6.2f"
+ },
+ {
+  "en": "Water: %5.0f  Power: %5.1f",
+  "fr": "Eau : %5.0f  Puissance : %5.1f"
+ },
+ {
+  "en": "King Bob-omb: %-22s",
+  "fr": "Roi Bob-omb : %-22s"
+ },
+ {
+  "en": "Nozzle load: %d ms (%d/%d read ahead)",
+  "fr": "Buse : %d ms (%d/%d lues d'avance)"
+ },
+ {
+  "en": "Lives: %d  Red coins: %d  Silver: %d",
+  "fr": "Vies : %d  Rouges : %d  Argent : %d"
+ },
+ {
+  "en": "RAM: %.1f MB app, %.1f MB linear free",
+  "fr": "RAM : %.1f Mo appli, %.1f Mo linéaire libre"
+ },
+ {
+  "en": "Load ms: %d tiles %d bg %d col %d obj",
+  "fr": "Chargement ms : %d tuiles %d fond %d col %d obj"
+ },
+ {
+  "en": "Read ahead: %d ready %d not  %.1f MB",
+  "fr": "Lecture anticipée : %d prêts %d non  %.1f Mo"
+ },
+ {
+  "en": "beaten",
+  "fr": "vaincu"
+ },
+ {
+  "en": "not in this room",
+  "fr": "pas dans cette salle"
+ },
+ {
+  "en": "\u001b[31mno gfx %d%d, %.1f MB\u001b[0m",
+  "fr": "\u001b[31mpas de gfx %d%d, %.1f Mo\u001b[0m"
+ },
+ {
+  "en": "waiting",
+  "fr": "attend"
+ },
+ {
+  "en": "talking",
+  "fr": "parle"
+ },
+ {
+  "en": "fighting",
+  "fr": "combat"
+ },
+ {
+  "en": "dying",
+  "fr": "meurt"
+ },
+ {
+  "en": "gone",
+  "fr": "parti"
+ },
+ {
+  "en": "START         Pause",
+  "fr": "START         Pause"
+ },
+ {
+  "en": "Walk twice quickly to run; jump again",
+  "fr": "Marche 2 fois vite pour courir ; saute"
+ },
+ {
+  "en": "on landing: double and triple jumps.",
+  "fr": "en atterrissant : double, triple saut."
+ },
+ {
+  "en": "Pound in the air, read signs on the",
+  "fr": "Charge en l'air, lis les panneaux au"
+ },
+ {
+  "en": "ground.",
+  "fr": "sol."
+ },
+ {
+  "en": "%s: go on            \n",
+  "fr": "%s : continuer            \n"
+ },
+ {
+  "en": "%s: no button there now",
+  "fr": "%s : plus aucun bouton"
+ },
+ {
+  "en": "Controls",
+  "fr": "Commandes"
+ },
+ {
+  "en": "Button 1",
+  "fr": "Bouton 1"
+ },
+ {
+  "en": "Button 2",
+  "fr": "Bouton 2"
+ },
+ {
+  "en": "Press a button      START: cancel",
+  "fr": "Appuie sur un bouton     START : annuler"
+ },
+ {
+  "en": "A: change   X: clear   Y: defaults   B: back",
+  "fr": "A : changer  X : vider  Y : défaut  B : retour"
+ },
+ {
+  "en": "%s is on %s.",
+  "fr": "%s est sur %s."
+ },
+ {
+  "en": "Give it to %s instead?",
+  "fr": "Le donner à %s à la place ?"
+ },
+ {
+  "en": "A: yes      B: no",
+  "fr": "A : oui      B : non"
+ },
+ {
+  "en": "Put every button back",
+  "fr": "Remettre tous les boutons"
+ },
+ {
+  "en": "as it was at first?",
+  "fr": "comme au début ?"
+ },
+ {
+  "en": "D-Pad Up",
+  "fr": "Croix Haut"
+ },
+ {
+  "en": "D-Pad Down",
+  "fr": "Croix Bas"
+ },
+ {
+  "en": "D-Pad Left",
+  "fr": "Croix Gauche"
+ },
+ {
+  "en": "D-Pad Right",
+  "fr": "Croix Droite"
+ },
+ {
+  "en": "C-Pad Up",
+  "fr": "Stick Haut"
+ },
+ {
+  "en": "C-Pad Down",
+  "fr": "Stick Bas"
+ },
+ {
+  "en": "C-Pad Left",
+  "fr": "Stick Gauche"
+ },
+ {
+  "en": "C-Pad Right",
+  "fr": "Stick Droite"
+ },
+ {
+  "en": "Walk left",
+  "fr": "Aller à gauche"
+ },
+ {
+  "en": "Walk right",
+  "fr": "Aller à droite"
+ },
+ {
+  "en": "Up (doors)",
+  "fr": "Haut (portes)"
+ },
+ {
+  "en": "Down (dive)",
+  "fr": "Bas (plonger)"
+ },
+ {
+  "en": "Jump",
+  "fr": "Sauter"
+ },
+ {
+  "en": "Spin",
+  "fr": "Toupie"
+ },
+ {
+  "en": "Pound / read",
+  "fr": "Charge / lire"
+ },
+ {
+  "en": "FLUDD",
+  "fr": "J.E.T."
+ },
+ {
+  "en": "Nozzle",
+  "fr": "Buse"
+ },
+ {
+  "en": "Zoom in",
+  "fr": "Zoom avant"
+ },
+ {
+  "en": "Zoom out",
+  "fr": "Zoom arrière"
+ },
+ {
+  "en": "No Star Selected",
+  "fr": "Aucune étoile choisie"
+ },
+ {
+  "en": "You are within the Castle Grounds",
+  "fr": "Tu es dans les jardins du château"
+ }
+]
