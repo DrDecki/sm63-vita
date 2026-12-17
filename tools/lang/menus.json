@@ -179,7 +179,7 @@
   "fr": "J.E.T.",
   "es": "ACUAC",
   "it": "SPLAC 3000",
-  "de": "Dreckweg 08/15"
+  "de": "Dreckweg 08/17"
  },
  {
   "en": "Options",
@@ -302,24 +302,24 @@
  },
  {
   "en": "Bob-Omb Battle Field",
-  "fr": "Bataille Bob-omb",
-  "es": "Campo de batalla Bob-omb",
-  "it": "Campo di battaglia Bob-omba",
-  "de": "Bob-omb-Schlachtfeld"
+  "fr": "Bataille de Bob-omb",
+  "es": "Campo de los Bob-omb",
+  "it": "Battaglia di Bob-ombe",
+  "de": "Bob-ombs Bombenberg"
  },
  {
   "en": "Snowman's Land",
-  "fr": "Pays du Bonhomme de neige",
-  "es": "Tierra del Muñeco de Nieve",
-  "it": "Terra del pupazzo di neve",
-  "de": "Schneemann-Land"
+  "fr": "Royaume des Neiges",
+  "es": "País de Nieve",
+  "it": "Terra Innevata",
+  "de": "Frostbeulen Frust"
  },
  {
   "en": "Hazy Maze Cave",
-  "fr": "Caverne brumeuse",
-  "es": "Cueva Laberinto Brumosa",
-  "it": "Grotta del labirinto nebbioso",
-  "de": "Nebel-Labyrinth-Höhle"
+  "fr": "Caverne Brumeuse",
+  "es": "Cueva del Laberinto",
+  "it": "Grotta Labirinto",
+  "de": "Grüne Giftgrotte"
  },
  {
   "en": "Boo's Mansion",
@@ -330,45 +330,45 @@
  },
  {
   "en": "Lethal Lava Land",
-  "fr": "Pays de la lave mortelle",
-  "es": "Tierra de Lava Letal",
-  "it": "Terra della lava letale",
-  "de": "Tödliches Lavaland"
+  "fr": "Laves Fatales",
+  "es": "Tierra del Fuego",
+  "it": "Landa della lava letale",
+  "de": "Lava Lagune"
  },
  {
   "en": "Tall Tall Mountain",
-  "fr": "Trop haute montagne",
-  "es": "Montaña Altísima",
-  "it": "Montagna altissima",
-  "de": "Riesenberg"
+  "fr": "Trop Haute Montagne",
+  "es": "Montaña Escarpada",
+  "it": "Monte Gigante",
+  "de": "Fliegenpilz Fiasko"
  },
  {
   "en": "Rainbow Ride",
-  "fr": "Course arc-en-ciel",
-  "es": "Paseo Arcoíris",
-  "it": "Corsa arcobaleno",
-  "de": "Regenbogen-Fahrt"
+  "fr": "Course Arc-en-ciel",
+  "es": "Camino del Arco Iris",
+  "it": "Cammino Arcobaleno",
+  "de": "Regenbogen Raserei"
  },
  {
   "en": "Shifting Sand Land",
-  "fr": "Désert des sables mouvants",
-  "es": "Tierra de Arenas Movedizas",
-  "it": "Terra delle sabbie mobili",
-  "de": "Treibsand-Land"
+  "fr": "Sables Trop Mouvants",
+  "es": "Arenas Ardientes",
+  "it": "Deserto Ingoiatutto",
+  "de": "Wobiwaba Wüste"
  },
  {
   "en": "Wet-Dry World",
-  "fr": "Monde trempé-séché",
-  "es": "Mundo Húmedo-Seco",
-  "it": "Mondo bagnasciuga",
-  "de": "Nass-Trocken-Welt"
+  "fr": "Monde Trempé-Séché",
+  "es": "Ciudad Esponja",
+  "it": "Bagna Asciuga",
+  "de": "Atlantis Aquaria"
  },
  {
   "en": "Tick Tock Clock",
-  "fr": "Horloge tic-tac",
+  "fr": "Horloge Tic-Tac",
   "es": "Reloj Tic Tac",
-  "it": "Orologio tic-tac",
-  "de": "Tick-Tack-Uhr"
+  "it": "Pendolo Tictoccato",
+  "de": "Tick Tack Trauma"
  },
  {
   "en": "Course 1:",

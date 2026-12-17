@@ -13,7 +13,7 @@
  },
  {
   "en": "\nHazy Maze Cave\n\nEntrance Area",
-  "fr": "\nCaverne brumeuse\n\nEntrée"
+  "fr": "\nCaverne Brumeuse\n\nEntrée"
  },
  {
   "en": "\nVersion %s    \nBuild %s    \n",
@@ -145,7 +145,7 @@
  },
  {
   "en": "\"<i> I'm gonna get some Ice Cream in Snowman's Land</i>\"",
-  "fr": "\"<i> Je vais aller manger une glace au Pays du Bonhomme de neige</i>\""
+  "fr": "\"<i> Je vais aller manger une glace au Royaume des Neiges</i>\""
  },
  {
   "en": "'Switch' to the Secret Room",
@@ -185,7 +185,7 @@
  },
  {
   "en": "(Now <b>Ram</b> into King Boo using Turbo Fludd!)",
-  "fr": "(Maintenant, <b>fonce</b> sur le Roi Boo avec le J.E.T. Turbo !)"
+  "fr": "(Maintenant, <b>fonce</b> sur le Roi Boo avec la Turbobuse !)"
  },
  {
   "en": "(Remember: <b>X</b> is Spin Attack, and <b>DOWN</b> while airborne dives forward)",
@@ -301,7 +301,7 @@
  },
  {
   "en": "............The Bully-Toad War (initials are B.T.W.) started and has been raging on for sometime now....",
-  "fr": "............La guerre Brutos-Toads (en abrégé G.B.T.) a éclaté et fait rage depuis un bon moment maintenant...."
+  "fr": "............La guerre Voyous-Toads (en abrégé G.V.T.) a éclaté et fait rage depuis un bon moment maintenant...."
  },
  {
   "en": "...........He never returned......",
@@ -333,7 +333,7 @@
  },
  {
   "en": "........But with the arrival of these 5 Shine Sprites, somehow the Bullies have turned evil.",
-  "fr": "........Mais avec l'arrivée de ces 5 Soleils, les Brutos sont devenus méchants, on ne sait comment."
+  "fr": "........Mais avec l'arrivée de ces 5 Soleils, les Voyous sont devenus méchants, on ne sait comment."
  },
  {
   "en": "........Could you go over there and check out what's going on?",
@@ -369,7 +369,7 @@
  },
  {
   "en": ".......<i>Why Did I even take that Sling Star!!</i>........",
-  "fr": ".......<i>Pourquoi j'ai pris cette Étoile Lance-pierre !!</i>........"
+  "fr": ".......<i>Pourquoi j'ai pris cet Anneau étoile !!</i>........"
  },
  {
   "en": ".......Ah Well.......",
@@ -381,7 +381,7 @@
  },
  {
   "en": ".......Because the Bully-Toad War ended, this place has been slowly returning to normal.",
-  "fr": ".......Depuis la fin de la guerre Brutos-Toads, cet endroit redevient peu à peu normal."
+  "fr": ".......Depuis la fin de la guerre Voyous-Toads, cet endroit redevient peu à peu normal."
  },
  {
   "en": ".......Because the War ended, I'm no longer needed to run the Cannons.",
@@ -493,7 +493,7 @@
  },
  {
   "en": "......One of our Toad sqaudrons managed to inflitrate the Bully Tower;  he found this <b>Key</b>, it in doing so, got himself badly injured.",
-  "fr": "......Une de nos escouades de Toads a réussi à infiltrer la tour des Brutos ;  il a trouvé cette <b>clé</b>, mais il a été gravement blessé."
+  "fr": "......Une de nos escouades de Toads a réussi à infiltrer la tour des Voyous ;  il a trouvé cette <b>clé</b>, mais il a été gravement blessé."
  },
  {
   "en": "......Yay!  The war is over!",
@@ -537,7 +537,7 @@
  },
  {
   "en": ".....You can take that Sling Star to get up into the mountains or....",
-  "fr": ".....Tu peux prendre cette Étoile Lance-pierre pour monter dans les montagnes ou...."
+  "fr": ".....Tu peux prendre cet Anneau étoile pour monter dans les montagnes ou...."
  },
  {
   "en": ".....Zzzz...Zzzzz..Zzzz",
@@ -557,7 +557,7 @@
  },
  {
   "en": "....For the past several years, the Bullies and Toads have lived peacefully among each other.",
-  "fr": "....Depuis des années, les Brutos et les Toads vivaient en paix les uns avec les autres."
+  "fr": "....Depuis des années, les Voyous et les Toads vivaient en paix les uns avec les autres."
  },
  {
   "en": "....However, you better be careful in there.  It <i>is</i> a maze;  an <i>icy</i> one too.",
@@ -573,7 +573,7 @@
  },
  {
   "en": "....I think there is a secret passageway right above the Hazy Maze Cave painting...",
-  "fr": "....Je crois qu'il y a un passage secret juste au-dessus du tableau de la Caverne brumeuse..."
+  "fr": "....Je crois qu'il y a un passage secret juste au-dessus du tableau de la Caverne Brumeuse..."
  },
  {
   "en": "....I'm mad that I'm not a playable character...",
@@ -605,7 +605,7 @@
  },
  {
   "en": "....Take that!! Evil Bullies....",
-  "fr": "....Prenez ça !! Méchants Brutos...."
+  "fr": "....Prenez ça !! Méchants Voyous...."
  },
  {
   "en": "....The Left Flank just got hit by a Bob-Omb!!!!",
@@ -869,7 +869,7 @@
  },
  {
   "en": "<b><i>Eddie: </i></b>Up this elevator;  actually, you know what, take the Sling Star over there.",
-  "fr": "<b><i>Eddie : </i></b>Prends cet ascenseur ;  en fait, tu sais quoi, prends plutôt l'Étoile Lance-pierre là-bas."
+  "fr": "<b><i>Eddie : </i></b>Prends cet ascenseur ;  en fait, tu sais quoi, prends plutôt l'Anneau étoile là-bas."
  },
  {
   "en": "<b><i>Never gonna    Give    you   up!  </b></i>",
@@ -881,7 +881,7 @@
  },
  {
   "en": "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'SHIFT'</b> to switch between the different Fludds you have collected!  Go on!  Press it!",
-  "fr": "<b><i>Oh là là...</b></i>  Avec le J.E.T. Planeur, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'SHIFT'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !"
+  "fr": "<b><i>Oh là là...</b></i>  Avec l'Aérobuse, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'SHIFT'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !"
  },
  {
   "en": "<b>AAAAAHHHHH!!!!!!!!!!</b>",
@@ -1001,7 +1001,7 @@
  },
  {
   "en": "A Long time ago, Wet-Dry World suffered from Global Warming, and the lower City sunk from rising water-levels.  Using the Cannon, find the lost city and the Red-Coins inside it.",
-  "fr": "Il y a longtemps, le Monde trempé-séché a subi le réchauffement climatique, et la ville basse a été engloutie par la montée des eaux.  Avec le canon, trouve la cité perdue et les pièces rouges qu'elle cache."
+  "fr": "Il y a longtemps, le Monde Trempé-Séché a subi le réchauffement climatique, et la ville basse a été engloutie par la montée des eaux.  Avec le canon, trouve la cité perdue et les pièces rouges qu'elle cache."
  },
  {
   "en": "A Secret passage lies hidden inside the Blue Toad's Fortress... if only you could find it..",
@@ -1009,7 +1009,7 @@
  },
  {
   "en": "A Sling-Star has appeared.",
-  "fr": "Une Étoile Lance-pierre est apparue."
+  "fr": "Un Anneau étoile est apparu."
  },
  {
   "en": "A Toad:    AAAHHH!!!",
@@ -1157,15 +1157,15 @@
  },
  {
   "en": "Big Boo's Balcony",
-  "fr": "Le balcon du Grand Boo"
+  "fr": "Le balcon du Big Boo"
  },
  {
   "en": "Big Boo's Library is just above you.\nBut Since ghosts can float, no material path to it was built...",
-  "fr": "La bibliothèque du Grand Boo est juste au-dessus de toi.\nMais comme les fantômes flottent, aucun chemin n'y a été construit..."
+  "fr": "La bibliothèque du Big Boo est juste au-dessus de toi.\nMais comme les fantômes flottent, aucun chemin n'y a été construit..."
  },
  {
   "en": "Big Boo: Mwahaha! Welcome to my Mansion, Mario.  Come on up to my Balcony, IF YOU CAN GET THERE!!  I've locked all the doors that you 'humans' need to get up to my balcony. MWAHHAAHA!",
-  "fr": "Grand Boo : Mwahaha ! Bienvenue dans mon manoir, Mario.  Monte donc sur mon balcon, SI TU PEUX Y ARRIVER !!  J'ai verrouillé toutes les portes dont vous, les « humains », avez besoin pour y monter. MWAHHAAHA !"
+  "fr": "Big Boo : Mwahaha ! Bienvenue dans mon manoir, Mario.  Monte donc sur mon balcon, SI TU PEUX Y ARRIVER !!  J'ai verrouillé toutes les portes dont vous, les « humains », avez besoin pour y monter. MWAHHAAHA !"
  },
  {
   "en": "Blast off to the Lonely Mushroom",
@@ -1173,23 +1173,23 @@
  },
  {
   "en": "Bob-Omb Battlefield:\n(Course #1)",
-  "fr": "Bataille Bob-omb :\n(Niveau n° 1)"
+  "fr": "Bataille de Bob-omb :\n(Niveau n° 1)"
  },
  {
   "en": "Bob-Omb Battlefield:\nSecret of the Mountain",
-  "fr": "Bataille Bob-omb :\nLe secret de la montagne"
+  "fr": "Bataille de Bob-omb :\nLe secret de la montagne"
  },
  {
   "en": "Bob-omb Battle Field",
-  "fr": "Bataille Bob-omb"
+  "fr": "Bataille de Bob-omb"
  },
  {
   "en": "Bob-omb Battlefield",
-  "fr": "Bataille Bob-omb"
+  "fr": "Bataille de Bob-omb"
  },
  {
   "en": "Bobomb Battlefield",
-  "fr": "Bataille Bob-omb"
+  "fr": "Bataille de Bob-omb"
  },
  {
   "en": "Boo's Mansion",
@@ -1521,7 +1521,7 @@
  },
  {
   "en": "Buried deep in the upper mountains of Snowman's Land lies an Igloo;  it may be small on the outside, but inside, ... well, that's a secret.",
-  "fr": "Enfoui en haut des montagnes du Pays du Bonhomme de neige se trouve un igloo ;  il est peut-être petit de l'extérieur, mais à l'intérieur, ... eh bien, c'est un secret."
+  "fr": "Enfoui en haut des montagnes du Royaume des Neiges se trouve un igloo ;  il est peut-être petit de l'extérieur, mais à l'intérieur, ... eh bien, c'est un secret."
  },
  {
   "en": "But <b>Beware:</b>  The Lava Wheel can easily pull you into the lava, resulting in an <b>Instant Death.....</b>",
@@ -1629,7 +1629,7 @@
  },
  {
   "en": "Chief Chilly",
-  "fr": "Chef Frisquet"
+  "fr": "Givros"
  },
  {
   "en": "Circle Pad: walk, tap twice to run\nA / B: jump (again on landing for\n   double and triple jumps)\nDown: dive    X: spin\nL in the air: ground pound\nL in front of a sign: read it\nR: FLUDD   D-Pad Up/Down: nozzles\nSTART: pause\n",
@@ -1657,7 +1657,7 @@
  },
  {
   "en": "Currently In: Pit Room\n<- Entrance Room\n-> Bottomless Pit\nV Side Room\n^ Upper Hazy Maze Cave",
-  "fr": "Tu es ici : salle du gouffre\n<- Salle d'entrée\n-> Gouffre sans fond\nV Salle latérale\n^ Caverne brumeuse (haut)"
+  "fr": "Tu es ici : salle du gouffre\n<- Salle d'entrée\n-> Gouffre sans fond\nV Salle latérale\n^ Caverne Brumeuse (haut)"
  },
  {
   "en": "DANGER!\n\nToxic Maze Below",
@@ -1689,7 +1689,7 @@
  },
  {
   "en": "Did you know that there is a secret passage near the Snowman's Land painting?",
-  "fr": "Tu savais qu'il y a un passage secret près du tableau du Pays du Bonhomme de neige ?"
+  "fr": "Tu savais qu'il y a un passage secret près du tableau du Royaume des Neiges ?"
  },
  {
   "en": "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Firey Castle, over a Sea of Lava 100 miles wide!",
@@ -1833,7 +1833,7 @@
  },
  {
   "en": "Edie: .....We can use the Super Sling Star that is locked in the uppermost tower!!",
-  "fr": "Eddie : .....On peut utiliser la Super Étoile Lance-pierre enfermée dans la plus haute tour !!"
+  "fr": "Eddie : .....On peut utiliser le Super Anneau étoile enfermé dans la plus haute tour !!"
  },
  {
   "en": "Edie: .....Yes!!!",
@@ -1841,7 +1841,7 @@
  },
  {
   "en": "Edie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!",
-  "fr": "Eddie : Mario, il faut vite récupérer assez de Soleils pour briser le sort et atteindre l'Étoile Lance-pierre !!"
+  "fr": "Eddie : Mario, il faut vite récupérer assez de Soleils pour briser le sort et atteindre l'Anneau étoile !!"
  },
  {
   "en": "Emergency Exit",
@@ -1877,7 +1877,7 @@
  },
  {
   "en": "Find the pool hidden in Hazy Maze Cave and recover the Shine Sprite.",
-  "fr": "Trouve le bassin caché dans la Caverne brumeuse et récupère le Soleil."
+  "fr": "Trouve le bassin caché dans la Caverne Brumeuse et récupère le Soleil."
  },
  {
   "en": "Five Silver Stars are hidden around this place... Now to find them....",
@@ -1949,19 +1949,19 @@
  },
  {
   "en": "Hazy Maze Cave",
-  "fr": "Caverne brumeuse"
+  "fr": "Caverne Brumeuse"
  },
  {
   "en": "Hazy Maze Cave\n(Course #3)",
-  "fr": "Caverne brumeuse\n(Niveau n° 3)"
+  "fr": "Caverne Brumeuse\n(Niveau n° 3)"
  },
  {
   "en": "Hazy Maze Cave\nSide Room",
-  "fr": "Caverne brumeuse\nSalle latérale"
+  "fr": "Caverne Brumeuse\nSalle latérale"
  },
  {
   "en": "Hazy Maze Cave - Haze",
-  "fr": "Caverne brumeuse - Brume"
+  "fr": "Caverne Brumeuse - Brume"
  },
  {
   "en": "He <i>'Claims'</i> that there is a secret passage that leads to this room.",
@@ -1977,7 +1977,7 @@
  },
  {
   "en": "Here in Tall Tall Mountain, anyone who can climb all the way to the top deserves a reward.  Your reward... is a Shine Sprite...",
-  "fr": "Ici, à la Trop haute montagne, celui qui grimpe jusqu'au sommet mérite une récompense.  Ta récompense... c'est un Soleil..."
+  "fr": "Ici, à la Trop Haute Montagne, celui qui grimpe jusqu'au sommet mérite une récompense.  Ta récompense... c'est un Soleil..."
  },
  {
   "en": "Here, give me some of your Invisibility Cap, and I'll be able to walk through these bars.",
@@ -1993,15 +1993,15 @@
  },
  {
   "en": "Hover",
-  "fr": "Planeur"
+  "fr": "Aérobuse"
  },
  {
   "en": "Hover Fludd also can be used to regain balance if you slip off a Platform high in the air.  Also, if you run out of Water, but aren't anywhere near a River or Pool, you can refill your water by collecting a 'Water Bottle' like the one on that Mushroom over there.",
-  "fr": "Le J.E.T. Planeur sert aussi à retrouver l'équilibre si tu glisses d'une plateforme en hauteur.  Et si tu n'as plus d'eau loin de toute rivière ou de tout bassin, tu peux faire le plein en ramassant une « bouteille d'eau » comme celle sur ce champignon là-bas."
+  "fr": "L'Aérobuse sert aussi à retrouver l'équilibre si tu glisses d'une plateforme en hauteur.  Et si tu n'as plus d'eau loin de toute rivière ou de tout bassin, tu peux faire le plein en ramassant une « bouteille d'eau » comme celle sur ce champignon là-bas."
  },
  {
   "en": "Hover, Rocket and Turbo nozzles",
-  "fr": "Buses Planeur, Fusée et Turbo"
+  "fr": "Aérobuse, Catabuse et Turbobuse"
  },
  {
   "en": "However, after Bowser invaded the castle, 5 Silver Stars have gotten themselves trapped within our Lava Wheel.",
@@ -2045,7 +2045,7 @@
  },
  {
   "en": "Hzy Maze Cave:\nSecret of the Lake",
-  "fr": "Caverne brumeuse :\nLe secret du lac"
+  "fr": "Caverne Brumeuse :\nLe secret du lac"
  },
  {
   "en": "I am a Toad...",
@@ -2065,7 +2065,7 @@
  },
  {
   "en": "I heard that Big Boo always keeps a Shine Sprite up on his balcony...  If only all those doors weren't locked, then you'd be able to reach the top easily!  Oh wait, even with the doors unlocked, it'll still be a challenge...",
-  "fr": "Il paraît que le Grand Boo garde toujours un Soleil sur son balcon...  Si toutes ces portes n'étaient pas verrouillées, tu pourrais monter facilement !  Oh, attends, même avec les portes ouvertes, ce serait quand même difficile..."
+  "fr": "Il paraît que le Big Boo garde toujours un Soleil sur son balcon...  Si toutes ces portes n'étaient pas verrouillées, tu pourrais monter facilement !  Oh, attends, même avec les portes ouvertes, ce serait quand même difficile..."
  },
  {
   "en": "I heard that there's a Secret Hallway around here.",
@@ -2125,7 +2125,7 @@
  },
  {
   "en": "I'm <i>not</i> entering Hazy Maze Cave!!",
-  "fr": "Je n'entre <i>pas</i> dans la Caverne brumeuse !!"
+  "fr": "Je n'entre <i>pas</i> dans la Caverne Brumeuse !!"
  },
  {
   "en": "I'm absolutely sure it's in this hallway;",
@@ -2181,7 +2181,7 @@
  },
  {
   "en": "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use SHIFT to switch easily.",
-  "fr": "Dans cette énigme, il faut passer souvent du J.E.T. Turbo au J.E.T. Fusée ; pour aller plus vite, utilise SHIFT pour changer facilement."
+  "fr": "Dans cette énigme, il faut passer souvent de la Turbobuse à la Catabuse ; pour aller plus vite, utilise SHIFT pour changer facilement."
  },
  {
   "en": "In: Vertical Hallway\n<- Goomba Pit\nV Side Room\n^ Pit Room",
@@ -2229,7 +2229,7 @@
  },
  {
   "en": "It is one of the few Safe Haven's here in Lethal Lava Land ever since the Bully-Toad War started.",
-  "fr": "C'est l'un des rares refuges du Pays de la lave mortelle depuis le début de la guerre Brutos-Toads."
+  "fr": "C'est l'un des rares refuges des Laves Fatales depuis le début de la guerre Voyous-Toads."
  },
  {
   "en": "It is very creepy... you walk up it, and there is <i>no end!!</i>",
@@ -2361,7 +2361,7 @@
  },
  {
   "en": "Kamek: I've wasted enough time here. So I'll leave you trapped here with my Big Bully!",
-  "fr": "Kamek : J'ai perdu assez de temps ici. Je te laisse enfermé avec mon Gros Bruto !"
+  "fr": "Kamek : J'ai perdu assez de temps ici. Je te laisse enfermé avec mon Grand Voyou !"
  },
  {
   "en": "Kamek: I've wasted enough time here. So I'll leave you trapped here with my goomba's!",
@@ -2437,19 +2437,19 @@
  },
  {
   "en": "Lethal Lava Land",
-  "fr": "Pays de la lave mortelle"
+  "fr": "Laves Fatales"
  },
  {
   "en": "Lethal Lava Land\n(Course #5)",
-  "fr": "Pays de la lave mortelle\n(Niveau n° 5)"
+  "fr": "Laves Fatales\n(Niveau n° 5)"
  },
  {
   "en": "Lethal Lava Land:\nInside the Volcano",
-  "fr": "Pays de la lave mortelle :\nDans le volcan"
+  "fr": "Laves Fatales :\nDans le volcan"
  },
  {
   "en": "Lethal Lava Land:\nSecret of the Fortress",
-  "fr": "Pays de la lave mortelle :\nLe secret de la forteresse"
+  "fr": "Laves Fatales :\nLe secret de la forteresse"
  },
  {
   "en": "Level Designer Room\n\n\nJump into a painting to enter and create your very own level!",
@@ -2469,7 +2469,7 @@
  },
  {
   "en": "Made a different way up there!  Via SLINGSTAR!!!",
-  "fr": "Je suis monté par un autre chemin !  En ÉTOILE LANCE-PIERRE !!"
+  "fr": "Je suis monté par un autre chemin !  En ANNEAU ÉTOILE !!"
  },
  {
   "en": "Make your way across this wacky world of Chronoic Chaos.",
@@ -2525,7 +2525,7 @@
  },
  {
   "en": "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.",
-  "fr": "Près du labyrinthe de glace, le Chef Frisquet attend quiconque ose le défier..  Qui sait, la récompense est peut-être un Soleil."
+  "fr": "Près du labyrinthe de glace, Givros attend quiconque ose le défier..  Qui sait, la récompense est peut-être un Soleil."
  },
  {
   "en": "New",
@@ -2661,19 +2661,19 @@
  },
  {
   "en": "Rainbow Ride",
-  "fr": "Course arc-en-ciel"
+  "fr": "Course Arc-en-ciel"
  },
  {
   "en": "Rainbow Ride:\n(Course #7)",
-  "fr": "Course arc-en-ciel :\n(Niveau n° 7)"
+  "fr": "Course Arc-en-ciel :\n(Niveau n° 7)"
  },
  {
   "en": "Rainbow Ride:\nSecret of the Triangle Tower",
-  "fr": "Course arc-en-ciel :\nLe secret de la tour triangulaire"
+  "fr": "Course Arc-en-ciel :\nLe secret de la tour triangulaire"
  },
  {
   "en": "Raindbow Ride",
-  "fr": "Course arc-en-ciel"
+  "fr": "Course Arc-en-ciel"
  },
  {
   "en": "Red Coins can be tricky, but did you know that they can actually flip you off (the platform)?",
@@ -2733,7 +2733,7 @@
  },
  {
   "en": "Rocket",
-  "fr": "Fusée"
+  "fr": "Catabuse"
  },
  {
   "en": "Rooms: go there (A), B back, L/R ten at a time, X power-ups",
@@ -2765,11 +2765,11 @@
  },
  {
   "en": "Shifting Sand Land",
-  "fr": "Désert des sables mouvants"
+  "fr": "Sables Trop Mouvants"
  },
  {
   "en": "Shifting Sand Land\n(Mini Course #1)",
-  "fr": "Désert des sables mouvants\n(Mini-niveau n° 1)"
+  "fr": "Sables Trop Mouvants\n(Mini-niveau n° 1)"
  },
  {
   "en": "Shine Sprite < %d >: %s",
@@ -2801,31 +2801,31 @@
  },
  {
   "en": "Sinking Sand Land",
-  "fr": "Désert des sables mouvants"
+  "fr": "Sables Trop Mouvants"
  },
  {
   "en": "Snowman's Land",
-  "fr": "Pays du Bonhomme de neige"
+  "fr": "Royaume des Neiges"
  },
  {
   "en": "Snowman's Land\n(Course #2)",
-  "fr": "Pays du Bonhomme de neige\n(Niveau n° 2)"
+  "fr": "Royaume des Neiges\n(Niveau n° 2)"
  },
  {
   "en": "Snowman's Land, as you can tell by the name, is named after the giant Snowman here.  On such an important landmark must lie a Shine Sprite.",
-  "fr": "Le Pays du Bonhomme de neige, comme son nom l'indique, doit son nom au Bonhomme de neige géant qui s'y trouve.  Sur un monument aussi important, il doit y avoir un Soleil."
+  "fr": "Le Royaume des Neiges, comme son nom l'indique, doit son nom au Bonhomme de neige géant qui s'y trouve.  Sur un monument aussi important, il doit y avoir un Soleil."
  },
  {
   "en": "Snowman's Land:\nInside the Igloo",
-  "fr": "Pays du Bonhomme de neige :\nDans l'igloo"
+  "fr": "Royaume des Neiges :\nDans l'igloo"
  },
  {
   "en": "Snowman's Land:\nThe Secret of the Igloo",
-  "fr": "Pays du Bonhomme de neige :\nLe secret de l'igloo"
+  "fr": "Royaume des Neiges :\nLe secret de l'igloo"
  },
  {
   "en": "Snowmans Land",
-  "fr": "Pays du Bonhomme de neige"
+  "fr": "Royaume des Neiges"
  },
  {
   "en": "So you say you've collected %d Shine Sprites already....",
@@ -2861,15 +2861,15 @@
  },
  {
   "en": "Tall Tall Mountain",
-  "fr": "Trop haute montagne"
+  "fr": "Trop Haute Montagne"
  },
  {
   "en": "Tall Tall Mountain\n(Course #6)",
-  "fr": "Trop haute montagne\n(Niveau n° 6)"
+  "fr": "Trop Haute Montagne\n(Niveau n° 6)"
  },
  {
   "en": "Tall Tall Mountain:\nSecret of the Mountainside",
-  "fr": "Trop haute montagne :\nLe secret du flanc de montagne"
+  "fr": "Trop Haute Montagne :\nLe secret du flanc de montagne"
  },
  {
   "en": "Terror Theme",
@@ -2885,11 +2885,11 @@
  },
  {
   "en": "That Blue-Brick tower t0 the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...",
-  "fr": "Cette tour de briques bleues à droite a un petit rebord plein de secrets, mais il est trop haut sans le J.E.T. Fusée..."
+  "fr": "Cette tour de briques bleues à droite a un petit rebord plein de secrets, mais il est trop haut sans la Catabuse..."
  },
  {
   "en": "That Toad over there near the Tall Tall Mountain Painting...",
-  "fr": "Ce Toad là-bas, près du tableau de la Trop haute montagne..."
+  "fr": "Ce Toad là-bas, près du tableau de la Trop Haute Montagne..."
  },
  {
   "en": "That clock over there is unsually large....",
@@ -2905,7 +2905,7 @@
  },
  {
   "en": "The Ancent Pyramid of Shifting Sand Land is the burial site of the Koopa Pharoah, Yuuzgonadai.",
-  "fr": "L'ancienne pyramide du Désert des sables mouvants est le tombeau du pharaon Koopa, Yuuzgonadai."
+  "fr": "L'ancienne pyramide des Sables Trop Mouvants est le tombeau du pharaon Koopa, Yuuzgonadai."
  },
  {
   "en": "The Backyard of the Castle has opened up.  Maybe you can visit Peach's Garden; there might be a Shine Sprite there.",
@@ -2917,15 +2917,15 @@
  },
  {
   "en": "The Bully's Door is unlocked!  But we don't have anybody else to infiltrate",
-  "fr": "La porte des Brutos est ouverte !  Mais on n'a plus personne à infiltrer"
+  "fr": "La porte des Voyous est ouverte !  Mais on n'a plus personne à infiltrer"
  },
  {
   "en": "The Bully's Tower",
-  "fr": "La tour des Brutos"
+  "fr": "La tour des Voyous"
  },
  {
   "en": "The Bully-Toad War (abbreviated as: B.T.W.) is reaching it's climax!  The Blue Toad's now have the key to victory, but can you help them achieve it?",
-  "fr": "La guerre Brutos-Toads (en abrégé : G.B.T.) atteint son paroxysme !  Les Toads bleus ont maintenant la clé de la victoire, mais peux-tu les aider à l'obtenir ?"
+  "fr": "La guerre Voyous-Toads (en abrégé : G.V.T.) atteint son paroxysme !  Les Toads bleus ont maintenant la clé de la victoire, mais peux-tu les aider à l'obtenir ?"
  },
  {
   "en": "The Caged Shine Sprite",
@@ -3045,7 +3045,7 @@
  },
  {
   "en": "The Secret to Tall Tall Mountain... remains hidden near a Waterfall.  search around there and maybe you'll find it.",
-  "fr": "Le secret de la Trop haute montagne... reste caché près d'une cascade.  Cherche par là et tu le trouveras peut-être."
+  "fr": "Le secret de la Trop Haute Montagne... reste caché près d'une cascade.  Cherche par là et tu le trouveras peut-être."
  },
  {
   "en": "The Shine Sprite glows brightly from on top of the Pyramid, but how to get there?",
@@ -3181,11 +3181,11 @@
  },
  {
   "en": "This here looks like one powerful Sling Star...",
-  "fr": "Ça m'a l'air d'être une Étoile Lance-pierre puissante..."
+  "fr": "Ça m'a l'air d'être un Anneau étoile puissant..."
  },
  {
   "en": "This is Big Boo's GIANT Cable Room.  Be careful not to slip.",
-  "fr": "Voici la salle des câbles GÉANTS du Grand Boo.  Attention à ne pas glisser."
+  "fr": "Voici la salle des câbles GÉANTS du Big Boo.  Attention à ne pas glisser."
  },
  {
   "en": "This is a Painting Room; kind of bare, except for the fact there is a whole WORLD inside that painting over there.  Go under it and press UP to Jump into it.",
@@ -3209,19 +3209,19 @@
  },
  {
   "en": "Tick Tock Clock",
-  "fr": "Horloge tic-tac"
+  "fr": "Horloge Tic-Tac"
  },
  {
   "en": "Tick-Tock Clock\n(Mini Course #3)",
-  "fr": "Horloge tic-tac\n(Mini-niveau n° 3)"
+  "fr": "Horloge Tic-Tac\n(Mini-niveau n° 3)"
  },
  {
   "en": "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!",
-  "fr": "À l'est du Pays du Bonhomme de neige trône une majestueuse sculpture de glace..  Mais attends !!  Il y a un Soleil dedans !!"
+  "fr": "À l'est du Royaume des Neiges trône une majestueuse sculpture de glace..  Mais attends !!  Il y a un Soleil dedans !!"
  },
  {
   "en": "To use a Sling Star, jump in and preform the Spin Attack to blast off!",
-  "fr": "Pour utiliser une Étoile Lance-pierre, saute dedans et fais l'attaque toupie pour décoller !"
+  "fr": "Pour utiliser un Anneau étoile, saute dedans et fais l'attaque toupie pour décoller !"
  },
  {
   "en": "Toad on the Left:  .....That means that we can get to the final rooms of the Castle and save the Princess!!!",
@@ -3269,7 +3269,7 @@
  },
  {
   "en": "Toad to Right: .....The Sling Star!!!!",
-  "fr": "Toad de droite : .....L'Étoile Lance-pierre !!!!"
+  "fr": "Toad de droite : .....L'Anneau étoile !!!!"
  },
  {
   "en": "Toad:  ....Mario is Bowser's archenemy;  Bowser would never let Mario get that close to stopping him.",
@@ -3313,7 +3313,7 @@
  },
  {
   "en": "Turbo",
-  "fr": "Turbo"
+  "fr": "Turbobuse"
  },
  {
   "en": "Um.... Sorry about that....",
@@ -3329,7 +3329,7 @@
  },
  {
   "en": "Use the 'Rocket Fludd' to\n Blast upwards and access\nmany hidden secrets!",
-  "fr": "Utilise le « J.E.T. Fusée » pour\n t'envoler et atteindre\nplein de secrets cachés !"
+  "fr": "Utilise le « Catabuse » pour\n t'envoler et atteindre\nplein de secrets cachés !"
  },
  {
   "en": "Utilize the prowess of thus Cannon to facilitate one's approach upon the golden disk awaiting atop mycelium.",
@@ -3353,7 +3353,7 @@
  },
  {
   "en": "Welcome to Wet-Dry World! It's named as thus due to the fact the Water Level will raise and lower with a touch of of a switch.  And to help you travel through the water faster, you can use Turbo Fludd! Ohh? Where's Turbo Fludd?",
-  "fr": "Bienvenue au Monde trempé-séché ! Il s'appelle ainsi parce que le niveau de l'eau monte et descend d'une simple pression sur un interrupteur.  Et pour nager plus vite, tu peux utiliser le J.E.T. Turbo ! Ohh ? Où est le J.E.T. Turbo ?"
+  "fr": "Bienvenue au Monde Trempé-Séché ! Il s'appelle ainsi parce que le niveau de l'eau monte et descend d'une simple pression sur un interrupteur.  Et pour nager plus vite, tu peux utiliser la Turbobuse ! Ohh ? Où est la Turbobuse ?"
  },
  {
   "en": "Welcome to the <b>Magma Maze</b>!  Let's see if you can navigate these passages of Lava, Enemies and Water before you lose your mind!",
@@ -3369,19 +3369,19 @@
  },
  {
   "en": "Wet Dry World",
-  "fr": "Monde trempé-séché"
+  "fr": "Monde Trempé-Séché"
  },
  {
   "en": "Wet-Dry World",
-  "fr": "Monde trempé-séché"
+  "fr": "Monde Trempé-Séché"
  },
  {
   "en": "Wet-Dry World\n(Mini Course #2)",
-  "fr": "Monde trempé-séché\n(Mini-niveau n° 2)"
+  "fr": "Monde Trempé-Séché\n(Mini-niveau n° 2)"
  },
  {
   "en": "Wet-Dry World is called Wet-Dry World for a reason, use that to reach the top.",
-  "fr": "Le Monde trempé-séché porte ce nom pour une bonne raison, sers-t'en pour atteindre le sommet."
+  "fr": "Le Monde Trempé-Séché porte ce nom pour une bonne raison, sers-t'en pour atteindre le sommet."
  },
  {
   "en": "Whenever you get hurt by an attack, your HP is displayed on the top of the screen in a Pie shape.",
@@ -3445,7 +3445,7 @@
  },
  {
   "en": "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting yiou barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!",
-  "fr": "Youpi ! Le J.E.T. Turbo ! Il te permet de foncer à travers les ennemis en les écartant, pour passer en force des endroits très difficiles.  Et le meilleur, c'est que tu es (presque) invincible !"
+  "fr": "Youpi ! La Turbobuse ! Il te permet de foncer à travers les ennemis en les écartant, pour passer en force des endroits très difficiles.  Et le meilleur, c'est que tu es (presque) invincible !"
  },
  {
   "en": "You can not Stomp on blocks underwater;  hmmm...  Maybe if the block wasn't underwater, you could break it.",

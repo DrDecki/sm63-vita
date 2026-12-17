@@ -187,7 +187,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 		{-93.38f, -6.75f, 0.8889f}, // MAP_C7
 		{-93.38f, -6.75f, 0.8889f}, // MAP_C7_KNOWN
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M1
-		{-57.38f, -5.62f, 0.8889f}, // MAP_M1_KNOWN
+		{-57.38f, -4.50f, 0.8889f}, // MAP_M1_KNOWN
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M2
 		{-57.38f, -5.62f, 0.8889f}, // MAP_M2_KNOWN
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M3
@@ -257,7 +257,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M1
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M1_KNOWN
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M2
-		{-57.38f, -5.62f, 0.8889f}, // MAP_M2_KNOWN
+		{-57.38f, -4.50f, 0.8889f}, // MAP_M2_KNOWN
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M3
 		{-57.38f, -4.50f, 0.8889f}, // MAP_M3_KNOWN
 		{-7.88f, -7.88f, 0.8889f}, // STA_NO
