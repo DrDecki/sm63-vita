@@ -2,6 +2,7 @@
 
 #include <string.h>
 #include "controls.h"
+#include "lang.h"
 
 // Circle Pad values go up to about 156; stay clear of the resting drift. Up and
 // down want twice as much (doors, dives)
@@ -43,13 +44,13 @@ const char *controlButtonName(u32 key)
 {
 	for (int i = 0; i < controlButtonCount; i++)
 		if (controlButtons[i] == key)
-			return buttonNames[i];
+			return tr(buttonNames[i]);
 	return "-";
 }
 
 const char *controlName(Control c)
 {
-	return c < CT_COUNT ? names[c] : "";
+	return c < CT_COUNT ? tr(names[c]) : "";
 }
 
 static void need(void)

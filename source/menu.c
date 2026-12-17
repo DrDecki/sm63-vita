@@ -47,6 +47,7 @@ typedef struct {
 } Button;
 
 static C2D_SpriteSheet titleSheet, titleStarSheet, menuSheet, menubgSheet;
+static int menuLang; // the language of menuSheet's pictures (lang.h)
 static C2D_TextBuf textBuf;
 static Scr scr, next;
 static int tick, fadeOut, fadeIn, result;
@@ -65,7 +66,12 @@ static int storyFrame;    // 0 to 22: the side panel slides in while a file is p
 static int panelFile;     // the file the panel was opened for, kept while it slides out
 static bool copying, deleting;
 // the language's row in Options (not in the original), under Mute Music's
+// Options, not in the original: the language's row (made like "Menu - BG Quality")
+// under Controls, and its three "Menu - Comps Speed Button" places (LOW, MEDIUM,
+// HIGH) showing the languages before, at and after the one picked
 #define LANG_ROW_Y 46.5f
+static const float langSlotX[3] = { -78.25f, -1.8f, 78.2f };
+static float langSlotScale[3], langSlotAlpha[3], langSlotSin[3][2];
 // "Menu (Main Clip)", frame 1, also has two Xtra Buttons (red and green, 17.5
 // pixels square above the stage, out of sight) that set CurrentPlayer to "Mario"
 // or "Luigi": left out, Luigi comes from C-4's Luigi Door (main.c)
@@ -210,7 +216,7 @@ static void buttonPress(Button *b)
 
 static void piece(int id, float x, float y, float s, float rot, float alpha)
 {
-	animDrawPiece(menuSheet, id, menu_sprite_info[id], x, y, s, s, rot, alpha);
+	animDrawPiece(menuSheet, id, menu_sprite_info[menuLang][id], x, y, s, s, rot, alpha);
 }
 
 // "Menu Background Clip": its hills ("Menu BG Hills BG", "Menu BG Hills Close BG")
@@ -366,8 +372,15 @@ static void enter(Scr s)
 		break;
 	case SCR_OPTIONS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 3; i++) {
 			optScale[i] = optAlpha[i] = 100;
+			// "Comps Speed Button": ysin and rsin start at random(10); the one
+			// picked at 120 and alpha 100, the others at alpha 50
+			langSlotSin[i][0] = rand() % 1000 / 100.0f;
+			langSlotSin[i][1] = rand() % 1000 / 100.0f;
+			langSlotScale[i] = i == 1 ? 120 : 100;
+			langSlotAlpha[i] = i == 1 ? 100 : 50;
+		}
 		break;
 	case SCR_EXTRAS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);
@@ -397,6 +410,7 @@ bool menuOpen(bool title)
 	titleSheet = C2D_SpriteSheetLoad("romfs:/gfx/title.t3x");
 	titleStarSheet = C2D_SpriteSheetLoad("romfs:/gfx/titlestar.t3x");
 	menuSheet = C2D_SpriteSheetLoad("romfs:/gfx/menu.t3x");
+	menuLang = langSheetLang("menu");
 	menubgSheet = C2D_SpriteSheetLoad("romfs:/gfx/menubg.t3x");
 	bgInit();
 	transSheet = C2D_SpriteSheetLoad("romfs:/gfx/menutrans.t3x");
@@ -458,6 +472,7 @@ static void setLanguage(int lang)
 		if (menuSheet)
 			C2D_SpriteSheetFree(menuSheet);
 		menuSheet = s;
+		menuLang = langSheetLang("menu");
 	}
 	pauseReload();
 	scoreReload();
@@ -929,8 +944,21 @@ int menuUpdate(u32 down)
 			optScale[i] += ((cursor == i ? 100 : 75) - optScale[i]) / 2;
 			optAlpha[i] += ((cursor == i ? 100 : 50) - optAlpha[i]) / 2;
 		}
-		if (cursor == 2 && (down & (KEY_LEFT | KEY_RIGHT)))
-			setLanguage(gameLang == LANG_EN ? LANG_ES : LANG_EN);
+		// the language's places: they sway and grow while the row is chosen
+		// (_parent.sc == 100), the one picked at 125
+		if (optScale[2] > 99) {
+			for (int i = 0; i < 3; i++) {
+				langSlotScale[i] += ((i == 1 ? 125 : 100) - langSlotScale[i]) / 2;
+				langSlotAlpha[i] += ((i == 1 ? 100 : 50) - langSlotAlpha[i]) / 2;
+				langSlotSin[i][0] += 0.03f;
+				langSlotSin[i][1] += 0.05f;
+			}
+		}
+		if (cursor == 2 && (down & (KEY_LEFT | KEY_RIGHT))) {
+			// clicking a place: _xscale = 140
+			setLanguage((gameLang + (down & KEY_LEFT ? LANG_COUNT - 1 : 1)) % LANG_COUNT);
+			langSlotScale[1] = 140;
+		}
 		if (down & KEY_A) {
 			if (cursor == 0) {
 				// onMouseDown: _xscale = 110, then back
@@ -940,7 +968,9 @@ int menuUpdate(u32 down)
 			} else if (cursor == 1) {
 				remapOpen();
 			} else if (cursor == 2) {
-				setLanguage(gameLang == LANG_EN ? LANG_ES : LANG_EN);
+				// clicking the row: _xscale = 110, and the next one (LOW, MEDIUM, HIGH, LOW...)
+				optScale[2] = 110;
+				setLanguage((gameLang + 1) % LANG_COUNT);
 			} else {
 				buttonPress(&backBtn);
 				go(SCR_MAIN);
@@ -1165,8 +1195,12 @@ void menuDraw(void)
 			// the language (not in the original), under them
 			float ls = optScale[2] / 100, la = optAlpha[2] / 100;
 			piece(MS_LANG, 0, LANG_ROW_Y, ls, 0, la);
-			piece(MS_LANG_EN, 66 * ls, LANG_ROW_Y - 10.1f * ls, ls, 0, la * (gameLang == LANG_EN ? 1 : 0.3f));
-			piece(MS_LANG_ES, 66 * ls, LANG_ROW_Y + 8.05f * ls, ls, 0, la * (gameLang == LANG_ES ? 1 : 0.3f));
+			for (int i = 0; i < 3; i++) {
+				int l = (gameLang + i + LANG_COUNT - 1) % LANG_COUNT;
+				float k = langSlotScale[i] / 100 * ls;
+				piece(MS_LANG_EN + 2 * l + (i == 1), langSlotX[i] * ls, LANG_ROW_Y + (7.05f + sinf(langSlotSin[i][0]) * 5) * ls,
+				      k, sinf(langSlotSin[i][1]) * 5, la * langSlotAlpha[i] / 100);
+			}
 			piece(MS_BACK, backBtn.X, backBtn.y, backBtn.xscale / 100, backBtn.rot, 1);
 			C2D_ViewReset();
 			remapDraw();

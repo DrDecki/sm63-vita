@@ -370,6 +370,10 @@ NOT_DRAWN = ('Toad Button Z', 'hitTest Box', 'Cinema Toad',
              '8-E1-1 Warppipe Remove')  # sinks into the ground when the room starts (world.c)
 
 
+# static texts drawn in another language: the text (lines joined with '\n') -> its translation
+TRANSLATE = {}
+
+
 class Renderer:
     def __init__(self, xfl, mask_mode=False, skip_entities=True, skip_names=(), nearest=False, play_clips=False):
         self.x = xfl
@@ -707,7 +711,15 @@ class Renderer:
         if el.get('autoExpand') == 'true':  # the field grows with its text: no wrapping
             width = 1e9
         words = []  # (text, size, bold, rgba, spacing); '\n' breaks the line
-        for run in el.iter(NS + 'DOMTextRun'):
+        runs = list(el.iter(NS + 'DOMTextRun'))
+        whole = ''.join(r.findtext(NS + 'characters') or '' for r in runs).replace('\r', '\n')
+        if whole in TRANSLATE and runs:
+            # another language (retext.py): one run, the first one's look
+            import copy
+            run = copy.deepcopy(runs[0])
+            run.find(NS + 'characters').text = TRANSLATE[whole]
+            runs = [run]
+        for run in runs:
             a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')
             chars = run.findtext(NS + 'characters') or ''
             size = float(a.get('size', 12)) if a is not None else 12

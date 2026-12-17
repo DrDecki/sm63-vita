@@ -12,11 +12,7 @@ pause_es/exit_btn.png
 pause_es/back_btn.png
 pause_es/return_btn.png
 pause_es/exit_level_btn.png
-pause/shine.png
-pause/star_coin.png
 pause/coin.png
-pause/lives.png
-pause/red_silver.png
 pause/hover_on.png
 pause/hover_off.png
 pause/rocket_on.png
@@ -66,3 +62,6 @@ pause_es/mute_music.png
 pause_es/on.png
 pause_es/off.png
 pause_es/exit_level_off.png
+pause_es/controls.png
+pause_es/on_sel.png
+pause_es/off_sel.png

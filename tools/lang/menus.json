@@ -1,0 +1,443 @@
+[
+ {
+  "en": "STORY",
+  "fr": "HISTOIRE",
+  "es": "PARTIDA",
+  "it": "STORIA",
+  "de": "GESCHICHTE"
+ },
+ {
+  "en": "OPTIONS",
+  "fr": "OPTIONS",
+  "es": "OPCIONES",
+  "it": "OPZIONI",
+  "de": "OPTIONEN"
+ },
+ {
+  "en": "EXTRAS",
+  "fr": "BONUS",
+  "es": "EXTRAS",
+  "it": "EXTRA",
+  "de": "EXTRAS"
+ },
+ {
+  "en": "BACK",
+  "fr": "RETOUR",
+  "es": "ATRÁS",
+  "it": "INDIETRO",
+  "de": "ZURÜCK"
+ },
+ {
+  "en": "CANCEL",
+  "fr": "ANNULER",
+  "es": "CANCELAR",
+  "it": "ANNULLA",
+  "de": "ABBRECHEN"
+ },
+ {
+  "en": "COPY",
+  "fr": "COPIER",
+  "es": "COPIAR",
+  "it": "COPIA",
+  "de": "KOPIEREN"
+ },
+ {
+  "en": "DELETE",
+  "fr": "EFFACER",
+  "es": "BORRAR",
+  "it": "CANCELLA",
+  "de": "LÖSCHEN"
+ },
+ {
+  "en": "CREATE!",
+  "fr": "CRÉER !",
+  "es": "¡CREAR!",
+  "it": "CREA!",
+  "de": "ERSTELLEN!"
+ },
+ {
+  "en": "PLAY!",
+  "fr": "JOUER !",
+  "es": "¡ENTRAR!",
+  "it": "GIOCA!",
+  "de": "SPIELEN!"
+ },
+ {
+  "en": "Yes,",
+  "fr": "Oui,",
+  "es": "Sí,",
+  "it": "Sì,",
+  "de": "Ja,"
+ },
+ {
+  "en": "Delete",
+  "fr": "effacer",
+  "es": "borrar",
+  "it": "cancella",
+  "de": "löschen"
+ },
+ {
+  "en": "No,",
+  "fr": "Non,",
+  "es": "No,",
+  "it": "No,",
+  "de": "Nein,"
+ },
+ {
+  "en": "Keep it",
+  "fr": "garder",
+  "es": "conservar",
+  "it": "tienilo",
+  "de": "behalten"
+ },
+ {
+  "en": "Copy To?",
+  "fr": "Copier vers ?",
+  "es": "¿Copiar a?",
+  "it": "Copia in?",
+  "de": "Kopieren nach?"
+ },
+ {
+  "en": "Credits",
+  "fr": "Crédits",
+  "es": "Créditos",
+  "it": "Crediti",
+  "de": "Mitwirkende"
+ },
+ {
+  "en": "Sound Test",
+  "fr": "Test sonore",
+  "es": "Prueba de sonido",
+  "it": "Test audio",
+  "de": "Soundtest"
+ },
+ {
+  "en": "Mute Music",
+  "fr": "Couper la musique",
+  "es": "Sin música",
+  "it": "Musica disattivata",
+  "de": "Musik aus"
+ },
+ {
+  "en": "ON",
+  "fr": "OUI",
+  "es": "SÍ",
+  "it": "SÌ",
+  "de": "JA"
+ },
+ {
+  "en": "OFF",
+  "fr": "NON",
+  "es": "NO",
+  "it": "NO",
+  "de": "NEIN"
+ },
+ {
+  "en": "File",
+  "fr": "Fichier",
+  "es": "Archivo",
+  "it": "File",
+  "de": "Datei"
+ },
+ {
+  "en": "Controls",
+  "fr": "Commandes",
+  "es": "Controles",
+  "it": "Comandi",
+  "de": "Steuerung"
+ },
+ {
+  "en": "Language:",
+  "fr": "Langue :",
+  "es": "Idioma:",
+  "it": "Lingua:",
+  "de": "Sprache:"
+ },
+ {
+  "en": "NEW!",
+  "fr": "NOUVEAU !",
+  "es": "¡NUEVO!",
+  "it": "NUOVO!",
+  "de": "NEU!"
+ },
+ {
+  "en": "PAUSED",
+  "fr": "PAUSE",
+  "es": "PAUSA",
+  "it": "PAUSA",
+  "de": "PAUSE"
+ },
+ {
+  "en": "Star Map",
+  "fr": "Carte des étoiles",
+  "es": "Mapa estelar",
+  "it": "Mappa stellare",
+  "de": "Sternkarte"
+ },
+ {
+  "en": "Fludd",
+  "fr": "J.E.T.",
+  "es": "ACUAC",
+  "it": "SPLAC 3000",
+  "de": "Dreckweg 08/15"
+ },
+ {
+  "en": "Options",
+  "fr": "Options",
+  "es": "Opciones",
+  "it": "Opzioni",
+  "de": "Optionen"
+ },
+ {
+  "en": "Exit",
+  "fr": "Quitter",
+  "es": "Salir",
+  "it": "Esci",
+  "de": "Verlassen"
+ },
+ {
+  "en": "Back",
+  "fr": "Retour",
+  "es": "Volver",
+  "it": "Indietro",
+  "de": "Zurück"
+ },
+ {
+  "en": "Exit Level",
+  "fr": "Quitter le niveau",
+  "es": "Salir del nivel",
+  "it": "Esci dal livello",
+  "de": "Level verlassen"
+ },
+ {
+  "en": "Quit Game",
+  "fr": "Quitter le jeu",
+  "es": "Salir del juego",
+  "it": "Esci dal gioco",
+  "de": "Spiel beenden"
+ },
+ {
+  "en": "Save",
+  "fr": "Sauvegarder",
+  "es": "Guardar",
+  "it": "Salva",
+  "de": "Speichern"
+ },
+ {
+  "en": "Don't Save",
+  "fr": "Ne pas sauvegarder",
+  "es": "No guardar",
+  "it": "Non salvare",
+  "de": "Nicht speichern"
+ },
+ {
+  "en": "Save & Exit",
+  "fr": "Sauver et quitter",
+  "es": "Guardar y salir",
+  "it": "Salva ed esci",
+  "de": "Speichern & Ende"
+ },
+ {
+  "en": "Storyline",
+  "fr": "Histoire",
+  "es": "Historia",
+  "it": "Storia",
+  "de": "Geschichte"
+ },
+ {
+  "en": "Bowser:",
+  "fr": "Bowser :",
+  "es": "Bowser:",
+  "it": "Bowser:",
+  "de": "Bowser:"
+ },
+ {
+  "en": "Red-Coins",
+  "fr": "Pièces rouges",
+  "es": "Monedas rojas",
+  "it": "Monete rosse",
+  "de": "Rote Münzen"
+ },
+ {
+  "en": "Castle Secret Stars:",
+  "fr": "Étoiles secrètes :",
+  "es": "Estrellas secretas:",
+  "it": "Stelle segrete:",
+  "de": "Geheime Sterne:"
+ },
+ {
+  "en": "Group A",
+  "fr": "Groupe A",
+  "es": "Grupo A",
+  "it": "Gruppo A",
+  "de": "Gruppe A"
+ },
+ {
+  "en": "Group B",
+  "fr": "Groupe B",
+  "es": "Grupo B",
+  "it": "Gruppo B",
+  "de": "Gruppe B"
+ },
+ {
+  "en": "Group C",
+  "fr": "Groupe C",
+  "es": "Grupo C",
+  "it": "Gruppo C",
+  "de": "Gruppe C"
+ },
+ {
+  "en": "Castle Secret Star Courses:",
+  "fr": "Niveaux secrets du château :",
+  "es": "Niveles secretos del castillo:",
+  "it": "Livelli segreti del castello:",
+  "de": "Geheime Schlosslevel:"
+ },
+ {
+  "en": "Castle Star Coins:",
+  "fr": "Pièces étoiles du château :",
+  "es": "Monedas estrella del castillo:",
+  "it": "Monete stella del castello:",
+  "de": "Sternmünzen im Schloss:"
+ },
+ {
+  "en": "Bob-Omb Battle Field",
+  "fr": "Bataille Bob-omb",
+  "es": "Campo de batalla Bob-omb",
+  "it": "Campo di battaglia Bob-omba",
+  "de": "Bob-omb-Schlachtfeld"
+ },
+ {
+  "en": "Snowman's Land",
+  "fr": "Pays du Bonhomme de neige",
+  "es": "Tierra del Muñeco de Nieve",
+  "it": "Terra del pupazzo di neve",
+  "de": "Schneemann-Land"
+ },
+ {
+  "en": "Hazy Maze Cave",
+  "fr": "Caverne brumeuse",
+  "es": "Cueva Laberinto Brumosa",
+  "it": "Grotta del labirinto nebbioso",
+  "de": "Nebel-Labyrinth-Höhle"
+ },
+ {
+  "en": "Boo's Mansion",
+  "fr": "Manoir de Boo",
+  "es": "Mansión de Boo",
+  "it": "Villa di Boo",
+  "de": "Buu Huus Villa"
+ },
+ {
+  "en": "Lethal Lava Land",
+  "fr": "Pays de la lave mortelle",
+  "es": "Tierra de Lava Letal",
+  "it": "Terra della lava letale",
+  "de": "Tödliches Lavaland"
+ },
+ {
+  "en": "Tall Tall Mountain",
+  "fr": "Trop haute montagne",
+  "es": "Montaña Altísima",
+  "it": "Montagna altissima",
+  "de": "Riesenberg"
+ },
+ {
+  "en": "Rainbow Ride",
+  "fr": "Course arc-en-ciel",
+  "es": "Paseo Arcoíris",
+  "it": "Corsa arcobaleno",
+  "de": "Regenbogen-Fahrt"
+ },
+ {
+  "en": "Shifting Sand Land",
+  "fr": "Désert des sables mouvants",
+  "es": "Tierra de Arenas Movedizas",
+  "it": "Terra delle sabbie mobili",
+  "de": "Treibsand-Land"
+ },
+ {
+  "en": "Wet-Dry World",
+  "fr": "Monde trempé-séché",
+  "es": "Mundo Húmedo-Seco",
+  "it": "Mondo bagnasciuga",
+  "de": "Nass-Trocken-Welt"
+ },
+ {
+  "en": "Tick Tock Clock",
+  "fr": "Horloge tic-tac",
+  "es": "Reloj Tic Tac",
+  "it": "Orologio tic-tac",
+  "de": "Tick-Tack-Uhr"
+ },
+ {
+  "en": "Course 1:",
+  "fr": "Niveau 1 :",
+  "es": "Nivel 1:",
+  "it": "Livello 1:",
+  "de": "Level 1:"
+ },
+ {
+  "en": "Course 2:",
+  "fr": "Niveau 2 :",
+  "es": "Nivel 2:",
+  "it": "Livello 2:",
+  "de": "Level 2:"
+ },
+ {
+  "en": "Course 3:",
+  "fr": "Niveau 3 :",
+  "es": "Nivel 3:",
+  "it": "Livello 3:",
+  "de": "Level 3:"
+ },
+ {
+  "en": "Course 4:",
+  "fr": "Niveau 4 :",
+  "es": "Nivel 4:",
+  "it": "Livello 4:",
+  "de": "Level 4:"
+ },
+ {
+  "en": "Course 5:",
+  "fr": "Niveau 5 :",
+  "es": "Nivel 5:",
+  "it": "Livello 5:",
+  "de": "Level 5:"
+ },
+ {
+  "en": "Course 6:",
+  "fr": "Niveau 6 :",
+  "es": "Nivel 6:",
+  "it": "Livello 6:",
+  "de": "Level 6:"
+ },
+ {
+  "en": "Course 7:",
+  "fr": "Niveau 7 :",
+  "es": "Nivel 7:",
+  "it": "Livello 7:",
+  "de": "Level 7:"
+ },
+ {
+  "en": "Mini Course 1:",
+  "fr": "Mini-niveau 1 :",
+  "es": "Mini nivel 1:",
+  "it": "Mini livello 1:",
+  "de": "Mini-Level 1:"
+ },
+ {
+  "en": "Mini Course 2:",
+  "fr": "Mini-niveau 2 :",
+  "es": "Mini nivel 2:",
+  "it": "Mini livello 2:",
+  "de": "Mini-Level 2:"
+ },
+ {
+  "en": "Mini Course 3:",
+  "fr": "Mini-niveau 3 :",
+  "es": "Mini nivel 3:",
+  "it": "Mini livello 3:",
+  "de": "Mini-Level 3:"
+ }
+]

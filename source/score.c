@@ -20,6 +20,7 @@
 #define PT (0.6f / 16)
 
 static C2D_SpriteSheet sheet;
+static int sheetLang; // the language of its pictures (lang.h)
 static C2D_TextBuf textBuf;
 
 // ---- the buttons
@@ -30,8 +31,10 @@ static const int txt[3] = { SC_SAVE_TXT, SC_NOSAVE_TXT, SC_EXIT_TXT };
 
 static bool loadSheet(void)
 {
-	if (!sheet)
+	if (!sheet) {
 		sheet = C2D_SpriteSheetLoad("romfs:/gfx/score.t3x");
+		sheetLang = langSheetLang("score");
+	}
 	if (!textBuf)
 		textBuf = C2D_TextBufNew(512);
 	return sheet != NULL;
@@ -126,9 +129,9 @@ void choiceDraw(const Choice *c, float alpha, float dy)
 		float a = alpha * fmaxf(0, c->alpha[i]) / 100;
 		float s = c->scale[i] / 125; // the pieces are drawn at 125%
 		bool hl = c->hl == i + 1 && !c->cl[i];
-		animDrawPiece(sheet, bg[i] + (hl ? 1 : 0), score_sprite_info[bg[i] + (hl ? 1 : 0)], x, y + dy, s, s, c->rot[i], a);
+		animDrawPiece(sheet, bg[i] + (hl ? 1 : 0), score_sprite_info[sheetLang][bg[i] + (hl ? 1 : 0)], x, y + dy, s, s, c->rot[i], a);
 		float t = s * c->txt[i] / 115; // the texts at 125% * 115%
-		animDrawPiece(sheet, txt[i], score_sprite_info[txt[i]], x, y + dy, t, t, c->rot[i], a);
+		animDrawPiece(sheet, txt[i], score_sprite_info[sheetLang][txt[i]], x, y + dy, t, t, c->rot[i], a);
 	}
 }
 
@@ -313,7 +316,7 @@ void scoreDraw(void)
 			text(selectStarName(s.starnum), C2D_AlignCenter, 0, -37 + dy, 18, 255, 255, 0, a);
 		if (s.frame >= 4) {
 			float cy = 44.95f + dy;
-			animDrawPiece(sheet, SC_COIN, score_sprite_info[SC_COIN], -117, cy, 1, 1, 0, a);
+			animDrawPiece(sheet, SC_COIN, score_sprite_info[sheetLang][SC_COIN], -117, cy, 1, 1, 0, a);
 			char n[24];
 			snprintf(n, sizeof(n), "x %d", s.count);
 			text(n, 0, -107, cy - 10.05f, 18, 255, 255, 0, a);

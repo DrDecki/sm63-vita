@@ -1,6 +1,7 @@
 Changes since v1.0.1.
 
 - Options > Controls (on the title's menus, and in the pause menu's Options): every action can be given to other buttons (A, B, X, Y, L, R, SELECT, the D-Pad, the Circle Pad, and ZL and ZR on a New 3DS), two buttons an action. Pick an action with A, then press the button; a button already used by another action is moved after a yes. X clears a place, Y puts every button back as it was. START stays on the pause menu. The bottom screen lists the buttons.
+- Languages (Options > Language, on the title's menus; not in the original): English, French, Spanish, Italian and German. The menus', pause menu's and score screens' pictures are drawn in each language from the original's own (same colours and glows); the texts (signs, Toads, films' lines, the bottom screen) are in English, French and Spanish so far. Spanish by López Tutoriales.
 - One button goes round the nozzles found, as the original's SHIFT key: none, Hover, Rocket, Turbo, and back to none (D-Pad Up at first; D-Pad Down no longer goes the other way).
 - Zoom, as the original's + and - keys: ZR zooms in and ZL out while held on a New 3DS (D-Pad Right and Left on an Old 3DS or 2DS), within the room's limits, as in the original: up to twice as close, and out to half in most courses (less in the castle's rooms).
 - The menus look like the original's: bevelled, glowing titles and buttons (the original's Flash filters), the logo's glow, each file its own colour and "NEW!" on an empty one, Options at half see-through until chosen (Controls on Auto Quality's blue), and the backdrop's hills and ground scrolling, a different block each time.
@@ -17,4 +18,4 @@ Install, either:
 - `sm63_3ds.3dsx`: copy it to `/3ds/` on your SD card and launch it from the Homebrew Launcher;
 - `sm63_3ds.cia`: install it with FBI, it then has its own icon on the HOME Menu.
 
-Music and sounds need `/3ds/dspfirm.cdc` (run DSP1 once if you don't have it); without it the game runs silent. Saves are in `/3ds/sm63_3ds/` (fileA.bin to fileD.bin, coin records in highscores.bin, Mute Music and the controls in options.bin), the same for the .3dsx and the .cia; saves from earlier versions still work. If the game gets slow or pictures go missing after a long session, quit and start it again.
+Music and sounds need `/3ds/dspfirm.cdc` (run DSP1 once if you don't have it); without it the game runs silent. Saves are in `/3ds/sm63_3ds/` (fileA.bin to fileD.bin, coin records in highscores.bin, Mute Music, the controls and the language in options.bin), the same for the .3dsx and the .cia; saves from earlier versions still work. If the game gets slow or pictures go missing after a long session, quit and start it again.

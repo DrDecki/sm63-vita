@@ -3,20 +3,32 @@
 rendered on its own into gfx/menu/ (atlas gfx/menu.t3s), and source/menu_sprites.h
 with where each piece's pixels sit in the symbol's own coordinates.
 
-usage: export_menu.py <xfl_dir> <project_dir> [menu|pause|score|menubg ...]
+usage: export_menu.py <xfl_dir> <project_dir> [menu|pause|score|menubg|credits ...]
+
+menu, pause and score are written in every language of lang.h (retext.py,
+translations from tools/lang/menus.json): the pictures with writing go into
+gfx/<name>_<code>/, the others are the English ones (gfx/<name>/), and
+gfx/<name>_<code>.t3s lists them in the same order. The headers give each
+picture's place for each language. The first line of an existing .t3s (its
+options) is kept. credits: the "Credits List" (credits_list.t3s).
 
 Pieces are drawn at the scale the game shows them biggest (the 450x300 stage is
 drawn 400 wide), so they aren't blurred by the 3DS.
 """
-import io, os, sys
+import copy, io, json, os, sys
 from PIL import Image
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import xflrender as X
 import export_objects as E
+import retext as R
 
 SCREEN_SCALE = 400 / 450
 # not in the original: "Controls" in Options, made like "Menu - Mute Music" (controls_button())
 CONTROLS = 'Menu - Controls'
+LANGUAGE = 'Menu - Language'
+LANGS = ['en', 'fr', 'es', 'it', 'de']  # lang.h's order
+NAMES = {'en': 'English', 'fr': 'Français', 'es': 'Español', 'it': 'Italiano', 'de': 'Deutsch'}
 S = 'Menu/Menu Folder/Story/'
 U = 'Menu/Menu Folder/Universal Stuff/'
 DIGITS = 'Menu File Star Text'
@@ -94,7 +106,12 @@ PIECES = [
     ('ON_SEL', 'Menu -  "On"', 3, 1, ()),
     ('OFF_SEL', 'Menu -  "Off"', 3, 1, ()),
     ('NEW', S + 'Menu File Emblems', 34, 1.45, ('Menu File Bowser Key', 'Menu File Emblems Coins', 'Menu File Emblems Stars')),
-]
+    # not in the original: the language in Options, made like "Menu - BG Quality" (its green
+    # ground and "Your Computer's Speed:" turned into "Language:") without its three choices;
+    # each language's name like one of them ("Menu - Comps Speed Button", frame 2: as it
+    # is, 3: the one chosen), drawn three at a time in menu.c
+    ('LANG', LANGUAGE, 0, 1, ('Menu - Comps Speed Button',)),
+] + [(f'LANG_{c.upper()}{k}', f'Menu - Lang {c}', f, 1.4, ()) for c in LANGS for f, k in ((1, ''), (2, '_SEL'))]
 TEXT_PIECES = {'NEW'}  # drawn with their static texts (laid out from the field's left, centred)
 
 # the ground blocks of the menu's backdrop ("Menu BG Grass RMP", frames 1 to 20: a
@@ -137,6 +154,7 @@ PARENT = {
     'ARROW': ('Pause New Clip', 'Pause New SMA', 0),
     'ARROW_HL': ('Pause New Clip', 'Pause New SMA', 0),
 }
+PARENT.update({f'LANG_{c.upper()}{k}': ('Menu - BG Quality', 'Menu - Comps Speed Button', 1) for c in LANGS for k in ('', '_SEL')})
 PARENT.update({f'DIGIT_{i}': (S + 'Menu File Emblems Coins', S + DIGITS, 0) for i in range(10)})
 # the score screens' (export(..., 'score')): their own table, as ids repeat
 SCORE_PARENT = {
@@ -277,7 +295,7 @@ SCORE = [
 ]
 
 
-def controls_button(x):
+def controls_button(x, text='Controls', maxw=150):
     """"Menu - Controls": a copy of "Menu - Auto Quality" (its blue ground, filters
     and place: the same as Mute Music's) with "Controls" for its text, in Auto
     Quality's text colour (#6600FF). The text of 'Menu - "Mute Music"' is Arial
@@ -299,7 +317,7 @@ def controls_button(x):
             self.dx = dx
 
         def pt(self, p):
-            return '%.2f %.2f' % (self.dx + p[0] * k, 176.5 - p[1] * k)
+            return '%.2f %.2f' % ((self.dx + p[0] * k) * sq, 176.5 - p[1] * k)
 
         def _moveTo(self, p):
             out.append('!' + self.pt(p))
@@ -315,8 +333,8 @@ def controls_button(x):
             if self._getCurrentPoint() != self.start:
                 out.append('|' + self.pt(self.start))
 
-    text = 'Controls'
     width = sum(gs[cmap[ord(ch)]].width for ch in text) * k
+    sq = min(1, maxw * 20 / width)  # squeezed sideways when too wide (twips)
     dx = -width / 2
     for ch in text:
         g = gs[cmap[ord(ch)]]
@@ -338,40 +356,184 @@ def controls_button(x):
     x.symbols[CONTROLS] = x.symbols['Menu - Auto Quality']
 
 
-def export(x, proj, name, prefix, pieces, parents=PARENT):
+
+# the writing on the pieces, for retext.py: symbol -> (font, {frame: [english, ...]}, options)
+M_ = 'Menu/Menu Folder/'
+RETEXT = {
+    M_ + 'Story/Menu-Story Button': ('matisse', {0: ['STORY']}, {}),
+    M_ + 'Options/Menu- Options Button 2': ('matisse', {0: ['OPTIONS']}, {}),
+    M_ + 'Extras/Menu Extra Button 2': ('matisse', {0: ['EXTRAS']}, {}),
+    M_ + 'Universal Stuff/Menu Back Text': ('matisse', {0: ['BACK']}, {}),
+    M_ + 'Story/Menu Story Cancel Text': ('matisse', {0: ['CANCEL']}, {}),
+    M_ + 'Story/Menu Story Copy Text': ('matisse', {0: ['COPY']}, {}),
+    M_ + 'Story/Menu Story Delete Text': ('matisse', {0: ['DELETE']}, {}),
+    M_ + 'Story/Menu Story Play-Create Text': ('matisse', {0: ['CREATE!'], 1: ['PLAY!']}, {}),
+    M_ + 'Story/Menu Delete Yes Text': ('black', {0: ['Yes,', 'Delete']}, {'maxw': 1.0}),
+    M_ + 'Story/Menu Delete No Text': ('black', {0: ['No,', 'Keep it']}, {'maxw': 1.1}),
+    M_ + 'Story/Menu File Select Box': ('arial', {0: ['Copy To?']}, {'keep_strokes': True, 'maxw': 1.0}),
+    'Menu - "Credtishfsgaafgd"': ('arial', {0: ['Credits']}, {'maxw': 1.15}),
+    'Menu - "Sound Test"': ('arial', {0: ['Sound Test']}, {'maxw': 1.1}),
+    'Menu - "Mute Music"': ('arial', {0: ['Mute Music']}, {'maxw': 1.05}),
+    'Menu -  "On"': ('arial', {0: ['ON'], 2: ['ON'], 3: ['ON']}, {'maxw': 1.6, 'keep_strokes': True}),
+    'Menu -  "Off"': ('arial', {0: ['OFF'], 2: ['OFF'], 3: ['OFF']}, {'maxw': 1.6, 'keep_strokes': True}),
+    'Pause - "Paused"': ('anton', {0: ['PAUSED']}, {}),
+    'Pause New "Star Map"': ('arial', {0: ['Star Map']}, {}),
+    'Pause New "Fludd"': ('arial', {0: ['Fludd']}, {'maxw': 2.4}),
+    'Pause New "Options"': ('arial', {0: ['Options']}, {}),
+    'Pause New "Exit"': ('arial', {0: ['Exit']}, {'maxw': 2.4}),
+    'Pause New "Back"': ('arial', {0: ['Back']}, {'maxw': 2.4}),
+    'Pause New "Exit Level"': ('arial', {0: ['Exit Level']}, {}),
+    'Pause New "Return to Title"': ('arial', {0: ['Quit Game']}, {}),
+    'Menu/Highscores Save Text': ('arial', {0: ['Save']}, {'maxw': 2.0}),
+    "Menu/Highscores Don't Save text": ('arial', {0: ["Don't Save"]}, {}),
+    'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {}),
+}
+for f in 'ABCD':
+    RETEXT[M_ + f'Story/Menu Story File {f} Text'] = ('arial', {0: ['File', f]}, {'maxw': 1.6, 'gap_abs': 5, 'align': 'right'})
+COURSES = ['Bob-Omb Battle Field', "Snowman's Land", 'Hazy Maze Cave', "Boo's Mansion", 'Lethal Lava Land',
+           'Tall Tall Mountain', 'Rainbow Ride', 'Shifting Sand Land', 'Wet-Dry World', 'Tick Tock Clock']
+for i, r in enumerate(MAP_ROWS):
+    label = f'Course {i + 1}:' if i < 7 else f'Mini Course {i - 6}:'
+    RETEXT[f'Pause New SM{r}'] = ('arial', {0: [label, '???'], 1: [label, COURSES[i]]}, {'align': 'left', 'maxw': 200})
+# the Star Map's labels, in the shape with its lines (instances and counters left out to cut them)
+MAP_LABELS = {0: ['Storyline', 'Bowser:', 'Red-Coins', 'Castle Secret Stars:', 'Group A', 'Group B', 'Group C', '???'],
+              2: ['Storyline', 'Castle Secret Star Courses:', 'Castle Star Coins:']}
+# static texts
+STATIC = ['NEW!', 'Credits']
+
+
+def load_lang(xfl_dir, lang):
+    """the XFL with the pieces' writing in that language"""
+    x = X.XFL(xfl_dir)
+    words = {r['en']: r[lang] for r in json.load(open(os.path.join(HERE, 'lang', 'menus.json'), encoding='utf-8'))}
+    t = (lambda en: en) if lang == 'en' else (lambda en: words.get(en) or en)
+    controls_button(x, t('Controls'))
+    x.translate = {en: t(en) for en in STATIC} if lang != 'en' else {}
+    if lang != 'en':
+        for name, (font, frames, opt) in RETEXT.items():
+            # frames whose writing is the same in that language keep the original's
+            fr = {f: [(en, t(en)) for en in ens] for f, ens in frames.items() if any(t(en) != en for en in ens)}
+            if fr:
+                R.retext(x, X.norm(name), fr, font, **opt)
+        n = X.norm('Pause New SM')
+        sym = x.symbol(n)
+        bare = copy.deepcopy(sym)  # for cutting the labels: no instances nor counters
+        for el in list(bare.iter(X.NS + 'DOMSymbolInstance')) + list(bare.iter(X.NS + 'DOMDynamicText')):
+            el.getparent().remove(el)
+        x.cache[n] = bare
+        R.retext(x, n, {f: [(en, t(en)) for en in ens] for f, ens in MAP_LABELS.items()}, 'arial',
+                 align='left', maxw=300, keep_strokes=True)
+        done = x.cache[n]
+        # back with the instances: the new label edges into the original shape
+        for f in MAP_LABELS:
+            new_sh = [sh for fr in R.frame_el(done, f) for sh in fr.iter(X.NS + 'DOMShape')]
+            old_sh = [sh for fr in R.frame_el(sym, f) for sh in fr.iter(X.NS + 'DOMShape')]
+            for a, b in zip(old_sh, new_sh):
+                a.getparent().replace(a, copy.deepcopy(b))
+        x.cache[n] = sym
+    # the language button: "Menu - BG Quality" with "Language:" for its title
+    title = X.norm('Menu - "Your Computer\'s Speed:"')
+    R.retext(x, title, {0: [("Your Computer's Speed:", t('Language:'))]}, 'arial', maxw=1.0, gap=1.5)
+    x.cache[LANGUAGE] = x.symbol(X.norm('Menu - BG Quality'))
+    x.symbols[LANGUAGE] = x.symbols[X.norm('Menu - BG Quality')]
+    # each language's name (in its own language) like "Slow" and its chosen look
+    speed = X.norm('Menu - Comps Speed Button')
+    for c in LANGS:
+        name = f'Menu - Lang {c}'
+        x.cache[name] = copy.deepcopy(x.symbol(speed))
+        x.symbols[name] = x.symbols[speed]
+        # no wider than three of them side by side allow (78 units apart, the middle one at 125)
+        R.retext(x, name, {1: [('Slow', NAMES[c])], 2: [('Slow', NAMES[c])]}, 'arial', maxw=54)
+    return x
+
+
+def render_piece(x, pid, sym, frame, big, skip, crop, parents):
+    sc = SCREEN_SCALE * big
+    if sym.startswith('#'):
+        png, x0, y0 = text_piece(x, X.norm(sym[1:]), frame, sc, skip[0])
+    else:
+        sname = '@' + X.norm(sym[1:]) if sym.startswith('@') else (sym if sym in x.cache else X.norm(sym))
+        if pid in parents:
+            # the frame is given to the wrapped instance (a graphic, single frame)
+            sname = wrapped(x, pid, sname, parents[pid])
+            inst = next(x.symbol(sname).iter(X.NS + 'DOMSymbolInstance'))
+            inst.set('firstFrame', str(frame))
+            frame = 0
+        png, x0, y0, w, h = E.render(x, sname, frame, sc,
+                                     tuple(s if s.startswith('Menu -') else X.norm(s) for s in skip),
+                                     texts=pid in TEXT_PIECES, filters=True, layout=pid in TEXT_PIECES)
+    im = Image.open(io.BytesIO(png)).convert('RGBA')
+    if crop:
+        # only what shows through a mask
+        cx0, cy0, cx1, cy1 = crop[0]
+        box = (max(0, round(cx0 * sc - x0)), max(0, round(cy0 * sc - y0)),
+               min(im.width, round(cx1 * sc - x0)), min(im.height, round(cy1 * sc - y0)))
+        im = im.crop(box)
+        x0, y0 = x0 + box[0], y0 + box[1]
+    if pid in GREY:
+        a = im.getchannel('A')
+        im = im.convert('L').convert('RGBA')
+        im.putalpha(a)
+    return im, x0 / sc, y0 / sc, sc
+
+
+def export(xs, proj, name, prefix, pieces, parents=PARENT):
+    """xs: {language: XFL}; English first"""
+    rows = {}  # language -> [(pid, file, x0, y0, scale)]
+    english = {}
+    for lang, x in xs.items():
+        d = name if lang == 'en' else f'{name}_{lang}'
+        rows[lang] = []
+        X.TRANSLATE.clear()
+        X.TRANSLATE.update(getattr(x, 'translate', {}))
+        for pid, sym, frame, big, skip, *crop in pieces:
+            im, x0, y0, sc = render_piece(x, pid, sym, frame, big, skip, crop, parents)
+            fn = f'{name}/{pid.lower()}.png'
+            if lang == 'en':
+                english[pid] = (im.tobytes(), im.size, x0, y0)
+            elif english[pid] != (im.tobytes(), im.size, x0, y0):
+                fn = f'{d}/{pid.lower()}.png'
+            else:
+                fn = None
+            if fn:
+                os.makedirs(os.path.join(proj, 'gfx', os.path.dirname(fn)), exist_ok=True)
+                im.save(os.path.join(proj, 'gfx', fn))
+                print(lang, pid, im.size)
+            else:
+                fn = f'{name}/{pid.lower()}.png'
+            rows[lang].append((pid, fn, x0, y0, sc))
+        t3s = os.path.join(proj, 'gfx', d + '.t3s')
+        head = '--atlas -f rgba8888 -z auto'
+        base = os.path.join(proj, 'gfx', name + '.t3s')
+        if os.path.exists(base):
+            head = open(base).readline().strip()
+        with open(t3s, 'w') as f:
+            f.write(head + '\n' + ''.join(r[1] + '\n' for r in rows[lang]))
+    up = name.upper()
+    en = rows['en']
+    with open(os.path.join(proj, 'source', name + '_sprites.h'), 'w') as f:
+        f.write(f'// {name} pieces, generated by tools/export_menu.py\n#ifndef {up}_SPRITES_H\n#define {up}_SPRITES_H\n\n')
+        f.write('enum {\n' + ''.join(f'\t{prefix}_{r[0]},\n' for r in en) + f'\t{prefix}_COUNT\n}};\n\n')
+        f.write('// top-left corner of each picture in its symbol, and pixels per unit, in each\n'
+                '// language of lang.h (their own atlases: gfx/' + name + '_<code>.t3s)\n')
+        f.write(f'static const float {name}_sprite_info[{len(xs)}][{prefix}_COUNT][3] = {{\n')
+        for lang in xs:
+            f.write(f'\t{{ // {lang}\n')
+            for r in rows[lang]:
+                f.write(f'\t\t{{{r[2]:.2f}f, {r[3]:.2f}f, {r[4]:.4f}f}}, // {r[0]}\n')
+            f.write('\t},\n')
+        f.write('};\n\n#endif\n')
+
+
+def export_one(x, proj, name, prefix, pieces, parents=PARENT):
+    """an atlas without writing (menubg): English only"""
     os.makedirs(os.path.join(proj, 'gfx', name), exist_ok=True)
     rows = []
     for pid, sym, frame, big, skip, *crop in pieces:
-        sc = SCREEN_SCALE * big
-        if sym.startswith('#'):
-            png, x0, y0 = text_piece(x, X.norm(sym[1:]), frame, sc, skip[0])
-        else:
-            sname = '@' + X.norm(sym[1:]) if sym.startswith('@') else X.norm(sym)
-            if pid in parents:
-                # the frame is given to the wrapped instance (a graphic, single frame)
-                sname = wrapped(x, pid, sname, parents[pid])
-                inst = next(x.symbol(sname).iter(X.NS + 'DOMSymbolInstance'))
-                inst.set('firstFrame', str(frame))
-                frame = 0
-            png, x0, y0, w, h = E.render(x, sname, frame, sc,
-                                         tuple(s if s.startswith('Menu -') else X.norm(s) for s in skip),
-                                         texts=pid in TEXT_PIECES, filters=True, layout=pid in TEXT_PIECES)
-        im = Image.open(io.BytesIO(png)).convert('RGBA')
-        if crop:
-            # only what shows through a mask
-            cx0, cy0, cx1, cy1 = crop[0]
-            box = (max(0, round(cx0 * sc - x0)), max(0, round(cy0 * sc - y0)),
-                   min(im.width, round(cx1 * sc - x0)), min(im.height, round(cy1 * sc - y0)))
-            im = im.crop(box)
-            x0, y0 = x0 + box[0], y0 + box[1]
-        if pid in GREY:
-            a = im.getchannel('A')
-            im = im.convert('L').convert('RGBA')
-            im.putalpha(a)
+        im, x0, y0, sc = render_piece(x, pid, sym, frame, big, skip, crop, parents)
         fn = f'{name}/{pid.lower()}.png'
         im.save(os.path.join(proj, 'gfx', fn))
-        rows.append((pid, fn, x0 / sc, y0 / sc, sc))
-        print(pid, im.size)
+        rows.append((pid, fn, x0, y0, sc))
     with open(os.path.join(proj, 'gfx', name + '.t3s'), 'w') as f:
         f.write('--atlas -f rgba8888 -z auto\n' + ''.join(r[1] + '\n' for r in rows))
     up = name.upper()
@@ -383,7 +545,6 @@ def export(x, proj, name, prefix, pieces, parents=PARENT):
         for r in rows:
             f.write(f'\t{{{r[2]:.2f}f, {r[3]:.2f}f, {r[4]:.4f}f}}, // {r[0]}\n')
         f.write('};\n\n#endif\n')
-
 
 def export_credits_list(x, proj):
     """"Credits List" (a static text 1031 units tall): its own sheet, white
@@ -402,19 +563,25 @@ def export_credits_list(x, proj):
 
 
 def main():
-    x = X.XFL(sys.argv[1])
-    controls_button(x)
-    proj = sys.argv[2]
-    only = sys.argv[3:]
-    if not only or 'menu' in only:
-        export(x, proj, 'menu', 'MS', PIECES)
-    if not only or 'pause' in only:
-        export(x, proj, 'pause', 'PS', PAUSE)
-    if not only or 'menubg' in only:
-        export(x, proj, 'menubg', 'MB', MENUBG)
-    if not only or 'score' in only:
-        export(x, proj, 'score', 'SC', SCORE, SCORE_PARENT)
-    if not only or 'menu' in only:
+    args = sys.argv[1:]
+    if '--matisse' in args:
+        i = args.index('--matisse')
+        R.FONTS['matisse'] = args[i + 1]
+        del args[i:i + 2]
+    xfl, proj = args[0], args[1]
+    only = args[2:] or ['menu', 'pause', 'menubg', 'score', 'credits']
+    if any(n in only for n in ('menu', 'pause', 'score')):
+        xs = {lang: load_lang(xfl, lang) for lang in LANGS}
+        if 'menu' in only:
+            export(xs, proj, 'menu', 'MS', PIECES)
+        if 'pause' in only:
+            export(xs, proj, 'pause', 'PS', PAUSE)
+        if 'score' in only:
+            export(xs, proj, 'score', 'SC', SCORE, SCORE_PARENT)
+    x = X.XFL(xfl)
+    if 'menubg' in only:
+        export_one(x, proj, 'menubg', 'MB', MENUBG)
+    if 'credits' in only:
         export_credits_list(x, proj)
 
 

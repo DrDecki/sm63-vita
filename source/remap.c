@@ -5,6 +5,7 @@
 #include "remap.h"
 #include "controls.h"
 #include "menu.h"
+#include "lang.h"
 
 typedef enum { RM_LIST, RM_WAIT, RM_TAKE, RM_DEFAULTS } State;
 
@@ -130,7 +131,7 @@ bool remapUpdate(u32 down)
 		if (down & KEY_A) {
 			put(row, col, wanted);
 			char s[64];
-			snprintf(s, sizeof(s), "%s: no button there now", controlName(fromC));
+			snprintf(s, sizeof(s), tr("%s: no button there now"), controlName(fromC));
 			if (!controlKey(fromC, 0) && !controlKey(fromC, 1))
 				say(s);
 			state = RM_LIST;
@@ -155,7 +156,7 @@ bool remapUpdate(u32 down)
 static void text(const char *s, float x, float y, float sc, u32 color, u32 flags)
 {
 	C2D_Text t;
-	C2D_TextParse(&t, textBuf, s);
+	C2D_TextParse(&t, textBuf, tr(s));
 	C2D_TextOptimize(&t);
 	u32 shadow = C2D_Color32(0, 0, 0, 220);
 	for (int i = 0; i < 4; i++)
@@ -221,8 +222,8 @@ void remapDraw(void)
 
 	if (state == RM_TAKE) {
 		char a[64], b[64];
-		snprintf(a, sizeof(a), "%s is on %s.", controlButtonName(wanted), controlName(fromC));
-		snprintf(b, sizeof(b), "Give it to %s instead?", controlName(row));
+		snprintf(a, sizeof(a), tr("%s is on %s."), controlButtonName(wanted), controlName(fromC));
+		snprintf(b, sizeof(b), tr("Give it to %s instead?"), controlName(row));
 		box(a, b, "A: yes      B: no");
 	} else if (state == RM_DEFAULTS) {
 		box("Put every button back", "as it was at first?", "A: yes      B: no");

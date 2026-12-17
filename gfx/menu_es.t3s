@@ -1,5 +1,7 @@
 --atlas -f rgba8888 -z auto
 menu/bg.png
+menu/hill.png
+menu/logo.png
 menu/start.png
 menu_es/story_btn.png
 menu_es/options_btn.png
@@ -53,10 +55,25 @@ menu/st_play_on.png
 menu/st_pause_off.png
 menu/st_pause.png
 menu/st_pause_hl.png
-menu_es/cr_box.png
+menu/cr_box.png
 menu/cr_arrow.png
 menu/cr_arrow_hl.png
 menu_es/cr_title.png
+menu_es/controls.png
+menu/file_bg_b.png
+menu/file_bg_c.png
+menu/file_bg_d.png
+menu_es/on_sel.png
+menu_es/off_sel.png
+menu_es/new.png
 menu_es/lang.png
-menu_es/lang_en.png
-menu_es/lang_es.png
+menu/lang_en.png
+menu/lang_en_sel.png
+menu/lang_fr.png
+menu/lang_fr_sel.png
+menu/lang_es.png
+menu/lang_es_sel.png
+menu/lang_it.png
+menu/lang_it_sel.png
+menu/lang_de.png
+menu/lang_de_sel.png

@@ -16,18 +16,69 @@ enum {
 	SC_COUNT
 };
 
-// top-left corner of each picture in its symbol, and pixels per unit
-static const float score_sprite_info[SC_COUNT][3] = {
-	{-54.00f, -23.40f, 1.1111f}, // SAVE
-	{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
-	{-63.00f, -23.40f, 1.1111f}, // NOSAVE
-	{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
-	{-65.70f, -23.40f, 1.1111f}, // EXIT
-	{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-	{-45.39f, -14.87f, 1.2778f}, // SAVE_TXT
-	{-57.13f, -10.96f, 1.2778f}, // NOSAVE_TXT
-	{-59.48f, -10.17f, 1.2778f}, // EXIT_TXT
-	{-7.88f, -9.00f, 0.8889f}, // COIN
+// top-left corner of each picture in its symbol, and pixels per unit, in each
+// language of lang.h (their own atlases: gfx/score_<code>.t3s)
+static const float score_sprite_info[5][SC_COUNT][3] = {
+	{ // en
+		{-54.00f, -23.40f, 1.1111f}, // SAVE
+		{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+		{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+		{-65.70f, -23.40f, 1.1111f}, // EXIT
+		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+		{-45.39f, -14.87f, 1.2778f}, // SAVE_TXT
+		{-57.13f, -10.96f, 1.2778f}, // NOSAVE_TXT
+		{-59.48f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-7.88f, -9.00f, 0.8889f}, // COIN
+	},
+	{ // fr
+		{-54.00f, -23.40f, 1.1111f}, // SAVE
+		{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+		{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+		{-65.70f, -23.40f, 1.1111f}, // EXIT
+		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+		{-91.57f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-7.88f, -9.00f, 0.8889f}, // COIN
+	},
+	{ // es
+		{-54.00f, -23.40f, 1.1111f}, // SAVE
+		{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+		{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+		{-65.70f, -23.40f, 1.1111f}, // EXIT
+		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+		{-81.39f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-7.88f, -9.00f, 0.8889f}, // COIN
+	},
+	{ // it
+		{-54.00f, -23.40f, 1.1111f}, // SAVE
+		{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+		{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+		{-65.70f, -23.40f, 1.1111f}, // EXIT
+		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+		{-55.57f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-7.88f, -9.00f, 0.8889f}, // COIN
+	},
+	{ // de
+		{-54.00f, -23.40f, 1.1111f}, // SAVE
+		{-56.70f, -27.00f, 1.1111f}, // SAVE_HL
+		{-63.00f, -23.40f, 1.1111f}, // NOSAVE
+		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
+		{-65.70f, -23.40f, 1.1111f}, // EXIT
+		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
+		{-91.57f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-7.88f, -9.00f, 0.8889f}, // COIN
+	},
 };
 
 #endif

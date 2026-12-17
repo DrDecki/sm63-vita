@@ -35,6 +35,7 @@ enum { A_MAP = 1, A_FLUDD, A_OPTIONS, A_EXIT, A_BACK, A_HOVER, A_NONE_NOZZLE, A_
        A_MAP_UP, A_MAP_DOWN, A_TO_SHINES, A_TO_COINS, A_CONTROLS };
 
 static C2D_SpriteSheet sheet;
+static int sheetLang; // the language of its pictures (lang.h)
 static C2D_TextBuf textBuf;
 static Page page;
 static int frame;      // 0 to IN_FRAMES: fading in, back to 0 when closing
@@ -277,8 +278,10 @@ static const char *levelName(void)
 // linear memory in small pieces, and the 1 MB texture would not fit anymore
 bool pauseLoad(void)
 {
-	if (!sheet)
+	if (!sheet) {
 		sheet = C2D_SpriteSheetLoad("romfs:/gfx/pause.t3x");
+		sheetLang = langSheetLang("pause");
+	}
 	return sheet != NULL;
 }
 
@@ -312,6 +315,7 @@ void pauseReload(void)
 		return;
 	C2D_SpriteSheetFree(sheet);
 	sheet = s;
+	sheetLang = langSheetLang("pause");
 }
 
 
@@ -575,7 +579,7 @@ int pauseUpdate(u32 down, Mario *m)
 
 static void piece(int id, float x, float y, float s, float alpha)
 {
-	animDrawPiece(sheet, id, pause_sprite_info[id], x, y, s, s, 0, alpha);
+	animDrawPiece(sheet, id, pause_sprite_info[sheetLang][id], x, y, s, s, 0, alpha);
 }
 
 static void text(const char *s, float x, float y, float sc, u32 color, float wrap)
@@ -597,7 +601,7 @@ static void text(const char *s, float x, float y, float sc, u32 color, float wra
 // a piece of the Star Map, cut to the mask of "Pause New Clip"
 static void pieceClip(int id, float x, float y, float alpha)
 {
-	const float *f = pause_sprite_info[id];
+	const float *f = pause_sprite_info[sheetLang][id];
 	C2D_Image img = C2D_SpriteSheetGetImage(sheet, id);
 	float h = img.subtex->height / f[2], top = y + f[1];
 	float a = top < MASK_TOP ? MASK_TOP : top, b = top + h > MASK_BOTTOM ? MASK_BOTTOM : top + h;
@@ -770,7 +774,7 @@ void pauseDraw(const Mario *m)
 			bool hl = arrowScale[k] > 102 && arrowAlpha[k] > 50;
 			float as = arrowScale[k] / 100;
 			// the down arrow is the up one turned round (_rotation = 180)
-			animDrawPiece(sheet, hl ? PS_ARROW_HL : PS_ARROW, pause_sprite_info[hl ? PS_ARROW_HL : PS_ARROW],
+			animDrawPiece(sheet, hl ? PS_ARROW_HL : PS_ARROW, pause_sprite_info[sheetLang][hl ? PS_ARROW_HL : PS_ARROW],
 			              it->x, it->y + arrowDy[k], as, as, k ? 180 : 0, al * arrowAlpha[k] / 100);
 			continue;
 		}
