@@ -20,7 +20,7 @@
 static C2D_TextBuf textBuf;
 static bool active;
 static int frame, closing;
-static char text[128];
+static char text[256]; // room for the longer translations (lang.h)
 static Choice choice;
 
 static float sx(float x) { return 200 + (x - 225) * SCALE; }

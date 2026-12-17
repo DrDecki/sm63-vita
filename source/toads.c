@@ -103,7 +103,7 @@ typedef struct {
 	int bodyFrame, headFrame;
 	Msg msgs[MAX_MSGS];
 	int msgCount;
-	char buf[2][128];
+	char buf[2][256]; // room for the longer translations (lang.h)
 } Toad;
 
 static Toad toads[MAX_TOADS];
