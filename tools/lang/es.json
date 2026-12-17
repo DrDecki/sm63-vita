@@ -3854,5 +3854,9 @@
  {
   "en": "\u001b[31mCould not load the bottom screen\u001b[0m\n",
   "es": "\u001b[31mNo se pudo cargar la pantalla inferior\u001b[0m\n"
+ },
+ {
+  "en": "Debug mode off",
+  "es": "Modo depuración desactivado"
  }
 ]

@@ -482,6 +482,18 @@ bool menuOnTitle(void)
 	return scr == SCR_TITLE;
 }
 
+float menuBlackout(void)
+{
+	float black = 0;
+	if (scr == SCR_TITLE && titleFrame < 14)
+		black = (14 - titleFrame) / 14.0f;
+	if (fadeOut > 0)
+		black = fmaxf(black, fadeOut / (float)FADE);
+	else if (fadeIn > 0)
+		black = fmaxf(black, fadeIn / (float)FADE);
+	return fminf(black, 1);
+}
+
 static void go(Scr s)
 {
 	next = s;
@@ -856,15 +868,19 @@ static void pressedButtons(void)
 }
 
 // the debug mode's code (pause.h): L, R, X, Y and Left held together on the
-// menus, as "cheat" typed on the original's main menu opened its Cheat Menu
+// menus, as "cheat" typed on the original's main menu opened its Cheat Menu;
+// held again, it turns the debug mode off
 static void debugCode(void)
 {
 	const u32 code = KEY_L | KEY_R | KEY_X | KEY_Y | KEY_DLEFT;
-	if (!debugEnabled && (hidKeysHeld() & code) == code) {
-		debugEnabled = true;
+	static bool held;
+	bool now = (hidKeysHeld() & code) == code;
+	if (now && !held) {
+		debugEnabled = !debugEnabled;
 		sfxPlay(SFX_ONE_UP);
-		say("Debug mode on (X+Y in the pause menu)");
+		say(debugEnabled ? "Debug mode on (X+Y in the pause menu)" : "Debug mode off");
 	}
+	held = now;
 }
 
 int menuUpdate(u32 down)

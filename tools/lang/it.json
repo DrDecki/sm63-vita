@@ -3854,5 +3854,9 @@
  {
   "en": "\u001b[31mCould not load the bottom screen\u001b[0m\n",
   "it": "\u001b[31mImpossibile caricare lo schermo inferiore\u001b[0m\n"
+ },
+ {
+  "en": "Debug mode off",
+  "it": "Modalità debug disattivata"
  }
 ]

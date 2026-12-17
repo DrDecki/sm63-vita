@@ -2647,6 +2647,12 @@ const LangText langTexts[] = {
 		"DISTRUTTO!!!!",
 		"ZERSTÖRT!!!!",
 	} },
+	{ "Debug mode off", {
+		"Mode debug désactivé",
+		"Modo de depuración desactivado",
+		"Modalità debug disattivata",
+		"Debug-Modus aus",
+	} },
 	{ "Debug mode on (X+Y in the pause menu)", {
 		"Mode débogage activé (X+Y dans le menu pause)",
 		"Modo depuración activado (X+Y en el menú de pausa)",

@@ -19,7 +19,7 @@ void pauseReload(void);
 int pauseUpdate(u32 keysDown, Mario *m);
 void pauseDraw(const Mario *m);
 // Not in the original (asked for): the debug menu, X+Y in the pause menu once
-// debugEnabled is set (L+R+X+Y+Left held on the menus, menu.c): every room (A goes
+// debugEnabled is set (L+R+X+Y+Left held on the menus, menu.c; held again: off): every room (A goes
 // there, PAUSE_DEBUG_WARP), the power-ups and nozzles, and the cheats of the
 // original's Cheat Menu (Unlock Everything, Shines and Star Coins got or not) with
 // Bowser's keys and 1-ups. X turns the pages. The room picked:
