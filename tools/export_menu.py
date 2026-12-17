@@ -564,6 +564,42 @@ def export_credits_list(x, proj):
     print('credits list', im.size)
 
 
+def export_credits_list_langs(xfl, proj):
+    """"Credits List" in the other languages (tools/lang/pictures.json, run by run),
+    with the port's line for the 3DS icon at the end, in the English picture's size
+    (the letters made smaller if it would not fit)"""
+    import cairo
+    words = {r['en']: r for r in json.load(open(os.path.join(HERE, 'lang', 'pictures.json'), encoding='utf-8'))}
+    x = X.XFL(xfl)
+    el = next(x.symbol(X.norm('Credits List')).iter(X.NS + 'DOMStaticText'))
+    runs = [((r.findtext(X.NS + 'characters') or '').replace('\r', '\n'),
+             'Bold' in r.find('.//' + X.NS + 'DOMTextAttrs').get('face', '')) for r in el.iter(X.NS + 'DOMTextRun')]
+    runs = runs[:-1] + [('\n\nThe 3DS icon was drawn by ', False), ('simoncadieux18', True)]
+    whole = ''.join(r.findtext(X.NS + 'characters') or '' for r in el.iter(X.NS + 'DOMTextRun')).replace('\r', '\n')
+    en = Image.open(os.path.join(proj, 'gfx', 'credits_list.png'))
+    X.TRANSLATE.clear()
+    _, ex0, ey0, _, _ = E.render(x, X.norm('Credits List'), 0, SCREEN_SCALE, texts=True)
+    for lang in LANGS[1:]:
+        k = 1.0
+        while True:
+            X.TRANSLATE.clear()
+            X.TRANSLATE[whole] = [((words[t][lang] if t in words else t), b, k) for t, b in runs]
+            png, x0, y0, w, h = E.render(x, X.norm('Credits List'), 0, SCREEN_SCALE, texts=True)
+            im = Image.open(io.BytesIO(png)).convert('RGBA')
+            # placed as the English picture (whose drawing started at ex0, ey0)
+            if im.height + y0 - ey0 <= en.height or k < 0.7:
+                break
+            k -= 0.02
+        X.TRANSLATE.clear()
+        out = Image.new('RGBA', en.size, (0, 0, 0, 0))
+        dx, dy = round(x0 - ex0), round(y0 - ey0)
+        out.alpha_composite(im.crop((0, 0, min(im.width, en.width - dx), min(im.height, en.height - dy))), (dx, dy))
+        out.convert('LA').save(os.path.join(proj, 'gfx', f'credits_list_{lang}.png'))
+        with open(os.path.join(proj, 'gfx', f'credits_list_{lang}.t3s'), 'w') as f:
+            f.write(f'-f la8 -z none\ncredits_list_{lang}.png\n')
+        print('credits list', lang, im.size, 'letters', k)
+
+
 def main():
     args = sys.argv[1:]
     if '--matisse' in args:
@@ -585,6 +621,8 @@ def main():
         export_one(x, proj, 'menubg', 'MB', MENUBG)
     if 'credits' in only:
         export_credits_list(x, proj)
+    if 'credits_langs' in only:
+        export_credits_list_langs(xfl, proj)
 
 
 if __name__ == '__main__':

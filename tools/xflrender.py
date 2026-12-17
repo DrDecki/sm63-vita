@@ -714,7 +714,21 @@ class Renderer:
         words = []  # (text, size, bold, rgba, spacing); '\n' breaks the line
         runs = list(el.iter(NS + 'DOMTextRun'))
         whole = ''.join(r.findtext(NS + 'characters') or '' for r in runs).replace('\r', '\n')
-        if whole in TRANSLATE and runs:
+        if whole in TRANSLATE and runs and isinstance(TRANSLATE[whole], list):
+            # another language, run by run: [(text, bold, size factor)], the first one's look
+            import copy
+            new = []
+            for t, bold, k in TRANSLATE[whole]:
+                run = copy.deepcopy(runs[0])
+                run.find(NS + 'characters').text = t
+                a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')
+                if a is not None:
+                    a.set('face', 'Arial-BoldMT' if bold else 'ArialMT')
+                    if k != 1:
+                        a.set('size', '%g' % (float(a.get('size', 12)) * k))
+                new.append(run)
+            runs = new
+        elif whole in TRANSLATE and runs:
             # another language (retext.py): one run, the first one's look
             import copy
             run = copy.deepcopy(runs[0])

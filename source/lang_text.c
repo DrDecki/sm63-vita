@@ -5803,7 +5803,7 @@ const int langTextCount = sizeof(langTexts) / sizeof(langTexts[0]);
 // the atlases with writing, and the languages that have their own
 const LangSheet langSheets[] = {
 	{ "credits40", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
-	{ "credits_list", 1 << 2 },
+	{ "credits_list", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "creditstext0", 1 << 2 },
 	{ "creditstext1", 1 << 2 },
 	{ "creditstext10", 1 << 2 },
