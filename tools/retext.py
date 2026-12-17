@@ -12,7 +12,7 @@ translation is drawn at that size on the same base line (left aligned, centred
 or right aligned on the original segment), squeezed sideways if wider than
 allowed.
 
-Fonts: 'arial' (Liberation Sans Bold, Arial Bold's measures), 'narrow'
+Fonts: 'arial' (Liberation Sans Bold, Arial Bold's measures), 'regular' (Arial's), 'narrow'
 (Liberation Sans Narrow Bold), 'anton' (an Impact-like), 'black' (an Arial
 Black-like) and 'matisse': Matisse
 ITC, the original's (not free, so not in the repository: give its path with
@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = '/usr/share/fonts/truetype/liberation/'
 FONTS = {
     'arial': LIB + 'LiberationSans-Bold.ttf',
+    'regular': LIB + 'LiberationSans-Regular.ttf',
     'narrow': LIB + 'LiberationSansNarrow-Bold.ttf',
     'anton': os.path.join(HERE, 'fonts', 'Anton-Regular.ttf'),
     'black': os.path.join(HERE, 'fonts', 'ArchivoBlack-Regular.ttf'),  # like Arial Black

@@ -4,6 +4,9 @@ Mario running on a white page and picking up the coins, the three ? blocks, the
 coin count, "Loading Game", "Done Loading" and the Skip button.
 
 usage: export_preloader.py <xfl_dir> <project_dir>
+       export_preloader.py <xfl_dir> <project_dir> --langs
+       (the pictures with writing in the other languages: gfx/preloader_<code>/, same
+       places and sizes as the English ones; tools/lang/pictures.json)
 
 Its pictures go to gfx/preloader/ (atlas gfx/preloader.t3s), drawn at the size the
 3DS shows the 450x300 stage (400/450); source/preloader_gfx.h has where each sits
@@ -339,5 +342,60 @@ def main():
         print('warnings:', x.warnings)
 
 
+LANGS = ['fr', 'es', 'it', 'de']
+SKIP_TEXT = 'Skip Button "Skiphgshgs"'
+
+
+def main_langs():
+    """"Loading Game", "Done Loading" and the Skip button in each language, drawn in
+    the English pictures' boxes (the letters made smaller when the text is wider)"""
+    import json, re
+    import retext as R
+    xfl, proj = sys.argv[1:3]
+    words = {r['en']: r for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                           'lang', 'pictures.json'), encoding='utf-8'))}
+    hdr = open(os.path.join(proj, 'source', 'preloader_gfx.h')).read()
+    boxes = [tuple(map(int, b)) for b in re.findall(r'\t\{(-?\d+), (-?\d+), (\d+), (\d+)\}, //', hdr)]
+    index = {k: int(re.search(r'#define PRE_IMG_%s (\d+)' % k, hdr).group(1)) for k in ('LOADING', 'DONE', 'SKIP')}
+    t3s = open(os.path.join(proj, 'gfx', 'preloader.t3s')).read().split('\n')
+    for lang in LANGS:
+        x = X.XFL(xfl)
+        at = Atlas(x)
+        pre = x.symbol(X.norm(PRELOADER))
+        l1 = elements(frames(layer(pre, 'Layer 1'))[0])
+        st = [e for e in l1 if e.tag == NS + 'DOMStaticText'][0]
+        done_el = elements(frames(layer(pre, 'Layer 3'))[1])[0]
+        draws = {}
+        for key, el, en in (('LOADING', st, 'Loading Game'), ('DONE', done_el, 'Done Loading')):
+            tr = words[en][lang]
+            k = min(1, R.static_width(en) / R.static_width(tr))
+            m = mat(el)
+            draws[key] = text_draw(tr, 23 * k, m[4] + float(el.get('left')), m[5] + 23 * (1 - k) * 0.905,
+                                   float(el.get('width')), 'center')
+        R.retext(x, X.norm(SKIP_TEXT), {0: [('Skip', words['Skip'][lang])]}, 'regular', maxw=1.0)
+        skip_els = elements(frames(layer(x.symbol(X.norm(SKIP)), 'Layer 1'))[0])
+        draws['SKIP'] = lambda c, els=skip_els: at.renderer().elements(c, els, [])
+        d = os.path.join(proj, 'gfx', 'preloader_' + lang)
+        os.makedirs(d, exist_ok=True)
+        out = list(t3s)
+        for key, draw in draws.items():
+            i = index[key]
+            x0, y0, W, H = boxes[i]
+            s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            c = cairo.Context(s)
+            c.translate(-x0, -y0)
+            c.scale(K, K)
+            draw(c)
+            s.write_to_png(os.path.join(d, '%02d.png' % i))
+            out[1 + i] = 'preloader_%s/%02d.png' % (lang, i)
+        with open(os.path.join(proj, 'gfx', 'preloader_%s.t3s' % lang), 'w') as f:
+            f.write('\n'.join(out))
+        print(lang, 'preloader', len(draws), 'pictures')
+
+
 if __name__ == '__main__':
-    main()
+    if '--langs' in sys.argv:
+        sys.argv.remove('--langs')
+        main_langs()
+    else:
+        main()

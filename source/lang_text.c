@@ -2648,10 +2648,10 @@ const LangText langTexts[] = {
 		"ZERSTÖRT!!!!",
 	} },
 	{ "Debug mode off", {
-		"Mode debug désactivé",
-		"Modo de depuración desactivado",
+		"Mode débogage désactivé",
+		"Modo depuración desactivado",
 		"Modalità debug disattivata",
-		"Debug-Modus aus",
+		"Debugmodus aus",
 	} },
 	{ "Debug mode on (X+Y in the pause menu)", {
 		"Mode débogage activé (X+Y dans le menu pause)",
@@ -5802,7 +5802,7 @@ const int langTextCount = sizeof(langTexts) / sizeof(langTexts[0]);
 
 // the atlases with writing, and the languages that have their own
 const LangSheet langSheets[] = {
-	{ "credits40", 1 << 2 },
+	{ "credits40", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "credits_list", 1 << 2 },
 	{ "creditstext0", 1 << 2 },
 	{ "creditstext1", 1 << 2 },
@@ -5826,19 +5826,19 @@ const LangSheet langSheets[] = {
 	{ "creditstext7", 1 << 2 },
 	{ "creditstext8", 1 << 2 },
 	{ "creditstext9", 1 << 2 },
-	{ "disclaimer0", 1 << 2 },
-	{ "disclaimer1", 1 << 2 },
-	{ "disclaimer2", 1 << 2 },
-	{ "disclaimer3", 1 << 2 },
-	{ "intro0", 1 << 2 },
-	{ "intro1", 1 << 2 },
+	{ "disclaimer0", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
+	{ "disclaimer1", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
+	{ "disclaimer2", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
+	{ "disclaimer3", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
+	{ "intro0", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
+	{ "intro1", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "menu", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "pause", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "pictures0", 1 << 2 },
 	{ "pictures1", 1 << 2 },
 	{ "pictures2", 1 << 2 },
 	{ "pictures3", 1 << 2 },
-	{ "preloader", 1 << 2 },
+	{ "preloader", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 	{ "score", 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 },
 };
 const int langSheetCount = sizeof(langSheets) / sizeof(langSheets[0]);

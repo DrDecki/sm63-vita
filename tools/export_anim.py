@@ -2,7 +2,9 @@
 """Exports a stretch of a menu movie (a timeline of the XFL) as pieces and the
 matrix of each piece on each frame, so the game can play it back.
 
-usage: export_anim.py <xfl_dir> <project_dir>
+usage: export_anim.py <xfl_dir> <project_dir> [names]
+       export_anim.py <xfl_dir> <project_dir> --langs [--matisse <font>] [names]
+       (the films' writing in the other languages: their own sheets, FILM_TEXT)
 
 For each animation in ANIMS: every layer that shows something becomes a piece
 (one per different content of the layer: symbols, bitmaps, groups),
@@ -1099,6 +1101,97 @@ def solid_black(im):
     return a[..., 3].min() == 255 and a[..., :3].max() <= 4
 
 
+# the films' writing in the other languages (lang.h): language -> its XFL, whose
+# symbols with writing (x.retexted) have been changed by retext.py (main(), --langs)
+LANG_XS = {}
+
+
+def refs(x, els, names, seen=None):
+    """the elements show one of the symbols named, at any depth"""
+    seen = set() if seen is None else seen
+    for el in els:
+        for inst in el.iter(NS + 'DOMSymbolInstance'):
+            n = X.norm(inst.get('libraryItemName'))
+            if n in names:
+                return True
+            if n not in seen:
+                seen.add(n)
+                if refs(x, [x.symbol(n)], names, seen):
+                    return True
+    return False
+
+
+def texts_in(x, els, keys, seen=None):
+    """the elements show a text (static or dynamic) of keys, at any depth"""
+    seen = set() if seen is None else seen
+    for el in els:
+        for t in el.iter(NS + 'DOMStaticText', NS + 'DOMDynamicText'):
+            whole = ''.join(r.findtext(NS + 'characters') or '' for r in t.iter(NS + 'DOMTextRun')).replace('\r', '\n')
+            if whole in keys:
+                return True
+        for inst in el.iter(NS + 'DOMSymbolInstance'):
+            n = X.norm(inst.get('libraryItemName'))
+            if n not in seen:
+                seen.add(n)
+                if texts_in(x, [x.symbol(n)], keys, seen):
+                    return True
+    return False
+
+
+def export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, owners):
+    """Each language's own sheets (gfx/<name>_<code>/sheet<k>.png, gfx/<name><k>_<code>.t3s),
+    with the English film's tiles: same places, same sizes, so <name>_anim.h is the
+    same for all. Only the sheets with a tile that changes are written. The English
+    sheets must have been made by this same export (checked against <name>_anim.h)."""
+    global shown
+    src = open(os.path.join(proj, 'source', name + '_anim.h')).read()
+    old = re.findall(r'\{([-\d.]+)f, ([-\d.]+)f, ([-\d.]+)f\}', src.split('_piece_tiles')[0])
+    assert [(f'{a:.2f}', f'{b:.2f}', f'{c:.3f}') for a, b, c in tiles] == old, name + ': not the tiles of the English film'
+    textured = [i for i, t in enumerate(tiles) if t[2] > 0]
+    sheets = (len(images) + PER_SHEET - 1) // PER_SHEET
+    for lang, xl in LANG_XS.items():
+        shown = SHOWN + TEXTS
+        lp, _ = collect(xl, symbol, f0, f1, skip)
+        shown = SHOWN
+        assert len(lp) == len(pieces), (name, lang, len(lp), len(pieces))
+        moved = {pi for pi in set(owners) if refs(xl, lp[pi][3], xl.retexted) or texts_in(xl, lp[pi][3], xl.translate)}
+        X.TRANSLATE.clear()
+        X.TRANSLATE.update(xl.translate)
+        recs = {}
+        new = list(images)
+        for n, i in enumerate(textured):
+            pi = owners[n]
+            if pi not in moved:
+                continue
+            if pi not in recs:
+                recs[pi] = piece_recording(xl, lp[pi][3], lp[pi][7])
+            nx, ny, L = tiles[i]
+            new[n] = render_tile(recs[pi], nx, ny, L)
+        d = os.path.join(proj, 'gfx', f'{name}_{lang}')
+        wrote = 0
+        for k in range(64):
+            t3s = os.path.join(proj, 'gfx', f'{name}{k}_{lang}.t3s')
+            png = os.path.join(d, f'sheet{k}.png')
+            part = range(k * PER_SHEET, min((k + 1) * PER_SHEET, len(new)))
+            if k < sheets and any(new[n].tobytes() != images[n].tobytes() for n in part):
+                os.makedirs(d, exist_ok=True)
+                sheet = Image.new('RGBA', (SHEET, SHEET), (0, 0, 0, 0))
+                for j, n in enumerate(part):
+                    sheet.paste(new[n], (j % (SHEET // TILE) * TILE, j // (SHEET // TILE) * TILE))
+                sheet.save(png)
+                with open(t3s, 'w') as fo:
+                    fo.write(f'-f etc1a4 -z auto\n{name}_{lang}/sheet{k}.png\n')
+                wrote += 1
+            else:
+                for f in (t3s, png):
+                    if os.path.exists(f):
+                        os.remove(f)
+        X.TRANSLATE.clear()
+        if os.path.isdir(d) and not os.listdir(d):
+            os.rmdir(d)
+        print(name, lang, len(moved), 'pieces with writing,', wrote, 'sheets of', sheets)
+
+
 def export_tiled(x, proj, name, symbol, f0, f1, skip):
     global shown
     shown = SHOWN + TEXTS
@@ -1114,7 +1207,7 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
             uses[pi].append(tuple(rel))
     d = os.path.join(proj, 'gfx', name)
     os.makedirs(d, exist_ok=True)
-    tiles, piece_first, images = [], [], []
+    tiles, piece_first, images, owners = [], [], [], []
     for pi, p in enumerate(pieces):
         piece_first.append(len(tiles))
         rec = piece_recording(x, p[3], p[7])
@@ -1147,9 +1240,11 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
             if OPTS.get('solid') and solid_black(im):
                 tiles.append((nx, ny, -L))  # drawn as a black square, no texture
                 continue
-            tiles.append((nx, ny, L)); images.append(im)
+            tiles.append((nx, ny, L)); images.append(im); owners.append(pi)
         print(name, pi, p[0].get('name'), f'{bw:.0f}x{bh:.0f}', 'tiles', len(tiles) - n0)
     piece_first.append(len(tiles))
+    if LANG_XS:
+        return export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, owners)
 
     sheets = (len(images) + PER_SHEET - 1) // PER_SHEET
     # what an export with more sheets left behind
@@ -1241,12 +1336,74 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
         fo.write('\n#endif\n')
 
 
+# the writing of the films, for --langs (retext.py): film -> [(symbol, font,
+# {frame: [english, ...]}, options)]; an English text of several lines is one
+# segment a line, its translation (tools/lang/pictures.json) has as many lines
+FILM_TEXT = {
+    'disclaimer': [('Preloader (after) Disclaimers Text', 'arial', {0: [
+        'This game uses graphics, characters,\nand audio that are subject to copyright\nby Nintendo Company Ltd, HAL Lab,\n'
+        'and Sora Ltd.  However, this game is not\npublished, nor endorsed by them.',
+        'Super Mario 63 is a non-profit fangame\nbased off of various games published\nby Nintendo under the Mario franchise.']},
+        {'maxw': 370})],
+}
+# the films' texts (static and dynamic: xflrender.TRANSLATE), translated whole
+FILM_STATIC = {
+    'intro': ['Mushroom Kingdom', 'Toad:   Mario should be arriving any minute now for his Surprise Party!'],
+    'credits4': ['The End'],
+}
+LANGS = ['fr', 'es', 'it', 'de']  # lang.h's order, English left out
+
+
+def load_lang(xfl, lang, film):
+    """the XFL with the film's writing in that language; x.retexted: the symbols changed"""
+    import json
+    import retext as R
+    words = {r['en']: r.get(lang) for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                     'lang', 'pictures.json'), encoding='utf-8'))}
+    x = X.XFL(xfl)
+    x.retexted = set()
+    # a short text (one line) keeps the English one's width at most: letters made smaller
+    x.translate = {en: (words[en], min(1, R.static_width(en) / R.static_width(words[en])) if len(en) < 30 else 1)
+                   for en in FILM_STATIC.get(film, []) if words.get(en) and words[en] != en}
+    for sym, fname, frames, opt in FILM_TEXT.get(film, []):
+        n = X.norm(sym)
+        fr = {}
+        for f, ens in frames.items():
+            pairs = []
+            for en in ens:
+                tr = words.get(en) or en
+                a, b = en.split('\n'), tr.split('\n')
+                if len(a) != len(b):
+                    raise ValueError(f'{lang}: {len(b)} lines for {len(a)}: {en!r}')
+                pairs += list(zip(a, b))
+            if any(a != b for a, b in pairs):
+                fr[f] = pairs
+        if fr:
+            R.retext(x, n, fr, fname, **opt)
+            x.retexted.add(n)
+    return x
+
+
 def main():
-    x = X.XFL(sys.argv[1])
-    proj = sys.argv[2]
-    only = sys.argv[3:]
+    args = sys.argv[1:]
+    langs = '--langs' in args
+    if langs:
+        args.remove('--langs')
+    if '--matisse' in args:
+        import retext as R
+        i = args.index('--matisse')
+        R.FONTS['matisse'] = args[i + 1]
+        del args[i:i + 2]
+    x = X.XFL(args[0])
+    proj = args[1]
+    only = args[2:]
     for a in ANIMS:
         if not only or a[0] in only:
+            if langs:
+                if a[0] not in FILM_TEXT and a[0] not in FILM_STATIC:
+                    continue
+                LANG_XS.clear()
+                LANG_XS.update({lang: load_lang(args[0], lang, a[0]) for lang in LANGS})
             export(x, proj, *a)
 
 
