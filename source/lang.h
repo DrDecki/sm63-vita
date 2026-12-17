@@ -24,6 +24,9 @@ const char *tr(const char *en);
 // printf() to the bottom screen's console: the format goes through tr(), and the
 // accented letters are turned into the console font's (code page 437)
 int cprintf(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+// set: what cprintf() writes goes there instead (bottom.c); error: the format
+// starts in red ("\x1b[31m")
+extern void (*cprintfHook)(const char *s, bool error);
 // path ("romfs:/gfx/menu.t3x"): the atlas to load in the language picked
 const char *langSheetPath(const char *path);
 // the language of the atlas loaded for a name ("menu"): the one picked, or

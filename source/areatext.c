@@ -89,6 +89,7 @@ static int roomTicks;
 static bool shown;           // the clip is there
 static int frame, count;     // "HUD Area Text Texty"'s frame, and its count on frame 0
 static char text[96];
+static char place[96];       // the last name asked for, shown or not (the bottom screen)
 static C2D_TextBuf buf;
 
 void areaTextStartChar(void)
@@ -101,6 +102,8 @@ void areaTextCall(const char *txt)
 {
 	if (creditsActive())
 		return;
+	strncpy(place, txt, sizeof(place) - 1);
+	place[sizeof(place) - 1] = 0;
 	bool removed = !appear && game.starnum != 0;
 	if (game.starnum != 0)
 		appear = false;
@@ -126,6 +129,11 @@ void areaTextRoom(const Room *r)
 	roomTicks = 0;
 	if (room)
 		callFrame(0);
+}
+
+const char *areaTextPlace(void)
+{
+	return place;
 }
 
 void areaTextClear(void)

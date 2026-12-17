@@ -79,6 +79,7 @@
 #include "ambient.h"
 #include "controls.h"
 #include "lang.h"
+#include "bottom.h"
 
 #define SCREEN_W 400
 #define SCREEN_H 240
@@ -124,30 +125,6 @@ static void dbgLine(const char *fmt, ...)
 		letters++;
 	}
 	cprintf("%.*s%*s\n", n, line, 39 - letters, "");
-}
-
-// the controls, on the bottom screen (Options can change them)
-static void printHelp(void)
-{
-	for (int c = 0; c < CT_COUNT; c++) {
-		u32 a = controlKey(c, 0), b = controlKey(c, 1);
-		char keys[40];
-		if (a && b)
-			snprintf(keys, sizeof(keys), "%s / %s", controlButtonName(a), controlButtonName(b));
-		else
-			snprintf(keys, sizeof(keys), "%s", a || b ? controlButtonName(a | b) : "-");
-		// padded by letters, not bytes (accents take two in UTF-8)
-		const char *name = controlName(c);
-		int letters = 0;
-		for (const char *p = name; *p; p++)
-			letters += ((unsigned char)*p & 0xC0) != 0x80;
-		dbgLine("%s%*s%s", name, letters < 15 ? 15 - letters : 1, "", keys);
-	}
-	dbgLine("START         Pause");
-	dbgLine("Walk twice quickly to run; jump again");
-	dbgLine("on landing: double and triple jumps.");
-	dbgLine("Pound in the air, read signs on the");
-	dbgLine("ground.");
 }
 
 typedef enum { SCREEN_MENU, SCREEN_MOVIE, SCREEN_SELECT, SCREEN_PLAY, SCREEN_PRELOAD } Screen;
@@ -432,6 +409,8 @@ int main(void)
 	C3D_RenderTarget *top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
 	u32 sky = C2D_Color32(120, 180, 255, 255);
 	C2D_TextBuf pauseText = C2D_TextBufNew(64);
+	if (!bottomInit())
+		cprintf("\x1b[31mCould not load the bottom screen\x1b[0m\n");
 
 	cprintf("Super Mario 63 3DS\n\n");
 	bool loaded = true;
@@ -489,8 +468,10 @@ int main(void)
 		hidScanInput();
 		u32 down = hidKeysDown();
 
-		if (screen != SCREEN_PLAY)
+		if (screen != SCREEN_PLAY) {
 			ambientSilence(); // the room's ambient sounds (ambient.c) stop with it
+			bottomUseConsole(false);
+		}
 		if (screen == SCREEN_PRELOAD) {
 			bool on = true;
 			menuKeys |= down;
@@ -503,7 +484,7 @@ int main(void)
 				preloaderClose();
 				ticks = 0;
 				menuKeys = 0;
-				consoleClear();
+				bottomClear();
 				if (movieOpen(MOVIE_DISCLAIMER)) {
 					screen = SCREEN_MOVIE;
 					continue;
@@ -519,9 +500,8 @@ int main(void)
 			C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
 			C2D_SceneBegin(top);
 			preloaderDraw();
+			bottomDraw(BOTTOM_GROUND, NULL);
 			C3D_FrameEnd(0);
-			cprintf("\x1b[2;0H%s\n", preloaderCanSkip() ? tr("A / START: skip    ") : "                   ");
-			cprintf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
 			continue;
 		}
 		if (screen == SCREEN_MENU) {
@@ -545,7 +525,7 @@ int main(void)
 				gameStartCourse(0);
 				inCastle = true;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				// Story with TotalStars == 0: the "Intro Movie" first
 				if (game.shines == 0) {
 					musicStop();
@@ -567,9 +547,8 @@ int main(void)
 			C2D_SceneBegin(top);
 			if (menuOk)
 				menuDraw();
+			bottomDraw(menuOk && menuOnTitle() ? BOTTOM_TITLE : BOTTOM_GROUND, NULL);
 			C3D_FrameEnd(0);
-			cprintf("\x1b[2;0HCircle Pad / D-Pad: choose      \nA: confirm   B: back          \nSELECT on the title: quit       \n");
-			cprintf("\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
 			continue;
 		}
 
@@ -618,7 +597,7 @@ int main(void)
 				screen = SCREEN_PLAY;
 				paused = false;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_CREDITS_END) {
@@ -630,7 +609,7 @@ int main(void)
 				screen = SCREEN_MENU;
 				menuOk = openTitle(&marioSheet);
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_DISCLAIMER) {
@@ -644,7 +623,7 @@ int main(void)
 					cprintf("\x1b[31mCould not load the menus\x1b[0m\n");
 				ticks = 0;
 				menuKeys = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_KAMEK) {
@@ -654,7 +633,7 @@ int main(void)
 				musicPlayRoom("9-08");
 				screen = SCREEN_PLAY;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_BOWSER3) {
@@ -666,7 +645,7 @@ int main(void)
 				fadeIn = 12;
 				screen = SCREEN_PLAY;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_ENDING) {
@@ -687,7 +666,7 @@ int main(void)
 				screen = SCREEN_PLAY;
 				paused = false;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_BOWSER2 && filmQuit) {
@@ -700,7 +679,7 @@ int main(void)
 				screen = SCREEN_MENU;
 				menuOk = openTitle(&marioSheet);
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_BOWSER2) {
@@ -715,7 +694,7 @@ int main(void)
 				screen = SCREEN_PLAY;
 				paused = false;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on && movieCurrent() == MOVIE_INTRO2) {
@@ -726,7 +705,7 @@ int main(void)
 				worldStartIris();
 				screen = SCREEN_PLAY;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (!on) {
@@ -736,7 +715,7 @@ int main(void)
 				screen = SCREEN_PLAY;
 				paused = false;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
@@ -744,14 +723,8 @@ int main(void)
 			C2D_SceneBegin(top);
 			movieDraw();
 			scoreDraw();
+			bottomDraw(BOTTOM_GROUND, NULL);
 			C3D_FrameEnd(0);
-			if (movieCurrent() == MOVIE_DISCLAIMER)
-				cprintf("\x1b[2;0H                \n                \n\nVersion %s    \nBuild %s    \n", APP_VERSION, BUILD_COMMIT);
-			else {
-				cprintf("\x1b[2;0H%s\n", movieCanSkip() ? tr("START: skip    ") : "                ");
-				cprintf("%s: go on            \n",
-				        controlButtonName(controlKey(CT_POUND, 0) ? controlKey(CT_POUND, 0) : controlKey(CT_POUND, 1)));
-			}
 			continue;
 		}
 
@@ -776,7 +749,7 @@ int main(void)
 				paused = false;
 				ticks = 0;
 				fadeIn = 12;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			if (star > 0) {
@@ -789,21 +762,21 @@ int main(void)
 				paused = false;
 				ticks = 0;
 				fadeIn = 12;
-				consoleClear();
+				bottomClear();
 			}
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 			C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
 			C2D_SceneBegin(top);
 			if (screen == SCREEN_SELECT)
 				selectDraw(marioSheet);
+			bottomDraw(screen == SCREEN_SELECT ? BOTTOM_WHITE : BOTTOM_HUD, &mario);
 			C3D_FrameEnd(0);
-			if (screen == SCREEN_SELECT) {
-				cprintf("\x1b[2;0HPick a star with Left / Right,\nthen press A.\n\nB: back to the castle    \n");
-				cprintf("\nFile %c is saved on the SD card\n(/3ds/sm63_3ds/file%c.bin).\n", 'A' + gameFile(), 'A' + gameFile());
-			}
 			continue;
 		}
 
+		// the bottom screen's nozzle boxes, like the pause menu's
+		if (!paused && !game.playpause && !lifeLost && !creditsActive())
+			bottomTouch(&mario, down);
 		if (!paused && down & KEY_START && !creditsActive() && !starsGetting() && !lifeLost && !falling && !scoreActive() && castleExitFrame() < 0) {
 			paused = true;
 			pauseKeys = 0;
@@ -832,7 +805,7 @@ int main(void)
 				worldFreeAll();
 				musicStop();
 				sfxLoop(SFX_FLUDD, false);
-				consoleClear();
+				bottomClear();
 				inCastle = worldIsCastle(id);
 				// _root.Playinglevel of the room's course, so that the pause menu, the
 				// nozzles found and the Star Coins are those of its course: "1-..." is
@@ -874,7 +847,7 @@ int main(void)
 				musicStop();
 				sfxLoop(SFX_FLUDD, false);
 				room = NULL;
-				consoleClear();
+				bottomClear();
 				if (r == PAUSE_QUIT) {
 					inCastle = false;
 					screen = SCREEN_MENU;
@@ -1096,7 +1069,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					cameraUpdate(&mario);
 					room = worldRoom();
 					break;
@@ -1108,7 +1081,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					cameraUpdate(&mario);
 					room = worldRoom();
 					break;
@@ -1124,7 +1097,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					break;
 				}
 				cprintf("\x1b[31mCould not load the Bowser 2 film\x1b[0m\n");
@@ -1140,7 +1113,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					break;
 				}
 				cprintf("\x1b[31mCould not load the ending film\x1b[0m\n");
@@ -1160,7 +1133,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					break;
 				}
 				cprintf("\x1b[31mCould not load the credits\x1b[0m\n");
@@ -1172,7 +1145,7 @@ int main(void)
 					screen = SCREEN_MOVIE;
 					menuKeys = 0;
 					ticks = 0;
-					consoleClear();
+					bottomClear();
 					cameraUpdate(&mario);
 					room = worldRoom();
 					break;
@@ -1234,7 +1207,7 @@ int main(void)
 				screen = SCREEN_MOVIE;
 				menuKeys = 0;
 				ticks = 0;
-				consoleClear();
+				bottomClear();
 				continue;
 			}
 			creditsStop();
@@ -1251,7 +1224,7 @@ int main(void)
 			musicStop();
 			sfxLoop(SFX_FLUDD, false);
 			room = NULL;
-			consoleClear();
+			bottomClear();
 			inCastle = false;
 			screen = SCREEN_MENU;
 			menuOk = openTitle(&marioSheet);
@@ -1292,7 +1265,7 @@ int main(void)
 			room = worldRoom();
 			worldStartIris(); // ReturnToCastle: "StarIn"
 			ticks = 0;
-			consoleClear();
+			bottomClear();
 			continue;
 		}
 		// a painting: _root.gotoCourseSelect(n) once Mario has jumped in
@@ -1317,7 +1290,7 @@ int main(void)
 			room = NULL;
 			screen = SCREEN_SELECT;
 			selectOpen(selectLevel);
-			consoleClear();
+			bottomClear();
 			continue;
 		}
 
@@ -1612,6 +1585,7 @@ int main(void)
 			movieSetFrame(creditsTextFrame());
 			movieDraw();
 		}
+		bottomDraw(creditsActive() ? BOTTOM_GROUND : BOTTOM_HUD, &mario);
 		C3D_FrameEnd(0);
 		fpsFrames++;
 		if (osGetTime() - fpsStart >= 1000) {
@@ -1620,22 +1594,10 @@ int main(void)
 			fpsStart = osGetTime();
 		}
 
-		// the console is drawn by the CPU: every 4th frame is enough, and without the
-		// debug mode (pause.h) only the controls, once
-		// (once a second: the screens' consoleClear() wipe it)
-		static int consoleMode = -1;
-		if (consoleMode != debugEnabled) {
-			consoleMode = debugEnabled;
-			consoleClear();
-		}
-		if (!debugEnabled) {
-			if (fpsFrames == 0) {
-				cprintf("\x1b[2;0H");
-				printHelp();
-			}
-			continue;
-		}
-		if (fpsFrames % 4)
+		// the debug mode (pause.h): the console instead of the HUD, drawn by the
+		// CPU every 4th frame
+		bottomUseConsole(debugEnabled);
+		if (!debugEnabled || fpsFrames % 4)
 			continue;
 		cprintf("\x1b[2;0H");
 		dbgLine("Room %-6s  %3d/%3d tiles  Star %d", room ? room->id : "-", worldTilesLoaded(),
@@ -1661,7 +1623,6 @@ int main(void)
 		size_t aheadHeld;
 		aheadStats(&aheadHits, &aheadMisses, &aheadHeld);
 		dbgLine("Read ahead: %d ready %d not  %.1f MB", aheadHits, aheadMisses, aheadHeld / 1048576.0f);
-		printHelp();
 	}
 
 	menuClose();

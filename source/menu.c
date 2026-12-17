@@ -465,7 +465,6 @@ static void setLanguage(int lang)
 		return;
 	gameLang = lang;
 	menuSaveOptions();
-	consoleClear(); // the bottom screen's help is written again in the new language
 	// the new pictures first: if there is no room for them, the old ones stay
 	C2D_SpriteSheet s = C2D_SpriteSheetLoad("romfs:/gfx/menu.t3x");
 	if (s) {
@@ -476,6 +475,11 @@ static void setLanguage(int lang)
 	}
 	pauseReload();
 	scoreReload();
+}
+
+bool menuOnTitle(void)
+{
+	return scr == SCR_TITLE;
 }
 
 static void go(Scr s)

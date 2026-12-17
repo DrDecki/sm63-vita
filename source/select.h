@@ -14,6 +14,8 @@ void selectDraw(C2D_SpriteSheet marioSheet);
 // the star's name and description (_root.StarNameArray, StarDescArray)
 const char *selectStarName(int star);
 const char *selectStarDescription(int star);
+// the course's name for _root.Playinglevel (1 to 11, 8: Bowser's Castle), NULL for the others
+const char *selectCourseName(int level);
 // Not in the original (asked for): X on the star select chooses whether the
 // course starts with the nozzles already found in it (the original's way) or none
 bool selectWithNozzles(void);

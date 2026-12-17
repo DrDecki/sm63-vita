@@ -3826,5 +3826,33 @@
  {
   "en": "You are within the Castle Grounds",
   "fr": "Tu es dans les jardins du château"
+ },
+ {
+  "en": "Course: %s",
+  "fr": "Niveau : %s"
+ },
+ {
+  "en": "Mini-Course: %s",
+  "fr": "Mini-niveau : %s"
+ },
+ {
+  "en": "Mission: %s",
+  "fr": "Mission : %s"
+ },
+ {
+  "en": "Best: %d",
+  "fr": "Record : %d"
+ },
+ {
+  "en": "Press Start!",
+  "fr": "Appuie sur Start !"
+ },
+ {
+  "en": "Bowser's Castle",
+  "fr": "Château de Bowser"
+ },
+ {
+  "en": "\u001b[31mCould not load the bottom screen\u001b[0m\n",
+  "fr": "\u001b[31mImpossible de charger l'écran du bas\u001b[0m\n"
  }
 ]

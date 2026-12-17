@@ -7,6 +7,7 @@
 #include "lang.h"
 
 int gameLang = LANG_EN;
+void (*cprintfHook)(const char *s, bool error);
 
 static const char *const codes[LANG_COUNT] = { "en", "fr", "es", "it", "de" };
 
@@ -91,7 +92,10 @@ int cprintf(const char *fmt, ...)
 		out[j++] = ch ? (char)ch : '?';
 	}
 	out[j] = 0;
-	fputs(out, stdout);
+	if (cprintfHook)
+		cprintfHook(out, !strncmp(fmt, "\x1b[31m", 5));
+	else
+		fputs(out, stdout);
 	return n;
 }
 

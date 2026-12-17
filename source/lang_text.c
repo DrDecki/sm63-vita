@@ -127,6 +127,12 @@ const LangText langTexts[] = {
 		_,
 		_,
 	} },
+	{ "\033[31mCould not load the bottom screen\033[0m\n", {
+		"\033[31mImpossible de charger l'écran du bas\033[0m\n",
+		"\033[31mNo se pudo cargar la pantalla inferior\033[0m\n",
+		_,
+		_,
+	} },
 	{ "\033[31mCould not load the credits\033[0m\n", {
 		"\033[31mImpossible de charger le générique\033[0m\n",
 		"\033[31mNo se pudieron cargar los créditos\033[0m\n",
@@ -1777,6 +1783,12 @@ const LangText langTexts[] = {
 		_,
 		_,
 	} },
+	{ "Best: %d", {
+		"Record : %d",
+		"Récord: %d",
+		_,
+		_,
+	} },
 	{ "Big Boo's Balcony", {
 		"Le balcon du Big Boo",
 		"El balcón del Gran Boo",
@@ -1876,6 +1888,12 @@ const LangText langTexts[] = {
 	{ "Bowser was just about to experiment on me!  I'm so glad I could get away before I get mutated...", {
 		"Bowser allait faire des expériences sur moi !  Je suis si content d'avoir pu m'échapper avant d'être muté...",
 		"¡Bowser estaba a punto de experimentar conmigo!  Me alegro tanto de haber escapado antes de que me mutaran...",
+		_,
+		_,
+	} },
+	{ "Bowser's Castle", {
+		"Château de Bowser",
+		"Castillo de Bowser",
 		_,
 		_,
 	} },
@@ -2560,6 +2578,12 @@ const LangText langTexts[] = {
 	{ "Controls", {
 		"Commandes",
 		"Controles",
+		_,
+		_,
+	} },
+	{ "Course: %s", {
+		"Niveau : %s",
+		"Nivel: %s",
 		_,
 		_,
 	} },
@@ -3889,6 +3913,18 @@ const LangText langTexts[] = {
 		_,
 		_,
 	} },
+	{ "Mini-Course: %s", {
+		"Mini-niveau : %s",
+		"Mini nivel: %s",
+		_,
+		_,
+	} },
+	{ "Mission: %s", {
+		"Mission : %s",
+		"Misión: %s",
+		_,
+		_,
+	} },
 	{ "Mushroom Kingdom\n(Tutorial)", {
 		"Royaume Champignon\n(Tutoriel)",
 		"Reino Champiñón\n(Tutorial)",
@@ -4162,6 +4198,12 @@ const LangText langTexts[] = {
 	{ "Press L to continue", {
 		"L pour continuer",
 		"Pulsa L para continuar",
+		_,
+		_,
+	} },
+	{ "Press Start!", {
+		"Appuie sur Start !",
+		"¡Pulsa Start!",
 		_,
 		_,
 	} },

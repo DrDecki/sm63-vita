@@ -138,6 +138,15 @@ const char *selectStarDescription(int star)
 	return "";
 }
 
+const char *selectCourseName(int level)
+{
+	// "Mini Course Names": CN Shifty, CN Wetty, CN Ticky
+	static const char *const names[] = { NULL, "Bob-omb Battlefield", "Snowman's Land", "Hazy Maze Cave",
+	                                     "Boo's Mansion", "Lethal Lava Land", "Tall Tall Mountain", "Rainbow Ride",
+	                                     "Bowser's Castle", "Shifting Sand Land", "Wet-Dry World", "Tick Tock Clock" };
+	return level >= 1 && level <= 11 ? names[level] : NULL;
+}
+
 // "CourseSelect": Bob-omb Battlefield's 5 stars; "MiniCourseSelect" (Playinglevelnum 1):
 // Stars (Playinglevelnum * 3) + 51 + 1 to 3
 static int first = 1, count = COURSE_STARS;
@@ -155,17 +164,14 @@ void selectOpen(int lv)
 	if (level >= 9) {
 		// MiniCourseSelect: Starnamenum = Playinglevelnum * 3 + 51 + Starnum
 		// ("Mini Course Names": CN Shifty, CN Wetty, CN Ticky)
-		static const char *const minis[] = { "Shifting Sand Land", "Wet-Dry World", "Tick Tock Clock" };
 		first = (level - 8) * 3 + 52;
 		count = 3;
-		title = minis[level <= 11 ? level - 9 : 0];
+		title = selectCourseName(level <= 11 ? level : 9);
 	} else {
 		// Starnamenum = Playinglevel * 5 - 5 + Starnum
 		first = (level - 1) * COURSE_STARS + 1;
 		count = COURSE_STARS;
-		static const char *const titles[] = { "Bob-omb Battlefield", "Snowman's Land", "Hazy Maze Cave", "Boo's Mansion",
-		                                      "Lethal Lava Land", "Tall Tall Mountain", "Rainbow Ride" };
-		title = titles[level >= 1 && level <= 7 ? level - 1 : 0];
+		title = selectCourseName(level >= 1 && level <= 7 ? level : 1);
 	}
 	// the first star not got yet (a mini-course stops at its last one)
 	choice = 1;

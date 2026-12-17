@@ -1,0 +1,16 @@
+--atlas -f rgba8888 -z auto
+lowhud/ground.png
+lowhud/starcoin.png
+lowhud/starcoin_blue.png
+lowhud/none_box.png
+lowhud/hover_on.png
+lowhud/hover_off.png
+lowhud/rocket_on.png
+lowhud/rocket_off.png
+lowhud/turbo_on.png
+lowhud/turbo_off.png
+lowhud/silver.png
+lowhud/red.png
+lowhud/coin.png
+lowhud/emblem_m.png
+lowhud/emblem_l.png

@@ -19,5 +19,8 @@ void areaTextCall(const char *txt);
 void areaTextUpdate(const Mario *m);
 void areaTextDraw(float screenW);
 void areaTextClear(void);
+// the last name asked for by a room, even one the clip didn't show (the bottom
+// screen's band; not in the original), "" before the first
+const char *areaTextPlace(void);
 
 #endif
