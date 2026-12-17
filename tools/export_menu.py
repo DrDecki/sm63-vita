@@ -360,14 +360,14 @@ def controls_button(x, text='Controls', maxw=150):
 # the writing on the pieces, for retext.py: symbol -> (font, {frame: [english, ...]}, options)
 M_ = 'Menu/Menu Folder/'
 RETEXT = {
-    M_ + 'Story/Menu-Story Button': ('matisse', {0: ['STORY']}, {}),
-    M_ + 'Options/Menu- Options Button 2': ('matisse', {0: ['OPTIONS']}, {}),
-    M_ + 'Extras/Menu Extra Button 2': ('matisse', {0: ['EXTRAS']}, {}),
-    M_ + 'Universal Stuff/Menu Back Text': ('matisse', {0: ['BACK']}, {}),
-    M_ + 'Story/Menu Story Cancel Text': ('matisse', {0: ['CANCEL']}, {}),
-    M_ + 'Story/Menu Story Copy Text': ('matisse', {0: ['COPY']}, {}),
-    M_ + 'Story/Menu Story Delete Text': ('matisse', {0: ['DELETE']}, {}),
-    M_ + 'Story/Menu Story Play-Create Text': ('matisse', {0: ['CREATE!'], 1: ['PLAY!']}, {}),
+    M_ + 'Story/Menu-Story Button': ('matisse', {0: ['STORY']}, {'maxw': 1.1}),
+    M_ + 'Options/Menu- Options Button 2': ('matisse', {0: ['OPTIONS']}, {'maxw': 1.1}),
+    M_ + 'Extras/Menu Extra Button 2': ('matisse', {0: ['EXTRAS']}, {'maxw': 1.1}),
+    M_ + 'Universal Stuff/Menu Back Text': ('matisse', {0: ['BACK']}, {'maxw': 1.1}),
+    M_ + 'Story/Menu Story Cancel Text': ('matisse', {0: ['CANCEL']}, {'maxw': 1.1}),
+    M_ + 'Story/Menu Story Copy Text': ('matisse', {0: ['COPY']}, {'maxw': 1.1}),
+    M_ + 'Story/Menu Story Delete Text': ('matisse', {0: ['DELETE']}, {'maxw': 1.1}),
+    M_ + 'Story/Menu Story Play-Create Text': ('matisse', {0: ['CREATE!'], 1: ['PLAY!']}, {'maxw': 1.0}),
     M_ + 'Story/Menu Delete Yes Text': ('black', {0: ['Yes,', 'Delete']}, {'maxw': 1.0}),
     M_ + 'Story/Menu Delete No Text': ('black', {0: ['No,', 'Keep it']}, {'maxw': 1.1}),
     M_ + 'Story/Menu File Select Box': ('arial', {0: ['Copy To?']}, {'keep_strokes': True, 'maxw': 1.0}),
@@ -384,9 +384,10 @@ RETEXT = {
     'Pause New "Back"': ('arial', {0: ['Back']}, {'maxw': 2.4}),
     'Pause New "Exit Level"': ('arial', {0: ['Exit Level']}, {}),
     'Pause New "Return to Title"': ('arial', {0: ['Quit Game']}, {}),
-    'Menu/Highscores Save Text': ('arial', {0: ['Save']}, {'maxw': 2.0}),
-    "Menu/Highscores Don't Save text": ('arial', {0: ["Don't Save"]}, {}),
-    'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {}),
+    # inside their buttons (their grounds 108, 127 and 132 units wide)
+    'Menu/Highscores Save Text': ('arial', {0: ['Save']}, {'maxw': 84}),
+    "Menu/Highscores Don't Save text": ('arial', {0: ["Don't Save"]}, {'maxw': 105}),
+    'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {'maxw': 110}),
 }
 for f in 'ABCD':
     RETEXT[M_ + f'Story/Menu Story File {f} Text'] = ('arial', {0: ['File', f]}, {'maxw': 1.6, 'gap_abs': 5, 'align': 'right'})
@@ -408,7 +409,8 @@ def load_lang(xfl_dir, lang):
     words = {r['en']: r[lang] for r in json.load(open(os.path.join(HERE, 'lang', 'menus.json'), encoding='utf-8'))}
     t = (lambda en: en) if lang == 'en' else (lambda en: words.get(en) or en)
     controls_button(x, t('Controls'))
-    x.translate = {en: t(en) for en in STATIC} if lang != 'en' else {}
+    # a static text keeps the English one's width at most (letters made smaller)
+    x.translate = {en: (t(en), min(1, R.static_width(en) / R.static_width(t(en)))) for en in STATIC} if lang != 'en' else {}
     if lang != 'en':
         for name, (font, frames, opt) in RETEXT.items():
             # frames whose writing is the same in that language keep the original's

@@ -38,9 +38,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-91.57f, -16.43f, 1.2778f}, // SAVE_TXT
-		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
-		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -10.17f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // es
@@ -50,9 +50,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-81.39f, -16.43f, 1.2778f}, // SAVE_TXT
-		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
-		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -10.17f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // it
@@ -62,9 +62,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-55.57f, -16.43f, 1.2778f}, // SAVE_TXT
-		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
-		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -10.17f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // de
@@ -74,9 +74,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-91.57f, -16.43f, 1.2778f}, // SAVE_TXT
-		{-74.35f, -12.52f, 1.2778f}, // NOSAVE_TXT
-		{-76.70f, -10.17f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -16.43f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -12.52f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -10.17f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 };

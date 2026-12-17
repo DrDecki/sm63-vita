@@ -172,12 +172,12 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-218.70f, -78.30f, 1.1111f}, // HILL
 		{-161.25f, -135.00f, 0.5333f}, // LOGO
 		{-82.21f, -27.69f, 1.1556f}, // START
-		{-70.20f, -32.40f, 1.1111f}, // STORY_BTN
+		{-60.30f, -32.40f, 1.1111f}, // STORY_BTN
 		{-64.80f, -23.40f, 1.1111f}, // OPTIONS_BTN
 		{-51.30f, -25.20f, 1.1111f}, // EXTRAS_BTN
-		{-68.15f, -28.12f, 0.9244f}, // STORY_TITLE
+		{-57.33f, -28.12f, 0.9244f}, // STORY_TITLE
 		{-50.90f, -13.24f, 1.9644f}, // OPTIONS_TITLE
-		{-45.90f, -22.50f, 1.1111f}, // BACK
+		{-44.10f, -22.50f, 1.1111f}, // BACK
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG
 		{-76.55f, -14.48f, 0.9667f}, // FILE_A
 		{-74.48f, -16.55f, 0.9667f}, // FILE_B
@@ -192,10 +192,10 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-5.43f, -10.09f, 1.2889f}, // KEYS_3
 		{-54.00f, -113.62f, 0.8889f}, // PANEL
 		{-44.10f, -22.50f, 1.1111f}, // PLAY
-		{-41.54f, -18.17f, 1.1556f}, // PLAY_TEXT
-		{-41.54f, -21.63f, 1.1556f}, // CREATE_TEXT
+		{-32.02f, -17.31f, 1.1556f}, // PLAY_TEXT
+		{-32.88f, -18.17f, 1.1556f}, // CREATE_TEXT
 		{-44.10f, -22.50f, 1.1111f}, // COPY
-		{-47.70f, -22.50f, 1.1111f}, // DELETE
+		{-44.10f, -22.50f, 1.1111f}, // DELETE
 		{-40.50f, -12.60f, 1.1111f}, // CANCEL
 		{-108.00f, -24.75f, 0.8889f}, // MUTE_MUSIC
 		{-15.75f, -6.75f, 0.8889f}, // ON
@@ -213,7 +213,7 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-8.28f, -12.41f, 0.9667f}, // DIGIT_7
 		{-8.28f, -12.41f, 0.9667f}, // DIGIT_8
 		{-9.31f, -12.41f, 0.9667f}, // DIGIT_9
-		{-44.33f, -17.64f, 2.0978f}, // EXTRAS_TITLE
+		{-36.23f, -18.11f, 2.0978f}, // EXTRAS_TITLE
 		{-62.25f, -18.75f, 1.3333f}, // CREDITS_BTN
 		{-128.25f, -28.12f, 0.8889f}, // ST_BOX
 		{-13.85f, -13.85f, 1.1556f}, // ST_ARROW
@@ -234,7 +234,7 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_D
 		{-20.25f, -12.38f, 0.8889f}, // ON_SEL
 		{-23.62f, -12.38f, 0.8889f}, // OFF_SEL
-		{-83.79f, 26.38f, 1.2889f}, // NEW
+		{-39.57f, 23.28f, 1.2889f}, // NEW
 		{-108.00f, -24.75f, 0.8889f}, // LANG
 		{-28.13f, -8.84f, 1.2444f}, // LANG_EN
 		{-28.93f, -9.64f, 1.2444f}, // LANG_EN_SEL
@@ -252,12 +252,12 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-218.70f, -78.30f, 1.1111f}, // HILL
 		{-161.25f, -135.00f, 0.5333f}, // LOGO
 		{-82.21f, -27.69f, 1.1556f}, // START
-		{-70.20f, -32.40f, 1.1111f}, // STORY_BTN
+		{-60.30f, -32.40f, 1.1111f}, // STORY_BTN
 		{-64.80f, -23.40f, 1.1111f}, // OPTIONS_BTN
 		{-51.30f, -25.20f, 1.1111f}, // EXTRAS_BTN
-		{-68.15f, -29.21f, 0.9244f}, // STORY_TITLE
-		{-48.87f, -13.24f, 1.9644f}, // OPTIONS_TITLE
-		{-45.90f, -27.90f, 1.1111f}, // BACK
+		{-57.33f, -29.21f, 0.9244f}, // STORY_TITLE
+		{-37.67f, -13.24f, 1.9644f}, // OPTIONS_TITLE
+		{-44.10f, -22.50f, 1.1111f}, // BACK
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG
 		{-76.55f, -14.48f, 0.9667f}, // FILE_A
 		{-74.48f, -16.55f, 0.9667f}, // FILE_B
@@ -272,11 +272,11 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-5.43f, -10.09f, 1.2889f}, // KEYS_3
 		{-54.00f, -113.62f, 0.8889f}, // PANEL
 		{-44.10f, -22.50f, 1.1111f}, // PLAY
-		{-41.54f, -18.17f, 1.1556f}, // PLAY_TEXT
-		{-42.40f, -15.58f, 1.1556f}, // CREATE_TEXT
+		{-32.02f, -17.31f, 1.1556f}, // PLAY_TEXT
+		{-33.75f, -14.71f, 1.1556f}, // CREATE_TEXT
 		{-44.10f, -22.50f, 1.1111f}, // COPY
-		{-47.70f, -22.50f, 1.1111f}, // DELETE
-		{-43.20f, -12.60f, 1.1111f}, // CANCEL
+		{-44.10f, -22.50f, 1.1111f}, // DELETE
+		{-40.50f, -12.60f, 1.1111f}, // CANCEL
 		{-108.00f, -24.75f, 0.8889f}, // MUTE_MUSIC
 		{-10.12f, -9.00f, 0.8889f}, // ON
 		{-225.00f, -150.75f, 0.8889f}, // RED
@@ -307,14 +307,14 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-156.38f, -101.25f, 0.8889f}, // CR_BOX
 		{-12.98f, -6.92f, 1.1556f}, // CR_ARROW
 		{-12.98f, -6.92f, 1.1556f}, // CR_ARROW_HL
-		{-61.88f, -101.25f, 0.8889f}, // CR_TITLE
+		{-61.88f, -102.38f, 0.8889f}, // CR_TITLE
 		{-108.00f, -24.75f, 0.8889f}, // CONTROLS
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_B
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_C
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_D
 		{-20.25f, -12.38f, 0.8889f}, // ON_SEL
 		{-23.62f, -12.38f, 0.8889f}, // OFF_SEL
-		{-62.07f, 26.38f, 1.2889f}, // NEW
+		{-39.57f, 24.05f, 1.2889f}, // NEW
 		{-108.00f, -24.75f, 0.8889f}, // LANG
 		{-28.13f, -8.84f, 1.2444f}, // LANG_EN
 		{-28.93f, -9.64f, 1.2444f}, // LANG_EN_SEL
@@ -332,12 +332,12 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-218.70f, -78.30f, 1.1111f}, // HILL
 		{-161.25f, -135.00f, 0.5333f}, // LOGO
 		{-82.21f, -27.69f, 1.1556f}, // START
-		{-70.20f, -32.40f, 1.1111f}, // STORY_BTN
+		{-60.30f, -32.40f, 1.1111f}, // STORY_BTN
 		{-64.80f, -23.40f, 1.1111f}, // OPTIONS_BTN
 		{-51.30f, -25.20f, 1.1111f}, // EXTRAS_BTN
-		{-68.15f, -29.21f, 0.9244f}, // STORY_TITLE
-		{-41.23f, -13.24f, 1.9644f}, // OPTIONS_TITLE
-		{-45.90f, -22.50f, 1.1111f}, // BACK
+		{-57.33f, -28.12f, 0.9244f}, // STORY_TITLE
+		{-33.09f, -13.24f, 1.9644f}, // OPTIONS_TITLE
+		{-44.10f, -22.50f, 1.1111f}, // BACK
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG
 		{-45.52f, -14.48f, 0.9667f}, // FILE_A
 		{-43.45f, -16.55f, 0.9667f}, // FILE_B
@@ -352,10 +352,10 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-5.43f, -10.09f, 1.2889f}, // KEYS_3
 		{-54.00f, -113.62f, 0.8889f}, // PANEL
 		{-44.10f, -22.50f, 1.1111f}, // PLAY
-		{-41.54f, -18.17f, 1.1556f}, // PLAY_TEXT
-		{-32.02f, -15.58f, 1.1556f}, // CREATE_TEXT
+		{-32.02f, -17.31f, 1.1556f}, // PLAY_TEXT
+		{-24.23f, -14.71f, 1.1556f}, // CREATE_TEXT
 		{-44.10f, -22.50f, 1.1111f}, // COPY
-		{-47.70f, -22.50f, 1.1111f}, // DELETE
+		{-44.10f, -22.50f, 1.1111f}, // DELETE
 		{-40.50f, -12.60f, 1.1111f}, // CANCEL
 		{-108.00f, -24.75f, 0.8889f}, // MUTE_MUSIC
 		{-9.00f, -9.00f, 0.8889f}, // ON
@@ -373,7 +373,7 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-8.28f, -12.41f, 0.9667f}, // DIGIT_7
 		{-8.28f, -12.41f, 0.9667f}, // DIGIT_8
 		{-9.31f, -12.41f, 0.9667f}, // DIGIT_9
-		{-39.57f, -17.64f, 2.0978f}, // EXTRAS_TITLE
+		{-38.61f, -17.16f, 2.0978f}, // EXTRAS_TITLE
 		{-62.25f, -18.75f, 1.3333f}, // CREDITS_BTN
 		{-128.25f, -28.12f, 0.8889f}, // ST_BOX
 		{-13.85f, -13.85f, 1.1556f}, // ST_ARROW
@@ -394,7 +394,7 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_D
 		{-20.25f, -12.38f, 0.8889f}, // ON_SEL
 		{-23.62f, -12.38f, 0.8889f}, // OFF_SEL
-		{-59.74f, 26.38f, 1.2889f}, // NEW
+		{-40.34f, 24.83f, 1.2889f}, // NEW
 		{-108.00f, -24.75f, 0.8889f}, // LANG
 		{-28.13f, -8.84f, 1.2444f}, // LANG_EN
 		{-28.93f, -9.64f, 1.2444f}, // LANG_EN_SEL
@@ -412,12 +412,12 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-218.70f, -78.30f, 1.1111f}, // HILL
 		{-161.25f, -135.00f, 0.5333f}, // LOGO
 		{-82.21f, -27.69f, 1.1556f}, // START
-		{-71.10f, -32.40f, 1.1111f}, // STORY_BTN
+		{-60.30f, -32.40f, 1.1111f}, // STORY_BTN
 		{-64.80f, -23.40f, 1.1111f}, // OPTIONS_BTN
 		{-51.30f, -25.20f, 1.1111f}, // EXTRAS_BTN
-		{-68.15f, -29.21f, 0.9244f}, // STORY_TITLE
-		{-48.36f, -13.24f, 1.9644f}, // OPTIONS_TITLE
-		{-45.90f, -26.10f, 1.1111f}, // BACK
+		{-57.33f, -28.12f, 0.9244f}, // STORY_TITLE
+		{-42.76f, -13.24f, 1.9644f}, // OPTIONS_TITLE
+		{-44.10f, -23.40f, 1.1111f}, // BACK
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG
 		{-68.28f, -14.48f, 0.9667f}, // FILE_A
 		{-66.21f, -16.55f, 0.9667f}, // FILE_B
@@ -432,11 +432,11 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-5.43f, -10.09f, 1.2889f}, // KEYS_3
 		{-54.00f, -113.62f, 0.8889f}, // PANEL
 		{-44.10f, -22.50f, 1.1111f}, // PLAY
-		{-41.54f, -17.31f, 1.1556f}, // PLAY_TEXT
-		{-50.19f, -14.71f, 1.1556f}, // CREATE_TEXT
+		{-32.02f, -18.17f, 1.1556f}, // PLAY_TEXT
+		{-38.94f, -15.58f, 1.1556f}, // CREATE_TEXT
 		{-44.10f, -22.50f, 1.1111f}, // COPY
-		{-47.70f, -23.40f, 1.1111f}, // DELETE
-		{-46.80f, -12.60f, 1.1111f}, // CANCEL
+		{-44.10f, -22.50f, 1.1111f}, // DELETE
+		{-40.50f, -12.60f, 1.1111f}, // CANCEL
 		{-108.00f, -24.75f, 0.8889f}, // MUTE_MUSIC
 		{-12.38f, -6.75f, 0.8889f}, // ON
 		{-225.00f, -150.75f, 0.8889f}, // RED
@@ -467,7 +467,7 @@ static const float menu_sprite_info[5][MS_COUNT][3] = {
 		{-156.38f, -101.25f, 0.8889f}, // CR_BOX
 		{-12.98f, -6.92f, 1.1556f}, // CR_ARROW
 		{-12.98f, -6.92f, 1.1556f}, // CR_ARROW_HL
-		{-60.75f, -101.25f, 0.8889f}, // CR_TITLE
+		{-61.88f, -103.50f, 0.8889f}, // CR_TITLE
 		{-108.00f, -24.75f, 0.8889f}, // CONTROLS
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_B
 		{-55.86f, -30.00f, 0.9667f}, // FILE_BG_C

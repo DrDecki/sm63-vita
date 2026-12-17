@@ -136,7 +136,12 @@ static void printHelp(void)
 			snprintf(keys, sizeof(keys), "%s / %s", controlButtonName(a), controlButtonName(b));
 		else
 			snprintf(keys, sizeof(keys), "%s", a || b ? controlButtonName(a | b) : "-");
-		dbgLine("%-14s%s", controlName(c), keys);
+		// padded by letters, not bytes (accents take two in UTF-8)
+		const char *name = controlName(c);
+		int letters = 0;
+		for (const char *p = name; *p; p++)
+			letters += ((unsigned char)*p & 0xC0) != 0x80;
+		dbgLine("%s%*s%s", name, letters < 15 ? 15 - letters : 1, "", keys);
 	}
 	dbgLine("START         Pause");
 	dbgLine("Walk twice quickly to run; jump again");

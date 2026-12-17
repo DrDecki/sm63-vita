@@ -370,7 +370,8 @@ NOT_DRAWN = ('Toad Button Z', 'hitTest Box', 'Cinema Toad',
              '8-E1-1 Warppipe Remove')  # sinks into the ground when the room starts (world.c)
 
 
-# static texts drawn in another language: the text (lines joined with '\n') -> its translation
+# static texts drawn in another language: the text (lines joined with '\n') -> its translation,
+# or (translation, size factor)
 TRANSLATE = {}
 
 
@@ -717,7 +718,13 @@ class Renderer:
             # another language (retext.py): one run, the first one's look
             import copy
             run = copy.deepcopy(runs[0])
-            run.find(NS + 'characters').text = TRANSLATE[whole]
+            t = TRANSLATE[whole]
+            # (text, k): the text k times as big, for a translation longer than the room
+            t, k = t if isinstance(t, tuple) else (t, 1)
+            run.find(NS + 'characters').text = t
+            a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')
+            if a is not None and k != 1:
+                a.set('size', '%g' % (float(a.get('size', 12)) * k))
             runs = [run]
         for run in runs:
             a = run.find(NS + 'textAttrs/' + NS + 'DOMTextAttrs')

@@ -15,8 +15,9 @@ allowed.
 Fonts: 'arial' (Liberation Sans Bold, Arial Bold's measures), 'narrow'
 (Liberation Sans Narrow Bold), 'anton' (an Impact-like), 'black' (an Arial
 Black-like) and 'matisse': Matisse
-ITC, the original's (not free: give its path with --matisse or MATISSE_ITC;
-without it, a free font of a like look, tools/fonts/).
+ITC, the original's (not free, so not in the repository: give its path with
+--matisse or MATISSE_ITC; the pictures in gfx/ were made with Matisse ITC Std
+Regular; without it, a free font of a like look, tools/fonts/).
 """
 import copy, io, os
 import cairo
@@ -112,6 +113,11 @@ def edges(text, fname, ox, oy, sx, sy, spacing=0, post=None):
     for g, x in glyphs(text, fname, spacing)[0]:
         gs[g].draw(Pen(x))
     return ''.join(out)
+
+
+def static_width(text, fname='arial'):
+    """a text's width in font units (to compare a translation with the English)"""
+    return max(1, glyphs(text, fname)[1])
 
 
 def frame_el(sym, frame):
