@@ -267,7 +267,7 @@ def segments(x, name, frame, gap=0.8, gap_abs=None):
 
 
 def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0, keep_strokes=False, gap_abs=None,
-           only=None, same_k=None, keep_box=None):
+           only=None, same_k=None, keep_box=None, fill=None, outline=None):
     """Replace the writing of the symbol's frames (in x.cache) by translations.
     frames: {frame: [(english, translation), ...]}, one pair a segment. fname: a
     font, or one a segment. maxw: the
@@ -279,7 +279,9 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
     of the frame is kept; layers and elements are counted from 0 in the XFL's
     order, shapes as they come in the element. same_k: {segment: other segment}, a
     segment drawn at another's size. keep_box: (x0, y0, x1, y1), in the shape's
-    units: the outlines wholly in it are not writing (a key's picture) and stay"""
+    units: the outlines wholly in it are not writing (a key's picture) and stay.
+    fill: the writing's fill style (its index), when most edges have another.
+    outline: (colour, width): a line drawn round the letters"""
     sym = x.symbol(name)
     new = copy.deepcopy(sym)
     for frame, texts in frames.items():
@@ -352,9 +354,21 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
             edge = copy.deepcopy(sym.find('.//' + X.NS + 'Edge'))
             for a in list(edge.attrib):
                 del edge.attrib[a]
-            edge.set('fillStyle1', max(fills, key=fills.get) if fills else '1')
+            edge.set('fillStyle1', fill or (max(fills, key=fills.get) if fills else '1'))
             if strokes:
                 edge.set('strokeStyle', max(strokes, key=strokes.get))
+            if outline:
+                # a line round the letters, for a shape whose outline was a fill of its own
+                st = sh.find(X.NS + 'strokes')
+                if st is None:
+                    st = etree.SubElement(sh, X.NS + 'strokes')
+                    sh.remove(st)
+                    sh.insert(list(sh).index(sh.find(X.NS + 'fills')) + 1, st)
+                n = str(len(st) + 1)
+                etree.SubElement(st, X.NS + 'StrokeStyle', index=n).append(etree.fromstring(
+                    '<SolidStroke xmlns="%s" scaleMode="normal" weight="%g"><fill><SolidColor color="%s"/></fill></SolidStroke>'
+                    % (X.NS[1:-1], outline[1], outline[0])))
+                edge.set('strokeStyle', n)
             edge.set('edges', es)
             edge.set('retextOf', was)
             el.append(edge)

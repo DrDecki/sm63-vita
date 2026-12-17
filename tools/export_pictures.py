@@ -254,6 +254,7 @@ MAP_NAMES = ["Snowman's Land:\n(Top View)", 'The\nSnowman', 'More\nMountains', '
              'Forest', "Toad's\nFortress", "Bully's\nTower", 'Lava\nWheel', 'The Volcano',
              'Lethal Lava\nLand\n(Top View)']
 PICTURE_STATIC += MAP_NAMES + ['Steps']  # (at the picture's edge)
+GOOMBA = 'Course Items-PL/In-course Items/Message Pictures Items/Message Picutres Goomba Squish Clip'
 MAP4 = "Course Clips/4 - Boo's Mansion/Mains (4-1, 4-2, 4-8, & 4-10)/4-Map"
 PICTURE_TEXT = [
     # 'Start': a big 'Z' in the fifth line, drawn at the size of the sixth
@@ -296,9 +297,15 @@ PICTURE_TEXT = [
      {'maxw': ['widest'] * 4 + [1.0, 2.2] + ['widest'] * 5}),
     (P, 35, (2, 5), 'anton', ['Rocket\nF.L.U.D.D'], {'maxw': 'widest'}),
     ('PicutreClip Silver Stars', 0, (2, 0), 'arial', ['Locate the 5 Silver Stars'], {'maxw': 1.0}),
+    # in Matisse ITC (--matisse): left out without it
+    (GOOMBA, 0, (1, 5), 'matisse', ["It's a Goomba!", 'Mario!', 'Jump on it!'], {'maxw': 1.05}),
+    (GOOMBA, 1, (1, 4), 'matisse', ["It's a Goomba!", 'Luigi!', 'Jump on it!'], {'maxw': 1.05}),
+    (P, 22, (2, 3), 'matisse', ['Bob-ombs!!'], {'maxw': 1.05}),
+    ('Course Clips/6 - Tall Tall Mountian/6-Map', 0, (0, 0), 'matisse', ['Frontside'], {'maxw': 1.1}),
+    # (green letters, fill 1, in a black ring, fill 2, of most of its edges: a black line instead)
+    ('Course Clips/6 - Tall Tall Mountian/6-Map (Back)', 0, (0, 0), 'matisse', ['Backside'],
+     {'maxw': 1.1, 'fill': '1', 'outline': ('#000000', 2)}),
 ]
-# not done: the writing in Matisse ITC ("It's a Goomba!", "Bob-ombs!!", Frontside,
-# Backside), which needs the font (--matisse)
 # Spanish: López Tutoriales's pictures (gfx/pictures_es), made by hand
 LANGS = ['fr', 'it', 'de']
 
@@ -326,6 +333,9 @@ def lang_xfl(xfl, lang, words):
     import retext as R
     x = X.XFL(xfl)
     for sym, frame, only, fname, ens, opt in PICTURE_TEXT:
+        if 'matisse' in (fname if isinstance(fname, list) else [fname]) and R.FONTS['matisse'].endswith('JollyLodger-Regular.ttf'):
+            print(f'{lang}: {sym.split("/")[-1]} frame {frame} left out: Matisse ITC needed (--matisse)')
+            continue
         opt = dict(opt)
         order = opt.pop('order', None)
         pairs = []

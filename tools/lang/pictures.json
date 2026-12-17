@@ -811,5 +811,47 @@
     0.75
    ]
   ]
+ },
+ {
+  "en": "It's a Goomba!",
+  "fr": "C'est un Goomba !",
+  "it": "È un Goomba!",
+  "de": "Ein Gumba!"
+ },
+ {
+  "en": "Mario!",
+  "fr": "Mario !",
+  "it": "Mario!",
+  "de": "Mario!"
+ },
+ {
+  "en": "Luigi!",
+  "fr": "Luigi !",
+  "it": "Luigi!",
+  "de": "Luigi!"
+ },
+ {
+  "en": "Jump on it!",
+  "fr": "Saute dessus !",
+  "it": "Saltagli sopra!",
+  "de": "Spring drauf!"
+ },
+ {
+  "en": "Bob-ombs!!",
+  "fr": "Bob-ombs !!",
+  "it": "Bob-omba!!",
+  "de": "Bob-ombs!!"
+ },
+ {
+  "en": "Frontside",
+  "fr": "Face avant",
+  "it": "Davanti",
+  "de": "Vorderseite"
+ },
+ {
+  "en": "Backside",
+  "fr": "Face arrière",
+  "it": "Dietro",
+  "de": "Rückseite"
  }
 ]
