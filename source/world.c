@@ -163,7 +163,7 @@ static int doorTicks, marioFrame;
 static int unlockItem = -1; // the door's unlockitem while Mario unlocks it (DOOR_UNLOCK)
 static float doorX;
 static const Iris *iris;
-static void drawIrisFrame(const Iris *ir, int f);
+static void drawIrisFrame(const Iris *ir, int f, float dx, float w);
 static int irisFrame;
 
 void worldInput(bool up, bool down, bool side)
@@ -1626,30 +1626,35 @@ static void drawSpans(const Transition *t, int f)
 	}
 }
 
-float worldIrisCover(void)
+// the star of a door, a pipe or a warp on the screen now (frame of its iris)
+static const Iris *currentIris(int *f)
 {
-	return state == IRIS_IN && iris && iris->length > 0 ? 1 - (float)irisFrame / iris->length : 0;
+	*f = 0;
+	if (state == IRIS_IN) {
+		*f = irisFrame;
+		return iris;
+	}
+	if (state == DOOR_OUT && marioFrame >= DOOR_BLACKOUT_AT) {
+		*f = marioFrame - DOOR_BLACKOUT_AT;
+		return findIris("Blackout");
+	}
+	if (state == PIPE_OUT && marioFrame >= PIPE_BLACKOUT_AT) {
+		*f = marioFrame - PIPE_BLACKOUT_AT;
+		return findIris("Blackout");
+	}
+	if (state == BIGDOOR_OUT && marioFrame >= BIGDOOR_BLACKOUT_AT) {
+		*f = marioFrame - BIGDOOR_BLACKOUT_AT;
+		return findIris("Blackout");
+	}
+	return NULL;
 }
 
 void worldDrawTransition(void)
 {
-	const Iris *ir = NULL;
-	int f = 0;
-	if (state == IRIS_IN) {
-		ir = iris;
-		f = irisFrame;
-	} else if (state == DOOR_OUT && marioFrame >= DOOR_BLACKOUT_AT) {
-		ir = findIris("Blackout");
-		f = marioFrame - DOOR_BLACKOUT_AT;
-	} else if (state == PIPE_OUT && marioFrame >= PIPE_BLACKOUT_AT) {
-		ir = findIris("Blackout");
-		f = marioFrame - PIPE_BLACKOUT_AT;
-	} else if (state == BIGDOOR_OUT && marioFrame >= BIGDOOR_BLACKOUT_AT) {
-		ir = findIris("Blackout");
-		f = marioFrame - BIGDOOR_BLACKOUT_AT;
-	}
+	int f;
+	const Iris *ir = currentIris(&f);
 	if (ir) {
-		drawIrisFrame(ir, f);
+		drawIrisFrame(ir, f, 0, 400);
 		return;
 	}
 	if (state == IDLE || !trans)
@@ -1657,8 +1662,28 @@ void worldDrawTransition(void)
 	drawSpans(trans, transFrame);
 }
 
-// black everywhere but the star: the complement of the holes on each line
-static void drawIrisFrame(const Iris *ir, int f)
+int worldIrisKey(void)
+{
+	int f;
+	const Iris *ir = currentIris(&f);
+	if (!ir)
+		return -1;
+	if (f >= ir->length)
+		f = ir->length - 1;
+	return (int)(ir - irises) * 1024 + f;
+}
+
+void worldDrawIris(float dx, float w)
+{
+	int f;
+	const Iris *ir = currentIris(&f);
+	if (ir)
+		drawIrisFrame(ir, f, dx, w);
+}
+
+// black everywhere but the star: the complement of the holes on each line, the
+// top screen's lines moved by dx, on a screen w wide
+static void drawIrisFrame(const Iris *ir, int f, float dx, float w)
 {
 	u32 black = C2D_Color32(0, 0, 0, 255);
 	if (f >= ir->length)
@@ -1666,17 +1691,20 @@ static void drawIrisFrame(const Iris *ir, int f)
 	const int lines = 120, lineH = 240 / lines;
 	const unsigned short *h = ir->holes + f * lines * IRIS_HOLES * 2;
 	for (int i = 0; i < lines; i++, h += IRIS_HOLES * 2) {
-		int x = 0;
+		float x = 0;
 		for (int k = 0; k < IRIS_HOLES; k++) {
-			int a = h[k * 2], b = h[k * 2 + 1];
+			float a = h[k * 2] + dx, b = h[k * 2 + 1] + dx;
 			if (b <= a)
 				continue;
+			if (a > w)
+				a = w;
 			if (a > x)
 				C2D_DrawRectSolid(x, i * lineH, 0.5f, a - x, lineH, black);
-			x = b;
+			if (b > x)
+				x = b;
 		}
-		if (x < 400)
-			C2D_DrawRectSolid(x, i * lineH, 0.5f, 400 - x, lineH, black);
+		if (x < w)
+			C2D_DrawRectSolid(x, i * lineH, 0.5f, w - x, lineH, black);
 	}
 }
 
@@ -1684,7 +1712,7 @@ void worldDrawIrisFrame(const char *id, int frame)
 {
 	const Iris *ir = findIris(id);
 	if (ir && frame >= 0 && frame < ir->length)
-		drawIrisFrame(ir, frame);
+		drawIrisFrame(ir, frame, 0, 400);
 }
 
 void worldDrawTransitionFrame(const char *id, int frame)

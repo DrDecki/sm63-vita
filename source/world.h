@@ -80,8 +80,11 @@ void worldDrawBackgrounds(int camX, int camY, int viewW, int viewH, float zoom);
 void worldDrawLayer(int layer, int camX, int camY, int screenW, int screenH);
 // the transition between rooms, over everything
 // how much of the screen the "StarIn" iris still covers, 0 to 1 (the bottom screen)
-float worldIrisCover(void);
 void worldDrawTransition(void);
+// the star of a door, a pipe or a warp shown now: a number that changes with
+// its frame, -1 for none; drawn moved by dx on a screen w wide (bottom.c)
+int worldIrisKey(void);
+void worldDrawIris(float dx, float w);
 // a frame of one of the transitions (a film's "transition from up")
 void worldDrawTransitionFrame(const char *id, int frame);
 // an iris ("StarIn") on its frame, over the whole screen

@@ -1573,8 +1573,8 @@ int main(void)
 			// _root.Blackout() at the end of the faint, and back
 			float black = fmaxf(fmaxf(fadeIn / 12.0f, marioBlackout(&mario)), starsBlackout());
 			float white = castleWhiteout();
-			// the bottom screen fades with the top one (and opens with the star)
-			bottomCover(fmaxf(black, worldIrisCover()), white);
+			// the bottom screen fades with the top one (its doors' star: bottom.c)
+			bottomCover(black, white);
 			if (white > 0)
 				C2D_DrawRectSolid(0, 0, 0.5f, SCREEN_W, SCREEN_H, C2D_Color32(255, 255, 255, (u8)(fminf(white, 1) * 255)));
 			if (black > 0)

@@ -460,6 +460,7 @@ static unsigned long signature(BottomScreen s, const Mario *m)
 		MIX(m->hasHover | m->hasRocket << 1 | m->hasTurbo << 2);
 		MIX(place);
 		MIX(coinsIconFrame());
+		MIX(worldIrisKey());
 	}
 	MIX((int)(black * 255));
 	MIX((int)(white * 255));
@@ -539,6 +540,9 @@ void bottomDraw(BottomScreen s, const Mario *m)
 	case BOTTOM_HUD: drawHud(m); break;
 	default: ground(); break;
 	}
+	// a door's or a warp's star, as on the top screen, on its middle
+	if (s == BOTTOM_HUD)
+		worldDrawIris(-(400 - W) / 2.0f, W);
 	cover();
 }
 
