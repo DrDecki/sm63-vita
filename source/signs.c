@@ -145,7 +145,12 @@ bool signsInit(const Room *room)
 			startSign = s;
 	}
 	// the pictures' atlases, only in rooms that have some
-	// only those (1 MB each); the others are freed first
+	// only those (1 MB each); the others are freed first, and all of them
+	// when the language has changed since they were loaded (lang.c's atlases)
+	static int sheetsLang = -1;
+	if (sheetsLang != gameLang)
+		freePictures();
+	sheetsLang = gameLang;
 	for (int i = 0; i < PICTURE_SHEETS; i++) {
 		if (!(need >> i & 1) && pictureSheets[i]) {
 			C2D_SpriteSheetFree(pictureSheets[i]);
