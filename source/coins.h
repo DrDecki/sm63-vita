@@ -14,6 +14,9 @@ void coinsDraw(float camX, float camY);
 void coinsDrawIcon(float x, float y);
 // the same at a frame of its own (the pause's counters: the game is stopped)
 void coinsDrawIconFrame(float x, float y, int tick, float alpha);
+// the bottom screen's: the same spinning coin, scaled, and its picture now
+void coinsDrawIconScaled(float x, float y, float scale);
+int coinsIconFrame(void);
 // _root.Coins
 int coinsCollected(void);
 // a coin that bounces out of a defeated enemy, at the original code's coordinates

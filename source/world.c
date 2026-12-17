@@ -1626,6 +1626,11 @@ static void drawSpans(const Transition *t, int f)
 	}
 }
 
+float worldIrisCover(void)
+{
+	return state == IRIS_IN && iris && iris->length > 0 ? 1 - (float)irisFrame / iris->length : 0;
+}
+
 void worldDrawTransition(void)
 {
 	const Iris *ir = NULL;

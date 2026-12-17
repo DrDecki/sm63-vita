@@ -18,6 +18,8 @@ const char *selectStarDescription(int star);
 const char *selectCourseName(int level);
 // Not in the original (asked for): X on the star select chooses whether the
 // course starts with the nozzles already found in it (the original's way) or none
+// the fade to black once a star is picked, 0 to 1
+float selectBlackout(void);
 bool selectWithNozzles(void);
 
 #endif

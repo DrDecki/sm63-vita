@@ -250,6 +250,20 @@ void coinsDrawIcon(float x, float y)
 		drawFrame(obj_anim_coin_spin[spinTick % 16], x, y, 1);
 }
 
+int coinsIconFrame(void)
+{
+	return obj_anim_coin_spin[spinTick % 16];
+}
+
+void coinsDrawIconScaled(float x, float y, float scale)
+{
+	if (!sheet)
+		return;
+	const ObjectFrame *of = &object_frames[coinsIconFrame()];
+	C2D_DrawImageAt(C2D_SpriteSheetGetImage(sheet, of->f.image), x + of->f.x * scale, y + of->f.y * scale, 0.5f, NULL,
+	                scale, scale);
+}
+
 void coinsDrawIconFrame(float x, float y, int tick, float alpha)
 {
 	if (sheet)

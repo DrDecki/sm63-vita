@@ -136,6 +136,17 @@ const char *areaTextPlace(void)
 	return place;
 }
 
+const char *areaTextRoomName(const char *id, int prefix)
+{
+	if (!id)
+		return NULL;
+	for (unsigned i = 0; i < sizeof(calls) / sizeof(calls[0]); i++)
+		if ((prefix > 0 ? !strncmp(calls[i].room, id, prefix) : !strcmp(calls[i].room, id)) &&
+		    (!calls[i].key1 || (calls[i].key1 == 2) == game.bowserKey1))
+			return calls[i].text;
+	return NULL;
+}
+
 void areaTextClear(void)
 {
 	shown = false;

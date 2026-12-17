@@ -10,6 +10,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 #include "bottom.h"
 #include "lang.h"
 #include "game.h"
@@ -18,6 +19,8 @@
 #include "areatext.h"
 #include "select.h"
 #include "score.h"
+#include "coins.h"
+#include "sfx.h"
 
 #define W 320
 #define H 240
@@ -80,6 +83,17 @@ static int coinCount;
 static bool hasSilver, hasRed;
 static int lastStarCoins = -1;
 static unsigned long long coinMask;
+// the band's name: the room's own (areatext.c), else the course's first, else
+// (a castle room without one) the last castle room's
+static const char *place = "";
+static const char *castlePlace = "";
+
+// the cover over the screen: black and white, as asked for this frame
+// (bottomCover), and as shown: the black follows the top screen's fades out at
+// once, and fades in at most a twelfth a tick (32 a second)
+static float wantBlack, wantWhite, black, white;
+static u64 lastDraw;
+#define COVER_TICKS 12.0f
 
 static void hook(const char *s, bool error);
 
@@ -219,6 +233,15 @@ static void findCourse(const Room *r)
 	default:
 		break;
 	}
+	const char *name = r ? areaTextRoomName(r->id, 0) : NULL;
+	if (group == G_CASTLE) {
+		if (name)
+			castlePlace = name;
+		name = castlePlace;
+	} else if (!name && r && group != G_NONE) {
+		name = areaTextRoomName(r->id, 4); // 8-E1-2 shows 8-E1-1's, 9-03-2-B 9-03's
+	}
+	place = name ? name : "";
 	hasSilver = hasRed = false;
 	if (group == G_CASTLE || group == G_TUTORIAL || group == G_NONE)
 		return;
@@ -317,13 +340,13 @@ static void titleLines(char *a, char *b, size_t n)
 	}
 	// the castle, the tutorials, the traps and the secret courses: the room's
 	// name ("Castle Grounds:\nOutside the Castle"), as its area text has it
-	const char *place = tr(areaTextPlace());
-	const char *nl = strchr(place, '\n');
+	const char *name = tr(place);
+	const char *nl = strchr(name, '\n');
 	if (nl) {
-		snprintf(a, n, "%.*s", (int)(nl - place), place);
+		snprintf(a, n, "%.*s", (int)(nl - name), name);
 		snprintf(b, n, "%s", nl + 1);
 	} else {
-		snprintf(a, n, "%s", place);
+		snprintf(a, n, "%s", name);
 	}
 	if (group == G_SECRET && !b[0] && mission && *mission)
 		snprintf(b, n, "%s", tr(mission));
@@ -397,7 +420,7 @@ static void drawHud(const Mario *m)
 
 	// the coins, and the course's record (none in the castle, the secret courses and
 	// Bowser's Castle: the Star Map only shows the courses' and mini-courses')
-	picMid(LH_COIN, 18, (LOW_BAND + H) / 2.0f, 1.25f, 1);
+	coinsDrawIconScaled(18, (LOW_BAND + H) / 2.0f, 1.25f);
 	snprintf(s, sizeof(s), "%04d", game.coins);
 	bandText(s, 32, LOW_BAND + 8, 0.65f, AL_LEFT, 0);
 	if (groupLevel > 0 && groupLevel != 8) {
@@ -435,16 +458,46 @@ static unsigned long signature(BottomScreen s, const Mario *m)
 		MIX(game.canSwitchFludd);
 		MIX(m->fludd);
 		MIX(m->hasHover | m->hasRocket << 1 | m->hasTurbo << 2);
-		const char *p = areaTextPlace();
-		for (; *p; p++)
-			MIX(*p);
+		MIX(place);
+		MIX(coinsIconFrame());
 	}
+	MIX((int)(black * 255));
+	MIX((int)(white * 255));
 #undef MIX
 	return h;
 }
 
+void bottomCover(float b, float w)
+{
+	wantBlack = fmaxf(wantBlack, fminf(b, 1));
+	wantWhite = fmaxf(wantWhite, fminf(w, 1));
+}
+
+static void updateCover(BottomScreen s)
+{
+	u64 now = osGetTime();
+	float step = lastDraw ? (now - lastDraw) * 32 / 1000.0f / COVER_TICKS : 1;
+	lastDraw = now;
+	if (s == BOTTOM_BLACK)
+		wantBlack = 1;
+	if (step > 0.25f) // a long stop (loading): no fade from what was shown then
+		step = 0.25f;
+	black = wantBlack >= black ? wantBlack : fmaxf(wantBlack, black - step);
+	white = wantWhite; // only the painting's whiteout, which ends on the white star select
+	wantBlack = wantWhite = 0;
+}
+
+static void cover(void)
+{
+	if (white > 0)
+		C2D_DrawRectSolid(0, 0, DEPTH, W, H, C2D_Color32(255, 255, 255, (u8)(white * 255)));
+	if (black > 0)
+		C2D_DrawRectSolid(0, 0, DEPTH, W, H, C2D_Color32(0, 0, 0, (u8)(black * 255)));
+}
+
 void bottomDraw(BottomScreen s, const Mario *m)
 {
+	updateCover(s);
 	if (wantConsole)
 		return;
 	if (console) {
@@ -481,10 +534,12 @@ void bottomDraw(BottomScreen s, const Mario *m)
 	C2D_TextBufClear(textBuf);
 	switch (s) {
 	case BOTTOM_WHITE: break;
+	case BOTTOM_BLACK: break;
 	case BOTTOM_TITLE: drawTitle(); break;
 	case BOTTOM_HUD: drawHud(m); break;
 	default: ground(); break;
 	}
+	cover();
 }
 
 void bottomTouch(Mario *m, u32 down)
@@ -497,6 +552,11 @@ void bottomTouch(Mario *m, u32 down)
 	float hw = img.subtex->width * NOZZLE_SCALE / 2, hh = img.subtex->height * NOZZLE_SCALE / 2;
 	for (int i = 0; i < 4; i++)
 		if (t.px >= boxes[i].x - hw && t.px <= boxes[i].x + hw && t.py >= boxes[i].y - hh &&
-		    t.py <= boxes[i].y + hh && nozzleUsable(m, boxes[i].action))
+		    t.py <= boxes[i].y + hh && nozzleUsable(m, boxes[i].action)) {
+			// ChangeFludd's sound ("FluddSwitch"), when the nozzle changes (the pause
+			// menu's boxes have none)
+			if (m->fludd != (Fludd)boxes[i].action)
+				sfxPlay(SFX_FLUDD_SWITCH);
 			m->fludd = (Fludd)boxes[i].action;
+		}
 }

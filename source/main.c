@@ -500,7 +500,7 @@ int main(void)
 			C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
 			C2D_SceneBegin(top);
 			preloaderDraw();
-			bottomDraw(BOTTOM_GROUND, NULL);
+			bottomDraw(BOTTOM_BLACK, NULL);
 			C3D_FrameEnd(0);
 			continue;
 		}
@@ -547,6 +547,7 @@ int main(void)
 			C2D_SceneBegin(top);
 			if (menuOk)
 				menuDraw();
+			bottomCover(menuOk ? menuBlackout() : 0, 0);
 			bottomDraw(menuOk && menuOnTitle() ? BOTTOM_TITLE : BOTTOM_GROUND, NULL);
 			C3D_FrameEnd(0);
 			continue;
@@ -723,7 +724,8 @@ int main(void)
 			C2D_SceneBegin(top);
 			movieDraw();
 			scoreDraw();
-			bottomDraw(BOTTOM_GROUND, NULL);
+			// the disclaimer and the Runouw logo: black under them, as during the loading
+			bottomDraw(movieCurrent() == MOVIE_DISCLAIMER ? BOTTOM_BLACK : BOTTOM_GROUND, NULL);
 			C3D_FrameEnd(0);
 			continue;
 		}
@@ -769,6 +771,8 @@ int main(void)
 			C2D_SceneBegin(top);
 			if (screen == SCREEN_SELECT)
 				selectDraw(marioSheet);
+			// the select's fade to black, then the course's fade in from it
+			bottomCover(screen == SCREEN_SELECT ? selectBlackout() : 1, 0);
 			bottomDraw(screen == SCREEN_SELECT ? BOTTOM_WHITE : BOTTOM_HUD, &mario);
 			C3D_FrameEnd(0);
 			continue;
@@ -1569,6 +1573,8 @@ int main(void)
 			// _root.Blackout() at the end of the faint, and back
 			float black = fmaxf(fmaxf(fadeIn / 12.0f, marioBlackout(&mario)), starsBlackout());
 			float white = castleWhiteout();
+			// the bottom screen fades with the top one (and opens with the star)
+			bottomCover(fmaxf(black, worldIrisCover()), white);
 			if (white > 0)
 				C2D_DrawRectSolid(0, 0, 0.5f, SCREEN_W, SCREEN_H, C2D_Color32(255, 255, 255, (u8)(fminf(white, 1) * 255)));
 			if (black > 0)

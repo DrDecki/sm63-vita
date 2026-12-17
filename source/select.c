@@ -343,6 +343,11 @@ void selectDraw(C2D_SpriteSheet marioSheet)
 		C2D_DrawRectSolid(0, 0, 0.5f, 400, 240, C2D_Color32(0, 0, 0, (u8)(fminf(fade / 12.0f, 1) * 255)));
 }
 
+float selectBlackout(void)
+{
+	return fade > 0 ? fminf(fade / 12.0f, 1) : 0;
+}
+
 bool selectWithNozzles(void)
 {
 	return withNozzles;

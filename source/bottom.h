@@ -19,6 +19,7 @@ typedef enum {
 	BOTTOM_TITLE,  // the title: "Press Start!", the version and the build
 	BOTTOM_WHITE,  // the star select: white, like the top screen
 	BOTTOM_HUD,    // in a course
+	BOTTOM_BLACK,  // black (the preloader, the disclaimer and the logo)
 } BottomScreen;
 
 // after C2D_Prepare() and consoleInit(GFX_BOTTOM)
@@ -32,6 +33,10 @@ void bottomClear(void);
 // inside C3D_FrameBegin / C3D_FrameEnd; nothing while the console is shown.
 // m: Mario in a course (BOTTOM_HUD), else NULL
 void bottomDraw(BottomScreen s, const Mario *m);
+// before bottomDraw(): the top screen's cover this frame, black and white (0 to
+// 1), shown over the bottom screen too (it fades in more slowly when the top
+// screen jumps from covered to clear)
+void bottomCover(float black, float white);
 // in a course, not paused: a nozzle box touched puts that nozzle on
 void bottomTouch(Mario *m, u32 down);
 

@@ -15,6 +15,8 @@ void menuClose(void);
 int menuUpdate(u32 keysDown);
 void menuDraw(void);
 // the title screen is shown ("Press Start!")
+// the black the menus are covered with now ("Star In", the fades), 0 to 1
+float menuBlackout(void);
 bool menuOnTitle(void);
 // "Mute Music" and the language (lang.h), kept on the SD card
 void menuLoadOptions(void);

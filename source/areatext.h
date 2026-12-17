@@ -22,5 +22,8 @@ void areaTextClear(void);
 // the last name asked for by a room, even one the clip didn't show (the bottom
 // screen's band; not in the original), "" before the first
 const char *areaTextPlace(void);
+// the name a room's own BackGFX calls for (prefix > 0: the first call of a room
+// whose id starts with the same prefix characters), NULL if none (the bottom screen)
+const char *areaTextRoomName(const char *id, int prefix);
 
 #endif

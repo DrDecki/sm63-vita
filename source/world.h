@@ -79,6 +79,8 @@ bool worldTakeKamekFilm(void);
 void worldDrawBackgrounds(int camX, int camY, int viewW, int viewH, float zoom);
 void worldDrawLayer(int layer, int camX, int camY, int screenW, int screenH);
 // the transition between rooms, over everything
+// how much of the screen the "StarIn" iris still covers, 0 to 1 (the bottom screen)
+float worldIrisCover(void);
 void worldDrawTransition(void);
 // a frame of one of the transitions (a film's "transition from up")
 void worldDrawTransitionFrame(const char *id, int frame);
