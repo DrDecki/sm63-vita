@@ -146,7 +146,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 	{ // fr
 		{-225.00f, -150.75f, 0.8889f}, // BACKDROP
 		{-46.12f, -19.12f, 0.8889f}, // PAUSED
-		{-73.93f, -14.46f, 1.2444f}, // STAR_MAP
+		{-73.93f, -12.05f, 1.2444f}, // STAR_MAP
 		{-40.18f, -11.25f, 1.2444f}, // FLUDD
 		{-56.25f, -15.27f, 1.2444f}, // OPTIONS
 		{-47.41f, -12.05f, 1.2444f}, // EXIT
@@ -214,7 +214,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 	{ // es
 		{-225.00f, -150.75f, 0.8889f}, // BACKDROP
 		{-48.38f, -19.12f, 0.8889f}, // PAUSED
-		{-73.93f, -14.46f, 1.2444f}, // STAR_MAP
+		{-73.93f, -11.25f, 1.2444f}, // STAR_MAP
 		{-54.64f, -11.25f, 1.2444f}, // FLUDD
 		{-68.30f, -15.27f, 1.2444f}, // OPTIONS
 		{-31.34f, -12.05f, 1.2444f}, // EXIT
@@ -282,7 +282,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 	{ // it
 		{-225.00f, -150.75f, 0.8889f}, // BACKDROP
 		{-48.38f, -19.12f, 0.8889f}, // PAUSED
-		{-73.93f, -14.46f, 1.2444f}, // STAR_MAP
+		{-73.93f, -11.25f, 1.2444f}, // STAR_MAP
 		{-88.39f, -11.25f, 1.2444f}, // FLUDD
 		{-54.64f, -15.27f, 1.2444f}, // OPTIONS
 		{-28.93f, -12.05f, 1.2444f}, // EXIT
@@ -351,7 +351,7 @@ static const float pause_sprite_info[5][PS_COUNT][3] = {
 		{-225.00f, -150.75f, 0.8889f}, // BACKDROP
 		{-46.12f, -19.12f, 0.8889f}, // PAUSED
 		{-68.30f, -14.46f, 1.2444f}, // STAR_MAP
-		{-94.02f, -12.05f, 1.2444f}, // FLUDD
+		{-94.02f, -9.64f, 1.2444f}, // FLUDD
 		{-65.89f, -15.27f, 1.2444f}, // OPTIONS
 		{-67.50f, -12.05f, 1.2444f}, // EXIT
 		{-68.52f, -18.41f, 0.9778f}, // STAR_BTN

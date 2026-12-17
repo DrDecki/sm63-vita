@@ -267,7 +267,8 @@ def segments(x, name, frame, gap=0.8, gap_abs=None):
 
 
 def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0, keep_strokes=False, gap_abs=None,
-           only=None, same_k=None, keep_box=None, fill=None, outline=None):
+           only=None, same_k=None, keep_box=None, fill=None, outline=None,
+           shrink=1.0):
     """Replace the writing of the symbol's frames (in x.cache) by translations.
     frames: {frame: [(english, translation), ...]}, one pair a segment. fname: a
     font, or one a segment. maxw: the
@@ -281,7 +282,9 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
     segment drawn at another's size. keep_box: (x0, y0, x1, y1), in the shape's
     units: the outlines wholly in it are not writing (a key's picture) and stay.
     fill: the writing's fill style (its index), when most edges have another.
-    outline: (colour, width): a line drawn round the letters"""
+    outline: (colour, width): a line drawn round the letters. shrink: a writing
+    wider than maxw is drawn smaller, down to that size (on the same base line),
+    before it is narrowed to it"""
     sym = x.symbol(name)
     new = copy.deepcopy(sym)
     for frame, texts in frames.items():
@@ -311,6 +314,9 @@ def retext(x, name, frames, fname, align='center', maxw=1.3, gap=0.8, spacing=0,
                 limit = max(s[2] - s[0] for s in segs)
             else:
                 limit = maxw * (sx1 - sx0) if isinstance(maxw, float) else maxw
+            if shrink < 1 and t[2] > t[0] and (t[2] - t[0]) * k > limit:
+                # too wide: smaller letters first, down to shrink, then narrower
+                k *= max(shrink, limit / ((t[2] - t[0]) * k))
             kx = min(k, limit / (t[2] - t[0])) if t[2] > t[0] else k
             if align == 'left':
                 ox = sx0 - t[0] * kx

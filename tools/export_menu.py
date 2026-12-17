@@ -390,7 +390,8 @@ RETEXT = {
     'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {'maxw': 110}),
 }
 for f in 'ABCD':
-    RETEXT[M_ + f'Story/Menu Story File {f} Text'] = ('arial', {0: ['File', f]}, {'maxw': 1.6, 'gap_abs': 5, 'align': 'right'})
+    RETEXT[M_ + f'Story/Menu Story File {f} Text'] = ('arial', {0: ['File', f]},
+                                                       {'maxw': 1.3, 'gap_abs': 5, 'align': 'right', 'shrink': 0.85})
 COURSES = ['Bob-Omb Battle Field', "Snowman's Land", 'Hazy Maze Cave', "Boo's Mansion", 'Lethal Lava Land',
            'Tall Tall Mountain', 'Rainbow Ride', 'Shifting Sand Land', 'Wet-Dry World', 'Tick Tock Clock']
 for i, r in enumerate(MAP_ROWS):
@@ -399,6 +400,8 @@ for i, r in enumerate(MAP_ROWS):
 # the Star Map's labels, in the shape with its lines (instances and counters left out to cut them)
 MAP_LABELS = {0: ['Storyline', 'Bowser:', 'Red-Coins', 'Castle Secret Stars:', 'Group A', 'Group B', 'Group C', '???'],
               2: ['Storyline', 'Castle Secret Star Courses:', 'Castle Star Coins:']}
+# a writing wider than the English is first drawn smaller, down to this (18 -> 16)
+SHRINK = 0.89
 # static texts
 STATIC = ['NEW!', 'Credits']
 
@@ -416,7 +419,7 @@ def load_lang(xfl_dir, lang):
             # frames whose writing is the same in that language keep the original's
             fr = {f: [(en, t(en)) for en in ens] for f, ens in frames.items() if any(t(en) != en for en in ens)}
             if fr:
-                R.retext(x, X.norm(name), fr, font, **opt)
+                R.retext(x, X.norm(name), fr, font, **{'shrink': SHRINK, **opt})
         n = X.norm('Pause New SM')
         sym = x.symbol(n)
         bare = copy.deepcopy(sym)  # for cutting the labels: no instances nor counters
@@ -424,7 +427,7 @@ def load_lang(xfl_dir, lang):
             el.getparent().remove(el)
         x.cache[n] = bare
         R.retext(x, n, {f: [(en, t(en)) for en in ens] for f, ens in MAP_LABELS.items()}, 'arial',
-                 align='left', maxw=300, keep_strokes=True)
+                 align='left', maxw=300, keep_strokes=True, shrink=SHRINK)
         done = x.cache[n]
         # back with the instances: the new label edges into the original shape
         for f in MAP_LABELS:
