@@ -195,13 +195,15 @@ endif
 APP_PRODUCT_CODE	:=	CTR-H-SM63
 APP_UNIQUE_ID		:=	0xF6363
 VERSION_PARTS		:=	$(subst ., ,$(APP_VERSION))
+# the title version as one number (major << 10 | minor << 4 | micro), what FBI shows
+VERSION_NUMBER		:=	$(shell echo $$(( $(word 1,$(VERSION_PARTS)) * 1024 + $(word 2,$(VERSION_PARTS)) * 16 + $(word 3,$(VERSION_PARTS)) )))
 
 cia: all
 	@bannertool makebanner -i meta/banner.png -a meta/banner.wav -o $(BUILD)/banner.bnr
 	@bannertool makesmdh -s "$(APP_TITLE)" -l "$(APP_DESCRIPTION)" -p "$(APP_AUTHOR)" -i $(ICON) -o $(BUILD)/icon.icn
 	@makerom -f cia -o $(TARGET).cia -target t -exefslogo -elf $(TARGET).elf -rsf meta/cia.rsf \
 		-icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr \
-		-major $(word 1,$(VERSION_PARTS)) -minor $(word 2,$(VERSION_PARTS)) -micro $(word 3,$(VERSION_PARTS)) \
+		-ver $(VERSION_NUMBER) \
 		-DAPP_TITLE="$(APP_TITLE)" -DAPP_PRODUCT_CODE="$(APP_PRODUCT_CODE)" -DAPP_UNIQUE_ID="$(APP_UNIQUE_ID)"
 	@echo built ... $(TARGET).cia
 
