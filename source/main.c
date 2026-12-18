@@ -1095,6 +1095,9 @@ int main(void)
 			// 8-E5-4's BackGFX: Bowser out of HP for 51 frames, gotoAndStop("BowserBattle2")
 			if (bowserTakeBattle2()) {
 				worldFree();
+				// Bowser's atlases too (up to 6, kept for the next fight otherwise): the
+				// film streams 10 sheets of its own, and they no longer fit with them
+				bowserRelease();
 				room = NULL;
 				sfxLoop(SFX_FLUDD, false);
 				if (movieOpen(MOVIE_BOWSER2)) {
