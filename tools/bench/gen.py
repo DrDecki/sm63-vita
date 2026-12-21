@@ -100,12 +100,19 @@ int main(int argc, char **argv)
 			static C2D_SpriteSheet marioSheet;
 			if (!marioSheet) marioSheet = C2D_SpriteSheetLoad("romfs:/gfx/mario.t3x");
 			float alpha = 1;
+			float keepX = camX, keepY = camY, z = getenv("SHOTZOOM") ? atof(getenv("SHOTZOOM")) : 0;
+			if (z) { // the same middle, seen from farther or closer, without the HUD
+				camX += viewW / 2 - 200 / z; camY += viewH / 2 - 120 / z;
+				viewW = 400 / z; viewH = 240 / z;
+				cameraForceScale(z);
+			}
 			int cx = (int)camX, cy = (int)camY;
 			shotBegin(SCREEN_W, SCREEN_H, roomClearColor(room, C2D_Color32(120, 180, 255, 255)));
 			{
 ''' + draw + '''
 			}
-			hudDraw(&mario, coinsCollected(), SCREEN_W, SCREEN_H);
+			if (!z) hudDraw(&mario, coinsCollected(), SCREEN_W, SCREEN_H);
+			camX = keepX; camY = keepY;
 			shotEnd(shot);
 			shot[0] = 0;
 		}

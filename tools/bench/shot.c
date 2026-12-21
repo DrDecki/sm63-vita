@@ -7,12 +7,15 @@
 
 bool shotOn;
 static int W, H;
+static float K = 1; // SHOTSCALE: pictures that many times larger, the same drawing
 static uint8_t *px;
 
 void shotBegin(int w, int h, uint32_t c)
 {
-	W = w;
-	H = h;
+	if (getenv("SHOTSCALE"))
+		K = atof(getenv("SHOTSCALE"));
+	W = w *= K;
+	H = h *= K;
 	px = malloc(w * h * 3);
 	for (int i = 0; i < w * h; i++)
 		px[i * 3] = c, px[i * 3 + 1] = c >> 8, px[i * 3 + 2] = c >> 16;
@@ -58,8 +61,11 @@ static void put(int x, int y, float r, float g, float b, float a)
 	d[2] += (b - d[2]) * a;
 }
 
-void shotTriangle(const float p[6], uint32_t c)
+void shotTriangle(const float at[6], uint32_t c)
 {
+	float p[6];
+	for (int i = 0; i < 6; i++)
+		p[i] = at[i] * K;
 	float d = (p[2] - p[0]) * (p[5] - p[1]) - (p[4] - p[0]) * (p[3] - p[1]);
 	if (fabsf(d) < 1e-6f)
 		return;
@@ -74,8 +80,11 @@ void shotTriangle(const float p[6], uint32_t c)
 		}
 }
 
-void shotImage(const ShotImage *im, const float q[6], float u0, float v0, float u1, float v1, float alpha, uint32_t tint, float blend)
+void shotImage(const ShotImage *im, const float at[6], float u0, float v0, float u1, float v1, float alpha, uint32_t tint, float blend)
 {
+	float q[6];
+	for (int i = 0; i < 6; i++)
+		q[i] = at[i] * K;
 	float ax = q[2] - q[0], ay = q[3] - q[1], bx = q[4] - q[0], by = q[5] - q[1], d = ax * by - ay * bx;
 	if (fabsf(d) < 1e-6f)
 		return;
