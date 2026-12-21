@@ -74,9 +74,14 @@ typedef struct {
 	const unsigned char *dark;        // the camera's brightness, NULL: none
 	const unsigned int *tint;         // the camera's colour (0xAABBGGRR), NULL: dark only
 	const float *ray;                 // "5-1 Lava FG Ray" drawn after a piece (drawRay), NULL: none
+	// the frames where the film stops (0xffff after the last), whose movie clips
+	// play on in holdLen frames each, after the film's own (tools/export_holds.py)
+	const unsigned short *holds;
+	int holdLen;
 } MovieData;
 
 #define TILED(n, N) #n, N##_SHEETS, N##_FRAMES, N##_PIECES, n##_tiles, n##_piece_tiles, N##_PARTS, n##_frames
+#define HOLDS(n, N) n##_holds, N##_HOLD_LEN
 static const MovieData intro = { TILED(intro, INTRO), NULL, NULL, NULL };
 static const MovieData intro2[] = {
 	{ TILED(m2air, M2AIR), m2air_events, m2air_piece_course, NULL },
@@ -85,14 +90,16 @@ static const MovieData intro2[] = {
 	{ TILED(m2eddie, M2EDDIE), m2eddie_events, m2eddie_piece_course, m2eddie_dark },
 };
 #define INTRO2_CHAPTERS 4
-static const MovieData kamekfilm = { TILED(kamekfilm, KAMEKFILM), kamekfilm_events, kamekfilm_piece_course, kamekfilm_dark };
+static const MovieData kamekfilm = { TILED(kamekfilm, KAMEKFILM), kamekfilm_events, kamekfilm_piece_course, kamekfilm_dark,
+                                     NULL, NULL, HOLDS(kamekfilm, KAMEKFILM) };
 // "9-08 Cinema Clip": "transition from up" on frames 0-15, the music on frame 16
 #define KAMEK_TRANSITION 16
 #define KAMEK_MUSIC 16
-static const MovieData bowser3film = { TILED(bowser3film, BOWSER3FILM), bowser3film_events, bowser3film_piece_course, bowser3film_dark };
+static const MovieData bowser3film = { TILED(bowser3film, BOWSER3FILM), bowser3film_events, bowser3film_piece_course, bowser3film_dark,
+                                       NULL, NULL, HOLDS(bowser3film, BOWSER3FILM) };
 static const MovieData endingfilm = { TILED(endingfilm, ENDINGFILM), endingfilm_events, endingfilm_piece_course, endingfilm_dark, endingfilm_tint };
 static const MovieData bowser2Films[] = {
-	{ TILED(bowser2a, BOWSER2A), bowser2a_events, bowser2a_piece_course, bowser2a_dark },
+	{ TILED(bowser2a, BOWSER2A), bowser2a_events, bowser2a_piece_course, bowser2a_dark, NULL, NULL, HOLDS(bowser2a, BOWSER2A) },
 	{ TILED(bowser2b, BOWSER2B), bowser2b_events, bowser2b_piece_course, bowser2b_dark },
 };
 // the second film starts at frame 626 of "Scene 1 Stuff"; "Scene2" is 627
@@ -156,6 +163,7 @@ static C2D_Image *images;
 static int frame;
 static const AnimEvent *ev;  // next event
 static bool waiting;         // stop(): until Z
+static int holdTick;         // ticks the film has waited on this frame (its clips play on)
 static bool over;
 static float quakeX, quakeY, rumble, volStep;
 static float rumbleNum;      // _root.RumbleNum
@@ -358,7 +366,10 @@ static bool load(const MovieData *m)
 	quakeX = quakeY = rumble = volStep = 0;
 	rumbleNum = 0;
 	msgCount = 0;
-	if (m->sheets > MAX_SHEETS || m->frameParts[m->frames] != m->partCount)
+	int holdFrames = 0;
+	for (int i = 0; m->holds && m->holds[i] != 0xffff; i++)
+		holdFrames += m->holdLen;
+	if (m->sheets > MAX_SHEETS || m->frameParts[m->frames + holdFrames] != m->partCount)
 		return false;
 	char path[64];
 	partsPath(m, path, sizeof path);
@@ -903,6 +914,7 @@ bool movieUpdate(u32 down)
 		waiting = false;
 	}
 	messageTick(z);
+	holdTick = waiting ? holdTick + 1 : 0;
 
 	if (volStep)
 		musicVolume(musicGetVolume() + volStep);
@@ -1127,12 +1139,26 @@ static void drawPortCredit(void)
 	}
 }
 
+// the frame drawn: while the film waits on a stop, its hold loop (the movie
+// clips play on, as in Flash), else the film's own
+static int shownFrame(void)
+{
+	if (!waiting || holdTick <= 0 || !cur->holds || cur->holdLen <= 0)
+		return frame;
+	int at = cur->frames;
+	for (int i = 0; cur->holds[i] != 0xffff; i++, at += cur->holdLen)
+		if (cur->holds[i] == frame)
+			return at + (holdTick - 1) % cur->holdLen;
+	return frame;
+}
+
 void movieDraw(void)
 {
 	if (!cur)
 		return;
 	streamSheets();
-	for (int i = cur->frameParts[frame]; i < cur->frameParts[frame + 1]; i++) {
+	int shown = shownFrame();
+	for (int i = cur->frameParts[shown]; i < cur->frameParts[shown + 1]; i++) {
 		const AnimPart *p = &parts[i];
 		float sx = hypotf(p->a, p->b), det = p->a * p->d - p->b * p->c;
 		float sy = sx > 0 ? det / sx : 0;

@@ -398,7 +398,13 @@ def flattened(x, el):
     return el.get('symbolType') == 'graphic' or not has_code(x, name)
 
 
-def sub_frame(x, layer, k, el, f):
+# while the film waits on a stop(): how many frames its movie clips have played
+# since (Flash goes on playing a movie clip whose parent is stopped; a graphic
+# symbol stops with it). Only the film's own clips (walk's top level) add it.
+HOLD = [0]
+
+
+def sub_frame(x, layer, k, el, f, hold=0):
     """The frame a flattened symbol shows on frame f of its parent"""
     frames = layer_frames(layer)
     name = X.norm(el.get('libraryItemName'))
@@ -418,8 +424,8 @@ def sub_frame(x, layer, k, el, f):
             break
         j -= 1
     if any(o in name for o in OPTS.get('once', ())):
-        return min(f - int(frames[j].get('index', 0)), n - 1)
-    return (f - int(frames[j].get('index', 0))) % n
+        return min(f + hold - int(frames[j].get('index', 0)), n - 1)
+    return (f + hold - int(frames[j].get('index', 0))) % n
 
 
 FILTERS = ('AdjustColorFilter', 'GlowFilter', 'BlurFilter')
@@ -604,9 +610,13 @@ def run_script(spec, n, m, alf):
     return cairo.Matrix(c, sn, -sn, c, m.x0, m.y0), (al / alf if alf > 0 else 0)
 
 
-def walk(x, layers, f, M, A, path, out, fx=()):
+def walk(x, layers, f, M, A, path, out, fx=(), hold=None):
     """Leaves (path, elements, key, m0, m, outer matrix, alpha, filters) shown on frame f;
-    filters: those of the flattened symbols around the leaf, the innermost first"""
+    filters: those of the flattened symbols around the leaf, the innermost first;
+    hold: frames played since the film stopped (HOLD), taken by the first movie
+    clips down (a graphic symbol passes it on to what it holds)"""
+    if hold is None:
+        hold = HOLD[0]
     for layer in layers:
         for els, ov, alpha, k in frame_states(x, layer, f):
             a = alpha * A
@@ -625,15 +635,17 @@ def walk(x, layers, f, M, A, path, out, fx=()):
                     el = g[0]
                     m = spin(el, layer, k, f, ov.get(el, X.matrix_of(el)))
                     name = X.norm(el.get('libraryItemName'))
-                    sf = sub_frame(x, layer, k, el, f)
+                    clip = el.get('symbolType') != 'graphic'
+                    sf = sub_frame(x, layer, k, el, f, hold if clip else 0)
                     spec = scripted(name) if el.get('symbolType') != 'graphic' else None
                     if spec:
-                        n = f - clip_age(layer, k, el)
+                        n = f + hold - clip_age(layer, k, el)
                         m, af = run_script(spec, n, m, alpha_of(el) * 100)
                         if m is None or af * a <= 0.004:
                             continue
                         a, sf = a * af, n
-                    walk(x, symbol_layers(x, name), sf, m.multiply(M), a, lp, out, ov.get(('fx', el), element_fx(el)) + fx)
+                    walk(x, symbol_layers(x, name), sf, m.multiply(M), a, lp, out, ov.get(('fx', el), element_fx(el)) + fx,
+                         0 if clip else hold)
                     a = alpha * A
                     continue
                 key, m0 = first_matrix(g[0])
@@ -714,8 +726,10 @@ def scene_views(cams, scene):
     return views
 
 
-def collect(x, symbol, f0, f1, skip):
+def collect(x, symbol, f0, f1, skip, holds=()):
     """The pieces of a movie and, frame by frame, (piece, matrix, alpha) to draw.
+    holds: (film frame S, n): n more frames after the film's own, S's while its
+    movie clips play on (a stop() on S, HOLD).
     pieces: [layer, ref element, ref matrix, elements to render, max scale, signature, course]"""
     root = x.symbol(X.norm(symbol))
     note_guides(root)
@@ -744,7 +758,8 @@ def collect(x, symbol, f0, f1, skip):
     pieces = []
     index = {}
     frames = []
-    for f in range(f0, f1 + 1):
+    todo = [(f, 0) for f in range(f0, f1 + 1)] + [(f0 + S, t) for S, n in holds for t in range(1, n + 1)]
+    for f, HOLD[0] in todo:
         leaves = []
         if views:
             v, bg, R = views[f - f0]
@@ -780,6 +795,7 @@ def collect(x, symbol, f0, f1, skip):
             p[4] = max(p[4], math.sqrt(abs(rel.xx * rel.yy - rel.xy * rel.yx)))
             parts.append((pi, rel, alpha))
         frames.append(parts)
+    HOLD[0] = 0
     assert len(pieces) < 65536, len(pieces)
     return pieces, frames
 
