@@ -14,6 +14,7 @@
 #include <string.h>
 #include "lang.h"
 #include "signs.h"
+#include "ldlevel.h"
 #include "world.h"
 #include "camera.h"
 #include "object_sprites.h"
@@ -23,7 +24,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAX_SIGNS 16
+#define MAX_SIGNS 48
 #define SCALE 0.8f
 #define PT (0.6f / 16)
 
@@ -61,6 +62,10 @@ static void parseSign(Sign *s)
 {
 	s->picture = -1;
 	s->cam = false;
+	if (s->text[0] == SIGN_LITERAL) {
+		s->text++;
+		return;
+	}
 	const char *hash = strchr(s->text, '#');
 	if (hash) {
 		s->cam = true;

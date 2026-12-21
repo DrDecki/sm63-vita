@@ -224,7 +224,7 @@ static void updateCarpet(Carpet *c, Mario *m)
 // It turns by rotspeed a frame, rotamount degrees at a time (Mario in it is
 // pushed by rotspeed / 2), every rotwait frames, shaking for the 20 before; its
 // "Rotating Triangle Ice" (the rim) takes its turn a frame later, in place.
-#define MAX_TRIS 24
+#define MAX_TRIS 48
 typedef struct {
 	float x, y, rot, iceRot;
 	float rotSpeed, rotWait, rotAmount, angleOffset;

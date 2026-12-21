@@ -19,7 +19,7 @@
 #include "params.h"
 #include "water.h"
 
-#define MAX_KOOPAS 24
+#define MAX_KOOPAS 96
 #define DEG (180 / (float)M_PI)
 
 typedef enum { S_WALK, S_FLYING, S_SHELL, S_TUMBLE, S_SQUISH } State;

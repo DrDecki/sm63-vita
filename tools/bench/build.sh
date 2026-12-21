@@ -8,7 +8,7 @@ R=$(cd "${1:-$B/../..}" && pwd)
 O=${2:-/tmp/sm63bench}
 mkdir -p "$O/o"
 ln -sfn "$R/romfs" "$O/romfs:"
-F="-g -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-sanitize=float-cast-overflow -DFAKE_MAIN -include $B/fake/version.h -I$B -I$B/fake -I$R/source -I$R/include"
+F="-g -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-sanitize=object-size -DFAKE_MAIN -include $B/fake/version.h -I$B -I$B/fake -I$R/source -I$R/include"
 SRC=$(ls "$R"/source/*.c | grep -v -E '/(main|music|sfx|movie|menu|pause|select|heap|sheetload)\.c$')
 python3 "$B/gen.py" "$R" "$O/drv.c"
 for f in $SRC "$B/fakeimpl.c" "$B/shot.c" "$B/ldbench.c" "$O/drv.c"; do

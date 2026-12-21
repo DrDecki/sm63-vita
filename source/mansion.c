@@ -22,7 +22,7 @@
 #include "platform_masks.h"
 #include "snapbook_data.h"
 
-#define MAX_BOOS 48
+#define MAX_BOOS 64
 #define MAX_KEYS 2
 
 static C2D_SpriteSheet sheet, bookSheet, kingSheet, kingSheet2; // kingSheet2: King Boo's defeat

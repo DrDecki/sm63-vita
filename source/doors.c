@@ -26,7 +26,7 @@
 #include "params.h"
 #include "sfx.h"
 
-#define MAX_DOORS 32
+#define MAX_DOORS 64
 #define DOOR_SOUND_AT 13
 
 typedef struct {

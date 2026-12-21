@@ -18,7 +18,7 @@
 #include "params.h"
 #include "water.h"
 
-#define MAX_CHEEPS 16
+#define MAX_CHEEPS 64
 #define DEG (180 / (float)M_PI)
 
 // labels of "Cheep Cheep Clip"

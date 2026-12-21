@@ -11,9 +11,11 @@
 #include <math.h>
 #include "readahead.h"
 #include "edges.h"
+#include "ldlevel.h"
 
 static unsigned char *masks[2][2]; // [cam/edge][frame]
 static int cw, ch, stride, frame;
+static bool level; // a Level Designer level: its edges are ldlevel.c's
 // where the tiles draw something: 8x8 cells (tools/export_drawn.py)
 #define DRAWN_CELL 8
 static unsigned char *drawn;
@@ -73,6 +75,7 @@ void edgesLoad(const char *room, int width, int height)
 {
 	edgesFree();
 	frame = 0;
+	level = !strncmp(room, LD_ROOM, sizeof LD_ROOM - 1);
 	cw = (width + EDGE_CELL - 1) / EDGE_CELL;
 	ch = (height + EDGE_CELL - 1) / EDGE_CELL;
 	stride = (cw + 7) / 8;
@@ -109,6 +112,8 @@ void edgesSetFrame(int f)
 
 static bool hit(int k, float x, float y)
 {
+	if (level)
+		return k ? ldFall(x, y) : ldCamEdge(x, y);
 	const unsigned char *m = masks[k][frame] ? masks[k][frame] : masks[k][0];
 	if (!m || x < 0 || y < 0)
 		return false;
@@ -130,7 +135,7 @@ bool edgesCamInside(float x, float y)
 
 bool edgesCamWall(float x, float y, float up)
 {
-	if (!masks[0][0])
+	if (!masks[0][0] && !level)
 		return false;
 	for (float d = 0; d <= up; d += EDGE_CELL)
 		if (!hit(0, x, y - d))
@@ -152,7 +157,8 @@ static float pushOut(float x, float y, float dx, float dy, float limit)
 		float p = dx ? x + dx * d : y + dy * d;
 		float cell = floorf(p / EDGE_CELL) * EDGE_CELL;
 		float next = (dx + dy) > 0 ? cell + EDGE_CELL : cell - 0.01f;
-		d += fabsf(next - p);
+		// (at least a hundredth: a smaller step is lost in d, and it never ended)
+		d += fmaxf(fabsf(next - p), 0.01f);
 	}
 	return d;
 }
@@ -192,7 +198,7 @@ static float drawnAcross(float x, int w, float y, float max)
 
 void edgesKeepView(float *camX, float *camY, int w, int h, float feetY, EdgeFloor floor, float heldX)
 {
-	if (!masks[0][0])
+	if (!masks[0][0] && !level)
 		return;
 	float x = *camX, y = *camY;
 	float far = (float)(ch > cw ? ch : cw) * EDGE_CELL;
@@ -279,7 +285,7 @@ static bool firstEdge(float a, float b, float other, bool horiz, float *at)
 
 void edgesBlockCrossing(float camX, float camY, float *tx, float *ty, int w, int h)
 {
-	if (!masks[0][0])
+	if (!masks[0][0] && !level)
 		return;
 	float at;
 	float midY = camY + h / 2.0f, midX = camX + w / 2.0f;

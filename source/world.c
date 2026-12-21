@@ -71,6 +71,7 @@
 #include "castle.h"
 #include "readahead.h"
 #include "roomsheets.h"
+#include "ldlevel.h"
 
 static void castleColorStart(void);
 static void castleColorTick(void);
@@ -221,6 +222,9 @@ static float warpX, warpY;   // Mario when he touched the zone, for the relative
 
 const Room *roomFind(const char *id)
 {
+	const Room *level = ldRoomFind(id);
+	if (level)
+		return level;
 	for (int i = 0; i < star_room_count; i++)
 		if ((!star_rooms[i].star || star_rooms[i].star == game.starnum)
 		    && (gameRoomState() & star_rooms[i].mask) == star_rooms[i].want && !strcmp(star_rooms[i].room.id, id))
@@ -512,6 +516,12 @@ static bool bgNear(int k, const RoomBackground *bg, int i, float midX, float mid
 static bool bgNearStart(int k, const RoomBackground *bg, int i, float x, float y, float cx, float cy)
 {
 	int margin = bgZoom[k] > 0 ? BG_MARGIN + TILE_SIZE : BG_MARGIN;
+	float shiftX, shiftY;
+	ldBackgroundShift(&shiftX, &shiftY);
+	x -= shiftX;
+	y -= shiftY;
+	cx -= shiftX;
+	cy -= shiftY;
 	return bgNear(k, bg, i, x, y - 20, margin) || bgNear(k, bg, i, cx, cy, margin);
 }
 
@@ -604,6 +614,7 @@ void worldFreeAll(void)
 	c13bgStop();
 	marioExit();
 	aheadForget();
+	ldClose();
 }
 
 static bool startObjects(void)
@@ -681,6 +692,7 @@ bool worldLoad(const Room *r, float x, float y)
 		releaseUnused(r);
 	}
 	room = r;
+	bool levelOk = ldEnter(r);
 	castleColorStart();
 	// before the tiles and backgrounds: on an Old 3DS, 8-E5-4's background left
 	// no room for them once the last room's objects were let go
@@ -721,7 +733,7 @@ bool worldLoad(const Room *r, float x, float y)
 		C2D_SpriteSheetFree(pipeSheet);
 		pipeSheet = NULL;
 	}
-	ok = startObjects() && ok;
+	ok = startObjects() && ok && levelOk;
 	if (!early)
 		ok = bowserReload() && ok;
 	marioLoadPlayer();
@@ -997,6 +1009,10 @@ static void prefetchWarp(void)
 // changecourse(): the next room, with Mario and the view where the script says
 static void changeRoom(Mario *m, float *camX, float *camY)
 {
+	// a Level Designer level's ways go with the section Mario leaves
+	static RoomWarp taken;
+	taken = *warp;
+	warp = &taken;
 	if (!strcmp(warp->room, "Credits")) {
 		// BC-3's warp1, once the up transition has covered the screen:
 		// _root.gotoAndStop("Credits"), RemoveCourse() (main.c)
@@ -1017,6 +1033,17 @@ static void changeRoom(Mario *m, float *camX, float *camY)
 	}
 	float cx, cy, x, y;
 	warpTarget(&cx, &cy, &x, &y);
+	if (next == room && ldIs(room)) {
+		// DoorTrasition("XY"): Mario is put somewhere else in the same level
+		marioEnterRoom(m, x, y);
+		m->action = m->shownAction = ACT_NONE;
+		*camX = cx + room->origin_x - 200;
+		*camY = cy + room->origin_y - 120;
+		warp = NULL;
+		trans = NULL;
+		worldStartIris();
+		return;
+	}
 	const char *in = warp->in;
 	bool newMusic = warp->flags & WARP_MUSIC;
 	// C-4's door "C-4-L" (32 Star Coins), "Luigi Door": CurrentPlayer switches
@@ -1549,6 +1576,10 @@ void worldDrawLayer(int layer, int camX, int camY, int screenW, int screenH)
 {
 	if (!room)
 		return;
+	if (ldOn()) {
+		ldDraw(layer, camX, camY, screenW, screenH);
+		return;
+	}
 	const C2D_ImageTint *tint = castleTint(coloredRoom(room->id) || (layer == LAYER_FRONT && castleGrounds()));
 	// C-13's cinema fades BackGFX and FrontGFX out
 	C2D_ImageTint fade;
@@ -1580,6 +1611,11 @@ void worldDrawBackgrounds(int camX, int camY, int viewW, int viewH, float zoom)
 		return;
 	// the point of the room in the middle of the screen, in the original's coordinates
 	float midX = camX + viewW / 2.0f - room->origin_x, midY = camY + viewH / 2.0f - room->origin_y;
+	// a Level Designer level: BGCourse.BG._x += xdiff / 10...
+	float shiftX, shiftY;
+	ldBackgroundShift(&shiftX, &shiftY);
+	midX -= shiftX;
+	midY -= shiftY;
 	for (int k = 0; k < BG_COUNT; k++) {
 		const RoomBackground *bg = bgLoaded[k];
 		// 8-13 to 8-15's "Background" is only small meteors (meteor8.c)

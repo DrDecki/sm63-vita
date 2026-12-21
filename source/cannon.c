@@ -15,7 +15,7 @@
 #include "params.h"
 #include "sfx.h"
 
-#define MAX_CANNONS 4
+#define MAX_CANNONS 16
 #define RAD ((float)M_PI / 180)
 
 typedef enum { SIDE_RIGHT, SIDE_LEFT, SIDE_BOTH } Side;

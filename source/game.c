@@ -7,6 +7,8 @@
 #include "sfx.h"
 #include "rooms.h"
 #include "params.h"
+#include "ldlevel.h"
+#include "world.h"
 
 Game game;
 
@@ -159,11 +161,15 @@ void gameToggleStarCoin(int n)
 
 bool gameTaken(int room, int entity)
 {
+	if (room < 0) // a Level Designer level's
+		return ldTaken(worldRoom(), entity);
 	return valid(room, entity) && coinData[room][entity >> 3] & (1 << (entity & 7));
 }
 
 void gameTake(int room, int entity)
 {
+	if (room < 0)
+		ldTake(worldRoom(), entity);
 	if (valid(room, entity))
 		coinData[room][entity >> 3] |= 1 << (entity & 7);
 }

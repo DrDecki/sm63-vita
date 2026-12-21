@@ -39,7 +39,7 @@
 #include "params.h"
 #include "enemies.h"
 
-#define MAX_STARS 8
+#define MAX_STARS 32
 
 static struct {
 	float x, y;  // the original's coordinates

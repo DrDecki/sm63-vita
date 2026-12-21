@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "lang.h"
+#include "ldlevel.h"
 #include "sfx.h"
 #include "stars.h"
 #include "bowser.h"
@@ -26,10 +27,10 @@
 #include "params.h"
 #include "rooms.h"
 
-#define MAX_STARS 24
+#define MAX_STARS 64
 
 typedef enum { SHINE_APPEAR_NONE, SHINE_APPEAR_RED, SHINE_APPEAR_SILVER, SHINE_APPEAR_KING, SHINE_APPEAR_BULLY,
-               SHINE_APPEAR_BOO, SHINE_APPEAR_VOLCANO, SHINE_APPEAR_GOOMBOSS } Appear;
+               SHINE_APPEAR_BOO, SHINE_APPEAR_VOLCANO, SHINE_APPEAR_GOOMBOSS, SHINE_APPEAR_LD } Appear;
 
 #define DEG_PER_RAD 57.29578f
 
@@ -132,7 +133,8 @@ bool starsInit(const Room *room)
 			            paramIs(p, "appear", "bully", false) ? SHINE_APPEAR_BULLY :
 			            paramIs(p, "appear", "boo", false) ? SHINE_APPEAR_BOO :
 			            paramIs(p, "appear", "volcano", false) ? SHINE_APPEAR_VOLCANO :
-			            paramIs(p, "appear", "goomboss", false) ? SHINE_APPEAR_GOOMBOSS : SHINE_APPEAR_NONE;
+			            paramIs(p, "appear", "goomboss", false) ? SHINE_APPEAR_GOOMBOSS :
+			            paramIs(p, "appear", "ld", false) ? SHINE_APPEAR_LD : SHINE_APPEAR_NONE;
 			s->need = (int)paramNum(p, "need", 0);
 			s->tint = objectsTintOf(p);
 			s->alternate = paramFind(p, "alternateoldframe") != NULL;
@@ -175,6 +177,7 @@ static bool shineAppears(const Star *s)
 	case SHINE_APPEAR_BOO:    return game.kingBooDefeated;  // _root.kingBoodefeated
 	case SHINE_APPEAR_VOLCANO: return game.l5VolStar;      // _root.L5VolStar
 	case SHINE_APPEAR_GOOMBOSS: return game.goombossDefeated; // 9-07's BackGFX on frame 6
+	case SHINE_APPEAR_LD:     return ldShineShows();          // a Level Designer level's
 	default:                  return false;
 	}
 }

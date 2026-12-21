@@ -23,7 +23,7 @@
 #include "object_sprites.h"
 #include "collision.h"
 
-#define MAX_ITEMS 16
+#define MAX_ITEMS 64
 #define MAX_NOZZLES 4
 
 typedef struct {

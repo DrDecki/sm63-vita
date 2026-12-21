@@ -7,10 +7,11 @@
 #include "collision.h"
 #include "game.h"
 #include "ice.h"
+#include "ldlevel.h"
 #include "platform_masks.h"
 
 #define MAX_RECTS 32
-#define MAX_SHAPES 160
+#define MAX_SHAPES 512
 
 typedef struct {
 	const ShapeMask *mask;
@@ -21,6 +22,7 @@ typedef struct {
 } Shape;
 
 static Shape shapes[MAX_SHAPES];
+static int shapeTop; // past the last one used
 
 // A collision mask (1 bit per pixel), kept in 32x32 blocks: the empty and full
 // ones are only a number, so a big room with wide open or solid areas (4-10 is
@@ -39,6 +41,7 @@ static const IceMask *ice, *puddle, *invis, *lava;
 // the room's layers, their bits read from romfs:/col (ice.h)
 static IceMask layerMask[4];
 static bool passInvis;
+static bool tiles; // a Level Designer level: its ground is ldlevel.c's
 static struct { float x0, y0, x1, y1; bool used; } rects[MAX_RECTS];
 static int width, height, stride, originX, originY;
 
@@ -276,9 +279,14 @@ bool colLoad(const Room *room)
 	for (int i = 0; i < MAX_RECTS; i++)
 		rects[i].used = false;
 	colClearShapes();
+	freeMask(&solid);
+	freeMask(&semi);
+	freeLayers();
+	tiles = ldIs(room);
+	if (tiles)
+		return true;
 	loadMask(&solid, solidPath(room));
 	loadMask(&semi, room->semi_path);
-	freeLayers();
 	ice = loadLayer(0, room);
 	invis = loadLayer(1, room);
 	lava = loadLayer(2, room);
@@ -299,6 +307,7 @@ void colFree(void)
 	freeMask(&solid);
 	freeMask(&semi);
 	freeLayers();
+	tiles = false;
 }
 
 static bool test(const Mask *mask, float x, float y)
@@ -340,6 +349,7 @@ void colClearShapes(void)
 {
 	for (int i = 0; i < MAX_SHAPES; i++)
 		shapes[i].used = false;
+	shapeTop = 0;
 }
 
 int colAddShape(const void *mask, bool semi)
@@ -347,6 +357,8 @@ int colAddShape(const void *mask, bool semi)
 	for (int i = 0; i < MAX_SHAPES; i++) {
 		if (!shapes[i].used) {
 			shapes[i] = (Shape){ mask, true, false, semi, 0, 0, 1, 0, 1, 1, false, 0, 0, 0, 0 };
+			if (i >= shapeTop)
+				shapeTop = i + 1;
 			return i;
 		}
 	}
@@ -429,7 +441,7 @@ bool colShapeBoxHit(int id, float x, float y)
 
 static bool shapesAt(bool semi, float x, float y)
 {
-	for (int i = 0; i < MAX_SHAPES; i++)
+	for (int i = 0; i < shapeTop; i++)
 		if (shapes[i].used && !shapes[i].ice && shapes[i].semi == semi && shapeTest(&shapes[i], x, y))
 			return true;
 	return false;
@@ -444,11 +456,13 @@ void colPassInvisible(bool on)
 
 bool colInvisible(float x, float y)
 {
-	return inMask(invis, x, y);
+	return tiles ? ldInvisible(x, y) : inMask(invis, x, y);
 }
 
 bool colSolid(float x, float y)
 {
+	if (tiles && ldSolid(x, y, passInvis))
+		return true;
 	// invisground is part of Platforms: solid even where the exported mask left it
 	// out (3-3's is a Blank Movieclip), but not for Mario with the vanish cap
 	bool inv = inMask(invis, x, y);
@@ -476,9 +490,9 @@ static bool inMask(const IceMask *k, float x, float y)
 
 bool colIce(float x, float y)
 {
-	if (inMask(ice, x, y))
+	if (tiles ? ldIce(x, y) : inMask(ice, x, y))
 		return true;
-	for (int i = 0; i < MAX_SHAPES; i++)
+	for (int i = 0; i < shapeTop; i++)
 		if (shapes[i].used && shapes[i].ice && shapeTest(&shapes[i], x, y))
 			return true;
 	return false;
@@ -502,10 +516,10 @@ bool colLava(float x, float y)
 {
 	if (lavaRectOn && x >= lavaRect[0] && x < lavaRect[2] && y >= lavaRect[1] && y < lavaRect[3])
 		return true;
-	return inMask(lava, x, y);
+	return tiles ? ldLava(x, y) : inMask(lava, x, y);
 }
 
 bool colSemi(float x, float y)
 {
-	return test(&semi, x, y) || shapesAt(true, x, y);
+	return (tiles ? ldSemi(x, y) : test(&semi, x, y)) || shapesAt(true, x, y);
 }

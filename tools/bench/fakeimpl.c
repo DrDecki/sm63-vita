@@ -131,11 +131,28 @@ C2D_Image C2D_SpriteSheetGetImage(C2D_SpriteSheet s, unsigned i)
 
 // the view's matrix, as C2D_View*: a point p is drawn at V p
 static float V[6] = { 1, 0, 0, 1, 0, 0 }; // a b c d tx ty
-void Mtx_Identity(C3D_Mtx *m) { memset(m, 0, sizeof *m); m->m[0] = m->m[3] = 1; }
-void Mtx_Multiply(C3D_Mtx *o, const C3D_Mtx *a, const C3D_Mtx *b) { *o = *b; }
+void Mtx_Identity(C3D_Mtx *m) { memset(m, 0, sizeof *m); m->r[0].x = m->r[1].y = m->r[2].z = m->r[3].w = 1; }
+void Mtx_Multiply(C3D_Mtx *o, const C3D_Mtx *a, const C3D_Mtx *b)
+{
+	C3D_Mtx r = { 0 };
+	for (int i = 0; i < 4; i++)
+		for (int j = 0; j < 4; j++) // c[3 - k] is x, y, z, w
+			for (int k = 0; k < 4; k++)
+				r.r[i].c[3 - j] += a->r[i].c[3 - k] * b->r[k].c[3 - j];
+	*o = r;
+}
 void C2D_ViewReset(void) { V[0] = V[3] = 1; V[1] = V[2] = V[4] = V[5] = 0; }
-void C2D_ViewSave(C3D_Mtx *m) { memcpy(m->m, V, sizeof V); }
-void C2D_ViewRestore(const C3D_Mtx *m) { memcpy(V, m->m, sizeof V); }
+void C2D_ViewSave(C3D_Mtx *m)
+{
+	Mtx_Identity(m);
+	m->r[0].x = V[0]; m->r[0].y = V[2]; m->r[0].w = V[4];
+	m->r[1].x = V[1]; m->r[1].y = V[3]; m->r[1].w = V[5];
+}
+void C2D_ViewRestore(const C3D_Mtx *m)
+{
+	V[0] = m->r[0].x; V[2] = m->r[0].y; V[4] = m->r[0].w;
+	V[1] = m->r[1].x; V[3] = m->r[1].y; V[5] = m->r[1].w;
+}
 void C2D_ViewTranslate(float x, float y) { V[4] += V[0] * x + V[2] * y; V[5] += V[1] * x + V[3] * y; }
 void C2D_ViewScale(float x, float y) { V[0] *= x; V[1] *= x; V[2] *= y; V[3] *= y; }
 void C2D_ViewRotate(float r)

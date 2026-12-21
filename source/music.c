@@ -6,6 +6,7 @@
 #include <3ds.h>
 #include <string.h>
 
+#include "ldlevel.h"
 #include "music.h"
 
 #define STB_VORBIS_NO_PUSHDATA_API
@@ -421,6 +422,13 @@ void musicPlayRoom(const char *room)
 	for (int i = 0; i < room_music_count; i++)
 		if (strcmp(room_music[i].room, room) == 0)
 			m = &room_music[i];
+	if (!strncmp(room, LD_ROOM, sizeof LD_ROOM - 1)) {
+		// a Level Designer level's own song
+		static RoomMusic levelSong;
+		levelSong.room = LD_ROOM;
+		ldSongs(&levelSong.intro, &levelSong.repeat);
+		m = &levelSong;
+	}
 	// a room with no song of its own keeps the course's song (_root.SongIntro
 	// and _root.SongRepeat), which PlayMusicAndIntro starts over
 	// a room set to no music (the castle grounds) is silent and ends the course's song

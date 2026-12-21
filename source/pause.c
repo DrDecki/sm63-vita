@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include "lang.h"
 #include "pause.h"
+#include "ldtest.h"
 #include "rooms.h"
 #include "anim.h"
 #include "pause_sprites.h"
@@ -56,6 +57,7 @@ static bool castle;
 // the debug list of the rooms (X+Y)
 static bool debugOn;
 static int debugSel, debugRoom = -1;
+#define DEBUG_COUNT (room_count + LD_TESTS) // the rooms, then ldtest.h's levels
 #define DEBUG_LINES 11
 bool debugEnabled;
 // its pages (X): the rooms, the nozzles and the four power-ups, the cheats
@@ -469,13 +471,13 @@ int pauseUpdate(u32 down, Mario *m)
 	}
 	if (debugOn) {
 		if (down & KEY_UP)
-			debugSel = (debugSel + room_count - 1) % room_count;
+			debugSel = (debugSel + DEBUG_COUNT - 1) % DEBUG_COUNT;
 		if (down & KEY_DOWN)
-			debugSel = (debugSel + 1) % room_count;
+			debugSel = (debugSel + 1) % DEBUG_COUNT;
 		if (down & (KEY_LEFT | KEY_L))
 			debugSel = debugSel >= 10 ? debugSel - 10 : 0;
 		if (down & (KEY_RIGHT | KEY_R))
-			debugSel = debugSel + 10 < room_count ? debugSel + 10 : room_count - 1;
+			debugSel = debugSel + 10 < DEBUG_COUNT ? debugSel + 10 : DEBUG_COUNT - 1;
 		if (down & KEY_B)
 			debugOn = false;
 		if (down & KEY_A) {
@@ -640,6 +642,11 @@ const char *pauseDebugRoom(void)
 	return debugRoom >= 0 && debugRoom < room_count ? rooms[debugRoom].id : NULL;
 }
 
+const char *pauseDebugLevel(void)
+{
+	return debugRoom >= room_count && debugRoom < DEBUG_COUNT ? ldTests[debugRoom - room_count].code : NULL;
+}
+
 static void debugDraw(void)
 {
 	C2D_DrawRectSolid(0, 0, 0.5f, 400, 240, C2D_Color32(0, 0, 0, 200));
@@ -674,10 +681,10 @@ static void debugDraw(void)
 	int first = debugSel - DEBUG_LINES / 2;
 	for (int i = 0; i < DEBUG_LINES; i++) {
 		int k = first + i;
-		if (k < 0 || k >= room_count)
+		if (k < 0 || k >= DEBUG_COUNT)
 			continue;
 		char s[40];
-		snprintf(s, sizeof(s), "%d. %s", k + 1, rooms[k].id);
+		snprintf(s, sizeof(s), "%d. %s", k + 1, k < room_count ? rooms[k].id : ldTests[k - room_count].name);
 		bool sel = k == debugSel;
 		text(s, 0, -95 + i * 20, sel ? 0.62f : 0.5f, sel ? C2D_Color32(255, 255, 255, 255) : C2D_Color32(170, 170, 170, 255), 0);
 	}

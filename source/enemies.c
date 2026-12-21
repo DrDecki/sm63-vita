@@ -17,7 +17,7 @@
 #include "object_sprites.h"
 #include "water.h"
 
-#define MAX_ENEMIES 32
+#define MAX_ENEMIES 96
 #define DEG (180 / (float)M_PI)
 
 typedef enum { G_IDLE, G_JUMP, G_WALKRIGHT, G_WALKLEFT, G_SQUISH, G_TUMBLE } GoombaFrame;

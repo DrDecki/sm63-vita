@@ -21,7 +21,7 @@
 #include "collision.h"
 #include "rooms.h"
 
-#define MAX_COINS 256
+#define MAX_COINS 1024
 
 typedef struct {
 	float x, y;   // room coordinates of the coin's origin

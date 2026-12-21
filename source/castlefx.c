@@ -219,7 +219,7 @@ static void plUpdate(WaterPL *p, Mario *m)
 // "Pendulum Arrow" (M3-3's clock hands) is the same, but goes round: rotspeed =
 // speed (0.8), angle += rotspeed; its bell is a "Clock Arrow" and its ground a
 // "Clock Arrow Ground", both turned by angle.
-#define MAX_PENDULUMS 16
+#define MAX_PENDULUMS 48
 typedef struct {
 	float x, y, distance, angle, thickness, bellsize, basesize, speed, rotspeed;
 	float shown;            // arm._rotation: the angle the bell was put at

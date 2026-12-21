@@ -26,6 +26,7 @@
 #include <string.h>
 #include <citro2d.h>
 #include "trap.h"
+#include "ldlevel.h"
 #include "mansion.h"
 #include "lavaland.h"
 #include "rainbow.h"
@@ -47,11 +48,11 @@
 #include "trap_tint_table.h"
 #include "bill_sprites.h"
 
-#define MAX_BULLIES 8
+#define MAX_BULLIES 32
 #define MAX_THWOMPS 40
 #define MAX_LAUNCHERS 80 // 5-9 has 74
 #define MAX_BILLS 40
-#define MAX_PENGUINS 24
+#define MAX_PENGUINS 64
 #define FRAMERATE 32 // _root.framerate
 
 static C2D_SpriteSheet sheet;
@@ -998,12 +999,13 @@ static void penguinUpdate(Penguin *p, Mario *m, const MarioInput *in, float camX
 // BackGFX.nextFrame(), and what they add is there once all are pressed.
 // 9-03-2 has five: four set the water's level, one unlocks the cannon
 // (lavalandCaveSwitch)
-#define MAX_SWITCHES 5
+#define MAX_SWITCHES 16
 typedef struct {
 	bool on;
 	float x, y;
 	int frame;          // 2: waiting, 3 to 20 pressed, 21 "end" (22 to 25: back up, 4-10)
 	int window;         // 4-10's: the window it opens (1 or 2), else 0
+	float seconds;      // a Level Designer level's: how long its blocks stay
 	bool timed;         // 5-5's: back up once its platform is gone (lavalandSwitchOn), 7-2's once its triangles are back (rainbowSwitchOn)
 	int cave;           // 9-03-2's: CAVE_LEVEL (back up once the water's level is another's), CAVE_CANNON
 	float level;        // its water level
@@ -1034,7 +1036,7 @@ static void trianglesUpdate(Mario *m)
 	}
 }
 
-#define MAX_BOTTLES 4
+#define MAX_BOTTLES 32
 static struct {
 	float x, y;
 	int frame, count;   // 2: there, 3 to 16 taken, 17 "end"
@@ -1093,7 +1095,7 @@ static void switchUpdate(Switch *sw, Mario *m)
 		} else if (sw->cave == CAVE_CANNON) {
 			return;
 		} else if (sw->timed) {
-			if (sw->frame == 21 && (r72 ? rainbowSwitchOn() : lavalandSwitchOn()))
+			if (sw->frame == 21 && (ldOn() ? ldSwitchRunning() : r72 ? rainbowSwitchOn() : lavalandSwitchOn()))
 				return;
 		} else if (!sw->window || (sw->frame == 21 && !mansionWindowShut(sw->window)))
 			return;
@@ -1118,7 +1120,9 @@ static void switchUpdate(Switch *sw, Mario *m)
 	if (sw->frame == 20) {
 		// Boo's Mansion: Switchfunction() sets lvl4GreenSwitch (4-5) or lvl4YellowSwitch (4-7)
 		const char *id = worldRoom()->id;
-		if (sw->cave)
+		if (ldOn())
+			ldSwitchOn(sw->seconds);
+		else if (sw->cave)
 			lavalandCaveSwitch(sw->cave, sw->level); // 9-03-2: waterlevel = _y, or Cannonvar = true
 		else if (sw->window)
 			mansionWindowSwitch(sw->window); // 4-10: the window opens
@@ -1327,7 +1331,8 @@ bool trapInit(const Room *room)
 			sw->tint = trapTintOf(p);
 			sw->cave = lavalandCaveSwitchKind(room->id, x, y, &sw->level);
 			// M2-1's fourth: "M2-1 Switch PL 1", the same as 5-5's; M2-3's third: "M2-3SwitchGFX"
-			sw->timed = !strcmp(room->id, "5-5") || !strcmp(room->id, "7-2") || ((!strcmp(room->id, "M2-1") || !strcmp(room->id, "M2-3")) && !sw->cave);
+			sw->seconds = paramNum(p, "Tduration", 0);
+			sw->timed = ldOn() || !strcmp(room->id, "5-5") || !strcmp(room->id, "7-2") || ((!strcmp(room->id, "M2-1") || !strcmp(room->id, "M2-3")) && !sw->cave);
 			// 9-03-2's at the bottom: gotoAndStop("end") as it loads (the water starts at its level)
 			if (sw->cave == CAVE_LEVEL && !strcmp(room->id, "9-03-2") && sw->level == lavalandWaterLevel())
 				sw->frame = 21;

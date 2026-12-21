@@ -16,6 +16,7 @@
 #include "objects.h"
 #include "object_sprites.h"
 #include "collision.h"
+#include "ldlevel.h"
 #include "coins.h"
 #include "enemies.h"
 #include "params.h"
@@ -23,7 +24,7 @@
 #include "boxfx_sprites.h"
 #include <citro2d.h>
 
-#define MAX_BOXES 16
+#define MAX_BOXES 512
 #define DEG (180 / (float)M_PI)
 #define IDLE 2      // the frame the box stops on
 #define BROKEN 24   // the frame it stops on once broken
@@ -77,6 +78,11 @@ static void setContents(Box *b, const char *stuff)
 
 static void placeSolid(Box *b)
 {
+	if (ldOn()) { // one of its tiles
+		ldSetBox(b->x, b->y, true);
+		b->solid = -1;
+		return;
+	}
 	// OrangeBlockPL: x -16 to 16, y -31 to -4
 	b->solid = colAddRect(b->x - 16, b->y - 31, b->x + 16, b->y - 4);
 }
@@ -134,6 +140,8 @@ static void breakBox(Box *b)
 	sfxPlay(b->blocknum == 2 || b->blocknum == 3 ? SFX_M_GLASSSHATTER : SFX_BOX); // GlassShatter
 	b->frame = IDLE + 1;
 	b->ticks = 0;
+	if (ldOn())
+		ldSetBox(b->x, b->y, false);
 	colRemoveRect(b->solid);
 	b->solid = -1;
 	for (size_t i = 0; i < PUFFS; i++)

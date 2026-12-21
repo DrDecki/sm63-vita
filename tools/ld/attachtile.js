@@ -16,13 +16,13 @@ const _root = {}; function trace() {}
 const out = {};
 for (let n = 100; n <= 760; n++) {
   _root.Course = { Platforms: layer('P'), BPlatforms: layer('S'), Ice: layer('I'), Lava: layer('L'), FrontGFX: layer('F'), BackGFX: layer('B'), Water: layer('W') };
-  _root.Course.Platforms.invisground = _root.Course.Platforms;
+  _root.Course.Platforms.invisground = layer('V');
   _root.Course.Platforms.createEmptyMovieClip = () => {};
   _root.LevelTiles = [[n, n], [n, n]];
   eval(src);
   _root.LDAttachTile(1, 1, n);
   const c = _root.Course, rel = p => p.map(([x, y]) => [x, y]);
-  out[n] = { S: c.BPlatforms.polys.map(rel), P: c.Platforms.polys.map(rel), I: c.Ice.polys.map(rel), L: c.Lava.polys.map(rel),
+  out[n] = { S: c.BPlatforms.polys.map(rel), P: c.Platforms.polys.concat(c.Platforms.invisground.polys).map(rel), V: c.Platforms.invisground.polys.length, I: c.Ice.polys.map(rel), L: c.Lava.polys.map(rel),
              gfx: c.FrontGFX.attached ? 'F' : c.BackGFX.attached ? 'B' : '', other: Object.keys(c.Platforms).filter(k => k.startsWith('Tile') || k.match(/Box|Cannon/)) };
   // attachMovie of something other than LDTile (BreakableBox, CannonClip, LDTilePlatforms)
   for (const L of ['Platforms', 'BPlatforms', 'FrontGFX', 'BackGFX'])

@@ -15,7 +15,7 @@
 #include "sfx.h"
 #include "oneup_sprites.h"
 
-#define MAX_ONEUPS 48 // C-4 (star coin 1): 44
+#define MAX_ONEUPS 64 // C-4 (star coin 1): 44
 #define BOX 7.5f
 
 typedef struct {

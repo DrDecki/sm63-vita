@@ -17,7 +17,7 @@
 #include "message.h"
 #include "rooms.h"
 
-#define MAX_OBJECTS 32
+#define MAX_OBJECTS 128
 #define DEG (180 / (float)M_PI)
 
 typedef struct {

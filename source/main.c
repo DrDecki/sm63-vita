@@ -46,6 +46,7 @@
 #include "edges.h"
 #include "select.h"
 #include "movie.h"
+#include "ldlevel.h"
 #include "sfx.h"
 #include "cannon.h"
 #include "menu.h"
@@ -173,6 +174,27 @@ static bool startRoom(const char *id, float x, float y, int facing)
 	camSnap = true;
 	if (!ok)
 		cprintf("\x1b[31mCould not load room %s\x1b[0m\n", id);
+	return ok;
+}
+
+// _root.TestLevel(): a Level Designer level, from its code (no room may be up)
+static bool startLevel(const char *code, size_t len)
+{
+	const char *id;
+	float x, y;
+	int facing;
+	gameStartCourse(0);
+	LdError e = ldOpen(code, len);
+	if (e != LD_OK || !ldStart(&id, &x, &y, &facing)) {
+		cprintf("\x1b[31m%s\x1b[0m\n", ldErrorText(e != LD_OK ? e : LD_ERR_MEMORY));
+		ldClose();
+		inCastle = true;
+		return false;
+	}
+	inCastle = false;
+	bool ok = startRoom(id, x, y, facing);
+	if (*ldName())
+		areaTextCall(ldName()); // AreaTextClipF(LDCourseName)
 	return ok;
 }
 
@@ -802,6 +824,19 @@ int main(void)
 			}
 			if (r == PAUSE_CLOSED)
 				paused = false;
+			if (r == PAUSE_DEBUG_WARP && pauseDebugLevel()) {
+				paused = false;
+				worldFreeAll();
+				musicStop();
+				sfxLoop(SFX_FLUDD, false);
+				bottomClear();
+				if (!startLevel(pauseDebugLevel(), strlen(pauseDebugLevel())))
+					startRoom("Castle", HUB_START_X, HUB_START_Y, 1);
+				room = worldRoom();
+				fadeIn = 12;
+				ticks = 0;
+				continue;
+			}
 			if (r == PAUSE_DEBUG_WARP && pauseDebugRoom()) {
 				// the debug list (X+Y): to the room's origin (StartChar(room, 0, 0))
 				paused = false;
@@ -847,6 +882,8 @@ int main(void)
 			if (r == PAUSE_EXIT_LEVEL || r == PAUSE_QUIT) {
 				// leave the course: back to the star select, or to the title
 				paused = false;
+				if (ldOn()) // port: a Level Designer level is left for the castle's grounds
+					inCastle = true;
 				worldFree();
 				musicStop();
 				sfxLoop(SFX_FLUDD, false);
@@ -1058,6 +1095,7 @@ int main(void)
 			toadsUpdate(&mario, &in);
 			oneupUpdate(&mario);
 			boxesUpdate(&mario, midX, midY);
+			ldUpdate(&mario);
 			itemsUpdate(&mario, midX, midY);
 			gameUpdate();
 			hudUpdate();
@@ -1266,9 +1304,16 @@ int main(void)
 			// ReturnToCastle(): TotalCoins = Coins (saving is up to the Highscores Screen)
 			game.lastCoins = game.coins;
 			starsReset();
+			bool level = ldOn();
 			worldFree();
 			musicStop();
-			startCastle(newStar || over, over);
+			if (level) { // its Shine is nobody's: no painting, no score
+				gameStartCourse(0);
+				inCastle = true;
+				startRoom("Castle", HUB_START_X, HUB_START_Y, 1);
+			} else {
+				startCastle(newStar || over, over);
+			}
 			room = worldRoom();
 			worldStartIris(); // ReturnToCastle: "StarIn"
 			ticks = 0;

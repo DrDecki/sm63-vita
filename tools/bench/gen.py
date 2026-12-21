@@ -25,7 +25,7 @@ cam = cam.replace('paused ? 1 : ticks', '1.0f') + '\t\t\tif (getenv("STREAM") ||
 fell = cut('\t\t\tbool fell = !worldWarping()', '\t\t\tif (falling && ++falling > 90)')
 draw = cut('\t\t\tfloat zoom = cameraScale();\n\t\t\tint vw', '\t\t\t// _root.Stats.screenfilter')
 
-open(sys.argv[2], 'w').write('#include <stdlib.h>\n#include <unistd.h>\n#include "readahead.h"\n#include "shot.h"\n' + inc + '''
+open(sys.argv[2], 'w').write('#include <stdlib.h>\n#include <unistd.h>\n#include "readahead.h"\n#include "shot.h"\n#include "bench.h"\n' + inc + '''
 #ifndef SCREEN_W
 #define SCREEN_W 400
 #define SCREEN_H 240
@@ -33,7 +33,6 @@ open(sys.argv[2], 'w').write('#include <stdlib.h>\n#include <unistd.h>\n#include
 static void drawRespawn(C2D_SpriteSheet s, float a, float x, float y) { }
 ''' + mid + '''
 static int env(const char *n) { const char *v = getenv(n); return v ? atoi(v) : 0; }
-bool benchStart(void); // ldbench.c: LDCODE=<file> starts in a Level Designer level
 int main(int argc, char **argv)
 {
 	setvbuf(stdout, NULL, _IOLBF, 0);
@@ -52,10 +51,16 @@ int main(int argc, char **argv)
 	if (getenv("KEY2")) game.bowserKey2 = true;
 	if (getenv("KEY3")) game.bowserKey3 = true;
 	if (getenv("GOT")) game.star[env("GOT")] = true;
-	if (!benchStart()) {
+	const char *startId;
+	float startX, startY;
+	int facing;
+	if (!benchStart(&startId, &startX, &startY, &facing)) {
 		if (!getenv("ROOM")) startFile(); else startRoom(getenv("ROOM"), atof(getenv("X")), atof(getenv("Y")), 0);
-	} else
+	} else {
 		inCastle = false;
+		startRoom(startId, startX, startY, facing);
+		printf("skipped %d items\\n", ldSkipped());
+	}
 	if (getenv("FLUDD")) { mario.fludd = env("FLUDD"); mario.hasHover = mario.hasRocket = mario.hasTurbo = true; mario.water = 10000; mario.power = 100; }
 	bool paintingDone = false;
 	int falling = 0, lifeLost = 0;

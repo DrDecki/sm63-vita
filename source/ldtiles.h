@@ -15,6 +15,8 @@ enum {
 	LDT_LAVA = 4,    // its square is lava
 	LDT_BOX = 8,     // a breakable box (BreakableBox), not a tile
 	LDT_CANNON = 16, // a cannon (CannonClip)
+	LDT_INVIS = 32,  // ground the vanish cap goes through (Platforms.invisground)
+	LDT_SWITCH = 64, // there only while a switch's timer runs (LDSwitchControlledBlock)
 };
 
 typedef struct {

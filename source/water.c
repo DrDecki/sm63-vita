@@ -10,9 +10,10 @@
 #include <string.h>
 #include "water.h"
 #include "game.h"
+#include "ldlevel.h"
 #include "splash_sprites.h"
 
-#define MAX_BODIES 8
+#define MAX_BODIES 32 // a Level Designer level's; 8 in the rooms
 #define TURB_PROB 0.1f
 #define DAMP 0.85f
 
@@ -163,6 +164,9 @@ void waterLoad(const char *room)
 	for (int i = 0; i < room_water_count; i++)
 		if (!strcmp(room_waters[i].room, room))
 			rw = &room_waters[i];
+	RoomWater ld = { room };
+	if (!rw && (ld.defs = ldWaters(room, &ld.count)))
+		rw = &ld;
 	if (!rw)
 		return;
 	for (int i = 0; i < rw->count && bodyCount < MAX_BODIES; i++) {
@@ -175,9 +179,10 @@ void waterLoad(const char *room)
 		b->n = d->polygons;
 		b->drawn = false;
 		// makeWave: segLen = (SW + 100) / kNbrPts, from x = -50
-		float seg = (d->length + 100.0f) / b->n;
+		float from = d->straight ? 0 : -50;
+		float seg = (d->length - 2 * from) / b->n;
 		for (int k = 0; k < b->n; k++) {
-			b->pts[k].x = -50 + k * seg;
+			b->pts[k].x = from + k * seg;
 			b->pts[k].restLen = 0.5f * seg;
 		}
 		b->ty = d->m[5];

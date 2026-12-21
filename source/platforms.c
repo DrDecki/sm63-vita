@@ -19,7 +19,7 @@
 #include "params.h"
 #include "game.h"
 
-#define MAX_PLATFORMS 96
+#define MAX_PLATFORMS 256
 #define DEG ((float)M_PI / 180)
 
 typedef struct {

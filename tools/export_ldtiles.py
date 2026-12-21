@@ -65,12 +65,18 @@ def mask_of(polys, x=None, clip=None):
     return tuple(rows)
 
 
+SWITCH_BLOCK = 182  # its frames hold clips hidden by their scripts until a switch is on
+
+
 def picture(x, n, out):
     """the tile's picture, cropped; (x, y) of its top-left from the tile's middle"""
     rec = cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None)
     r = X.Renderer(x)
     r.origin = (1, 1, 0, 0)
-    r.symbol(cairo.Context(rec), x.linkage['LDTile'], n - 1)
+    if n == SWITCH_BLOCK:
+        r.symbol(cairo.Context(rec), 'LDSwitchControlledBlock', 0)
+    else:
+        r.symbol(cairo.Context(rec), x.linkage['LDTile'], n - 1)
     x0, y0, w, h = rec.ink_extents()
     if w <= 0 or h <= 0:
         return None
@@ -99,6 +105,8 @@ def main():
         clip_solid = n - 1 if 'Platforms:LDTilePlatforms' in objs else None
         clip_semi = n - 1 if 'BPlatforms:LDTilePlatforms' in objs else None
         sm = mask_of(t.get('P', []), x, clip_solid)
+        if n == SWITCH_BLOCK:
+            sm = mask_of([[(0, 0), (32, 0), (32, 32), (0, 32)]])
         se = mask_of(t.get('S', []), x, clip_semi)
         ids = []
         for m in (sm, se):
@@ -122,6 +130,10 @@ def main():
             flags.append('LDT_BOX')
         if any('CannonClip' in o for o in objs):
             flags.append('LDT_CANNON')
+        if t.get('V'):
+            flags.append('LDT_INVIS')
+        if n == SWITCH_BLOCK:
+            flags.append('LDT_SWITCH')
         rows.append((n, ids[0], ids[1], ' | '.join(flags) or '0'))
     # two atlases, by tile number, each under ~900 000 pixels
     order = sorted(pics)

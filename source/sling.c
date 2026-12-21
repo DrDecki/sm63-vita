@@ -44,7 +44,7 @@
 #include "path_table.h"
 #include "world.h"
 
-#define MAX_SLINGS 4
+#define MAX_SLINGS 32
 
 enum { H_NONE, H_WAIT, H_ACTIVE, H_HOLD, H_THROW, H_FLING, H_LAST, H_FREE };
 

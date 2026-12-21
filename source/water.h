@@ -16,6 +16,7 @@ typedef struct {
 	bool graphics;       // only for show: Mario doesn't stir it
 	u8 r, g, b, a;       // how it's drawn
 	bool gas;            // drawn, but not in "<room>Water": Mario doesn't swim in it (3-6's haze)
+	bool straight;       // "LDWater": the points from 0 to WaterLength, not from 50 before to 50 after
 } WaterDef;
 
 typedef struct {

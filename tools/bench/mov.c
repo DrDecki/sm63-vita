@@ -9,7 +9,7 @@
 #include "movie.h"
 #include "objects.h"
 #include "shot.h"
-bool benchStart(void) { return false; }
+
 int main(int argc, char **argv)
 {
 	int m = atoi(getenv("M")), n = atoi(argv[1]), every = argc > 2 ? atoi(argv[2]) : 0;
