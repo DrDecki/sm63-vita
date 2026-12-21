@@ -5,6 +5,7 @@
 #include <citro2d.h>
 #include "sheets.h"
 #include "hazy.h"
+#include "params.h"
 #include "lavaland.h"
 #include "hazy_data.h"
 #include "path_table.h"
@@ -69,9 +70,10 @@ static struct {
 } carpet;
 
 // 3-3: "Water PL" (Scale 1) in the FrontGFX at (0, 0)
-#define MAX_WATER_PL 4
+#define MAX_WATER_PL 32
 typedef struct {
 	float x, y, rot, yspeed, diffy, weightY;
+	float scale;      // "Scale": 1, or 2 (6-1-2's second one): twice as wide
 	bool landedon;
 	int shape;
 } WaterPL;
@@ -149,10 +151,11 @@ bool hazyInit(const Room *room)
 			continue;
 		WaterPL *p = &pls[plCount++];
 		*p = (WaterPL){0};
+		p->scale = paramNum(e->text, "Scale", 1) == 2 ? 2 : 1;
 		p->x = e->x - originX;
 		p->y = lavalandWaterPlStart(room->id, p->x, e->y - originY); // Wet-Dry World: on the water
 		p->shape = colAddShape(&mask_water_pl, true);
-		colPlaceShape(p->shape, p->x, p->y, 0, 1, 1);
+		colPlaceShape(p->shape, p->x, p->y, 0, p->scale, 1);
 	}
 
 	bool need = cavein || carpet.on || plCount;
@@ -245,17 +248,17 @@ static void updateWaterPL(WaterPL *p, Mario *m)
 		p->yspeed += count / 15.0f;
 	p->rot *= 0.7f;
 	count = 0;
-	while (waterHit(p->x + 25, p->y - count + 5) && ++count <= 9)
+	while (waterHit(p->x + 25 * p->scale, p->y - count + 5) && ++count <= 9)
 		;
 	if (count > 9)
 		count = 10;
-	p->rot += count;
+	p->rot += count / p->scale;
 	count = 0;
-	while (waterHit(p->x - 25, p->y - count + 5) && ++count <= 9)
+	while (waterHit(p->x - 25 * p->scale, p->y - count + 5) && ++count <= 9)
 		;
 	if (count > 9)
 		count = 10;
-	p->rot -= count;
+	p->rot -= count / p->scale;
 	p->y += p->yspeed;
 	p->yspeed *= 0.8f;
 	p->yspeed = fmaxf(p->yspeed, -3);
@@ -266,24 +269,24 @@ static void updateWaterPL(WaterPL *p, Mario *m)
 		p->y--;
 	p->diffy = olddiffy - p->y;
 	// its WaterPLGround, placed where the plank is
-	colPlaceShape(p->shape, p->x, p->y, p->rot, 1, 1);
+	colPlaceShape(p->shape, p->x, p->y, p->rot, p->scale, 1);
 	if (colShapeHit(p->shape, m->x, m->y + p->diffy + 3) && m->yspeed > -3) {
 		m->y -= p->yspeed;
-		float distance = fmaxf(-60, fminf(60, m->x - p->x));
+		float distance = fmaxf(-60, fminf(60, (m->x - p->x) / p->scale));
 		p->rot += distance / 15;
 		if (!p->landedon)
-			p->yspeed += m->yspeed / 3;
+			p->yspeed += m->yspeed / 3 / p->scale;
 		p->landedon = true;
 	} else {
 		p->weightY *= 0.3f;
 		if (p->landedon) {
-			p->yspeed -= m->yspeed / 5;
-			float distance = fmaxf(-60, fminf(60, m->x - p->x));
+			p->yspeed -= m->yspeed / 5 / p->scale;
+			float distance = fmaxf(-60, fminf(60, (m->x - p->x) / p->scale));
 			p->rot += distance * fabsf(m->yspeed / 5) / 25;
 		}
 		p->landedon = false;
 	}
-	colPlaceShape(p->shape, p->x, p->y, p->rot, 1, 1);
+	colPlaceShape(p->shape, p->x, p->y, p->rot, p->scale, 1);
 }
 
 static bool inHaze(float x, float y)
@@ -371,6 +374,7 @@ static void drawPic(int pic, float x, float y, float rot, float camX, float camY
 		{HAZY_CARPET2_X, HAZY_CARPET2_Y}, {HAZY_CARPET3_X, HAZY_CARPET3_Y}, {HAZY_CARPET4_X, HAZY_CARPET4_Y},
 		{HAZY_CARPET5_X, HAZY_CARPET5_Y}, {HAZY_CARPET6_X, HAZY_CARPET6_Y}, {HAZY_CARPET7_X, HAZY_CARPET7_Y},
 		{HAZY_CARPET8_X, HAZY_CARPET8_Y}, {HAZY_WATERPL_X, HAZY_WATERPL_Y},
+		{HAZY_WATERPL2_X, HAZY_WATERPL2_Y},
 	};
 	C2D_DrawParams p = {{x + originX - camX, y + originY - camY, w, h}, {-at[pic].x, -at[pic].y}, 0.5f, rot * (float)M_PI / 180};
 	C2D_DrawImage(img, &p, NULL);
@@ -385,5 +389,5 @@ void hazyDraw(float camX, float camY, float tick)
 	if (carpet.on)
 		drawPic(HAZY_CARPET0 + carpet.pic / 2, carpet.px + (carpet.x - carpet.px) * tick, carpet.py + (carpet.y - carpet.py) * tick, 0, camX, camY);
 	for (int i = 0; i < plCount; i++)
-		drawPic(HAZY_WATERPL, pls[i].x, pls[i].y, pls[i].rot, camX, camY);
+		drawPic(pls[i].scale == 2 ? HAZY_WATERPL2 : HAZY_WATERPL, pls[i].x, pls[i].y, pls[i].rot, camX, camY);
 }

@@ -1,4 +1,4 @@
---atlas -f rgba8888 -z none
+--atlas -f rgba8888 -z auto
 hazy/cavein.png
 hazy/carpet0.png
 hazy/carpet1.png
@@ -10,3 +10,4 @@ hazy/carpet6.png
 hazy/carpet7.png
 hazy/carpet8.png
 hazy/waterpl.png
+hazy/waterpl2.png
