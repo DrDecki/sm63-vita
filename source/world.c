@@ -893,6 +893,51 @@ static float doorScale(const RoomWarp *w)
 	return e && e->m[3] > 1 ? e->m[3] : 1;
 }
 
+// "Main Door Clip": its "box" (a Blank Movieclip, +-26.5 x +-8, scaled 0.3389 x
+// 0.6375 at (2.4, 13.1)) hit by Mario's feet2. It only reaches a few pixels
+// above the floor in front of the door, so Mario standing on a ledge over a
+// door (C-1's 9-01 painting) doesn't go in. Bounding boxes, as hitTest(clip).
+static bool doorBoxHit(const Mario *m, const RoomEntity *e)
+{
+	float fx0, fy0, fx1, fy1;
+	if (!marioFeet2Box(m, &fx0, &fy0, &fx1, &fy1))
+		return false;
+	float a = 1, b = 0, c = 0, d = 1;
+	if (e->m[0] || e->m[1] || e->m[2] || e->m[3]) {
+		a = e->m[0];
+		b = e->m[1];
+		c = e->m[2];
+		d = e->m[3];
+	}
+	float bx0 = 1e9f, by0 = 1e9f, bx1 = -1e9f, by1 = -1e9f;
+	for (int i = 0; i < 4; i++) {
+		float x = 2.4f + (i & 1 ? 26.5f : -26.5f) * 0.3389f;
+		float y = 13.1f + (i & 2 ? 8.0f : -8.0f) * 0.6375f;
+		float rx = e->x + a * x + c * y, ry = e->y + b * x + d * y;
+		bx0 = fminf(bx0, rx);
+		bx1 = fmaxf(bx1, rx);
+		by0 = fminf(by0, ry);
+		by1 = fmaxf(by1, ry);
+	}
+	fx0 += room->origin_x;
+	fx1 += room->origin_x;
+	fy0 += room->origin_y;
+	fy1 += room->origin_y;
+	return fx0 <= bx1 && fx1 >= bx0 && fy0 <= by1 && fy1 >= by0;
+}
+
+// in front of a door: its clip's box, or (a door warp with no "Main Door Clip")
+// Mario's feet near the warp's point
+static bool atDoor(const Mario *m, const RoomWarp *w)
+{
+	const RoomEntity *e = doorClip(w);
+	if (e)
+		return doorBoxHit(m, e);
+	float k = doorScale(w);
+	float fx = m->x + room->origin_x, fy = m->y + room->origin_y;
+	return fabsf(fx - w->x0) <= 18 * k && fy >= w->y0 - 40 * k && fy <= w->y0 + 30 * k;
+}
+
 static bool touches(const Mario *m, const RoomWarp *w)
 {
 	float x0, y0, x1, y1;
@@ -1208,8 +1253,7 @@ void worldPipeCheck(Mario *m)
 		const RoomWarp *w = &room->warps[i];
 		if (w->kind == WARP_DOOR && !(w->flags & WARP_PIPE) && frontDoor(w)) {
 			// walk = "front" (4-2's way out): Down, before Down makes Mario crouch
-			float k = doorScale(w);
-			if (fabsf(fx - w->x0) <= 18 * k && fy >= w->y0 - 40 * k && fy <= w->y0 + 30 * k) {
+			if (atDoor(m, w)) {
 				enterDoor(m, w);
 				return;
 			}
@@ -1349,16 +1393,13 @@ void worldUpdate(Mario *m, float *camX, float *camY)
 		if (e->kind != ENT_DOOR || !e->text || paramFind(e->text, "doorplace") ||
 		    !paramIs(e->text, "locked", "true", false))
 			continue;
-		float fx = m->x + room->origin_x, fy = m->y + room->origin_y;
-		if (fabsf(fx - e->x) <= 18 && fy >= e->y - 40 && fy <= e->y + 30 && castleDoorLocked(room, e->x, e->y, m))
+		if (doorBoxHit(m, e) && castleDoorLocked(room, e->x, e->y, m))
 			return;
 	}
 	bool touchingMissing = false;
 	for (int i = 0; i < room->warp_count; i++) {
 		const RoomWarp *w = &room->warps[i];
 		if (w->kind == WARP_DOOR) {
-			// the door's "box": Mario's feet on the ground just in front of it
-			float fx = m->x + room->origin_x, fy = m->y + room->origin_y;
 			bool pipe = w->flags & WARP_PIPE;
 			// walk = "front": worldPipeCheck ("FrontDoor": the port shows the usual "Door" frames)
 			if (frontDoor(w))
@@ -1374,13 +1415,10 @@ void worldUpdate(Mario *m, float *camX, float *camY)
 			// 5-4's way into the volcano: "if (_root.L5VolErupt == true || _root.L5VolStar == true) _y = 2000"
 			if (!strcmp(w->room, "5-5") && !strcmp(room->id, "5-4") && (game.l5VolErupt || game.l5VolStar))
 				continue;
-			bool key = pipe ? downHeld && !sideHeld : upHeld;
-			float k = doorScale(w);
-			if (state != IDLE || !key || m->air || m->action != ACT_NONE || fabsf(fx - w->x0) > 18 * k ||
-			    fy < w->y0 - 40 * k || fy > w->y0 + 30 * k)
-				continue;
 			if (pipe)
 				continue; // worldPipeCheck
+			if (state != IDLE || !upHeld || m->air || m->action != ACT_NONE || !atDoor(m, w))
+				continue;
 			// C-1: the 9-01 painting is right above C-9's door, Up there is for it
 			if (castlePaintingHere(m))
 				continue;
