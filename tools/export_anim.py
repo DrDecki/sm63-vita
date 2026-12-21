@@ -65,7 +65,7 @@ ANIMS = [
     # its 'Layer 3': 12 "Mini Meteor Falling" that start at _parent.rex/rey, which the
     # Stuff doesn't have (undefined): never seen in the game
     ('endingfilm', 'Bowser Battle 3 End Stuff', 0, 1022, {'Layer 3'}, {}, True, {
-        'flatten': True, 'camera': 'StageCam', 'scene': {
+        'flatten': True, 'holds': True, 'camera': 'StageCam', 'scene': {
             'course': (1, 0, 0, 1, 0, 0), 'bgspeed': 0.5,
             'farbg': '  Course Items-PL/ Backgrounds/Space Far BG'}}),
     # "Bowser Battle 2 Cinema" (8-E5-4, Bowser beaten): its "Scene 1 Stuff" seen through
@@ -86,7 +86,7 @@ ANIMS = [
                        'Bowser Battle 2 Cinema Castle BG': (1, 0, 0, 1, 0.05, 9.25),
                        'Bowser Battle 2 Cinema Towers Stuffs': (1, 0, 0, 1, 0, 11)}}}),
     ('bowser2b', 'Bowser Battle 2 Cinema Scene 1 Stuff', 626, 1225, set(), {}, True, {
-        'flatten': True, 'camera': 'StageCam', 'scene': {
+        'flatten': True, 'holds': True, 'camera': 'StageCam', 'scene': {
             'course': (1, 0, 0, 1, 0, -0.5), 'bgspeed': 0.1,
             'bg': 'Bowser Battle 2 Cinema Dark BG', 'farbg': 'Bowser Battle 2 Cinema Dark farBG'}}),
     # "Credits" (BC-3 to the credits): "Cinema End", frames 0 to 17, holds "Cinema End
@@ -862,6 +862,14 @@ def script_events(x, symbol, f0, f1, skip):
     return out
 
 
+HOLD_LEN = 64  # frames of a hold loop: 2 seconds at 32 frames a second
+
+
+def stops(events):
+    """the film frames that wait: a message with its Z, or a plain stop()"""
+    return sorted({f for f, t, box, a, b, text in events if (t == 'MSG' and a) or t == 'STOP'})
+
+
 def c_string(t):
     t = t.replace('\\', '\\\\').replace('"', '\\"')
     if '??' in t:
@@ -1213,7 +1221,9 @@ def export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, 
 def export_tiled(x, proj, name, symbol, f0, f1, skip):
     global shown
     shown = SHOWN + TEXTS
-    pieces, frames = collect(x, symbol, f0, f1, skip)
+    # 'holds': the tiles its hold loops need too (written by export_holds.py, to run after)
+    holds = [(S, HOLD_LEN) for S in stops(script_events(x, symbol, f0, f1, skip))] if OPTS.get('holds') else ()
+    pieces, frames = collect(x, symbol, f0, f1, skip, holds)
     shown = SHOWN
     # pieces that show the same thing (the same clip in several places) share tiles
     first = {}
@@ -1223,6 +1233,7 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
     for parts in frames:
         for pi, rel, alpha in parts:
             uses[pi].append(tuple(rel))
+    del frames[f1 - f0 + 1:]
     d = os.path.join(proj, 'gfx', name)
     os.makedirs(d, exist_ok=True)
     tiles, piece_first, images, owners = [], [], [], []

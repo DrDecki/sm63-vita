@@ -62,6 +62,7 @@
 #define MAX_LOADED 10
 #define STREAM_AHEAD 48
 
+#define HOLD_LEN 64
 typedef struct {
 	const char *name;
 	int sheets, frames, pieces;
@@ -74,14 +75,16 @@ typedef struct {
 	const unsigned char *dark;        // the camera's brightness, NULL: none
 	const unsigned int *tint;         // the camera's colour (0xAABBGGRR), NULL: dark only
 	const float *ray;                 // "5-1 Lava FG Ray" drawn after a piece (drawRay), NULL: none
-	// the frames where the film stops (0xffff after the last), whose movie clips
-	// play on in holdLen frames each, after the film's own (tools/export_holds.py)
+	// the frames where the film stops (0xffff after the last): its movie clips play
+	// on there, in loops of HOLD_LEN frames (romfs:/film/<name>_holds.bin,
+	// tools/export_holds.py)
 	const unsigned short *holds;
-	int holdLen;
+	const unsigned int *holdFirst;
+	const unsigned short (*holdFrames)[HOLD_LEN + 1];
 } MovieData;
 
 #define TILED(n, N) #n, N##_SHEETS, N##_FRAMES, N##_PIECES, n##_tiles, n##_piece_tiles, N##_PARTS, n##_frames
-#define HOLDS(n, N) n##_holds, N##_HOLD_LEN
+#define HOLDS(n, N) n##_holds, n##_hold_first, n##_hold_frames
 static const MovieData intro = { TILED(intro, INTRO), NULL, NULL, NULL };
 static const MovieData intro2[] = {
 	{ TILED(m2air, M2AIR), m2air_events, m2air_piece_course, NULL },
@@ -97,10 +100,11 @@ static const MovieData kamekfilm = { TILED(kamekfilm, KAMEKFILM), kamekfilm_even
 #define KAMEK_MUSIC 16
 static const MovieData bowser3film = { TILED(bowser3film, BOWSER3FILM), bowser3film_events, bowser3film_piece_course, bowser3film_dark,
                                        NULL, NULL, HOLDS(bowser3film, BOWSER3FILM) };
-static const MovieData endingfilm = { TILED(endingfilm, ENDINGFILM), endingfilm_events, endingfilm_piece_course, endingfilm_dark, endingfilm_tint };
+static const MovieData endingfilm = { TILED(endingfilm, ENDINGFILM), endingfilm_events, endingfilm_piece_course, endingfilm_dark, endingfilm_tint,
+                                      NULL, HOLDS(endingfilm, ENDINGFILM) };
 static const MovieData bowser2Films[] = {
 	{ TILED(bowser2a, BOWSER2A), bowser2a_events, bowser2a_piece_course, bowser2a_dark, NULL, NULL, HOLDS(bowser2a, BOWSER2A) },
-	{ TILED(bowser2b, BOWSER2B), bowser2b_events, bowser2b_piece_course, bowser2b_dark },
+	{ TILED(bowser2b, BOWSER2B), bowser2b_events, bowser2b_piece_course, bowser2b_dark, NULL, NULL, HOLDS(bowser2b, BOWSER2B) },
 };
 // the second film starts at frame 626 of "Scene 1 Stuff"; "Scene2" is 627
 #define BOWSER2_SPLIT 626
@@ -164,6 +168,8 @@ static int frame;
 static const AnimEvent *ev;  // next event
 static bool waiting;         // stop(): until Z
 static int holdTick;         // ticks the film has waited on this frame (its clips play on)
+static AnimPart *holdParts;  // the loop of stop number holdIn
+static int holdIn = -1;
 static bool over;
 static float quakeX, quakeY, rumble, volStep;
 static float rumbleNum;      // _root.RumbleNum
@@ -194,7 +200,10 @@ static void loadClose(void)
 	free(images);
 	free(slots);
 	free(parts);
+	free(holdParts);
 	parts = NULL;
+	holdParts = NULL;
+	holdIn = -1;
 	subs = NULL;
 	images = NULL;
 	slots = NULL;
@@ -241,6 +250,34 @@ static void sheetFree(int k)
 		images[i].tex = NULL;
 }
 
+// the loop of the stop the film waits on, read when it gets there (a few dozen KB;
+// all of them would take up to 2.6 MB). None: the film's frame stays, as it is.
+static void holdLoad(void)
+{
+	if (!cur->holds)
+		return;
+	int k = 0;
+	while (cur->holds[k] != 0xffff && cur->holds[k] != frame)
+		k++;
+	if (cur->holds[k] == 0xffff || k == holdIn)
+		return;
+	free(holdParts);
+	holdIn = -1;
+	size_t n = cur->holdFrames[k][HOLD_LEN];
+	holdParts = malloc(n ? n * sizeof(AnimPart) : 1);
+	if (!holdParts)
+		return;
+	char path[64];
+	snprintf(path, sizeof path, "romfs:/film/%s_holds.bin", cur->name);
+	FILE *f = fopen(path, "rb");
+	if (!f)
+		return;
+	if (!fseek(f, (long)(cur->holdFirst[k] * sizeof(AnimPart)), SEEK_SET) &&
+	    fread(holdParts, sizeof(AnimPart), n, f) == n)
+		holdIn = k;
+	fclose(f);
+}
+
 // a streamed movie: the sheets of the next STREAM_AHEAD frames are there, the others freed.
 // v1.0.0: readahead.c reads them ahead; one that isn't needed on the next
 // STREAM_NOW frames only becomes a texture once it's ready, one a frame
@@ -250,17 +287,31 @@ static void streamSheets(void)
 	if (!stream || !cur)
 		return;
 	static bool sheetNow[MAX_SHEETS];
-	memset(sheetWanted, 0, sizeof(sheetWanted));
-	memset(sheetNow, 0, sizeof(sheetNow));
-	int last = frame + STREAM_AHEAD < cur->frames ? frame + STREAM_AHEAD : cur->frames - 1;
-	for (int f = frame; f <= last; f++)
-		for (int i = cur->frameParts[f]; i < cur->frameParts[f + 1]; i++) {
-			int pc = parts[i].piece;
+	// where more sheets than MAX_LOADED show up in the frames ahead, look less far:
+	// a later frame's sheet must not take the place of one needed now
+	for (int ahead = STREAM_AHEAD, count = MAX_LOADED + 1; count > MAX_LOADED && ahead >= STREAM_NOW; ahead /= 2) {
+		memset(sheetWanted, 0, sizeof(sheetWanted));
+		memset(sheetNow, 0, sizeof(sheetNow));
+		int last = frame + ahead < cur->frames ? frame + ahead : cur->frames - 1;
+		for (int f = frame; f <= last; f++)
+			for (int i = cur->frameParts[f]; i < cur->frameParts[f + 1]; i++) {
+				int pc = parts[i].piece;
+				for (int k = 0; k < cur->sheets; k++)
+					if (sheetFirst[k] < cur->pieceTiles[pc + 1] && sheetFirst[k + 1] > cur->pieceTiles[pc]) {
+						sheetWanted[k] = true;
+						sheetNow[k] |= f < frame + STREAM_NOW;
+					}
+			}
+		count = 0;
+		for (int k = 0; k < cur->sheets; k++)
+			count += sheetWanted[k];
+	}
+	// a stop's loop may show tiles its frames around don't
+	if (waiting && holdIn >= 0 && cur->holds[holdIn] == frame)
+		for (int i = 0; i < cur->holdFrames[holdIn][HOLD_LEN]; i++) {
+			int pc = holdParts[i].piece;
 			for (int k = 0; k < cur->sheets; k++)
-				if (sheetFirst[k] < cur->pieceTiles[pc + 1] && sheetFirst[k + 1] > cur->pieceTiles[pc]) {
-					sheetWanted[k] = true;
-					sheetNow[k] |= f < frame + STREAM_NOW;
-				}
+				sheetWanted[k] |= sheetFirst[k] < cur->pieceTiles[pc + 1] && sheetFirst[k + 1] > cur->pieceTiles[pc];
 		}
 	for (int k = 0; k < cur->sheets; k++)
 		if (sheets[k] && !sheetWanted[k])
@@ -366,10 +417,7 @@ static bool load(const MovieData *m)
 	quakeX = quakeY = rumble = volStep = 0;
 	rumbleNum = 0;
 	msgCount = 0;
-	int holdFrames = 0;
-	for (int i = 0; m->holds && m->holds[i] != 0xffff; i++)
-		holdFrames += m->holdLen;
-	if (m->sheets > MAX_SHEETS || m->frameParts[m->frames + holdFrames] != m->partCount)
+	if (m->sheets > MAX_SHEETS || m->frameParts[m->frames] != m->partCount)
 		return false;
 	char path[64];
 	partsPath(m, path, sizeof path);
@@ -915,6 +963,8 @@ bool movieUpdate(u32 down)
 	}
 	messageTick(z);
 	holdTick = waiting ? holdTick + 1 : 0;
+	if (holdTick == 1)
+		holdLoad();
 
 	if (volStep)
 		musicVolume(musicGetVolume() + volStep);
@@ -1139,27 +1189,22 @@ static void drawPortCredit(void)
 	}
 }
 
-// the frame drawn: while the film waits on a stop, its hold loop (the movie
-// clips play on, as in Flash), else the film's own
-static int shownFrame(void)
-{
-	if (!waiting || holdTick <= 0 || !cur->holds || cur->holdLen <= 0)
-		return frame;
-	int at = cur->frames;
-	for (int i = 0; cur->holds[i] != 0xffff; i++, at += cur->holdLen)
-		if (cur->holds[i] == frame)
-			return at + (holdTick - 1) % cur->holdLen;
-	return frame;
-}
-
 void movieDraw(void)
 {
 	if (!cur)
 		return;
 	streamSheets();
-	int shown = shownFrame();
-	for (int i = cur->frameParts[shown]; i < cur->frameParts[shown + 1]; i++) {
-		const AnimPart *p = &parts[i];
+	// while the film waits on a stop, its loop (the movie clips play on, as in Flash)
+	const AnimPart *from = parts;
+	int first = cur->frameParts[frame], last = cur->frameParts[frame + 1];
+	if (waiting && holdTick > 0 && holdIn >= 0 && cur->holds[holdIn] == frame) {
+		const unsigned short *hf = &cur->holdFrames[holdIn][(holdTick - 1) % HOLD_LEN];
+		from = holdParts;
+		first = hf[0];
+		last = hf[1];
+	}
+	for (int i = first; i < last; i++) {
+		const AnimPart *p = &from[i];
 		float sx = hypotf(p->a, p->b), det = p->a * p->d - p->b * p->c;
 		float sy = sx > 0 ? det / sx : 0;
 		float angle = atan2f(p->b, p->a);
