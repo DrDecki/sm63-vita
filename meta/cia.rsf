@@ -1,8 +1,8 @@
 # makerom's settings for the .cia (make cia). $(APP_TITLE), $(APP_PRODUCT_CODE) and
 # $(APP_UNIQUE_ID) come from the Makefile (-D...).
 # Memory: 64 MB on Old 3DS / 2DS (what the Homebrew Launcher gives the .3dsx), 124 MB
-# on New 3DS, which also runs at 804 MHz with the L2 cache (the game asks for it too:
-# osSetSpeedupEnable).
+# on New 3DS, which also runs at 804 MHz with the L2 cache (asked for below: the
+# .cia has no ptm:sysm, which osSetSpeedupEnable needs in the .3dsx).
 
 BasicInfo:
   Title                   : $(APP_TITLE)
@@ -118,82 +118,22 @@ AccessControlInfo:
     Break: 60
     OutputDebugString: 61
     ControlPerformanceCounter: 62
-    CreatePort: 71
-    CreateSessionToPort: 72
-    CreateSession: 73
-    AcceptSession: 74
-    ReplyAndReceive1: 75
-    ReplyAndReceive2: 76
-    ReplyAndReceive3: 77
-    ReplyAndReceive4: 78
-    ReplyAndReceive: 79
-    BindInterrupt: 80
-    UnbindInterrupt: 81
     InvalidateProcessDataCache: 82
     StoreProcessDataCache: 83
     FlushProcessDataCache: 84
-    StartInterProcessDma: 85
-    StopDma: 86
-    GetDmaState: 87
-    RestartDma: 88
-    DebugActiveProcess: 96
-    BreakDebugProcess: 97
-    TerminateDebugProcess: 98
-    GetProcessDebugEvent: 99
-    ContinueDebugEvent: 100
-    GetProcessList: 101
-    GetThreadList: 102
-    GetDebugThreadContext: 103
-    SetDebugThreadContext: 104
-    QueryDebugProcessMemory: 105
-    ReadProcessMemory: 106
-    WriteProcessMemory: 107
-    SetHardwareBreakPoint: 108
-    GetDebugThreadParam: 109
-    ControlProcessMemory: 112
-    MapProcessMemory: 113
-    UnmapProcessMemory: 114
-    CreateCodeSet: 115
-    CreateProcess: 117
-    TerminateProcess: 118
-    SetProcessResourceLimits: 119
-    CreateResourceLimit: 120
-    SetResourceLimitValues: 121
-    AddCodeSegment: 122
-    Backdoor: 123
-    KernelSetState: 124
-    QueryProcessMemory: 125
   InterruptNumbers:
+  # only what the game (libctru, ndsp) uses, and the camera (cam:u, y2r:u) for the
+  # level codes' QR; nothing for the network, installing titles, or the system
   ServiceAccessControl:
     - APT:U
-    - ac:u
-    - am:net
-    - boss:U
     - cam:u
-    - cecd:u
-    - cfg:nor
     - cfg:u
-    - csnd:SND
     - dsp::DSP
-    - frd:u
     - fs:USER
     - gsp::Gpu
-    - gsp::Lcd
     - hid:USER
-    - http:C
     - ir:rst
-    - ir:u
-    - ir:USER
-    - mic:u
-    - ndm:u
-    - news:s
-    - nwm::EXT
-    - nwm::UDS
-    - ptm:sysm
     - ptm:u
-    - pxi:dev
-    - soc:U
-    - ssl:C
     - y2r:u
 
 SystemControlInfo:
@@ -201,35 +141,16 @@ SystemControlInfo:
   RemasterVersion: 0
   StackSize: 0x40000
   Dependency:
-    ac: 0x0004013000002402
-    act: 0x0004013000003802
-    am: 0x0004013000001502
-    boss: 0x0004013000003402
     camera: 0x0004013000001602
-    cecd: 0x0004013000002602
     cfg: 0x0004013000001702
     codec: 0x0004013000001802
-    csnd: 0x0004013000002702
-    dlp: 0x0004013000002802
     dsp: 0x0004013000001a02
-    friends: 0x0004013000003202
     gpio: 0x0004013000001b02
     gsp: 0x0004013000001c02
     hid: 0x0004013000001d02
-    http: 0x0004013000002902
     i2c: 0x0004013000001e02
     ir: 0x0004013000003302
     mcu: 0x0004013000001f02
-    mic: 0x0004013000002002
-    ndm: 0x0004013000002b02
-    news: 0x0004013000003502
-    nim: 0x0004013000002c02
-    nwm: 0x0004013000002d02
     pdn: 0x0004013000002102
-    ps: 0x0004013000003102
     ptm: 0x0004013000002202
-    qtm: 0x0004013020004202
-    ro: 0x0004013000003702
-    socket: 0x0004013000002e02
     spi: 0x0004013000002302
-    ssl: 0x0004013000002f02
