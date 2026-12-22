@@ -70,8 +70,8 @@ char *ldStoreRead(int slot, size_t *len)
 	char *s = malloc(size + 1);
 	size_t n = s ? fread(s, 1, size, f) : 0;
 	fclose(f);
-	while (n && (unsigned char)s[n - 1] <= ' ') // an editor's last line
-		n--;
+	if (n)
+		n = ldStoreClean(s, n);
 	if (!n) {
 		free(s);
 		return NULL;
@@ -79,6 +79,40 @@ char *ldStoreRead(int slot, size_t *len)
 	s[n] = 0;
 	*len = n;
 	return s;
+}
+
+size_t ldStoreClean(char *s, size_t len)
+{
+	size_t n = 0;
+	for (size_t i = 0; i < len; i++)
+		if ((unsigned char)s[i] > ' ')
+			s[n++] = s[i];
+	return n;
+}
+
+// written beside the old one first: the card coming out can't leave half a level
+static bool writeSlot(int slot, const char *code, size_t len)
+{
+	char path[64], tmp[72];
+	pathOf(path, sizeof path, slot);
+	snprintf(tmp, sizeof tmp, "%s.new", path);
+	FILE *f = fopen(tmp, "wb");
+	if (!f)
+		return false;
+	bool ok = fwrite(code, 1, len, f) == len;
+	ok = fclose(f) == 0 && ok;
+	if (ok) {
+		remove(path); // the 3DS's rename doesn't replace
+		ok = rename(tmp, path) == 0;
+	} else {
+		remove(tmp);
+	}
+	return ok;
+}
+
+bool ldStoreReplace(int slot, const char *code, size_t len)
+{
+	return slot >= 0 && slot < LDS_SLOTS && len && len <= LDS_MAX_CODE && writeSlot(slot, code, len);
 }
 
 int ldStoreAdd(const char *code, size_t len)
@@ -99,15 +133,8 @@ int ldStoreAdd(const char *code, size_t len)
 	}
 	if (slot == LDS_SLOTS)
 		return -1;
-	FILE *f = fopen(path, "wb");
-	if (!f)
+	if (!writeSlot(slot, code, len))
 		return -2;
-	bool ok = fwrite(code, 1, len, f) == len;
-	ok = fclose(f) == 0 && ok;
-	if (!ok) {
-		remove(path);
-		return -2;
-	}
 	return slot;
 }
 

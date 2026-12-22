@@ -22,8 +22,12 @@ typedef struct {
 void ldStoreList(LdSlot slots[LDS_SLOTS]);
 // the code of a slot, malloc'd and ended by a 0; NULL if there is none
 char *ldStoreRead(int slot, size_t *len);
+// spaces and line ends taken out, as the original does with a pasted code; the new length
+size_t ldStoreClean(char *s, size_t len);
 // a slot for a code: its number, -1: they are all taken, -2: the card
 int ldStoreAdd(const char *code, size_t len);
 bool ldStoreDelete(int slot);
+// another code in a slot that is taken (the editor's)
+bool ldStoreReplace(int slot, const char *code, size_t len);
 
 #endif

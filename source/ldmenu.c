@@ -157,12 +157,9 @@ const char *ldmenuCode(size_t *len)
 }
 
 // a level that has just come in, from the keyboard or the camera: checked, then kept
-static void newLevel(const char *s, size_t len)
+static void newLevel(char *s, size_t len)
 {
-	while (len && (unsigned char)*s <= ' ')
-		s++, len--;
-	while (len && (unsigned char)s[len - 1] <= ' ')
-		len--;
+	len = ldStoreClean(s, len);
 	LdLevel l;
 	LdError e = ldParse(s, len, &l);
 	if (e != LD_OK) {
