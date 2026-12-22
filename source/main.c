@@ -931,6 +931,24 @@ int main(void)
 				cprintf("\x1b[31mCould not load the pause menu\x1b[0m\n");
 			down &= ~KEY_START;
 		}
+		// LevelDesignerEnterFrame: BACKSPACE goes back to the designer. SELECT here, for a
+		// level tried from it, unless an action of the game has that button
+		if (!paused && down & KEY_SELECT && levelFromEditor && ldOn()) {
+			Control c;
+			int at;
+			if (!controlFind(KEY_SELECT, &c, &at)) {
+				worldFree();
+				musicStop();
+				sfxLoop(SFX_FLUDD, false);
+				room = NULL;
+				bottomClear();
+				lifeLost = falling = 0;
+				screen = leaveLevel(&marioSheet, "", true, &menuOk);
+				menuKeys = 0;
+				ticks = 0;
+				continue;
+			}
+		}
 		if (paused) {
 			// the pause menu runs at the game's 32 ticks a second too
 			int r = PAUSE_OPEN;

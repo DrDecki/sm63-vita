@@ -302,6 +302,7 @@ static const char *hintOf(int type)
 	case 38: return "Water: its settings make it wider and deeper.";
 	case 39: return "Door: touch it twice with the arrow to choose where it leads.";
 	case 40: return "Pipe: touch it twice with the arrow to choose where it leads.";
+	case 41: case 42: return "Only a picture: the other pipe, with settings, leads somewhere.";
 	case 43: return "Cut: the level goes on in a new part from here.";
 	case 74: return "Switch: the switch blocks are there while its time runs.";
 	default: return "";

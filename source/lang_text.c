@@ -4651,6 +4651,12 @@ const LangText langTexts[] = {
 		"Uno di loro svuota tutta l'Acqua",
 		"Einer davon lässt das ganze Wasser ab",
 	} },
+	{ "Only a picture: the other pipe, with settings, leads somewhere.", {
+		"Simple décor : c'est l'autre tuyau, avec des réglages, qui mène quelque part.",
+		"Solo es decorado: la otra tubería, la que tiene ajustes, lleva a otro sitio.",
+		"Solo decorazione: è l'altro tubo, con le impostazioni, che porta altrove.",
+		"Nur Dekoration: Die andere Röhre mit Einstellungen führt irgendwohin.",
+	} },
 	{ "Out of memory.", {
 		"Mémoire insuffisante.",
 		"Memoria insuficiente.",
