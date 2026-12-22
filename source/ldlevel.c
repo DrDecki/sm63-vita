@@ -79,7 +79,7 @@ static float orangeCount;       // _root.OrangeBlockPLCount
 static int skipped;
 static int ticks;               // _root.LDount
 static float startXspeed, startYspeed;
-static C2D_SpriteSheet tileSheets[LD_TILE_SHEETS], itemSheet;
+static C2D_SpriteSheet tileSheets[LD_TILE_SHEETS], itemSheet, oddSheet;
 
 static void freeSection(Section *s)
 {
@@ -102,7 +102,9 @@ static void freeSheets(void)
 	}
 	if (itemSheet)
 		C2D_SpriteSheetFree(itemSheet);
-	itemSheet = NULL;
+	if (oddSheet)
+		C2D_SpriteSheetFree(oddSheet);
+	itemSheet = oddSheet = NULL;
 }
 
 void ldClose(void)
@@ -145,6 +147,8 @@ LdError ldOpen(const char *code, size_t len)
 	orangeCount = 0;
 	splitCount = 0;
 	for (int i = 0; i < level.itemCount; i++) {
+		if (level.items[i].odd)
+			continue;
 		redCoins += level.items[i].type == 3;
 		silverStars += level.items[i].type == 5;
 		if (level.items[i].type == 43 && splitCount < MAX_SECTIONS - 2 &&
@@ -276,8 +280,11 @@ static void putMoving(Builder *b, const LdItem *it)
 	    num(it, 3), num(it, 4), num(it, 7), num(it, 8), num(it, 12));
 }
 
-static const LdItemInfo *itemInfo(int type)
+static const LdItemInfo *itemInfo(int type, bool odd)
 {
+	for (int i = 0; odd && i < ldOddInfoCount; i++)
+		if (ldOddInfo[i].type == type)
+			return &ldOddInfo[i];
 	for (int i = 0; i < ldItemInfoCount; i++)
 		if (ldItemInfo[i].type == type)
 			return &ldItemInfo[i];
@@ -361,7 +368,7 @@ static void addItem(Builder *b, const LdItem *it)
 		skipped++;
 		return;
 	}
-	switch (t) {
+	switch (it->odd ? 0 : t) { // odd: only a picture, and its ground (LDAttachItems)
 	case 1: case 43: // Mario's start, a cut
 		return;
 	case 2: add(b, ENT_COIN, x, y); return;
@@ -431,6 +438,14 @@ static void addItem(Builder *b, const LdItem *it)
 		addWay(s, it, 0);
 		return;
 	case 40: addWay(s, it, WARP_PIPE); break; // and its picture
+	case 44:
+		// the Thwomps of the May 2012 version, which isn't the one ported (2010): their
+		// settings are, in order, those of its "Thwomp Clip" (9-06), whose defaults
+		// they have
+		put(b, "count=%g;waittime=%g;groundwaittime=%g;fallspeed=%g;fallaccel=%g;Xrange=%g;mariowait=%s", num(it, 3), num(it, 4),
+		    num(it, 5), fmaxf(0, fminf(60, num(it, 6))), fmaxf(0, fminf(60, num(it, 7))), num(it, 10), flag(it, 11) ? "true" : "false");
+		add(b, ENT_THWOMP, x, y);
+		return;
 	case 51: add(b, ENT_GOOMBA, x, y); return;
 	case 52: put(b, "scale=2"); add(b, ENT_GOOMBA, x, y); return;
 	case 53: put(b, "scale=0.5"); add(b, ENT_GOOMBA, x, y); return;
@@ -469,7 +484,7 @@ static void addItem(Builder *b, const LdItem *it)
 	case 72: add(b, ENT_BUTTERFLY, x, y); return;
 	case 73: {
 		// SIGN_LITERAL: words to show, whatever they look like (signs.c)
-		char words[LD_MAX_TEXT + 1];
+		char words[LD_MAX_SIGN + 1];
 		const char *f = ldField(&level, it, 3);
 		ldUnescape(f, strlen(f), words, sizeof words);
 		put(b, "%c%s", SIGN_LITERAL, words);
@@ -495,7 +510,7 @@ static void addItem(Builder *b, const LdItem *it)
 	case 84: put(b, "test"); add(b, ENT_TURBO_BOX, x, y); return;
 	default: break;
 	}
-	const LdItemInfo *info = itemInfo(t);
+	const LdItemInfo *info = itemInfo(t, it->odd);
 	if (info && (info->image >= 0 || info->mask))
 		addDecor(s, it, info);
 	else
@@ -721,7 +736,7 @@ bool ldStart(const char **id, float *x, float *y, int *facing)
 	*facing = 1;
 	for (int i = 0; i < level.itemCount; i++) {
 		const LdItem *it = &level.items[i];
-		if (it->type != 1)
+		if (it->type != 1 || it->odd)
 			continue;
 		sx = bounded(it->x);
 		sy = bounded(it->y);
@@ -816,6 +831,9 @@ bool ldEnter(const Room *r)
 	}
 	if (cur->decorCount && !itemSheet)
 		itemSheet = C2D_SpriteSheetLoad("romfs:/gfx/lditems.t3x");
+	for (int i = 0; i < cur->decorCount && !oddSheet; i++)
+		if (cur->decor[i].info->flags & LDI_ODD)
+			oddSheet = C2D_SpriteSheetLoad("romfs:/gfx/ldodd.t3x");
 	return ok && (!cur->decorCount || itemSheet);
 }
 
@@ -1036,12 +1054,13 @@ static void drawDecor(int layer, float camX, float camY, int viewW, int viewH)
 	for (int i = 0; i < cur->decorCount; i++) {
 		const Decor *d = &cur->decor[i];
 		const LdItemInfo *t = d->info;
-		if (t->layer != layer || t->image < 0 || d->x1 < camX || d->x0 > camX + viewW || d->y1 < camY || d->y0 > camY + viewH)
+		C2D_SpriteSheet sheet = t->flags & LDI_ODD ? oddSheet : itemSheet;
+		if (!sheet || t->layer != layer || t->image < 0 || d->x1 < camX || d->x0 > camX + viewW || d->y1 < camY || d->y0 > camY + viewH)
 			continue;
 		float w = t->w * d->xs;
 		C2D_DrawParams p = { { floorf(d->x - camX), floorf(d->y - camY), w, t->h },
 		                     { d->xs < 0 ? t->x + t->w : -t->x, -t->y }, 0.5f, atan2f(d->sn, d->cs) };
-		C2D_DrawImage(C2D_SpriteSheetGetImage(itemSheet, t->image), &p, NULL);
+		C2D_DrawImage(C2D_SpriteSheetGetImage(sheet, t->image), &p, NULL);
 	}
 }
 

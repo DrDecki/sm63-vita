@@ -133,7 +133,9 @@ size_t ldUnescape(const char *s, size_t n, char *out, size_t size)
 			i += 2;
 			byte = true;
 		}
-		if (c < 0x20 && c != '\n') // control characters, CR included
+		if (c == '\r')
+			c = '\n';
+		if (c < 0x20 && c != '\n') // control characters
 			continue;
 		if (c == 0x7F || (c >= 0xD800 && c < 0xE000))
 			continue;
@@ -210,6 +212,9 @@ static LdError readItems(const char *s, size_t n, LdLevel *l)
 		}
 		// the item is complete
 		it->type = (int)ldFieldNum(l, it, 0);
+		char asIs[16];
+		snprintf(asIs, sizeof asIs, "%d", it->type);
+		it->odd = strcmp(asIs, l->fields[it->first]) != 0;
 		it->x = ldFieldNum(l, it, 1);
 		it->y = ldFieldNum(l, it, 2);
 		l->itemCount++;
@@ -277,6 +282,9 @@ LdError ldParse(const char *code, size_t len, LdLevel *l)
 	l->music = smallNumber(part[3], plen[3]);
 	l->background = smallNumber(part[4], plen[4]);
 	ldUnescape(part[5], plen[5], l->name, sizeof l->name);
+	for (char *n = l->name; *n; n++)
+		if (*n == '\n')
+			*n = ' ';
 	return LD_OK;
 }
 

@@ -6,7 +6,8 @@
 
 // Level Designer items drawn as they are ("LD - Main Item", tools/export_lditems.py)
 enum { LDI_BACK, LDI_FRONT_BACK, LDI_FRONT }; // BackGFX, under FrontGFX's tiles, over them
-enum { LDI_SEMI = 1 };                        // its ground is in BPlatforms, else in Platforms
+enum { LDI_SEMI = 1,                          // its ground is in BPlatforms, else in Platforms
+       LDI_ODD = 2 };                         // image is in romfs:/gfx/ldodd.t3x
 typedef struct {
 	uint8_t type;
 	int8_t image;        // in romfs:/gfx/lditems.t3x, -1: none
@@ -16,6 +17,10 @@ typedef struct {
 } LdItemInfo;
 extern const LdItemInfo ldItemInfo[];
 extern const int ldItemInfoCount;
+// the pictures of the other types, for items whose type is oddly written ("05"):
+// they do nothing in the original, which only finds their frame
+extern const LdItemInfo ldOddInfo[];
+extern const int ldOddInfoCount;
 
 // background 12's "LD-CastleLavaCloseBG", which no room has
 extern const RoomBackground ldLavaBackground;

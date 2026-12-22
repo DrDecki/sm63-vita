@@ -49,7 +49,7 @@
 #include "bill_sprites.h"
 
 #define MAX_BULLIES 32
-#define MAX_THWOMPS 40
+#define MAX_THWOMPS 96
 #define MAX_LAUNCHERS 80 // 5-9 has 74
 #define MAX_BILLS 40
 #define MAX_PENGUINS 64

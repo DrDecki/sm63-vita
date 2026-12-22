@@ -5,6 +5,7 @@ LDAttachItems() turns most of the item types into the game's own clips (coins,
 enemies, platforms: ldlevel.c gives them to the port's objects). The others are
 the frame of that number of "LD - Main Item" (LDItem), with the ground of the
 same frame of LDItemPlatforms (solid) or LDItemBPlatforms (semi-solid).
+gfx/ldodd: the pictures of the types that are clips, for oddly written ones.
 -> gfx/lditems/, gfx/lditems.t3s and source/lditems_data.c (lditems.h), with
 "LD-CastleLavaCloseBG", the one background only the Level Designer has."""
 import os, sys
@@ -14,6 +15,7 @@ import xflrender as X
 import export_rooms, scan_rooms
 
 TYPES = [10, *range(28, 37), 40, 41, 42, *range(44, 50), *range(85, 146)]
+ODD = [n for n in range(1, 85) if n not in TYPES]                 # pictures only (ldodd.t3s)
 SOLID = {40, 41, 42, *range(129, 138)}                          # ItemPlatform()
 SEMI = {*range(28, 37), 112, 113, 121, 122, 138, 139, 10}       # ItemBPlatform()
 FRONT = {*range(140, 144)}                                      # ItemFrontGFX()
@@ -78,6 +80,19 @@ def main():
         layer = 'LDI_FRONT' if n in FRONT else 'LDI_FRONT_BACK' if n in FRONT_BACK else 'LDI_BACK'
         rows.append((n, img, p or (0, 0, 0, 0), f'&mask_{n}' if m else 'NULL', layer, fl))
         print(n, p, m and m[:4])
+    odd, oddNames = [], []
+    os.makedirs(os.path.join(proj, 'gfx', 'ldodd'), exist_ok=True)
+    for n in ODD:
+        p = picture(x, n, os.path.join(proj, 'gfx', 'ldodd', f'{n}.png'))
+        if p:
+            odd.append((n, len(oddNames), p))
+            oddNames.append(f'ldodd/{n}.png')
+            if p[3] > 512:  # the cut's shade, the same all the way down: drawn stretched
+                from PIL import Image
+                f = os.path.join(proj, 'gfx', 'ldodd', f'{n}.png')
+                Image.open(f).crop((0, p[3] // 2, p[2], p[3] // 2 + 8)).save(f)
+    with open(os.path.join(proj, 'gfx', 'ldodd.t3s'), 'w') as f:
+        f.write('--atlas -f rgba8888 -z auto\n' + '\n'.join(oddNames) + '\n')
     with open(os.path.join(proj, 'gfx', 'lditems.t3s'), 'w') as f:
         f.write('--atlas -f rgba8888 -z auto\n' + '\n'.join(names) + '\n')
     with open(os.path.join(proj, 'source', 'lditems_data.c'), 'w') as f:
@@ -90,6 +105,10 @@ def main():
         for n, img, p, m, layer, fl in rows:
             f.write(f'\t{{{n}, {img}, {p[0]}, {p[1]}, {p[2]}, {p[3]}, {layer}, {fl}, {m}}},\n')
         f.write('};\nconst int ldItemInfoCount = sizeof(ldItemInfo) / sizeof(ldItemInfo[0]);\n')
+        f.write('\nconst LdItemInfo ldOddInfo[] = {\n')
+        for n, img, p in odd:
+            f.write(f'\t{{{n}, {img}, {p[0]}, {p[1]}, {p[2]}, {p[3]}, LDI_BACK, LDI_ODD, NULL}},\n')
+        f.write('};\nconst int ldOddInfoCount = sizeof(ldOddInfo) / sizeof(ldOddInfo[0]);\n')
         scan_rooms.init(xfl)
         cid, ox, oy, tiles = export_rooms.export_background(proj, 'LD-CastleLavaCloseBG')
         f.write(f'\nstatic const RoomTile lava_tiles[] = {{\n' + ''.join(f'\t{{"{t}", {tx}, {ty}, 0}},\n' for t, tx, ty in tiles) + '};\n'

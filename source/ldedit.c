@@ -228,7 +228,7 @@ bool ldeNew(void)
 	level.tiles = malloc(level.w * level.h * 2);
 	level.items = calloc(1, sizeof(LdeItem));
 	if (level.items)
-		level.items[0] = (LdeItem){ 1, 64, 832, strdup("0,0,Right") };
+		level.items[0] = (LdeItem){ .type = 1, .x = 64, .y = 832, .text = strdup("0,0,Right") };
 	if (!level.tiles || !level.items || !level.items[0].text) {
 		free(level.items);
 		level.items = NULL;
@@ -273,6 +273,8 @@ LdError ldeLoad(const char *code, size_t len)
 		for (int f = 3; f < it->count; f++)
 			n += strlen(l.fields[it->first + f]) + 1;
 		o->type = it->type;
+		if (it->odd && strlen(l.fields[it->first]) < sizeof o->odd)
+			strcpy(o->odd, l.fields[it->first]);
 		o->x = coord(it->x);
 		o->y = coord(it->y);
 		o->text = malloc(n);
@@ -321,7 +323,8 @@ char *ldeCode(size_t *len)
 			const LdeItem *o = &level.items[i];
 			l.items[i] = (LdItem){ .type = o->type, .first = i, .count = 1 };
 			l.fields[i] = t;
-			t += sprintf(t, *o->text ? "%d,%d,%d,%s" : "%d,%d,%d", o->type, o->x, o->y, o->text) + 1;
+			t += *o->odd ? sprintf(t, "%s", o->odd) : sprintf(t, "%d", o->type);
+			t += sprintf(t, *o->text ? ",%d,%d,%s" : ",%d,%d", o->x, o->y, o->text) + 1;
 		}
 		s = ldWrite(&l);
 	}
@@ -424,6 +427,7 @@ static void defaults(int type, int x, int y, char *out, size_t size)
 	case 18:
 	case 19: s = "2,0"; break;
 	case 37: s = "15,0"; break;
+	case 44: s = "0,12,16,7,1,0.1,3,30,1"; break; // what the 2012 version writes
 	case 38: s = "0,500,400"; break;
 	case 71: s = "Both,0,3,100,0,1,0"; break;
 	case 73: s = "This%20is%20a%20sign..."; break;
@@ -445,7 +449,7 @@ int ldeAdd(int type, int x, int y)
 		return -1;
 	if (type == 1)
 		for (int i = 0; i < level.itemCount; i++)
-			if (level.items[i].type == 1) {
+			if (level.items[i].type == 1 && !*level.items[i].odd) {
 				ldeMove(i, x, y);
 				return i;
 			}
@@ -454,7 +458,7 @@ int ldeAdd(int type, int x, int y)
 		if (x < 600 || x > level.w * 32 - 600)
 			return -1;
 		for (int i = 0; i < level.itemCount; i++)
-			if (level.items[i].type == 43 && abs(level.items[i].x - x) < 600)
+			if (level.items[i].type == 43 && !*level.items[i].odd && abs(level.items[i].x - x) < 600)
 				return -1;
 	}
 	if (level.itemCount >= LD_MAX_ITEMS)
@@ -470,7 +474,7 @@ int ldeAdd(int type, int x, int y)
 		return -1;
 	}
 	level.items = n;
-	level.items[level.itemCount] = (LdeItem){ type, x, y, t };
+	level.items[level.itemCount] = (LdeItem){ .type = type, .x = x, .y = y, .text = t };
 	return level.itemCount++;
 }
 
@@ -481,7 +485,7 @@ static bool isItem(int i)
 
 bool ldeMove(int i, int x, int y)
 {
-	if (!isItem(i) || level.items[i].type == 43 || abs(x) > COORD_MAX || abs(y) > COORD_MAX)
+	if (!isItem(i) || (level.items[i].type == 43 && !*level.items[i].odd) || abs(x) > COORD_MAX || abs(y) > COORD_MAX)
 		return false;
 	if (level.items[i].x == x && level.items[i].y == y)
 		return true;
@@ -494,7 +498,7 @@ bool ldeMove(int i, int x, int y)
 
 bool ldeDelete(int i)
 {
-	if (!isItem(i) || level.items[i].type == 1 || !change(false))
+	if (!isItem(i) || (level.items[i].type == 1 && !*level.items[i].odd) || !change(false))
 		return false;
 	free(level.items[i].text);
 	// DeleteItem(): the last one takes its place
@@ -529,12 +533,12 @@ void ldeGet(int i, int field, char *out, size_t size)
 
 bool ldeSet(int i, int field, const char *v)
 {
-	if (!isItem(i) || field < 3 || field >= LD_MAX_FIELDS || strpbrk(v, ",|~") || strlen(v) > LD_MAX_TEXT * 6)
+	if (!isItem(i) || field < 3 || field >= LD_MAX_FIELDS || strpbrk(v, ",|~") || strlen(v) > LD_MAX_SIGN * 6)
 		return false;
 	for (const char *c = v; *c; c++)
 		if ((unsigned char)*c <= ' ' || (unsigned char)*c > 126)
 			return false;
-	char was[LD_MAX_TEXT * 6 + 1];
+	char was[LD_MAX_SIGN * 6 + 1];
 	ldeGet(i, field, was, sizeof was);
 	size_t len = strlen(level.items[i].text), n;
 	const char *at = fieldAt(level.items[i].text, field, &n);
@@ -598,7 +602,7 @@ bool ldeResize(int left, int top, int right, int bottom)
 			LdeItem *it = &level.items[i];
 			it->x += left * 32;
 			it->y += top * 32;
-			if (it->type != 39 && it->type != 40)
+			if ((it->type != 39 && it->type != 40) || *it->odd)
 				continue;
 			// where the door or the pipe leads
 			char a[32], b[16];

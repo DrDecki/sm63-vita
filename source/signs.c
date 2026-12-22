@@ -193,12 +193,16 @@ static void plainText(const char *in, char *out, size_t size)
 	size_t n = 0;
 	bool tag = false;
 	for (; *in && n + 1 < size; in++) {
-		if (*in == '<')
+		if (*in == '<') {
 			tag = true;
-		else if (*in == '>')
+			if ((in[1] | 32) == 'b' && (in[2] | 32) == 'r') // a new line
+				out[n++] = '\n';
+		}
+		else if (*in == '>') {
 			tag = false;
-		else if (!tag)
+		} else if (!tag) {
 			out[n++] = *in;
+		}
 	}
 	out[n] = 0;
 }

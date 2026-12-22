@@ -19,7 +19,8 @@
 #define LD_MAX_CODE (4u << 20)   // bytes
 #define LD_MAX_ITEMS 8000
 #define LD_MAX_FIELDS 32         // per item
-#define LD_MAX_TEXT 256          // name and sign texts, after unescape
+#define LD_MAX_TEXT 256          // the name, after unescape
+#define LD_MAX_SIGN 1000         // a sign's text
 #define LD_MAX_TILE 1023
 
 typedef enum {
@@ -35,6 +36,9 @@ typedef enum {
 
 typedef struct {
 	int type;          // field 0
+	// field 0 isn't written as the number is ("029", "05"): the original compares
+	// it as text for all it makes of an item but its picture and its ground
+	bool odd;
 	float x, y;        // fields 1 and 2
 	int first, count;  // its fields in LdLevel.fields (field 0 included)
 } LdItem;
@@ -69,7 +73,7 @@ const char *ldField(const LdLevel *l, const LdItem *it, int i);
 float ldFieldNum(const LdLevel *l, const LdItem *it, int i);
 
 // Flash's unescape(): %XX and %uXXXX to UTF-8, at most `size` - 1 bytes, control
-// characters dropped. Returns the length written.
+// characters dropped (a CR, Flash's end of a line, is '\n'). Returns the length written.
 size_t ldUnescape(const char *s, size_t n, char *out, size_t size);
 
 // Back to a code, as GetCode() writes it. Returns a malloc'd string, NULL on failure.

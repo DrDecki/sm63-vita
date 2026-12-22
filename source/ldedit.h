@@ -12,6 +12,7 @@
 
 typedef struct {
 	int type, x, y;
+	char odd[8]; // the type as it was written, when that is odd ("029", ldcode.h), else ""
 	char *text; // its fields after the first three, as in the code ("" if none)
 } LdeItem;
 
