@@ -24,6 +24,7 @@
 #include "remap.h"
 #include "score.h"
 #include "lang.h"
+#include "ldmenu.h"
 
 #define OPTIONS_PATH "sdmc:/3ds/sm63_3ds/options.bin"
 // the title movie: frames 0 to 339, then its end (" star appears", 1035 to 1103),
@@ -35,7 +36,7 @@
 #define TITLE_LOGO_PIECE 2
 #define FADE 8
 
-typedef enum { SCR_TITLE, SCR_MAIN, SCR_STORY, SCR_OPTIONS, SCR_EXTRAS, SCR_CREDITS } Scr;
+typedef enum { SCR_TITLE, SCR_MAIN, SCR_STORY, SCR_OPTIONS, SCR_EXTRAS, SCR_CREDITS, SCR_LEVELS } Scr;
 
 // a menu button and its script ("Menu Story Button 2" and the like)
 typedef struct {
@@ -93,16 +94,20 @@ static int messageTime;
 
 // "Extras" (frame 3 of "Menu (Main Clip)"): the Credits button ("Menu - Credit
 // Clsidoa", its own script: it sways more and spins away when pressed) and the
-// Sound Test ("Menu - SoundTest Box"). The Level Designer and "Share levels at"
-// are left out (no level editor). The pad: up and down pick Back, Credits or the
-// Sound Test; on the Sound Test, left and right are its arrows, A its Play or
+// Sound Test ("Menu - SoundTest Box"), and the Level Designer ("Menu - LD Clip"),
+// which leads to the list of levels (ldmenu.c). "Share levels at" (Runouw's site) is
+// left out. Its lock: the original's script reads "if (_root.MaxStarCoins < 5 &&
+// false)", so it is always open there; here it takes 5 Star Coins in one of the
+// files (asked for), or the debug mode. The pad: up and down pick Back, the Level
+// Designer, Credits or the Sound Test, left and right go between the middle two; on the Sound Test, left and right are its arrows, A its Play or
 // Pause button (Pause when the song shown is the one playing)
-enum { EX_BACK, EX_CREDITS, EX_SOUND };
+enum { EX_BACK, EX_LEVELS, EX_CREDITS, EX_SOUND };
+#define LEVELS_COINS 5
 typedef struct {
 	float Y, R, y, rot, xscale, sc, r, rspeed, ywave, rwave;
 	bool cl;
 } CreditsBtn;
-static CreditsBtn creditsBtn;
+static CreditsBtn creditsBtn, levelsBtn; // the same script but for how it leaves
 // the songs of the Sound Test (its Song1 to Song26; Song27, "Credits", is never
 // shown: Next hides at 26)
 typedef struct {
@@ -387,10 +392,18 @@ static void enter(Scr s)
 		creditsBtn = (CreditsBtn){ .Y = -13.7f, .y = -13.7f, .xscale = 100, .sc = 100 };
 		creditsBtn.ywave = frand(90);
 		creditsBtn.rwave = frand(90);
+		levelsBtn = (CreditsBtn){ .Y = -16.2f, .y = -16.2f, .xscale = 100, .sc = 100 };
+		levelsBtn.ywave = frand(90);
+		levelsBtn.rwave = frand(90);
+		readFiles();
+		ldmenuOpen(); // its button's picture too
 		songMode = false;
 		for (int i = 0; i < 4; i++)
 			stScale[i] = 100;
 		cursor = EX_CREDITS;
+		break;
+	case SCR_LEVELS:
+		ldmenuOpen();
 		break;
 	case SCR_CREDITS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);
@@ -403,6 +416,8 @@ static void enter(Scr s)
 	default:
 		break;
 	}
+	if (s != SCR_EXTRAS && s != SCR_LEVELS)
+		ldmenuClose();
 }
 
 bool menuOpen(bool title)
@@ -439,8 +454,17 @@ bool menuOpen(bool title)
 	return titleSheet && titleStarSheet && menuSheet;
 }
 
+bool menuOpenLevels(const char *line)
+{
+	bool ok = menuOpen(false);
+	enter(SCR_LEVELS);
+	ldmenuSay(line);
+	return ok;
+}
+
 void menuClose(void)
 {
+	ldmenuClose();
 	if (titleSheet)
 		C2D_SpriteSheetFree(titleSheet);
 	if (titleStarSheet)
@@ -735,9 +759,8 @@ static void storyUpdate(u32 down)
 		buttonUpdate(&sideBtn[i], panel && storyFrame >= 20 && cursor == i, 100, 125, 10, 100, 130);
 }
 
-static void creditsBtnUpdate(bool hl)
+static void swayUpdate(CreditsBtn *b, bool hl)
 {
-	CreditsBtn *b = &creditsBtn;
 	if (b->cl) {
 		b->r += b->rspeed;
 		b->rspeed *= 0.97f;
@@ -760,6 +783,24 @@ static bool songShownPlaying(void)
 	return songMode && songPlaying == songNum;
 }
 
+static bool levelsOpen(void)
+{
+	for (int i = 0; i < 4; i++)
+		if (fileUsed[i] && fileCoins[i] >= LEVELS_COINS)
+			return true;
+	return debugEnabled;
+}
+
+// their onMouseDown: it spins away
+static void swayPress(CreditsBtn *b)
+{
+	b->cl = true;
+	b->sc = 120;
+	b->xscale = 150;
+	b->r = 0;
+	b->rspeed = 12;
+}
+
 static void extrasUpdate(u32 down)
 {
 	u32 held = hidKeysHeld();
@@ -767,6 +808,8 @@ static void extrasUpdate(u32 down)
 		cursor = cursor > EX_BACK ? cursor - 1 : EX_SOUND;
 	if (down & KEY_DOWN)
 		cursor = cursor < EX_SOUND ? cursor + 1 : EX_BACK;
+	if ((down & (KEY_LEFT | KEY_RIGHT)) && (cursor == EX_LEVELS || cursor == EX_CREDITS))
+		cursor = down & KEY_LEFT ? EX_LEVELS : EX_CREDITS;
 	bool sound = cursor == EX_SOUND;
 	// "Menu - SoundTest Next-Back": Back shows from song 2, Next up to song 25
 	bool can[2] = { songNum > 1, songNum < TEST_SONGS };
@@ -800,17 +843,19 @@ static void extrasUpdate(u32 down)
 			musicPlay(t->intro, t->repeat);
 		}
 	}
-	creditsBtnUpdate(cursor == EX_CREDITS);
+	swayUpdate(&creditsBtn, cursor == EX_CREDITS);
+	swayUpdate(&levelsBtn, cursor == EX_LEVELS && levelsOpen());
 	buttonUpdate(&backBtn, cursor == EX_BACK, 100, 125, 10, 100, 130);
 	if ((down & KEY_A) && cursor == EX_CREDITS) {
-		// its onMouseDown: TransitionF("Credits"), and it spins away
-		CreditsBtn *b = &creditsBtn;
-		b->cl = true;
-		b->sc = 120;
-		b->xscale = 150;
-		b->r = 0;
-		b->rspeed = 12;
-		go(SCR_CREDITS);
+		swayPress(&creditsBtn);
+		go(SCR_CREDITS); // TransitionF("Credits")
+	} else if ((down & KEY_A) && cursor == EX_LEVELS) {
+		if (levelsOpen()) {
+			swayPress(&levelsBtn);
+			go(SCR_LEVELS);
+		} else {
+			say("Find 5 Star Coins to open it");
+		}
 	} else if (((down & KEY_A) && cursor == EX_BACK) || (down & KEY_B)) {
 		if (down & KEY_A)
 			buttonPress(&backBtn);
@@ -862,7 +907,7 @@ static void pressedButtons(void)
 	if (scr == SCR_STORY)
 		buttonUpdate(&sideBtn[0], true, 100, 125, 10, 100, 130), buttonUpdate(&backBtn, false, 100, 125, 10, 100, 130);
 	if (scr == SCR_EXTRAS)
-		creditsBtnUpdate(false), buttonUpdate(&backBtn, false, 100, 125, 10, 100, 130);
+		swayUpdate(&creditsBtn, false), swayUpdate(&levelsBtn, false), buttonUpdate(&backBtn, false, 100, 125, 10, 100, 130);
 	if (scr == SCR_CREDITS)
 		buttonUpdate(&backBtn, false, 100, 125, 10, 100, 130);
 }
@@ -1005,6 +1050,16 @@ int menuUpdate(u32 down)
 	case SCR_CREDITS:
 		creditsUpdate(down);
 		break;
+	case SCR_LEVELS: {
+		LdmenuResult r = ldmenuUpdate(down);
+		if (r == LDM_BACK) {
+			go(SCR_EXTRAS);
+		} else if (r == LDM_PLAY) {
+			result = MENU_LEVEL;
+			fadeOut = 1;
+		}
+		break;
+	}
 	}
 	return -2;
 }
@@ -1064,6 +1119,8 @@ static void drawExtras(void)
 	const CreditsBtn *c = &creditsBtn;
 	piece(MS_EXTRAS_TITLE, -108.95f, -100.55f, 2.3576f, 0, 1);
 	piece(MS_BACK, backBtn.X, backBtn.y, backBtn.xscale / 100, backBtn.rot, 1);
+	const CreditsBtn *l = &levelsBtn;
+	ldmenuButton(levelsOpen(), -87.9f, l->y, l->xscale / 100, l->rot);
 	piece(MS_CREDITS_BTN, 96.75f, c->y, c->xscale / 100, c->rot, 1);
 	// "Menu - SoundTest Box"
 	bool sound = cursor == EX_SOUND && trans == TRANS_NONE, on = songShownPlaying();
@@ -1228,10 +1285,13 @@ void menuDraw(void)
 			drawExtras();
 		} else if (scr == SCR_CREDITS) {
 			drawCredits();
+		} else if (scr == SCR_LEVELS) {
+			ldmenuDraw();
 		}
 	}
 	if (messageTime > 0)
-		text(message, 200, 200, 0.6f, C2D_Color32(255, 80, 80, (u8)(messageTime > 16 ? 255 : messageTime * 16)));
+		text(message, 200, scr == SCR_EXTRAS ? 145 : 200, 0.6f, // over the Sound Test
+		     C2D_Color32(255, 80, 80, (u8)(messageTime > 16 ? 255 : messageTime * 16)));
 	float black = 0;
 	if (fadeOut > 0)
 		black = fadeOut / (float)FADE;

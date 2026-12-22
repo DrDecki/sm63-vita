@@ -331,6 +331,12 @@ const LangText langTexts[] = {
 		"(Cantando) Spider-Toad! Spider-Toad!",
 		"(Singt) Spider-Toad! Spider-Toad!",
 	} },
+	{ "(no name)", {
+		"(sans nom)",
+		"(sin nombre)",
+		"(senza nome)",
+		"(ohne Namen)",
+	} },
 	{ "*runs off laughing*", {
 		"*s'enfuit en riant*",
 		"*se va corriendo entre risas*",
@@ -1603,6 +1609,24 @@ const LangText langTexts[] = {
 		"È apparsa una piattaforma.",
 		"Eine Plattform ist erschienen.",
 	} },
+	{ "A: Delete    B: Keep", {
+		"A : Effacer    B : Garder",
+		"A: Borrar    B: Conservar",
+		"A: Cancella    B: Tieni",
+		"A: Löschen    B: Behalten",
+	} },
+	{ "A: Go on", {
+		"A : Reprendre",
+		"A: Seguir",
+		"A: Continua",
+		"A: Weiter",
+	} },
+	{ "A: Hold", {
+		"A : Figer",
+		"A: Parar",
+		"A: Ferma",
+		"A: Anhalten",
+	} },
 	{ "A: change   X: clear   Y: defaults   B: back", {
 		"A : changer  X : vider  Y : défaut  B : retour",
 		"A: cambiar  X: quitar  Y: original  B: volver",
@@ -1747,11 +1771,29 @@ const LangText langTexts[] = {
 		"Finché leggi questo cartello, le fiamme non possono toccarti.\n\nGià... Non ha senso, ma funziona.",
 		"Solange du dieses Schild liest, können dich die Flammen nicht berühren.\n\nJa... Es ergibt keinen Sinn, aber es funktioniert.",
 	} },
+	{ "B: Back", {
+		"B : Retour",
+		"B: Atrás",
+		"B: Indietro",
+		"B: Zurück",
+	} },
+	{ "B: Cancel", {
+		"B : Annuler",
+		"B: Cancelar",
+		"B: Annulla",
+		"B: Abbrechen",
+	} },
 	{ "BEWARE OF FALLING PLATFORMS!", {
 		"ATTENTION AUX PLATEFORMES QUI TOMBENT !",
 		"¡CUIDADO CON LAS PLATAFORMAS QUE CAEN!",
 		"ATTENZIONE ALLE PIATTAFORME CHE CADONO!",
 		"VORSICHT, FALLENDE PLATTFORMEN!",
+	} },
+	{ "Back", {
+		"Retour",
+		"Atrás",
+		"Indietro",
+		"Zurück",
 	} },
 	{ "Basement Shine Sprite", {
 		"Le Soleil du sous-sol",
@@ -2437,6 +2479,12 @@ const LangText langTexts[] = {
 		"Non puoi copiare un File vuoto",
 		"Eine leere Datei kann nicht kopiert werden",
 	} },
+	{ "Cancel", {
+		"Annuler",
+		"Cancelar",
+		"Annulla",
+		"Abbrechen",
+	} },
 	{ "Captain Falcon: \"FALCON PAAAUUUWWNCH!!!!\"\nMe: \"Go! Princess Peach Shield!!\"", {
 		"Captain Falcon : « FALCON PAAAUUUWWNCH !!!! »\nMoi : « Vas-y ! Bouclier Princesse Peach !! »",
 		"Captain Falcon: \"¡¡¡¡FALCON PAAAUUUWWNCH!!!!\"\nYo: \"¡Adelante! ¡¡Escudo Princesa Peach!!\"",
@@ -2658,6 +2706,18 @@ const LangText langTexts[] = {
 		"Modo depuración activado (X+Y en el menú de pausa)",
 		"Modalità debug attiva (X+Y nel menu di pausa)",
 		"Debugmodus an (X+Y im Pausenmenü)",
+	} },
+	{ "Delete", {
+		"Effacer",
+		"Borrar",
+		"Cancella",
+		"Löschen",
+	} },
+	{ "Delete this level?", {
+		"Effacer ce niveau ?",
+		"¿Borrar este nivel?",
+		"Cancellare questo livello?",
+		"Dieses Level löschen?",
 	} },
 	{ "Did you know that by pressing X, you can preform a Spin Attack?", {
 		"Tu savais qu'en appuyant sur X, tu peux faire une attaque toupie ?",
@@ -2923,6 +2983,12 @@ const LangText langTexts[] = {
 		"Scale Infinite",
 		"Endlose Treppe",
 	} },
+	{ "Enter a Code", {
+		"Entrer un code",
+		"Escribir código",
+		"Inserisci codice",
+		"Code eingeben",
+	} },
 	{ "Ever since Bowser attacked the Castle, he scared away all the Toads.......", {
 		"Depuis que Bowser a attaqué le château, il a fait fuir tous les Toads.......",
 		"Desde que Bowser atacó el castillo, ha espantado a todos los Toads.......",
@@ -2958,6 +3024,12 @@ const LangText langTexts[] = {
 		"Selección de archivo",
 		"Selezione File",
 		"Dateiauswahl",
+	} },
+	{ "Find 5 Star Coins to open it", {
+		"Trouve 5 Star Coins pour l'ouvrir",
+		"Consigue 5 Star Coins para abrirlo",
+		"Trova 5 Star Coin per aprirlo",
+		"Finde 5 Star Coins, um ihn zu öffnen",
 	} },
 	{ "Find the Hidden 8 Red-Coins in the Mansion", {
 		"Trouve les 8 pièces rouges cachées dans le manoir",
@@ -3000,6 +3072,12 @@ const LangText langTexts[] = {
 		"Desde el otro lado de esta puerta casi se oye el sonido de un Sol...",
 		"Dall'altro lato di questa porta, ti sembra quasi di sentire il suono di un Sole Custode...",
 		"Auf der anderen Seite dieser Tür hörst du beinahe den Klang einer Insignie der Sonne...",
+	} },
+	{ "Game over...", {
+		"Partie terminée...",
+		"Fin de la partida...",
+		"Partita finita...",
+		"Spiel vorbei...",
 	} },
 	{ "Get a Grip!  This ghostly Shine Sprite has been gobbled up by the Ghost's secret room.  By getting to the Ghostly Golden and Ghostly Green switches, by golly, you might get the garment, but be on the guard from the gruesome ghosts.", {
 		"Accroche-toi !  Ce Soleil fantôme a été englouti par la salle secrète des fantômes.  En atteignant les interrupteurs Or fantôme et Vert fantôme, fichtre, tu pourrais faire fortune, mais fais gaffe aux fantômes affreux.",
@@ -3817,6 +3895,12 @@ const LangText langTexts[] = {
 		"A Sinistra il Tutorial\nA Destra il Castello",
 		"Links zum Tutorial\nRechts zum Schloss",
 	} },
+	{ "Left, Right: Change", {
+		"Gauche, Droite : Changer",
+		"Izquierda, derecha: cambiar",
+		"Sinistra, destra: cambia",
+		"Links, rechts: wechseln",
+	} },
 	{ "Let alone pwning him, like you did!", {
 		"Alors le défoncer comme tu l'as fait !",
 		"¡Y no digamos machacarlo como tú!",
@@ -3852,6 +3936,24 @@ const LangText langTexts[] = {
 		"Sala del Diseñador de Niveles\n\n\n¡Salta a un cuadro para entrar y crear tu propio nivel!",
 		"Sala del Level Designer\n\n\nSalta in un quadro per entrare e creare il tuo livello!",
 		"Raum des Level-Designers\n\n\nSpring in ein Gemälde, um hineinzugehen und dein eigenes Level zu bauen!",
+	} },
+	{ "Level code", {
+		"Code du niveau",
+		"Código del nivel",
+		"Codice del livello",
+		"Level-Code",
+	} },
+	{ "Level complete!", {
+		"Niveau terminé !",
+		"¡Nivel completado!",
+		"Livello completato!",
+		"Level geschafft!",
+	} },
+	{ "Level saved!", {
+		"Niveau enregistré !",
+		"¡Nivel guardado!",
+		"Livello salvato!",
+		"Level gespeichert!",
 	} },
 	{ "Lives: %d  Red coins: %d  Silver: %d", {
 		"Vies : %d  Rouges : %d  Argent : %d",
@@ -4015,6 +4117,12 @@ const LangText langTexts[] = {
 		"Nessuna Stella Scelta",
 		"Kein Stern gewählt",
 	} },
+	{ "No levels yet.", {
+		"Aucun niveau.",
+		"No hay niveles.",
+		"Nessun livello.",
+		"Noch keine Level.",
+	} },
 	{ "No sound (is sdmc:/3ds/dspfirm.cdc there?)\n", {
 		"Pas de son (sdmc:/3ds/dspfirm.cdc est-il là ?)\n",
 		"Sin sonido (¿está sdmc:/3ds/dspfirm.cdc?)\n",
@@ -4026,6 +4134,12 @@ const LangText langTexts[] = {
 		"Ninguna",
 		"Nessuno",
 		"Keine",
+	} },
+	{ "Not enough memory for this level", {
+		"Pas assez de mémoire pour ce niveau",
+		"No hay memoria para este nivel",
+		"Memoria insufficiente per questo livello",
+		"Nicht genug Speicher für dieses Level",
 	} },
 	{ "Now it feels empty and secluded.", {
 		"Maintenant, c'est vide et isolé.",
@@ -4171,6 +4285,12 @@ const LangText langTexts[] = {
 		"Peach: Grazie, Mario, per avermi salvata...",
 		"Peach: Danke, Mario, dass du mich gerettet hast...",
 	} },
+	{ "Point the outer camera at the level's QR code.", {
+		"Vise le QR code du niveau avec l'appareil photo extérieur.",
+		"Apunta la cámara exterior al código QR del nivel.",
+		"Punta la fotocamera esterna sul codice QR del livello.",
+		"Richte die äußere Kamera auf den QR-Code des Levels.",
+	} },
 	{ "Pound / read", {
 		"Charge / lire",
 		"Golpe / leer",
@@ -4230,6 +4350,12 @@ const LangText langTexts[] = {
 		"¿Volver a poner todos",
 		"Rimettere ogni pulsante",
 		"Alle Tasten wieder so",
+	} },
+	{ "QR codes read: %d of %d", {
+		"QR codes lus : %d sur %d",
+		"Códigos QR leídos: %d de %d",
+		"Codici QR letti: %d di %d",
+		"QR-Codes gelesen: %d von %d",
 	} },
 	{ "RAM: %.1f MB app, %.1f MB linear free", {
 		"RAM : %.1f Mo appli, %.1f Mo linéaire libre",
@@ -4393,6 +4519,12 @@ const LangText langTexts[] = {
 		"Scala la Montagna",
 		"Erklimme den Berg",
 	} },
+	{ "Scan a QR Code", {
+		"Scanner un QR code",
+		"Leer código QR",
+		"Leggi codice QR",
+		"QR-Code scannen",
+	} },
 	{ "Search high and low for these hidden red coins.", {
 		"Cherche partout ces pièces rouges cachées.",
 		"Busca por todas partes estas monedas rojas escondidas.",
@@ -4452,6 +4584,12 @@ const LangText langTexts[] = {
 		"Brillando sobre la antigua pirámide",
 		"Splendente in cima all'Antica Piramide",
 		"Glanz auf der uralten Pyramide",
+	} },
+	{ "Show as QR", {
+		"Afficher en QR",
+		"Mostrar en QR",
+		"Mostra in QR",
+		"Als QR zeigen",
 	} },
 	{ "Silver Stars in the Skies", {
 		"Étoiles d'argent dans les cieux",
@@ -4897,6 +5035,24 @@ const LangText langTexts[] = {
 		"La porta sul retro è chiusa, ti servono 10 Soli Custodi per aprirla.",
 		"Die Hintertür ist verschlossen, du brauchst 10 Insignien der Sonne, um sie zu öffnen.",
 	} },
+	{ "The camera can't be used.", {
+		"L'appareil photo n'est pas disponible.",
+		"No se puede usar la cámara.",
+		"Impossibile usare la fotocamera.",
+		"Die Kamera kann nicht benutzt werden.",
+	} },
+	{ "The code is empty", {
+		"Le code est vide",
+		"El código está vacío",
+		"Il codice è vuoto",
+		"Der Code ist leer",
+	} },
+	{ "The code is too long", {
+		"Le code est trop long",
+		"El código es demasiado largo",
+		"Il codice è troppo lungo",
+		"Der Code ist zu lang",
+	} },
 	{ "The door is locked.  You can't get in...", {
 		"La porte est verrouillée.  Tu ne peux pas entrer...",
 		"La puerta está cerrada.  No puedes entrar...",
@@ -4908,6 +5064,42 @@ const LangText langTexts[] = {
 		"El suelo que piso son las baldosas que se usaban en la planta baja del castillo,",
 		"Il pavimento su cui sono è fatto delle piastrelle usate per il piano terra del Castello,",
 		"Der Boden, auf dem ich stehe, besteht aus den Fliesen des Erdgeschosses im Schloss,",
+	} },
+	{ "The level could not be saved on the SD card.", {
+		"Le niveau n'a pas pu être enregistré sur la carte SD.",
+		"No se pudo guardar el nivel en la tarjeta SD.",
+		"Non è stato possibile salvare il livello sulla scheda SD.",
+		"Das Level konnte nicht auf der SD-Karte gespeichert werden.",
+	} },
+	{ "The level has too many items", {
+		"Le niveau a trop d'objets",
+		"El nivel tiene demasiados objetos",
+		"Il livello ha troppi oggetti",
+		"Das Level hat zu viele Objekte",
+	} },
+	{ "The level is damaged. Scan it again.", {
+		"Le niveau est abîmé. Scanne-le à nouveau.",
+		"El nivel está dañado. Léelo otra vez.",
+		"Il livello è danneggiato. Leggilo di nuovo.",
+		"Das Level ist beschädigt. Scanne es noch einmal.",
+	} },
+	{ "The level's size is wrong", {
+		"La taille du niveau est fausse",
+		"El tamaño del nivel no es válido",
+		"La dimensione del livello è sbagliata",
+		"Die Größe des Levels ist falsch",
+	} },
+	{ "The level's tiles are damaged", {
+		"Les tuiles du niveau sont abîmées",
+		"Las casillas del nivel están dañadas",
+		"Le caselle del livello sono danneggiate",
+		"Die Kacheln des Levels sind beschädigt",
+	} },
+	{ "The list is full: delete a level first.", {
+		"La liste est pleine : efface d'abord un niveau.",
+		"La lista está llena: borra antes un nivel.",
+		"La lista è piena: cancella prima un livello.",
+		"Die Liste ist voll: Lösche erst ein Level.",
 	} },
 	{ "The name's Bond, James Bond.", {
 		"Mon nom est Bond, James Bond.",
@@ -5011,6 +5203,12 @@ const LangText langTexts[] = {
 		"Questo File è già Vuoto",
 		"Diese Datei ist schon leer",
 	} },
+	{ "This QR code is not a level.", {
+		"Ce QR code n'est pas un niveau.",
+		"Este código QR no es un nivel.",
+		"Questo codice QR non è un livello.",
+		"Dieser QR-Code ist kein Level.",
+	} },
 	{ "This door is locked!", {
 		"Cette porte est verrouillée !",
 		"¡Esta puerta está cerrada con llave!",
@@ -5070,6 +5268,24 @@ const LangText langTexts[] = {
 		"¡¡Esta es nuestra rueda de lava!!",
 		"Questa è la nostra Ruota di Lava!!",
 		"Das ist unser Lavarad!!",
+	} },
+	{ "This isn't a level code", {
+		"Ce n'est pas un code de niveau",
+		"Esto no es un código de nivel",
+		"Questo non è un codice di livello",
+		"Das ist kein Level-Code",
+	} },
+	{ "This level can't be read.", {
+		"Ce niveau est illisible.",
+		"No se puede leer este nivel.",
+		"Impossibile leggere questo livello.",
+		"Dieses Level kann nicht gelesen werden.",
+	} },
+	{ "This level is too big for QR codes.", {
+		"Ce niveau est trop gros pour des QR codes.",
+		"Este nivel es demasiado grande para códigos QR.",
+		"Questo livello è troppo grande per i codici QR.",
+		"Dieses Level ist zu groß für QR-Codes.",
 	} },
 	{ "This part of the game isn't in this version of the port yet.", {
 		"Cette partie du jeu n'est pas encore dans cette version du portage.",

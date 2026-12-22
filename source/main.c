@@ -47,6 +47,7 @@
 #include "select.h"
 #include "movie.h"
 #include "ldlevel.h"
+#include "ldmenu.h"
 #include "sfx.h"
 #include "cannon.h"
 #include "menu.h"
@@ -178,6 +179,9 @@ static bool startRoom(const char *id, float x, float y, int facing)
 }
 
 // _root.TestLevel(): a Level Designer level, from its code (no room may be up)
+static bool levelFromMenu; // it was picked in the menus' list: back there after it
+static const char *levelError;
+
 static bool startLevel(const char *code, size_t len)
 {
 	const char *id;
@@ -186,7 +190,8 @@ static bool startLevel(const char *code, size_t len)
 	gameStartCourse(0);
 	LdError e = ldOpen(code, len);
 	if (e != LD_OK || !ldStart(&id, &x, &y, &facing)) {
-		cprintf("\x1b[31m%s\x1b[0m\n", ldErrorText(e != LD_OK ? e : LD_ERR_MEMORY));
+		levelError = ldErrorText(e != LD_OK ? e : LD_ERR_MEMORY);
+		cprintf("\x1b[31m%s\x1b[0m\n", levelError);
 		ldClose();
 		inCastle = true;
 		return false;
@@ -392,7 +397,8 @@ static void startCreditsRoom(const Room **room)
 // and loaded again after the menu's, so that the menu's big atlases find room in
 // a linear heap left in pieces by a long play (the credits load and free many
 // films and courses: a menu atlas that can't be loaded crashed the game)
-static bool openTitle(C2D_SpriteSheet *marioSheet)
+// levels: not the title but the list of Level Designer levels, with a line said
+static bool openTitle(C2D_SpriteSheet *marioSheet, const char *levels)
 {
 	trapRelease();
 	objectsExit();
@@ -401,7 +407,7 @@ static bool openTitle(C2D_SpriteSheet *marioSheet)
 	if (*marioSheet)
 		C2D_SpriteSheetFree(*marioSheet);
 	*marioSheet = NULL;
-	bool ok = menuOpen(true);
+	bool ok = levels ? menuOpenLevels(levels) : menuOpen(true);
 	*marioSheet = C2D_SpriteSheetLoad("romfs:/gfx/mario.t3x");
 	hudInit();
 	objectsSheet();
@@ -537,7 +543,29 @@ int main(void)
 			}
 			if (picked == -1)
 				break;
+			if (picked == MENU_LEVEL) {
+				size_t len;
+				const char *code = ldmenuCode(&len);
+				menuClose();
+				gameNoFile(); // nothing of a level may be saved over a file
+				game.luigi = false;
+				musicStop();
+				ticks = 0;
+				menuKeys = 0;
+				bottomClear();
+				if (!startLevel(code, len)) {
+					menuOk = menuOpenLevels(levelError);
+					continue;
+				}
+				levelFromMenu = true;
+				room = worldRoom();
+				fadeIn = 12;
+				screen = SCREEN_PLAY;
+				paused = false;
+				continue;
+			}
 			if (picked >= 0) {
+				levelFromMenu = false;
 				menuClose();
 				cprintf(gameLoad(picked) ? "File %c loaded\n" : "File %c is new\n", 'A' + picked);
 				// the file select sets CurrentPlayer = "Mario": Luigi only through C-4's
@@ -630,7 +658,7 @@ int main(void)
 				musicStop();
 				inCastle = false;
 				screen = SCREEN_MENU;
-				menuOk = openTitle(&marioSheet);
+				menuOk = openTitle(&marioSheet, NULL);
 				ticks = 0;
 				bottomClear();
 				continue;
@@ -700,7 +728,7 @@ int main(void)
 				musicStop();
 				inCastle = false;
 				screen = SCREEN_MENU;
-				menuOk = openTitle(&marioSheet);
+				menuOk = openTitle(&marioSheet, NULL);
 				ticks = 0;
 				bottomClear();
 				continue;
@@ -889,10 +917,11 @@ int main(void)
 				sfxLoop(SFX_FLUDD, false);
 				room = NULL;
 				bottomClear();
-				if (r == PAUSE_QUIT) {
+				if (r == PAUSE_QUIT || levelFromMenu) {
 					inCastle = false;
 					screen = SCREEN_MENU;
-					menuOk = openTitle(&marioSheet);
+					menuOk = openTitle(&marioSheet, r == PAUSE_QUIT ? NULL : "");
+					levelFromMenu = false;
 				} else if (inCastle) {
 					// Exit Level in the castle: back to where the hub starts
 					startRoom("Castle", HUB_START_X, HUB_START_Y, 1);
@@ -1258,7 +1287,7 @@ int main(void)
 			creditsStop();
 			inCastle = false;
 			screen = SCREEN_MENU;
-			menuOk = openTitle(&marioSheet);
+			menuOk = openTitle(&marioSheet, NULL);
 			continue;
 		}
 		if (toTitle) {
@@ -1272,7 +1301,7 @@ int main(void)
 			bottomClear();
 			inCastle = false;
 			screen = SCREEN_MENU;
-			menuOk = openTitle(&marioSheet);
+			menuOk = openTitle(&marioSheet, NULL);
 			continue;
 		}
 		// FLUDD's spray loops while it's on ("fluddrepeat" in Char Main)
@@ -1307,6 +1336,16 @@ int main(void)
 			bool level = ldOn();
 			worldFree();
 			musicStop();
+			if (level && levelFromMenu) {
+				levelFromMenu = false;
+				inCastle = false;
+				room = NULL;
+				bottomClear();
+				screen = SCREEN_MENU;
+				menuKeys = 0;
+				menuOk = openTitle(&marioSheet, newStar ? "Level complete!" : "Game over...");
+				continue;
+			}
 			if (level) { // its Shine is nobody's: no painting, no score
 				gameStartCourse(0);
 				inCastle = true;

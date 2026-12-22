@@ -5,6 +5,7 @@
 #include <math.h>
 #include <stdio.h>
 #include "lang.h"
+#include "ldlevel.h"
 #include "pause.h"
 #include "ldtest.h"
 #include "rooms.h"
@@ -155,6 +156,8 @@ static int mapRecords[10];
 // "Pause New Exit Button": TotalStars == 0 || (Star[41] == false && BowserKey1 == true)
 static bool exitLevelOff(void)
 {
+	if (ldOn()) // port: a Level Designer level can always be left
+		return false;
 	return game.shines == 0 || (!game.star[41] && game.bowserKey1);
 }
 

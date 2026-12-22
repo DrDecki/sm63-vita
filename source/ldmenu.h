@@ -1,0 +1,25 @@
+#ifndef LDMENU_H
+#define LDMENU_H
+
+#include <3ds.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+// The Level Designer's screen of Extras: the levels kept on the SD card, to play,
+// to show as QR codes or to delete, and the two ways a new one comes in (the
+// keyboard and the camera). The original opened its designer from here (its
+// "LDMenu"); the layout is the port's, with the designer's own look.
+
+bool ldmenuOpen(void);
+void ldmenuClose(void);
+typedef enum { LDM_STAY, LDM_BACK, LDM_PLAY } LdmenuResult;
+LdmenuResult ldmenuUpdate(u32 down); // a tick
+void ldmenuDraw(void);               // over the menus' ground
+// LDM_PLAY: the level's code, kept until the next one is picked
+const char *ldmenuCode(size_t *len);
+// a line said under the list ("" for none)
+void ldmenuSay(const char *s);
+// the designer's button in Extras: (x, y) in the menu's coordinates
+void ldmenuButton(bool open, float x, float y, float scale, float rot);
+
+#endif

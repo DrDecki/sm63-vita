@@ -118,6 +118,8 @@ unsigned long long gameStarCoinMask(void);
 // sdmc:/3ds/sm63_3ds/fileA.bin to fileD.bin (the old save.bin becomes file A)
 // gameLoad picks the file gameSave writes to; a file that isn't there starts new
 bool gameSave(void);
+// a new game that belongs to no file: gameSave() writes nothing until gameLoad()
+void gameNoFile(void);
 bool gameLoad(int file);
 int gameFile(void);
 // what the file select shows; false for an empty file (no Shine yet, like the original)

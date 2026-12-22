@@ -1,3 +1,4 @@
+#include <stdarg.h>
 // The console's side of the bench: sheets from gfx/*.t3s, quiet sound, and a small
 // software renderer (SHOT=<file.ppm>: see shotBegin/shotEnd) for pictures of the game
 #include <citro2d.h>
@@ -242,8 +243,79 @@ void C2D_TextBufClear(C2D_TextBuf b) { }
 const char *C2D_TextParse(C2D_Text *t, C2D_TextBuf b, const char *s) { snprintf(t->s, sizeof t->s, "%s", s); return s + strlen(s); }
 const char *C2D_TextFontParse(C2D_Text *t, C2D_Font f, C2D_TextBuf b, const char *s) { return C2D_TextParse(t, b, s); }
 void C2D_TextOptimize(const C2D_Text *t) { }
-void C2D_DrawText(const C2D_Text *t, u32 f, float x, float y, float z, float sx, float sy, ...) { if (getenv("TEXTLOG")) fprintf(stderr, "text %s\n", t->s); }
-void C2D_TextGetDimensions(const C2D_Text *t, float a, float b, float *w, float *h) { if (w) *w = strlen(t->s) * a * 12; if (h) *h = 30 * b; }
+// texts in Liberation Sans, about as large as the system font (30 pixels a line at scale 1)
+#include <ft2build.h>
+#include FT_FREETYPE_H
+static FT_Face fontFace(void)
+{
+	static FT_Face face;
+	static bool tried;
+	FT_Library lib;
+	if (!tried && !FT_Init_FreeType(&lib) && FT_New_Face(lib, "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 0, &face))
+		face = NULL;
+	tried = true;
+	return face;
+}
+static unsigned nextChar(const char **s)
+{
+	unsigned c = (unsigned char)*(*s)++;
+	int more = c >= 0xF0 ? 3 : c >= 0xE0 ? 2 : c >= 0xC0 ? 1 : 0;
+	if (more)
+		c &= 63 >> more;
+	while (more-- && (**s & 0xC0) == 0x80)
+		c = c << 6 | (*(*s)++ & 63);
+	return c;
+}
+// width of the text; draws it too unless `measure`
+static float textRun(const char *s, float x, float y, float sx, float sy, u32 color, bool measure)
+{
+	FT_Face f = fontFace();
+	if (!f)
+		return strlen(s) * sx * 12;
+	FT_Set_Pixel_Sizes(f, 0, 24 * sy + 0.5f);
+	float at = 0, k = sx / sy, line = 0, wide = 0;
+	while (*s) {
+		unsigned c = nextChar(&s);
+		if (c == '\n') {
+			wide = fmaxf(wide, at);
+			at = 0;
+			line += 30 * sy;
+			continue;
+		}
+		if (FT_Load_Char(f, c, FT_LOAD_RENDER))
+			continue;
+		FT_GlyphSlot g = f->glyph;
+		for (int v = 0; !measure && v < (int)g->bitmap.rows; v++)
+			for (int u = 0; u < (int)g->bitmap.width; u++) {
+				unsigned a = g->bitmap.buffer[v * g->bitmap.pitch + u] * (color >> 24) / 255;
+				if (a > 8)
+					C2D_DrawRectSolid(x + at + (g->bitmap_left + u) * k, roundf(y + line + 23 * sy) - g->bitmap_top + v, 0.5f, k, 1, (color & 0xFFFFFF) | a << 24);
+			}
+		at += g->advance.x / 64.0f * k;
+	}
+	return fmaxf(wide, at);
+}
+void C2D_DrawText(const C2D_Text *t, u32 f, float x, float y, float z, float sx, float sy, ...)
+{
+	if (getenv("TEXTLOG"))
+		fprintf(stderr, "text %s\n", t->s);
+	if (!shotOn)
+		return;
+	va_list v;
+	va_start(v, sy);
+	u32 color = f & C2D_WithColor ? va_arg(v, u32) : 0xFF000000;
+	va_end(v);
+	if (f & (C2D_AlignCenter | C2D_AlignRight))
+		x -= textRun(t->s, 0, 0, sx, sy, 0, true) / (f & C2D_AlignCenter ? 2 : 1);
+	textRun(t->s, x, y, sx, sy, color, false);
+}
+void C2D_TextGetDimensions(const C2D_Text *t, float a, float b, float *w, float *h)
+{
+	if (w)
+		*w = textRun(t->s, 0, 0, a, b, 0, true);
+	if (h)
+		*h = 30 * b;
+}
 u32 C2D_Color32(u8 r, u8 g, u8 b, u8 a) { return r | g << 8 | b << 16 | (u32)a << 24; }
 
 #define ML(...) do { if (getenv("MUSICLOG")) fprintf(stderr, __VA_ARGS__); } while (0)
@@ -280,3 +352,20 @@ void moviePrefetch(Movie m) { }
 void menuSaveOptions(void) { }
 const char *selectCourseName(int n) { return "course"; }
 #endif
+
+// the keyboard: KBD's text
+void swkbdInit(SwkbdState *s, int type, int buttons, int max) { s->max = max; }
+void swkbdSetHintText(SwkbdState *s, const char *t) { }
+void swkbdSetValidation(SwkbdState *s, int a, int b, int c) { }
+SwkbdButton swkbdInputText(SwkbdState *s, char *out, size_t size)
+{
+	if (!getenv("KBD"))
+		return SWKBD_BUTTON_LEFT;
+	snprintf(out, size, "%s", getenv("KBD"));
+	return SWKBD_BUTTON_CONFIRM;
+}
+// menubench.c has its own camera
+__attribute__((weak)) bool ldcamOpen(void) { return false; }
+__attribute__((weak)) void ldcamClose(void) { }
+__attribute__((weak)) size_t ldcamTake(unsigned char *out, size_t size) { return 0; }
+__attribute__((weak)) void ldcamDraw(float x, float y) { }

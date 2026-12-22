@@ -9,9 +9,13 @@
 
 // loads the menu pictures; title: start from the title screen, else from the files
 bool menuOpen(bool title);
+// back from a Level Designer level: on the list of levels, with a line said ("": none)
+bool menuOpenLevels(const char *say);
 void menuClose(void);
 // one tick (32 a second); returns the file picked (0 to 3) once the screen
-// has faded out, -1 to quit, else -2
+// has faded out, MENU_LEVEL for a Level Designer level (ldmenuCode()), -1 to quit,
+// else -2
+#define MENU_LEVEL 4
 int menuUpdate(u32 keysDown);
 void menuDraw(void);
 // the title screen is shown ("Press Start!")

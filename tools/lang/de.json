@@ -3858,5 +3858,149 @@
  {
   "en": "Debug mode off",
   "de": "Debugmodus aus"
+ },
+ {
+  "en": "Find 5 Star Coins to open it",
+  "de": "Finde 5 Star Coins, um ihn zu öffnen"
+ },
+ {
+  "en": "No levels yet.",
+  "de": "Noch keine Level."
+ },
+ {
+  "en": "Enter a Code",
+  "de": "Code eingeben"
+ },
+ {
+  "en": "Scan a QR Code",
+  "de": "QR-Code scannen"
+ },
+ {
+  "en": "Back",
+  "de": "Zurück"
+ },
+ {
+  "en": "Show as QR",
+  "de": "Als QR zeigen"
+ },
+ {
+  "en": "Delete",
+  "de": "Löschen"
+ },
+ {
+  "en": "Cancel",
+  "de": "Abbrechen"
+ },
+ {
+  "en": "(no name)",
+  "de": "(ohne Namen)"
+ },
+ {
+  "en": "Level code",
+  "de": "Level-Code"
+ },
+ {
+  "en": "Level saved!",
+  "de": "Level gespeichert!"
+ },
+ {
+  "en": "Level complete!",
+  "de": "Level geschafft!"
+ },
+ {
+  "en": "Game over...",
+  "de": "Spiel vorbei..."
+ },
+ {
+  "en": "The list is full: delete a level first.",
+  "de": "Die Liste ist voll: Lösche erst ein Level."
+ },
+ {
+  "en": "The level could not be saved on the SD card.",
+  "de": "Das Level konnte nicht auf der SD-Karte gespeichert werden."
+ },
+ {
+  "en": "The camera can't be used.",
+  "de": "Die Kamera kann nicht benutzt werden."
+ },
+ {
+  "en": "This level is too big for QR codes.",
+  "de": "Dieses Level ist zu groß für QR-Codes."
+ },
+ {
+  "en": "This level can't be read.",
+  "de": "Dieses Level kann nicht gelesen werden."
+ },
+ {
+  "en": "The level is damaged. Scan it again.",
+  "de": "Das Level ist beschädigt. Scanne es noch einmal."
+ },
+ {
+  "en": "This QR code is not a level.",
+  "de": "Dieser QR-Code ist kein Level."
+ },
+ {
+  "en": "QR codes read: %d of %d",
+  "de": "QR-Codes gelesen: %d von %d"
+ },
+ {
+  "en": "Point the outer camera at the level's QR code.",
+  "de": "Richte die äußere Kamera auf den QR-Code des Levels."
+ },
+ {
+  "en": "B: Cancel",
+  "de": "B: Abbrechen"
+ },
+ {
+  "en": "A: Go on",
+  "de": "A: Weiter"
+ },
+ {
+  "en": "A: Hold",
+  "de": "A: Anhalten"
+ },
+ {
+  "en": "Left, Right: Change",
+  "de": "Links, rechts: wechseln"
+ },
+ {
+  "en": "B: Back",
+  "de": "B: Zurück"
+ },
+ {
+  "en": "Delete this level?",
+  "de": "Dieses Level löschen?"
+ },
+ {
+  "en": "A: Delete    B: Keep",
+  "de": "A: Löschen    B: Behalten"
+ },
+ {
+  "en": "The code is empty",
+  "de": "Der Code ist leer"
+ },
+ {
+  "en": "The code is too long",
+  "de": "Der Code ist zu lang"
+ },
+ {
+  "en": "This isn't a level code",
+  "de": "Das ist kein Level-Code"
+ },
+ {
+  "en": "The level's size is wrong",
+  "de": "Die Größe des Levels ist falsch"
+ },
+ {
+  "en": "The level's tiles are damaged",
+  "de": "Die Kacheln des Levels sind beschädigt"
+ },
+ {
+  "en": "The level has too many items",
+  "de": "Das Level hat zu viele Objekte"
+ },
+ {
+  "en": "Not enough memory for this level",
+  "de": "Nicht genug Speicher für dieses Level"
  }
 ]

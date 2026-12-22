@@ -3,7 +3,7 @@
 rendered on its own into gfx/menu/ (atlas gfx/menu.t3s), and source/menu_sprites.h
 with where each piece's pixels sit in the symbol's own coordinates.
 
-usage: export_menu.py <xfl_dir> <project_dir> [menu|pause|score|menubg|credits ...]
+usage: export_menu.py <xfl_dir> <project_dir> [menu|pause|score|menubg|credits|ldmenu ...]
 
 menu, pause and score are written in every language of lang.h (retext.py,
 translations from tools/lang/menus.json): the pictures with writing go into
@@ -75,7 +75,8 @@ PIECES = [
     ('OFF', 'Menu -  "Off"', 1, 1, ()),
 ] + [(f'DIGIT_{i}', S + DIGITS, i, 0.75 * 1.45, ()) for i in range(10)] + [
     # "Extras" (frame 3 of "Menu (Main Clip)"): its title, the Credits button and
-    # the Sound Test; the Level Designer and "Share levels at" are left out (no editor)
+    # the Sound Test; the Level Designer has its own atlas (LDMENU), "Share levels at"
+    # (Runouw's site) is left out
     ('EXTRAS_TITLE', 'Menu/Menu Folder/Extras/Menu Extra Button 2', 0, 2.36, ()),
     ('CREDITS_BTN', 'Menu - Credit Clsidoa', 0, 1.5, ()),
     ('ST_BOX', 'Menu - SoundTest Box', 0, 1, ('Menu - Sound Test Play', 'Menu - Sound Test Pause', 'Menu - SoundTest Next-Back')),
@@ -292,6 +293,15 @@ SCORE = [
     ('NOSAVE_TXT', H + "Don't Save text", 0, 1.25 * 1.15, ()),
     ('EXIT_TXT', H + 'Savexit twxt', 0, 1.25 * 1.15, ()),
     ('COIN', C + 'Coin: Yellow Folder/Gold Coin Animation', 0, 1, ()),
+]
+
+
+# the Level Designer's button in Extras (frame 2: open, 3: locked) and what its
+# list of levels (ldmenu.c) takes from the designer's windows; English in every language
+LDMENU = [
+    ('BTN', 'Menu - LD Clip', 1, 1.5, ()),
+    ('BTN_OFF', 'Menu - LD Clip', 2, 1.2, ()),
+    ('PLAY', 'LD Play Level Button', 0, 1.125, ()),
 ]
 
 
@@ -610,7 +620,7 @@ def main():
         R.FONTS['matisse'] = args[i + 1]
         del args[i:i + 2]
     xfl, proj = args[0], args[1]
-    only = args[2:] or ['menu', 'pause', 'menubg', 'score', 'credits']
+    only = args[2:] or ['menu', 'pause', 'menubg', 'score', 'credits', 'ldmenu']
     if any(n in only for n in ('menu', 'pause', 'score')):
         xs = {lang: load_lang(xfl, lang) for lang in LANGS}
         if 'menu' in only:
@@ -622,6 +632,8 @@ def main():
     x = X.XFL(xfl)
     if 'menubg' in only:
         export_one(x, proj, 'menubg', 'MB', MENUBG)
+    if 'ldmenu' in only:
+        export_one(x, proj, 'ldmenu', 'LM', LDMENU)
     if 'credits' in only:
         export_credits_list(x, proj)
     if 'credits_langs' in only:

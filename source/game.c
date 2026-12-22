@@ -231,7 +231,7 @@ typedef struct {
 } SaveFile;
 
 static SaveFile file;
-static int current; // 0 to 3: A to D
+static int current; // 0 to 3: A to D, -1: none (gameNoFile)
 
 static void savePath(char *out, size_t n, int idx)
 {
@@ -347,8 +347,16 @@ bool gameFileInfo(int idx, int *shines, int *starCoinCount, int *keys)
 	return ok && s > 0;
 }
 
+void gameNoFile(void)
+{
+	gameInit();
+	current = -1;
+}
+
 bool gameSave(void)
 {
+	if (current < 0)
+		return true;
 	file.magic = SAVE_MAGIC;
 	memset(file.star, 0, sizeof(file.star));
 	for (int i = 0; i < 64; i++)
