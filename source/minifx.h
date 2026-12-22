@@ -16,6 +16,8 @@ void miniFxInit(const Room *room);
 void miniFxUpdate(Mario *m);
 // under Mario (Tall Tall Mountain's waterfalls of BackGFX)
 void miniFxDrawBack(float camX, float camY);
+// M2-2's fence, over what is on BackGFX, under Mario
+void miniFxDrawFence(float camX, float camY);
 // under the FrontGFX's other layers, over Mario
 void miniFxDrawFront(float camX, float camY);
 

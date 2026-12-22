@@ -15,11 +15,11 @@
 // error.
 
 typedef enum {
-	BOTTOM_GROUND, // the ground alone (menus, films)
+	BOTTOM_GROUND, // the ground alone (menus)
 	BOTTOM_TITLE,  // the title: "Press Start!", the version and the build
 	BOTTOM_WHITE,  // the star select: white, like the top screen
 	BOTTOM_HUD,    // in a course
-	BOTTOM_BLACK,  // black (the preloader, the disclaimer and the logo)
+	BOTTOM_BLACK,  // black (the preloader, the films, the credits)
 } BottomScreen;
 
 // after C2D_Prepare() and consoleInit(GFX_BOTTOM)

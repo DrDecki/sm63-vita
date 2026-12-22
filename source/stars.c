@@ -618,30 +618,25 @@ void starsDraw(float camX, float camY)
 		switch (s->kind) {
 		case ENT_SHINE:       drawShine(s, x, y); break;
 		case ENT_HEART:       if (!s->under) drawHeart(s, x, y); break;
-		default: break; // the Silver Stars: starsDrawFront()
+		default: if (!s->wheel) drawSilver(s, x, y); break; // on BackGFX: under the water and FrontGFX
 		}
 	}
 }
 
-// port: the Silver Stars in front of everything (5-2's Lava Wheel and the
-// FrontGFX hid some of them)
+// port: 5-2's Silver Stars in front of its Lava Wheel, which hid some of them
 void starsDrawFront(float camX, float camY)
 {
 	for (int i = 0; i < count; i++) {
 		const Star *s = &stars[i];
-		if (s->kind != ENT_SILVER_STAR)
+		if (s->kind != ENT_SILVER_STAR || !s->wheel)
 			continue;
 		float x = s->x + originX - camX, y = s->y + originY - camY;
 		if (viewOutside(x, y, 120, 160, 120, 120))
 			continue;
-		if (s->wheel) {
-			C3D_Mtx saved;
-			objectsTurnView(&saved, x, y, s->turn);
-			drawSilver(s, x, y);
-			C2D_ViewRestore(&saved);
-		} else {
-			drawSilver(s, x, y);
-		}
+		C3D_Mtx saved;
+		objectsTurnView(&saved, x, y, s->turn);
+		drawSilver(s, x, y);
+		C2D_ViewRestore(&saved);
 	}
 }
 

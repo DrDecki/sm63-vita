@@ -40,7 +40,7 @@ typedef struct {
 
 static Fall falls[MAX_FALLS];
 static int fallCount;
-static C2D_SpriteSheet fallSheet;
+static C2D_SpriteSheet fallSheet, fenceSheet;
 
 static Sand sands[MAX_SAND];
 static int sandCount;
@@ -83,6 +83,13 @@ void miniFxInit(const Room *room)
 		f->frame = 0;
 		f->alpha = paramNum(e->text, "alpha", 1);
 		f->front = paramIs(e->text, "front", "true", false);
+	}
+	bool fence = !strcmp(room->id, "M2-2");
+	if (fence && !fenceSheet)
+		fenceSheet = C2D_SpriteSheetLoad("romfs:/gfx/m22fence.t3x");
+	else if (!fence && fenceSheet) {
+		C2D_SpriteSheetFree(fenceSheet);
+		fenceSheet = NULL;
 	}
 	if (fallCount && !fallSheet)
 		fallSheet = C2D_SpriteSheetLoad("romfs:/gfx/waterfall.t3x");
@@ -217,6 +224,14 @@ static void drawFalls(bool front, float camX, float camY)
 void miniFxDrawBack(float camX, float camY)
 {
 	drawFalls(false, camX, camY);
+}
+
+// M2-2's fence, which hides a Silver Star, a Rainbow Star and a Koopa in part: it
+// comes after them in BackGFX (tools/export_fence.py)
+void miniFxDrawFence(float camX, float camY)
+{
+	if (fenceSheet)
+		C2D_DrawImageAt(C2D_SpriteSheetGetImage(fenceSheet, 0), originX - 664 - camX, originY + 323 - camY, 0.5f, NULL, 1, 1);
 }
 
 void miniFxDrawFront(float camX, float camY)

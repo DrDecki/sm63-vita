@@ -4494,5 +4494,41 @@
  {
   "en": "Width",
   "es": "Ancho"
+ },
+ {
+  "en": "Columns",
+  "es": "Columnas"
+ },
+ {
+  "en": "Rows",
+  "es": "Filas"
+ },
+ {
+  "en": "The Shine Sprite comes once every Red Coin is taken.",
+  "es": "El Sol aparece al coger todas las monedas rojas."
+ },
+ {
+  "en": "The Shine Sprite comes once every Silver Star is taken.",
+  "es": "El Sol aparece al coger todas las estrellas de plata."
+ },
+ {
+  "en": "Water: its settings make it wider and deeper.",
+  "es": "Agua: sus ajustes cambian su ancho y su profundidad."
+ },
+ {
+  "en": "Door: touch it twice with the arrow to choose where it leads.",
+  "es": "Puerta: tócala 2 veces con la flecha para elegir adónde lleva."
+ },
+ {
+  "en": "Pipe: touch it twice with the arrow to choose where it leads.",
+  "es": "Tubería: tócala 2 veces con la flecha para elegir adónde lleva."
+ },
+ {
+  "en": "Cut: the level goes on in a new part from here.",
+  "es": "Corte: aquí el nivel sigue en una parte nueva."
+ },
+ {
+  "en": "Switch: the switch blocks are there while its time runs.",
+  "es": "Interruptor: sus bloques aparecen mientras corre el tiempo."
  }
 ]

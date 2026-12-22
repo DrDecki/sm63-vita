@@ -867,7 +867,7 @@ int main(void)
 			movieDraw();
 			scoreDraw();
 			// the disclaimer and the Runouw logo: black under them, as during the loading
-			bottomDraw(movieCurrent() == MOVIE_DISCLAIMER ? BOTTOM_BLACK : BOTTOM_GROUND, NULL);
+			bottomDraw(BOTTOM_BLACK, NULL); // asked for: nothing but the film
 			C3D_FrameEnd(0);
 			continue;
 		}
@@ -1704,6 +1704,7 @@ int main(void)
 			bowserDraw(cx, cy);
 			clowncarDraw(cx, cy);
 			cheepsDraw(cx, cy);
+			miniFxDrawFence(cx, cy);
 			// the castle's grounds: BackGFX and what's in it, darker with fewer Shines
 			if (worldCastleShade() > 0)
 				C2D_DrawRectSolid(0, 0, 0.5f, vw, vh, C2D_Color32(0, 0, 0, (u8)(worldCastleShade() * 255)));
@@ -1783,7 +1784,7 @@ int main(void)
 			movieSetFrame(creditsTextFrame());
 			movieDraw();
 		}
-		bottomDraw(creditsActive() ? BOTTOM_GROUND : BOTTOM_HUD, &mario);
+		bottomDraw(creditsActive() ? BOTTOM_BLACK : BOTTOM_HUD, &mario);
 		C3D_FrameEnd(0);
 		fpsFrames++;
 		if (osGetTime() - fpsStart >= 1000) {

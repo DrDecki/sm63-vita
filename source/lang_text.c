@@ -2725,6 +2725,12 @@ const LangText langTexts[] = {
 		"Colore",
 		"Farbe",
 	} },
+	{ "Columns", {
+		"Colonnes",
+		"Columnas",
+		"Colonne",
+		"Spalten",
+	} },
 	{ "Columns, left", {
 		"Colonnes, gauche",
 		"Columnas, izq.",
@@ -2784,6 +2790,12 @@ const LangText langTexts[] = {
 		"Estás en: Sala del pozo\n<- Sala de entrada\n-> Abismo sin fondo\nV Sala lateral\n^ Cueva Laberinto Brumosa superior",
 		"Ti trovi in: Sala del Pozzo\n<- Sala d'Ingresso\n-> Pozzo senza Fondo\nV Sala Laterale\n^ Grotta Labirinto Superiore",
 		"Du bist hier: Grubenraum\n<- Eingangsraum\n-> Bodenlose Grube\nV Seitenraum\n^ Obere Grüne Giftgrotte",
+	} },
+	{ "Cut: the level goes on in a new part from here.", {
+		"Coupure : le niveau continue ici dans une nouvelle partie.",
+		"Corte: aquí el nivel sigue en una parte nueva.",
+		"Taglio: da qui il livello continua in una nuova parte.",
+		"Schnitt: Ab hier geht das Level in einem neuen Teil weiter.",
 	} },
 	{ "Cuts are 600 pixels away from the ends and from each other.", {
 		"Les coupures sont à 600 pixels des bords et les unes des autres.",
@@ -2952,6 +2964,12 @@ const LangText langTexts[] = {
 		"No guardar",
 		"Non salvare",
 		"Nicht speichern",
+	} },
+	{ "Door: touch it twice with the arrow to choose where it leads.", {
+		"Porte : touche-la 2 fois avec la flèche pour choisir où elle mène.",
+		"Puerta: tócala 2 veces con la flecha para elegir adónde lleva.",
+		"Porta: toccala 2 volte con la freccia per scegliere dove porta.",
+		"Tür: mit dem Pfeil zweimal berühren, um das Ziel zu wählen.",
 	} },
 	{ "Down", {
 		"Bas",
@@ -4711,6 +4729,12 @@ const LangText langTexts[] = {
 		"Peach: Grazie, Mario, per avermi salvata...",
 		"Peach: Danke, Mario, dass du mich gerettet hast...",
 	} },
+	{ "Pipe: touch it twice with the arrow to choose where it leads.", {
+		"Tuyau : touche-le 2 fois avec la flèche pour choisir où il mène.",
+		"Tubería: tócala 2 veces con la flecha para elegir adónde lleva.",
+		"Tubo: toccalo 2 volte con la freccia per scegliere dove porta.",
+		"Röhre: mit dem Pfeil zweimal berühren, um das Ziel zu wählen.",
+	} },
 	{ "Platforms", {
 		"Plateformes",
 		"Plataformas",
@@ -4962,6 +4986,12 @@ const LangText langTexts[] = {
 		"Salas: ir (A), B vuelve, L/R de diez en diez, X objetos",
 		"Stanze: vai (A), B indietro, L/R a dieci a dieci, X potenziamenti",
 		"Räume: hingehen (A), B zurück, L/R zehn auf einmal, X Power-ups",
+	} },
+	{ "Rows", {
+		"Lignes",
+		"Filas",
+		"Righe",
+		"Zeilen",
 	} },
 	{ "Rows, bottom", {
 		"Lignes, bas",
@@ -5323,6 +5353,12 @@ const LangText langTexts[] = {
 		"Dondola sui Pendoli Giganti per raggiungere questo Sole Custode.",
 		"Schwinge dich über die riesigen Pendel, um diese Insignie der Sonne zu erreichen.",
 	} },
+	{ "Switch: the switch blocks are there while its time runs.", {
+		"Interrupteur : ses blocs sont là tant que le temps tourne.",
+		"Interruptor: sus bloques aparecen mientras corre el tiempo.",
+		"Interruttore: i suoi blocchi restano finché scorre il tempo.",
+		"Schalter: Seine Blöcke sind da, solange die Zeit läuft.",
+	} },
 	{ "Tall Tall Mountain", {
 		"Trop Haute Montagne",
 		"Montaña Altísima",
@@ -5610,6 +5646,18 @@ const LangText langTexts[] = {
 		"El secreto de la Montaña Altísima... sigue escondido cerca de una cascada.  Busca por ahí y quizá lo encuentres.",
 		"Il Segreto del Monte Gigante... resta nascosto vicino a una Cascata.  Cerca lì intorno e forse lo troverai.",
 		"Das Geheimnis von Fliegenpilz Fiasko... bleibt bei einem Wasserfall versteckt.  Such dort, vielleicht findest du es.",
+	} },
+	{ "The Shine Sprite comes once every Red Coin is taken.", {
+		"Le Soleil apparaît quand toutes les pièces rouges sont prises.",
+		"El Sol aparece al coger todas las monedas rojas.",
+		"Il Sole Custode appare quando prendi tutte le monete rosse.",
+		"Die Insignie der Sonne erscheint, wenn alle roten Münzen eingesammelt sind.",
+	} },
+	{ "The Shine Sprite comes once every Silver Star is taken.", {
+		"Le Soleil apparaît quand toutes les étoiles d'argent sont prises.",
+		"El Sol aparece al coger todas las estrellas de plata.",
+		"Il Sole Custode appare quando prendi tutte le stelle d'argento.",
+		"Die Insignie der Sonne erscheint, wenn alle Silbersterne eingesammelt sind.",
 	} },
 	{ "The Shine Sprite glows brightly from on top of the Pyramid, but how to get there?", {
 		"Le Soleil brille en haut de la pyramide, mais comment y arriver ?",
@@ -6264,6 +6312,12 @@ const LangText langTexts[] = {
 		"Agua: %5.0f  Energía: %5.1f",
 		"Acqua: %5.0f  Potenza: %5.1f",
 		"Wasser: %5.0f  Kraft: %5.1f",
+	} },
+	{ "Water: its settings make it wider and deeper.", {
+		"Eau : ses réglages changent sa largeur et sa profondeur.",
+		"Agua: sus ajustes cambian su ancho y su profundidad.",
+		"Acqua: le opzioni ne cambiano larghezza e profondità.",
+		"Wasser: Breite und Tiefe stehen in den Optionen.",
 	} },
 	{ "Welcome to Frosty Fludd.  Be careful not to slip on the Ice.", {
 		"Bienvenue au J.E.T. givré.  Attention à ne pas glisser sur la glace.",

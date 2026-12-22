@@ -4494,5 +4494,41 @@
  {
   "en": "Width",
   "it": "Larghezza"
+ },
+ {
+  "en": "Columns",
+  "it": "Colonne"
+ },
+ {
+  "en": "Rows",
+  "it": "Righe"
+ },
+ {
+  "en": "The Shine Sprite comes once every Red Coin is taken.",
+  "it": "Il Sole Custode appare quando prendi tutte le monete rosse."
+ },
+ {
+  "en": "The Shine Sprite comes once every Silver Star is taken.",
+  "it": "Il Sole Custode appare quando prendi tutte le stelle d'argento."
+ },
+ {
+  "en": "Water: its settings make it wider and deeper.",
+  "it": "Acqua: le opzioni ne cambiano larghezza e profondità."
+ },
+ {
+  "en": "Door: touch it twice with the arrow to choose where it leads.",
+  "it": "Porta: toccala 2 volte con la freccia per scegliere dove porta."
+ },
+ {
+  "en": "Pipe: touch it twice with the arrow to choose where it leads.",
+  "it": "Tubo: toccalo 2 volte con la freccia per scegliere dove porta."
+ },
+ {
+  "en": "Cut: the level goes on in a new part from here.",
+  "it": "Taglio: da qui il livello continua in una nuova parte."
+ },
+ {
+  "en": "Switch: the switch blocks are there while its time runs.",
+  "it": "Interruttore: i suoi blocchi restano finché scorre il tempo."
  }
 ]

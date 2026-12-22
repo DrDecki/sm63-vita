@@ -293,6 +293,21 @@ static void clampCam(void)
 	camY &= ~1;
 }
 
+// what the less plain items do, said when one is picked
+static const char *hintOf(int type)
+{
+	switch (type) {
+	case 3: return "The Shine Sprite comes once every Red Coin is taken.";
+	case 5: return "The Shine Sprite comes once every Silver Star is taken.";
+	case 38: return "Water: its settings make it wider and deeper.";
+	case 39: return "Door: touch it twice with the arrow to choose where it leads.";
+	case 40: return "Pipe: touch it twice with the arrow to choose where it leads.";
+	case 43: return "Cut: the level goes on in a new part from here.";
+	case 74: return "Switch: the switch blocks are there while its time runs.";
+	default: return "";
+	}
+}
+
 static bool setOpen(int s)
 {
 	return coins >= setCoins[s];
@@ -762,8 +777,14 @@ static void settingRow(int r, int part)
 		playSong();
 		break;
 	default:
-		if (!d)
-			return;
+		if (!d) { // the size typed: what is missing or too much, on that side
+			float n = r < SR_TOP ? l->w : l->h;
+			if (!askNumber(r < SR_TOP ? "Columns" : "Rows", &n))
+				return;
+			d = (int)fmaxf(-999, fminf(999, n)) - (r < SR_TOP ? l->w : l->h);
+			if (!d)
+				return;
+		}
 		if (!ldeResize(r == SR_LEFT ? d : 0, r == SR_TOP ? d : 0, r == SR_RIGHT ? d : 0, r == SR_BOTTOM ? d : 0)) {
 			ldeditorSay("A level is 24 to 999 columns wide and 16 to 999 rows high.");
 			return;
@@ -992,6 +1013,7 @@ static void paletteDown(int x, int y)
 	int i = page * COLS * LINES + y / CELL * COLS + x / CELL;
 	if (i < n) {
 		useElement(list[i]);
+		ldeditorSay(list[i].item ? hintOf(list[i].n) : "");
 		sfxPlay(SFX_COIN_SMALL);
 		win = WIN_NONE;
 	}

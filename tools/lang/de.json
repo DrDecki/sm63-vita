@@ -4494,5 +4494,41 @@
  {
   "en": "Width",
   "de": "Breite"
+ },
+ {
+  "en": "Columns",
+  "de": "Spalten"
+ },
+ {
+  "en": "Rows",
+  "de": "Zeilen"
+ },
+ {
+  "en": "The Shine Sprite comes once every Red Coin is taken.",
+  "de": "Die Insignie der Sonne erscheint, wenn alle roten Münzen eingesammelt sind."
+ },
+ {
+  "en": "The Shine Sprite comes once every Silver Star is taken.",
+  "de": "Die Insignie der Sonne erscheint, wenn alle Silbersterne eingesammelt sind."
+ },
+ {
+  "en": "Water: its settings make it wider and deeper.",
+  "de": "Wasser: Breite und Tiefe stehen in den Optionen."
+ },
+ {
+  "en": "Door: touch it twice with the arrow to choose where it leads.",
+  "de": "Tür: mit dem Pfeil zweimal berühren, um das Ziel zu wählen."
+ },
+ {
+  "en": "Pipe: touch it twice with the arrow to choose where it leads.",
+  "de": "Röhre: mit dem Pfeil zweimal berühren, um das Ziel zu wählen."
+ },
+ {
+  "en": "Cut: the level goes on in a new part from here.",
+  "de": "Schnitt: Ab hier geht das Level in einem neuen Teil weiter."
+ },
+ {
+  "en": "Switch: the switch blocks are there while its time runs.",
+  "de": "Schalter: Seine Blöcke sind da, solange die Zeit läuft."
  }
 ]
