@@ -13,6 +13,7 @@
 #include <math.h>
 #include "bottom.h"
 #include "lang.h"
+#include "ldlevel.h"
 #include "game.h"
 #include "world.h"
 #include "rooms.h"
@@ -234,7 +235,9 @@ static void findCourse(const Room *r)
 		break;
 	}
 	const char *name = r ? areaTextRoomName(r->id, 0) : NULL;
-	if (group == G_CASTLE) {
+	if (ldOn())
+		name = ldName();
+	else if (group == G_CASTLE) {
 		if (name)
 			castlePlace = name;
 		name = castlePlace;

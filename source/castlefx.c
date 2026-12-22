@@ -18,7 +18,7 @@
 
 #define DEG ((float)M_PI / 180)
 
-enum { ROOM_NONE, ROOM_C8, ROOM_C12, ROOM_C13, ROOM_GROUNDS, ROOM_C5, ROOM_C7, ROOM_K1, ROOM_C1, ROOM_C4SC1 };
+enum { ROOM_NONE, ROOM_C8, ROOM_C12, ROOM_C13, ROOM_GROUNDS, ROOM_C5, ROOM_C7, ROOM_K1, ROOM_C1, ROOM_C4SC1, ROOM_C4 };
 static int c4Frame, c4Count; // C-4-SC1's dark (see c4Update)
 
 // the castle grounds' pipe to 8-E3-1 (Front GFX) and its ground (Castle Ground)
@@ -563,7 +563,7 @@ bool castleFxInit(const Room *room)
 	        !strcmp(room->id, "Castle") && game.star[41] ? ROOM_GROUNDS :
 	        !strcmp(room->id, "C-5") ? ROOM_C5 : !strcmp(room->id, "C-7") ? ROOM_C7 :
 	        !strcmp(room->id, "K-1") ? ROOM_K1 : !strcmp(room->id, "C-1") ? ROOM_C1 :
-	        !strcmp(room->id, "C-4-SC1") ? ROOM_C4SC1 : ROOM_NONE;
+	        !strcmp(room->id, "C-4-SC1") ? ROOM_C4SC1 : !strcmp(room->id, "C-4") ? ROOM_C4 : ROOM_NONE;
 	originX = room->origin_x;
 	c4Frame = c4Count = 0;
 	originY = room->origin_y;
@@ -734,6 +734,11 @@ void castleFxDraw(float camX, float camY)
 		pictureDraw(ox, oy);
 	} else if (which == ROOM_C13) {
 		pictureDraw(ox, oy);
+	} else if (which == ROOM_C4) { // the Level Designer's paintings (castle.c)
+		for (int i = 0; i < 3; i++)
+			if (!viewOutside(147.8f + i * 130 + ox, -121.25f + oy, 40, 40, 40, 40))
+				drawSprite(castle_anim_ld_painting[0], 147.8f + i * 130 + ox, -121.25f + oy, 1, 1, 0, 1);
+		castleDrawFlash(-ox, -oy, true);
 	} else if (which == ROOM_C12 && !viewOutside(CLOCK_X + ox, CLOCK_Y + oy, 40, 40, 40, 40)) {
 		drawSprite(castle_anim_clock_picture[0], CLOCK_X + ox, CLOCK_Y + oy, 1, 1, 0, 1);
 		castleDrawFlash(-ox, -oy, true);

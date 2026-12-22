@@ -70,6 +70,12 @@ static const Painting paintings[] = {
 	// scaled 0.944 x 0.637: gotoMiniCourseSelect(2), Playinglevel = 10. "M2-Picture"
 	// (at (0, 20)) flashes
 	{ "C-8", 552.45f, -15.1f, 25.0f, 10, 552.95f, -82.1f, 514.95f, -111.1f, 590.95f, -33.1f },
+	// "Level Designer Painting Entrance" (C-4's Level Designer Room), three of them,
+	// their box at (-0.75, 61.8) scaled 1.416 x 0.956: StartLevelDesigner(num). They
+	// ask for nothing: the room's door takes 5 Star Coins
+	{ "C-4", 147.05f, -59.45f, 37.5f, PAINTING_LEVELS, 147.8f, -121.25f, 116.65f, -153.25f, 180.4f, -89.5f },
+	{ "C-4", 277.05f, -59.45f, 37.5f, PAINTING_LEVELS, 277.8f, -121.25f, 246.65f, -153.25f, 310.4f, -89.5f },
+	{ "C-4", 407.05f, -59.45f, 37.5f, PAINTING_LEVELS, 407.8f, -121.25f, 376.65f, -153.25f, 440.4f, -89.5f },
 	{ "C-12", 151.4f, -87.7f, 25.0f, 11, 151.9f, -129.7f, 120.4f, -155.85f, 183.4f, -92.85f, 0, 0, true },
 };
 
@@ -208,7 +214,7 @@ void castleDrawFlash(float camX, float camY, bool live)
 	// the painting's white flash: alpha 0 at frame 30, 0.75 at 35, 0 at 40.
 	// Over the paintings castlefx.c draws (Wet-Dry World's, the clock's face)
 	// it comes after them (live), the others are in the room's tiles
-	if (!active || frame <= 30 || frame >= 40 || (active->course == 10 || active->course == 11) != live)
+	if (!active || frame <= 30 || frame >= 40 || (active->course == 10 || active->course == 11 || active->course == PAINTING_LEVELS) != live)
 		return;
 	float a = frame <= 35 ? (frame - 30) / 5.0f : (40 - frame) / 5.0f;
 	const Painting *p = active;

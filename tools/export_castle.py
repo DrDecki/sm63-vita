@@ -47,7 +47,9 @@ ANIMS = [('pendulum_arm', CLOCK + 'Pendelum Arm', [0], 1),
          ('clock_arrow', CLOCK + 'Clock Arrow', [0], 1),
          # C-8's painting of Wet-Dry World ("M2-Painting": its frame and picture),
          # not in the room's tiles (outside the Paintings folder)
-         ('m2_painting', 'Course Clips/M - Mini Courses/M2 - Wet Dry World/M2-Painting', [1], 1)]
+         ('m2_painting', 'Course Clips/M - Mini Courses/M2 - Wet Dry World/M2-Painting', [1], 1),
+         # C-4's three paintings of the Level Designer: a gold frame around black
+         ('ld_painting', 'Level Designer Painting Entrance', [0], 1)]
 # an atlas of its own, only loaded in C-1: its darkness ("C-1 Test Darkness", in
 # Front GFX), black see-through gradients, frames 1 to 7 as the castle is lit up
 # (frame 8 is empty), without the patch over the Star Coin door, drawn on its

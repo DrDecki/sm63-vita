@@ -228,7 +228,7 @@ bool ldeNew(void)
 	level.tiles = malloc(level.w * level.h * 2);
 	level.items = calloc(1, sizeof(LdeItem));
 	if (level.items)
-		level.items[0] = (LdeItem){ .type = 1, .x = 64, .y = 832, .text = strdup("0,0,Right") };
+		level.items[0] = (LdeItem){ .type = 1, .x = 64, .y = 800, .text = strdup("0,0,Right") };
 	if (!level.tiles || !level.items || !level.items[0].text) {
 		free(level.items);
 		level.items = NULL;
@@ -238,7 +238,7 @@ bool ldeNew(void)
 	level.itemCount = 1;
 	for (int x = 0; x < level.w; x++)
 		for (int y = 0; y < level.h; y++)
-			level.tiles[x * level.h + y] = y == level.h - 2 ? 101 : y == level.h - 1 ? 103 : LD_EMPTY_TILE;
+			level.tiles[x * level.h + y] = y == level.h - 3 ? 101 : y > level.h - 3 ? 103 : LD_EMPTY_TILE;
 	level.music = level.background = 1;
 	strcpy(level.name, "My Level");
 	open = true;

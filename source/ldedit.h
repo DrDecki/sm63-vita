@@ -25,7 +25,8 @@ typedef struct {
 	char name[LD_MAX_TEXT + 1];
 } LdeLevel;
 
-// _root.EraseLevel(): 50x30, two rows of ground, Mario's start, "My Level"
+// _root.EraseLevel(): 50x30, the ground, Mario's start, "My Level". A row
+// of earth more than the original's (asked for): it left a gap under the ground
 bool ldeNew(void);
 LdError ldeLoad(const char *code, size_t len);
 void ldeClose(void);

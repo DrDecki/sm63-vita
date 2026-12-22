@@ -16,6 +16,8 @@ int castleUpdate(Mario *m, bool up);
 // a painting that starts its course right away (StartNewCourse, no star
 // select) returns PAINTING_DIRECT + its Shine; castleDirectRoom() names the room
 #define PAINTING_DIRECT 1000
+// C-4's paintings: _root.StartLevelDesigner(num), the Level Designer's menu
+#define PAINTING_LEVELS 2000
 const char *castleDirectRoom(int course);
 bool castlePainting(void);
 // the course of the painting Mario is jumping into, 0 for none

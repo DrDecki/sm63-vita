@@ -37,6 +37,7 @@ static const SpriteFrame castle_frames[] = {
 	{28, -32, -32},
 	{29, -49, -51},
 	{30, -42, -32},
+	{31, -35, -35},
 };
 
 static const u16 castle_anim_pendulum_arm[] = {0};
@@ -52,6 +53,7 @@ static const u16 castle_anim_k1_cover[] = {27};
 static const u16 castle_anim_clock_picture[] = {28};
 static const u16 castle_anim_clock_arrow[] = {29};
 static const u16 castle_anim_m2_painting[] = {30};
+static const u16 castle_anim_ld_painting[] = {31};
 
 // gfx/c1dark.t3s
 static const SpriteFrame c1dark_frames[] = {

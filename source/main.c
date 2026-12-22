@@ -1129,7 +1129,7 @@ int main(void)
 					in = (MarioInput){0};
 				// the course is read ahead while Mario jumps into its painting
 				int pc = castlePaintingCourse();
-				if (pc > 0) {
+				if (pc > 0 && pc != PAINTING_LEVELS) {
 					char first[16];
 					firstRoom(pc, first, sizeof first);
 					const char *direct = castleDirectRoom(pc);
@@ -1446,6 +1446,22 @@ int main(void)
 			worldStartIris(); // ReturnToCastle: "StarIn"
 			ticks = 0;
 			bottomClear();
+			continue;
+		}
+		// the Level Designer Room's paintings: RemoveCourse(), gotoAndStop("LDMenu").
+		// Nothing is saved there either
+		if (inCastle && paintingDone && selectLevel == PAINTING_LEVELS) {
+			paintingDone = false;
+			selectLevel = 1;
+			castleExitReset();
+			worldFreeAll();
+			musicStop();
+			sfxLoop(SFX_FLUDD, false);
+			room = NULL;
+			bottomClear();
+			inCastle = false;
+			menuKeys = 0;
+			screen = leaveLevel(&marioSheet, "", false, &menuOk);
 			continue;
 		}
 		// a painting: _root.gotoCourseSelect(n) once Mario has jumped in
