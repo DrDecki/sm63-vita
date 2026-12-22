@@ -52,14 +52,21 @@ jobs:
           export PATH="/tmp/ciatools/bin:$PATH"
           cd "$GITHUB_WORKSPACE" && make cia
 
-      - name: Upload
+      - name: Upload .3dsx
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: sm63_3ds
-          path: |
-            sm63_3ds.3dsx
-            sm63_3ds.cia
+          name: sm63_3ds-3dsx
+          path: sm63_3ds.3dsx
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload .cia
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: sm63_3ds-cia
+          path: sm63_3ds.cia
           if-no-files-found: warn
           retention-days: 7
 
