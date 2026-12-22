@@ -1,7 +1,7 @@
 Changes since v1.1.0.
 
 - Level Designer, in Extras and behind the 5 Star Coin door in the castle. As in the original, with its tiles, items and settings, on two screens: the level is made on the bottom screen with the stylus and shown on the top one. It opens with 5 Star Coins on one of the save files, and some sets of tiles need more.
-- In a level tried from the Level Designer, SELECT goes straight back to it (BACKSPACE in the original), unless you gave SELECT to an action
+- In a level tried from the Level Designer, SELECT goes straight back to it (BACKSPACE in the original), unless you gave SELECT to an action.
 - Its levels use the codes of the PC version: a level made there can be played here, and the other way round. Codes come in from the keyboard, from QR codes (outer camera) or from `.txt` files in `/3ds/sm63_3ds/import/`, and go out as QR codes or to `/3ds/sm63_3ds/export/`. Up to 40 levels are kept. Big levels take many QR codes, the SD card is easier for those.
 - Not there yet: the flame throwers that the 2012 PC version added to its designer. They are left out of a level that has some. That version's Thwomps are there.
 - The ending film: Mario was missing from several shots and the tower was misplaced.
