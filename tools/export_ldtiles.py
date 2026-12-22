@@ -3,7 +3,7 @@
 From the original:
 - each tile's picture ("LD - Main Tile", the LDTile clip, frame n), cropped to
   what it draws (they go a few pixels past their 32x32 square) -> gfx/ldtiles/,
-  two atlases gfx/ldtiles0.t3s and ldtiles1.t3s;
+  the atlases gfx/ldtiles<k>.t3s;
 - each tile's collision, as LDAttachTile (DOMDocument, Layer 1 frame 4) builds
   it: that function is run as is by node (ld/attachtile.js) with mock layers,
   so the long lists of tile numbers are not copied by hand. Its polygons, and
@@ -16,6 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xflrender as X
 
 FIRST, LAST = 100, 760
+# the first tile of each atlas: as many as fit in 512x256 (tex3ds), so that a level
+# only takes the memory of the tile sets it uses
+SHEETS = [101, 255, 401, 555, 687]
 NS = '{http://ns.adobe.com/xfl/2008/}'
 
 
@@ -135,15 +138,8 @@ def main():
         if n == SWITCH_BLOCK:
             flags.append('LDT_SWITCH')
         rows.append((n, ids[0], ids[1], ' | '.join(flags) or '0'))
-    # two atlases, by tile number, each under ~900 000 pixels
     order = sorted(pics)
-    half, acc, split = sum(pics[n][2] for n in order) / 2, 0, len(order)
-    for i, n in enumerate(order):
-        acc += pics[n][2]
-        if acc > half:
-            split = i
-            break
-    sheets = (order[:split], order[split:])
+    sheets = [[n for n in order if a <= n < b] for a, b in zip(SHEETS, SHEETS[1:] + [LAST + 1])]
     slot = {}
     for k, lst in enumerate(sheets):
         with open(os.path.join(proj, 'gfx', f'ldtiles{k}.t3s'), 'w') as f:
@@ -158,6 +154,7 @@ def main():
         for m in masks:
             f.write('\t{' + ', '.join(f'0x{v:08x}' for v in m) + '},\n')
         f.write('};\n\n')
+        assert len(sheets) <= 5, 'LD_TILE_SHEETS'
         f.write(f'const LdTileInfo ldTileInfo[LD_TILE_LAST - LD_TILE_FIRST + 1] = {{\n')
         for n, s1, s2, fl in rows:
             sh, im = slot.get(n, (-1, -1))

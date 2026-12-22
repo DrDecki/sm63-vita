@@ -79,7 +79,7 @@ static float orangeCount;       // _root.OrangeBlockPLCount
 static int skipped;
 static int ticks;               // _root.LDount
 static float startXspeed, startYspeed;
-static C2D_SpriteSheet tileSheets[2], itemSheet;
+static C2D_SpriteSheet tileSheets[LD_TILE_SHEETS], itemSheet;
 
 static void freeSection(Section *s)
 {
@@ -95,7 +95,7 @@ static void freeSection(Section *s)
 
 static void freeSheets(void)
 {
-	for (int k = 0; k < 2; k++) {
+	for (int k = 0; k < LD_TILE_SHEETS; k++) {
 		if (tileSheets[k])
 			C2D_SpriteSheetFree(tileSheets[k]);
 		tileSheets[k] = NULL;
@@ -800,13 +800,19 @@ bool ldEnter(const Room *r)
 	}
 	ticks = 0;
 	bool ok = true;
-	for (int k = 0; k < 2; k++) {
-		if (!tileSheets[k]) {
+	bool uses[LD_TILE_SHEETS] = { false }; // by the whole level: they stay from section to section
+	for (int i = 0; i < level.w * level.h; i++) {
+		const LdTileInfo *t = ldTileOf(level.tiles[i]);
+		if (t->sheet >= 0)
+			uses[t->sheet] = true;
+	}
+	for (int k = 0; k < LD_TILE_SHEETS; k++) {
+		if (uses[k] && !tileSheets[k]) {
 			char path[40];
 			snprintf(path, sizeof path, "romfs:/gfx/ldtiles%d.t3x", k);
 			tileSheets[k] = C2D_SpriteSheetLoad(path);
 		}
-		ok &= tileSheets[k] != NULL;
+		ok &= !uses[k] || tileSheets[k];
 	}
 	if (cur->decorCount && !itemSheet)
 		itemSheet = C2D_SpriteSheetLoad("romfs:/gfx/lditems.t3x");

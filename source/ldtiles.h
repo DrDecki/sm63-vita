@@ -8,6 +8,7 @@
 #define LD_TILE_FIRST 100
 #define LD_TILE_LAST 760
 #define LD_TILE 32
+#define LD_TILE_SHEETS 5
 
 enum {
 	LDT_BACK = 1,    // drawn behind Mario (BackGFX), else in front (FrontGFX)
