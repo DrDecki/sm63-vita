@@ -56,6 +56,6 @@ Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were convert
 - Super Mario 63 by Runouw
 - 3DS port by Renalee5
 - HOME Menu icon by simoncadieux18
-- stb_vorbis (public domain), zstd (BSD), miniz tinfl (MIT)
+- stb_vorbis (public domain), zstd (BSD), miniz tinfl (MIT), quirc (ISC), QR Code generator by Project Nayuki (MIT)
 
 Mario and all related characters belong to Nintendo. This is a non-commercial fan project, not affiliated with Nintendo or Runouw.

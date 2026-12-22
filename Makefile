@@ -33,7 +33,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 TARGET		:=	sm63_3ds
 BUILD		:=	build
-SOURCES		:=	source
+SOURCES		:=	source source/qr
 DATA		:=	data
 INCLUDES	:=	include
 
