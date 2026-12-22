@@ -4217,13 +4217,8 @@ static const RoomBackground bg_2_2amidbg = {"2-2AMidBG", 320, 192, bg_2_2amidbg_
 
 // background "2-1MidBG" (its 2-1MidBGTint on frame 2, BGquality HIGH; session 45)
 static const RoomTile bg_2_1midbg_tiles[] = {
-	{"bg_2_1midbg_0_0", 0, 0, 0},
-	{"bg_2_1midbg_1_0", 256, 0, 0},
-	{"bg_2_1midbg_2_0", 512, 0, 0},
-	{"bg_2_1midbg_3_0", 768, 0, 0},
 	{"bg_2_1midbg_4_0", 1024, 0, 0},
 	{"bg_2_1midbg_5_0", 1280, 0, 0},
-	{"bg_2_1midbg_6_0", 1536, 0, 0},
 	{"bg_2_1midbg_0_1", 0, 256, 0},
 	{"bg_2_1midbg_1_1", 256, 256, 0},
 	{"bg_2_1midbg_2_1", 512, 256, 0},
@@ -4231,8 +4226,15 @@ static const RoomTile bg_2_1midbg_tiles[] = {
 	{"bg_2_1midbg_4_1", 1024, 256, 0},
 	{"bg_2_1midbg_5_1", 1280, 256, 0},
 	{"bg_2_1midbg_6_1", 1536, 256, 0},
+	{"bg_2_1midbg_0_2", 0, 512, 0},
+	{"bg_2_1midbg_1_2", 256, 512, 0},
+	{"bg_2_1midbg_2_2", 512, 512, 0},
+	{"bg_2_1midbg_3_2", 768, 512, 0},
+	{"bg_2_1midbg_4_2", 1024, 512, 0},
+	{"bg_2_1midbg_5_2", 1280, 512, 0},
+	{"bg_2_1midbg_6_2", 1536, 512, 0},
 };
-static const RoomBackground bg_2_1midbg = {"2-1MidBG", 886, 159, bg_2_1midbg_tiles, 14};
+static const RoomBackground bg_2_1midbg = {"2-1MidBG", 886, 415, bg_2_1midbg_tiles, 16};
 
 // background "3-BG"
 static const RoomTile bg_3_bg_tiles[] = {
