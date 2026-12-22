@@ -16,6 +16,10 @@ void menuClose(void);
 // has faded out, MENU_LEVEL for a Level Designer level (ldmenuCode()), -1 to quit,
 // else -2
 #define MENU_LEVEL 4
+// the Level Designer, on ldmenuSlot()'s level
+#define MENU_EDIT 5
+// the most Star Coins of a file (every one in debug mode): they open sets of tiles
+int menuStarCoins(void);
 int menuUpdate(u32 keysDown);
 void menuDraw(void);
 // the title screen is shown ("Press Start!")

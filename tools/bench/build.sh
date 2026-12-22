@@ -31,3 +31,8 @@ echo "$O/mov"
 gcc $F -DALL_SOURCES -c "$B/menubench.c" -o "$O/o/menubench.o"
 gcc -fsanitize=address,undefined -o "$O/men" $(for f in $SRC; do echo "$O/o/$(basename "$f" .c).o"; done) "$O/o/fakeall.o" "$O/o/shot.o" "$O/o/menubench.o" -lpng -lfreetype -lm -lpthread
 echo "$O/men"
+
+# the Level Designer alone (edbench.c)
+gcc $F -DALL_SOURCES -c "$B/edbench.c" -o "$O/o/edbench.o"
+gcc -fsanitize=address,undefined -o "$O/ed" $(for f in $SRC; do echo "$O/o/$(basename "$f" .c).o"; done) "$O/o/fakeall.o" "$O/o/shot.o" "$O/o/edbench.o" -lpng -lfreetype -lm -lpthread
+echo "$O/ed"

@@ -496,6 +496,18 @@ static void cover(void)
 		C2D_DrawRectSolid(0, 0, DEPTH, W, H, C2D_Color32(0, 0, 0, (u8)(black * 255)));
 }
 
+bool bottomBegin(void)
+{
+	if (wantConsole || !target || (console && osGetTime() < errorUntil))
+		return false;
+	toPictures();
+	dirty = 2; // for the next bottomDraw()
+	sig = 0;
+	C2D_TargetClear(target, C2D_Color32(0, 0, 0, 255));
+	C2D_SceneBegin(target);
+	return true;
+}
+
 void bottomDraw(BottomScreen s, const Mario *m)
 {
 	updateCover(s);

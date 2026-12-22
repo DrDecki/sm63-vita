@@ -80,4 +80,9 @@ void ldDraw(int layer, int camX, int camY, int viewW, int viewH);
 // tests): the number of items left out
 int ldSkipped(void);
 
+// song n, for the editor
+void ldSong(int n, const char **intro, const char **repeat);
+// background n's picture on a layer (room.h's BG_...), NULL: none; for the editor
+const RoomBackground *ldBackground(int n, int layer);
+
 #endif

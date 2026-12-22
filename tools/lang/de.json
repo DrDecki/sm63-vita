@@ -4002,5 +4002,497 @@
  {
   "en": "Not enough memory for this level",
   "de": "Nicht genug Speicher für dieses Level"
+ },
+ {
+  "en": "A level is 24 to 999 columns wide and 16 to 999 rows high.",
+  "de": "Ein Level ist 24 bis 999 Spalten breit und 16 bis 999 Zeilen hoch."
+ },
+ {
+  "en": "A: Import    B: Back",
+  "de": "A: Importieren    B: Zurück"
+ },
+ {
+  "en": "Acceleration",
+  "de": "Beschleunigung"
+ },
+ {
+  "en": "Airship",
+  "de": "Luftschiff"
+ },
+ {
+  "en": "Angle",
+  "de": "Winkel"
+ },
+ {
+  "en": "Background",
+  "de": "Hintergrund"
+ },
+ {
+  "en": "Black",
+  "de": "Schwarz"
+ },
+ {
+  "en": "Blue bricks",
+  "de": "Blaue Ziegel"
+ },
+ {
+  "en": "Bob-Omb Battlefield",
+  "de": "Bob-ombs Bombenberg"
+ },
+ {
+  "en": "Boss Fight 1",
+  "de": "Boss 1"
+ },
+ {
+  "en": "Boss Fight 2",
+  "de": "Boss 2"
+ },
+ {
+  "en": "Bowser Battle 1",
+  "de": "Bowser-Kampf 1"
+ },
+ {
+  "en": "Bowser Battle 2",
+  "de": "Bowser-Kampf 2"
+ },
+ {
+  "en": "Breakable blocks",
+  "de": "Zerbrechliche Blöcke"
+ },
+ {
+  "en": "Cave",
+  "de": "Höhle"
+ },
+ {
+  "en": "Chases Mario",
+  "de": "Verfolgt Mario"
+ },
+ {
+  "en": "Colour",
+  "de": "Farbe"
+ },
+ {
+  "en": "Columns, left",
+  "de": "Spalten, links"
+ },
+ {
+  "en": "Columns, right",
+  "de": "Spalten, rechts"
+ },
+ {
+  "en": "Copied to",
+  "de": "Kopiert nach"
+ },
+ {
+  "en": "Cuts are 600 pixels away from the ends and from each other.",
+  "de": "Schnitte brauchen 600 Pixel Abstand zum Rand und zueinander."
+ },
+ {
+  "en": "Desert",
+  "de": "Wüste"
+ },
+ {
+  "en": "Desert and Hills",
+  "de": "Wüste und Hügel"
+ },
+ {
+  "en": "Distance",
+  "de": "Abstand"
+ },
+ {
+  "en": "Distance, sideways",
+  "de": "Weg, seitlich"
+ },
+ {
+  "en": "Distance, up and down",
+  "de": "Weg, auf und ab"
+ },
+ {
+  "en": "Don't save",
+  "de": "Nicht speichern"
+ },
+ {
+  "en": "Edit",
+  "de": "Bearbeiten"
+ },
+ {
+  "en": "Enemies and objects",
+  "de": "Gegner und Objekte"
+ },
+ {
+  "en": "Evil bricks",
+  "de": "Böse Ziegel"
+ },
+ {
+  "en": "Export to SD",
+  "de": "Auf SD exportieren"
+ },
+ {
+  "en": "Facing",
+  "de": "Blickt nach"
+ },
+ {
+  "en": "Falling speed",
+  "de": "Falltempo"
+ },
+ {
+  "en": "Find %d Star Coins to open these tiles",
+  "de": "Finde %d Star Coins, um diese Teile zu öffnen"
+ },
+ {
+  "en": "Fire Castle",
+  "de": "Feuerschloss"
+ },
+ {
+  "en": "Fire Castle (Outside)",
+  "de": "Feuerschloss (draußen)"
+ },
+ {
+  "en": "Fire Field",
+  "de": "Feuerfeld"
+ },
+ {
+  "en": "First goes",
+  "de": "Zuerst nach"
+ },
+ {
+  "en": "First wait",
+  "de": "Erste Pause"
+ },
+ {
+  "en": "Grass",
+  "de": "Gras"
+ },
+ {
+  "en": "Grey bricks",
+  "de": "Graue Ziegel"
+ },
+ {
+  "en": "Height",
+  "de": "Höhe"
+ },
+ {
+  "en": "Hills and Clouds",
+  "de": "Hügel und Wolken"
+ },
+ {
+  "en": "Hills and Ocean",
+  "de": "Hügel und Meer"
+ },
+ {
+  "en": "Import from SD",
+  "de": "Von SD importieren"
+ },
+ {
+  "en": "Items",
+  "de": "Items"
+ },
+ {
+  "en": "Jungle",
+  "de": "Dschungel"
+ },
+ {
+  "en": "Leads to",
+  "de": "Führt nach"
+ },
+ {
+  "en": "Leave",
+  "de": "Verlassen"
+ },
+ {
+  "en": "Left",
+  "de": "Links"
+ },
+ {
+  "en": "Right",
+  "de": "Rechts"
+ },
+ {
+  "en": "Up",
+  "de": "Oben"
+ },
+ {
+  "en": "Down",
+  "de": "Unten"
+ },
+ {
+  "en": "Yes",
+  "de": "Ja"
+ },
+ {
+  "en": "No",
+  "de": "Nein"
+ },
+ {
+  "en": "Both sides",
+  "de": "Beide Seiten"
+ },
+ {
+  "en": "Red",
+  "de": "Rot"
+ },
+ {
+  "en": "Gold",
+  "de": "Gold"
+ },
+ {
+  "en": "Green",
+  "de": "Grün"
+ },
+ {
+  "en": "Cyan",
+  "de": "Cyan"
+ },
+ {
+  "en": "Blue",
+  "de": "Blau"
+ },
+ {
+  "en": "Purple",
+  "de": "Lila"
+ },
+ {
+  "en": "White",
+  "de": "Weiß"
+ },
+ {
+  "en": "Brown",
+  "de": "Braun"
+ },
+ {
+  "en": "Look",
+  "de": "Aussehen"
+ },
+ {
+  "en": "Mario's start can be moved, not erased.",
+  "de": "Marios Start lässt sich verschieben, nicht löschen."
+ },
+ {
+  "en": "Mirrored",
+  "de": "Gespiegelt"
+ },
+ {
+  "en": "More",
+  "de": "Mehr"
+ },
+ {
+  "en": "More (%d/%d)",
+  "de": "Mehr (%d/%d)"
+ },
+ {
+  "en": "Mushroom Kingdom",
+  "de": "Pilz-Königreich"
+ },
+ {
+  "en": "Music",
+  "de": "Musik"
+ },
+ {
+  "en": "Name",
+  "de": "Name"
+ },
+ {
+  "en": "New Level",
+  "de": "Neues Level"
+ },
+ {
+  "en": "No files yet. Put .txt files with a level's code in:",
+  "de": "Noch keine Dateien. Lege .txt-Dateien mit einem Level-Code hier ab:"
+ },
+ {
+  "en": "Nothing to set.",
+  "de": "Nichts einzustellen."
+ },
+ {
+  "en": "OK",
+  "de": "OK"
+ },
+ {
+  "en": "Out of memory.",
+  "de": "Zu wenig Speicher."
+ },
+ {
+  "en": "Platforms",
+  "de": "Plattformen"
+ },
+ {
+  "en": "Power",
+  "de": "Kraft"
+ },
+ {
+  "en": "Red bricks",
+  "de": "Rote Ziegel"
+ },
+ {
+  "en": "Redo",
+  "de": "Vor"
+ },
+ {
+  "en": "Rows, bottom",
+  "de": "Zeilen, unten"
+ },
+ {
+  "en": "Rows, top",
+  "de": "Zeilen, oben"
+ },
+ {
+  "en": "Sand",
+  "de": "Sand"
+ },
+ {
+  "en": "Save",
+  "de": "Speichern"
+ },
+ {
+  "en": "Save the changes?",
+  "de": "Änderungen speichern?"
+ },
+ {
+  "en": "Scenery",
+  "de": "Dekoration"
+ },
+ {
+  "en": "Seconds",
+  "de": "Sekunden"
+ },
+ {
+  "en": "Secret Course #1",
+  "de": "Geheimes Level 1"
+ },
+ {
+  "en": "Secret Course #2",
+  "de": "Geheimes Level 2"
+ },
+ {
+  "en": "Sees Mario from",
+  "de": "Sieht Mario ab"
+ },
+ {
+  "en": "Settings",
+  "de": "Optionen"
+ },
+ {
+  "en": "Share",
+  "de": "Teilen"
+ },
+ {
+  "en": "Shoots",
+  "de": "Schießt"
+ },
+ {
+  "en": "Show the place",
+  "de": "Ort zeigen"
+ },
+ {
+  "en": "Size",
+  "de": "Größe"
+ },
+ {
+  "en": "Size (%)",
+  "de": "Größe (%)"
+ },
+ {
+  "en": "Sky",
+  "de": "Himmel"
+ },
+ {
+  "en": "Snow",
+  "de": "Schnee"
+ },
+ {
+  "en": "Snow ledge",
+  "de": "Schneevorsprung"
+ },
+ {
+  "en": "Space",
+  "de": "Weltraum"
+ },
+ {
+  "en": "Speed",
+  "de": "Tempo"
+ },
+ {
+  "en": "Speed, sideways",
+  "de": "Tempo, seitlich"
+ },
+ {
+  "en": "Speed, up and down",
+  "de": "Tempo, auf und ab"
+ },
+ {
+  "en": "Start, sideways",
+  "de": "Start, seitlich"
+ },
+ {
+  "en": "Start, up and down",
+  "de": "Start, auf und ab"
+ },
+ {
+  "en": "Text",
+  "de": "Text"
+ },
+ {
+  "en": "There is no room for more items.",
+  "de": "Kein Platz für weitere Objekte."
+ },
+ {
+  "en": "Tiles",
+  "de": "Teile"
+ },
+ {
+  "en": "Touch the place it leads to.",
+  "de": "Berühre den Ort, zu dem es führt."
+ },
+ {
+  "en": "Turning speed",
+  "de": "Drehtempo"
+ },
+ {
+  "en": "Turns",
+  "de": "Dreht nach"
+ },
+ {
+  "en": "Underground",
+  "de": "Untergrund"
+ },
+ {
+  "en": "Undo",
+  "de": "Zurück"
+ },
+ {
+  "en": "Vanishes after",
+  "de": "Verschwindet nach"
+ },
+ {
+  "en": "Vanishes when touched",
+  "de": "Weg bei Berührung"
+ },
+ {
+  "en": "Volcano",
+  "de": "Vulkan"
+ },
+ {
+  "en": "Wait",
+  "de": "Pause"
+ },
+ {
+  "en": "Wait at the top",
+  "de": "Pause oben"
+ },
+ {
+  "en": "Wait between turns",
+  "de": "Pause zwischen Drehungen"
+ },
+ {
+  "en": "Wait on the ground",
+  "de": "Pause am Boden"
+ },
+ {
+  "en": "Waits for Mario",
+  "de": "Wartet auf Mario"
+ },
+ {
+  "en": "Width",
+  "de": "Breite"
  }
 ]

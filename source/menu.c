@@ -454,6 +454,16 @@ bool menuOpen(bool title)
 	return titleSheet && titleStarSheet && menuSheet;
 }
 
+int menuStarCoins(void)
+{
+	int most = 0;
+	readFiles();
+	for (int i = 0; i < 4; i++)
+		if (fileUsed[i] && fileCoins[i] > most)
+			most = fileCoins[i];
+	return debugEnabled ? 64 : most;
+}
+
 bool menuOpenLevels(const char *line)
 {
 	bool ok = menuOpen(false);
@@ -1056,6 +1066,9 @@ int menuUpdate(u32 down)
 			go(SCR_EXTRAS);
 		} else if (r == LDM_PLAY) {
 			result = MENU_LEVEL;
+			fadeOut = 1;
+		} else if (r == LDM_EDIT) {
+			result = MENU_EDIT;
 			fadeOut = 1;
 		}
 		break;

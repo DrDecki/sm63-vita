@@ -1,7 +1,12 @@
 --atlas -f rgba8888 -z auto
 ldodd/1.png
+ldodd/2.png
+ldodd/3.png
+ldodd/4.png
 ldodd/5.png
+ldodd/7.png
 ldodd/8.png
+ldodd/9.png
 ldodd/11.png
 ldodd/12.png
 ldodd/13.png
@@ -11,6 +16,15 @@ ldodd/16.png
 ldodd/17.png
 ldodd/18.png
 ldodd/19.png
+ldodd/20.png
+ldodd/21.png
+ldodd/22.png
+ldodd/23.png
+ldodd/24.png
+ldodd/25.png
+ldodd/26.png
+ldodd/27.png
+ldodd/37.png
 ldodd/38.png
 ldodd/39.png
 ldodd/43.png
@@ -40,6 +54,11 @@ ldodd/73.png
 ldodd/74.png
 ldodd/75.png
 ldodd/76.png
+ldodd/77.png
+ldodd/78.png
+ldodd/79.png
+ldodd/80.png
+ldodd/81.png
 ldodd/82.png
 ldodd/83.png
 ldodd/84.png

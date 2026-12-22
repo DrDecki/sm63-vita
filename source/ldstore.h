@@ -30,4 +30,12 @@ bool ldStoreDelete(int slot);
 // another code in a slot that is taken (the editor's)
 bool ldStoreReplace(int slot, const char *code, size_t len);
 
+// Levels from and to a PC: the .txt files put in import/ (found in the folder's own
+// list, never by a name out of a level), and export/levelNN.txt, with the level's number
+#define LDS_IMPORTS 60
+#define LDS_FILE 64
+int ldStoreImports(char names[LDS_IMPORTS][LDS_FILE]); // how many; makes the folder
+char *ldStoreImport(const char *name, size_t *len);    // as ldStoreRead()
+bool ldStoreExport(int slot, const char *code, size_t len);
+
 #endif

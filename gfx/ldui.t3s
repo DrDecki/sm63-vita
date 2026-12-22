@@ -1,0 +1,20 @@
+--atlas -f rgba8888 -z auto
+ldui/arrow.png
+ldui/eraser.png
+ldui/close.png
+ldui/play.png
+ldui/kind0.png
+ldui/kind1.png
+ldui/kind2.png
+ldui/tab0.png
+ldui/tab1.png
+ldui/tab2.png
+ldui/tab3.png
+ldui/tab4.png
+ldui/tab5.png
+ldui/tab6.png
+ldui/tab7.png
+ldui/tab8.png
+ldui/tab9.png
+ldui/tab10.png
+ldui/tab11.png

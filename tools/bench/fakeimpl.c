@@ -356,6 +356,9 @@ const char *selectCourseName(int n) { return "course"; }
 // the keyboard: KBD's text
 void swkbdInit(SwkbdState *s, int type, int buttons, int max) { s->max = max; }
 void swkbdSetHintText(SwkbdState *s, const char *t) { }
+void swkbdSetInitialText(SwkbdState *s, const char *t) { }
+void swkbdSetFeatures(SwkbdState *s, u32 f) { }
+void swkbdSetNumpadKeys(SwkbdState *s, int l, int r) { }
 void swkbdSetValidation(SwkbdState *s, int a, int b, int c) { }
 SwkbdButton swkbdInputText(SwkbdState *s, char *out, size_t size)
 {

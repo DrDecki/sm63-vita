@@ -71,7 +71,9 @@ int main(void)
 				size_t len = 0;
 				const char *c = ldmenuCode(&len);
 				printf("result %d, level of %zu bytes: %.12s\n", r, r == MENU_LEVEL ? len : 0, r == MENU_LEVEL ? c : "");
-				if (r == MENU_LEVEL) {
+				if (r == MENU_EDIT)
+					printf("edit %d, %d Star Coins\n", ldmenuSlot(), menuStarCoins());
+				if (r >= MENU_LEVEL) {
 					menuClose();
 					menuOpenLevels("Level complete!");
 				}

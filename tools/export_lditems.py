@@ -23,11 +23,11 @@ FRONT_BACK = {40, 41, 42, *range(28, 37), *range(102, 106), 108, *range(110, 119
               *range(129, 138), 144, 145}                       # ItemFrontGFXBack(), and the pipes
 
 
-def picture(x, n, out):
+def picture(x, n, out, clip='LDItem', entities=False):
     rec = cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None)
-    r = X.Renderer(x)
+    r = X.Renderer(x, skip_entities=not entities)
     r.origin = (1, 1, 0, 0)
-    r.symbol(cairo.Context(rec), x.linkage['LDItem'], n - 1)
+    r.symbol(cairo.Context(rec), x.linkage[clip], n - 1)
     x0, y0, w, h = rec.ink_extents()
     if w <= 0 or h <= 0:
         return None
@@ -83,7 +83,13 @@ def main():
     odd, oddNames = [], []
     os.makedirs(os.path.join(proj, 'gfx', 'ldodd'), exist_ok=True)
     for n in ODD:
-        p = picture(x, n, os.path.join(proj, 'gfx', 'ldodd', f'{n}.png'))
+        p = picture(x, n, os.path.join(proj, 'gfx', 'ldodd', f'{n}.png'), entities=True)
+        if p and n == 1:  # Mario's start: without the pale box behind him
+            from PIL import Image
+            f = os.path.join(proj, 'gfx', 'ldodd', '1.png')
+            im = Image.open(f).convert('RGBA')
+            im.putdata([(0, 0, 0, 0) if c == (255, 255, 255, 51) else c for c in im.getdata()])
+            im.save(f)
         if p:
             odd.append((n, len(oddNames), p))
             oddNames.append(f'ldodd/{n}.png')
@@ -93,6 +99,28 @@ def main():
                 Image.open(f).crop((0, p[3] // 2, p[2], p[3] // 2 + 8)).save(f)
     with open(os.path.join(proj, 'gfx', 'ldodd.t3s'), 'w') as f:
         f.write('--atlas -f rgba8888 -z auto\n' + '\n'.join(oddNames) + '\n')
+    # the palette's boxes ("LDSBItem", on their grey), 32x32: the editor's
+    icons = []
+    os.makedirs(os.path.join(proj, 'gfx', 'ldicons'), exist_ok=True)
+    for n in range(1, 146):
+        f = os.path.join(proj, 'gfx', 'ldicons', f'{n}.png')
+        if 45 <= n <= 50 or 85 <= n <= 100:  # nothing there
+            continue
+        if picture(x, n if n != 44 else 85, f, 'LDSBItem', True):
+            from PIL import Image
+            im = Image.open(f)
+            im.crop(((im.width - 32) // 2, (im.height - 32) // 2, (im.width - 32) // 2 + 32, (im.height - 32) // 2 + 32)).save(f)
+            icons.append(n)
+    # 44 came with the 2012 version: the Thwomp of 9-06 on the empty box
+    from PIL import Image
+    f = os.path.join(proj, 'gfx', 'ldicons', '44.png')
+    t = Image.open(os.path.join(xfl, 'LIBRARY', 'Enemies', 'Normal', 'G-Z', 'Thwomps', 'MPA Thwomp.png')).convert('RGBA')
+    t.thumbnail((28, 28))
+    im = Image.open(f).convert('RGBA')
+    im.alpha_composite(t, ((32 - t.width) // 2, (32 - t.height) // 2))
+    im.save(f)
+    with open(os.path.join(proj, 'gfx', 'ldicons.t3s'), 'w') as f:
+        f.write('--atlas -f rgba8888 -z auto\n' + ''.join(f'ldicons/{n}.png\n' for n in icons))
     with open(os.path.join(proj, 'gfx', 'lditems.t3s'), 'w') as f:
         f.write('--atlas -f rgba8888 -z auto\n' + '\n'.join(names) + '\n')
     with open(os.path.join(proj, 'source', 'lditems_data.c'), 'w') as f:
@@ -108,7 +136,8 @@ def main():
         f.write('\nconst LdItemInfo ldOddInfo[] = {\n')
         for n, img, p in odd:
             f.write(f'\t{{{n}, {img}, {p[0]}, {p[1]}, {p[2]}, {p[3]}, LDI_BACK, LDI_ODD, NULL}},\n')
-        f.write('};\nconst int ldOddInfoCount = sizeof(ldOddInfo) / sizeof(ldOddInfo[0]);\n')
+        f.write('};\n\nconst int8_t ldIcons[LDI_TYPES] = {' + ', '.join(str(icons.index(n) if n in icons else -1) for n in range(146)) + '};')
+        f.write('\nconst int ldOddInfoCount = sizeof(ldOddInfo) / sizeof(ldOddInfo[0]);\n')
         scan_rooms.init(xfl)
         cid, ox, oy, tiles = export_rooms.export_background(proj, 'LD-CastleLavaCloseBG')
         f.write(f'\nstatic const RoomTile lava_tiles[] = {{\n' + ''.join(f'\t{{"{t}", {tx}, {ty}, 0}},\n' for t, tx, ty in tiles) + '};\n'

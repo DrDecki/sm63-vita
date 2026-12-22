@@ -33,6 +33,9 @@ void bottomClear(void);
 // inside C3D_FrameBegin / C3D_FrameEnd; nothing while the console is shown.
 // m: Mario in a course (BOTTOM_HUD), else NULL
 void bottomDraw(BottomScreen s, const Mario *m);
+// instead of bottomDraw(): the screen is the caller's to draw this frame (the Level
+// Designer); false while the console is on it
+bool bottomBegin(void);
 // before bottomDraw(): the top screen's cover this frame, black and white (0 to
 // 1), shown over the bottom screen too (it fades in more slowly when the top
 // screen jumps from covered to clear)

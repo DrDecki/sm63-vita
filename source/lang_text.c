@@ -1603,6 +1603,12 @@ const LangText langTexts[] = {
 		"Una brezza gelida attraversa il castello.  Perché? Perché hai sbloccato una Porta verso un Nuovo Livello Ghiacciato.",
 		"Eine kalte Brise weht durch das Schloss.  Warum? Weil du eine Tür zu einem frostigen neuen Level geöffnet hast.",
 	} },
+	{ "A level is 24 to 999 columns wide and 16 to 999 rows high.", {
+		"Un niveau fait 24 à 999 colonnes de large et 16 à 999 lignes de haut.",
+		"Un nivel tiene de 24 a 999 columnas de ancho y de 16 a 999 filas de alto.",
+		"Un livello ha da 24 a 999 colonne e da 16 a 999 righe.",
+		"Ein Level ist 24 bis 999 Spalten breit und 16 bis 999 Zeilen hoch.",
+	} },
 	{ "A platform has appeareed.", {
 		"Une plateforme est apparue.",
 		"Ha aparecido una plataforma.",
@@ -1627,6 +1633,12 @@ const LangText langTexts[] = {
 		"A: Ferma",
 		"A: Anhalten",
 	} },
+	{ "A: Import    B: Back", {
+		"A : Importer    B : Retour",
+		"A: Importar    B: Atrás",
+		"A: Importa    B: Indietro",
+		"A: Importieren    B: Zurück",
+	} },
 	{ "A: change   X: clear   Y: defaults   B: back", {
 		"A : changer  X : vider  Y : défaut  B : retour",
 		"A: cambiar  X: quitar  Y: original  B: volver",
@@ -1645,11 +1657,23 @@ const LangText langTexts[] = {
 		"Sopra c'è scritto POWER....",
 		"Darüber steht POWER....",
 	} },
+	{ "Acceleration", {
+		"Accélération",
+		"Aceleración",
+		"Accelerazione",
+		"Beschleunigung",
+	} },
 	{ "After all these years, I finally see you again.", {
 		"Après toutes ces années, je te revois enfin.",
 		"Después de todos estos años, por fin vuelvo a verte.",
 		"Dopo tutti questi anni, finalmente ti rivedo.",
 		"Nach all den Jahren sehe ich dich endlich wieder.",
+	} },
+	{ "Airship", {
+		"Vaisseau volant",
+		"Barco volador",
+		"Nave volante",
+		"Luftschiff",
 	} },
 	{ "All you can see is a small outline for the doorframe...", {
 		"On ne voit que le contour de l'encadrement de la porte...",
@@ -1710,6 +1734,12 @@ const LangText langTexts[] = {
 		"¡¡¡Y tú me acabas de salvar!!!",
 		"E mi hai appena salvato!!!",
 		"Und du hast mich gerade gerettet!!!",
+	} },
+	{ "Angle", {
+		"Angle",
+		"Ángulo",
+		"Angolo",
+		"Winkel",
 	} },
 	{ "Another Room has opened in the Castle!", {
 		"Une autre salle s'est ouverte dans le château !",
@@ -1795,6 +1825,12 @@ const LangText langTexts[] = {
 		"Indietro",
 		"Zurück",
 	} },
+	{ "Background", {
+		"Fond",
+		"Fondo",
+		"Sfondo",
+		"Hintergrund",
+	} },
 	{ "Basement Shine Sprite", {
 		"Le Soleil du sous-sol",
 		"El Sol del sótano",
@@ -1849,11 +1885,35 @@ const LangText langTexts[] = {
 		"Big Boo: Muahaha! Benvenuto nella mia Villa, Mario.  Sali pure sul mio Balcone, SE CI RIESCI!!  Ho chiuso a chiave tutte le porte che voi \"umani\" dovete usare per salire sul mio balcone. MUAHHAAHA!",
 		"Big Buu Huu: Muahaha! Willkommen in meiner Villa, Mario.  Komm doch hoch auf meinen Balkon, WENN DU ES SCHAFFST!!  Ich habe alle Türen abgeschlossen, die ihr \"Menschen\" braucht, um auf meinen Balkon zu kommen. MUAHHAAHA!",
 	} },
+	{ "Black", {
+		"Noir",
+		"Negro",
+		"Nero",
+		"Schwarz",
+	} },
 	{ "Blast off to the Lonely Mushroom", {
 		"Décollage vers le champignon solitaire",
 		"Despega hacia el champiñón solitario",
 		"Decolla verso il Fungo Solitario",
 		"Abflug zum einsamen Pilz",
+	} },
+	{ "Blue", {
+		"Bleu",
+		"Azul",
+		"Blu",
+		"Blau",
+	} },
+	{ "Blue bricks", {
+		"Briques bleues",
+		"Ladrillos azules",
+		"Mattoni blu",
+		"Blaue Ziegel",
+	} },
+	{ "Bob-Omb Battlefield", {
+		"Bataille de Bob-omb",
+		"Campo de batalla Bob-omb",
+		"Battaglia di Bob-ombe",
+		"Bob-ombs Bombenberg",
 	} },
 	{ "Bob-Omb Battlefield:\n(Course #1)", {
 		"Bataille de Bob-omb :\n(Niveau n° 1)",
@@ -1915,6 +1975,18 @@ const LangText langTexts[] = {
 		"Trappola di Bowser 2",
 		"Bowsers Falle 2",
 	} },
+	{ "Boss Fight 1", {
+		"Boss 1",
+		"Jefe 1",
+		"Boss 1",
+		"Boss 1",
+	} },
+	{ "Boss Fight 2", {
+		"Boss 2",
+		"Jefe 2",
+		"Boss 2",
+		"Boss 2",
+	} },
 	{ "Boss Theme", {
 		"Thème du boss",
 		"Tema del jefe",
@@ -1926,6 +1998,24 @@ const LangText langTexts[] = {
 		"Unas luces verdes y doradas centellean al otro lado de esta puerta, pero algo te impide abrirla.",
 		"Luci Verdi e Dorate brillano dall'altro lato di questa porta, però qualcosa ti impedisce di aprirla.",
 		"Grüne und goldene Lichter schimmern auf der anderen Seite dieser Tür, doch irgendetwas hindert dich daran, sie zu öffnen.",
+	} },
+	{ "Both sides", {
+		"Des deux côtés",
+		"Ambos lados",
+		"Entrambi i lati",
+		"Beide Seiten",
+	} },
+	{ "Bowser Battle 1", {
+		"Combat de Bowser 1",
+		"Batalla con Bowser 1",
+		"Battaglia con Bowser 1",
+		"Bowser-Kampf 1",
+	} },
+	{ "Bowser Battle 2", {
+		"Combat de Bowser 2",
+		"Batalla con Bowser 2",
+		"Battaglia con Bowser 2",
+		"Bowser-Kampf 2",
 	} },
 	{ "Bowser was just about to experiment on me!  I'm so glad I could get away before I get mutated...", {
 		"Bowser allait faire des expériences sur moi !  Je suis si content d'avoir pu m'échapper avant d'être muté...",
@@ -2383,6 +2473,18 @@ const LangText langTexts[] = {
 		"La Trappola di Bowser",
 		"Bowsers Falle",
 	} },
+	{ "Breakable blocks", {
+		"Blocs cassables",
+		"Bloques rompibles",
+		"Blocchi fragili",
+		"Zerbrechliche Blöcke",
+	} },
+	{ "Brown", {
+		"Marron",
+		"Marrón",
+		"Marrone",
+		"Braun",
+	} },
 	{ "Buried deep in the upper mountains of Snowman's Land lies an Igloo;  it may be small on the outside, but inside, ... well, that's a secret.", {
 		"Enfoui en haut des montagnes du Royaume des Neiges se trouve un igloo ;  il est peut-être petit de l'extérieur, mais à l'intérieur, ... eh bien, c'est un secret.",
 		"En lo más profundo de las montañas de la Tierra del Muñeco de Nieve hay un iglú;  puede que por fuera sea pequeño, pero por dentro... bueno, eso es un secreto.",
@@ -2575,11 +2677,23 @@ const LangText langTexts[] = {
 		"Stella Segreta del Castello:\nIsola Tropicale",
 		"Geheimer Stern des Schlosses:\nTropeninsel",
 	} },
+	{ "Cave", {
+		"Grotte",
+		"Cueva",
+		"Grotta",
+		"Höhle",
+	} },
 	{ "Cave-in Ahead", {
 		"Éboulement devant",
 		"Derrumbe más adelante",
 		"Frana più avanti",
 		"Achtung, Einsturz",
+	} },
+	{ "Chases Mario", {
+		"Poursuit Mario",
+		"Persigue a Mario",
+		"Insegue Mario",
+		"Verfolgt Mario",
 	} },
 	{ "Cheats: A changes, L/R/Left/Right pick, B back, X rooms", {
 		"Triches : A change, L/R/Gauche/Droite choisit, B retour, X salles",
@@ -2605,6 +2719,24 @@ const LangText langTexts[] = {
 		"Raccogli le 8 Monete Rosse",
 		"Sammle die 8 Roten Münzen",
 	} },
+	{ "Colour", {
+		"Couleur",
+		"Color",
+		"Colore",
+		"Farbe",
+	} },
+	{ "Columns, left", {
+		"Colonnes, gauche",
+		"Columnas, izq.",
+		"Colonne, sinistra",
+		"Spalten, links",
+	} },
+	{ "Columns, right", {
+		"Colonnes, droite",
+		"Columnas, der.",
+		"Colonne, destra",
+		"Spalten, rechts",
+	} },
 	{ "Confucius says: \"Good things happen to those who wait.\"", {
 		"Confucius a dit : « Tout vient à point à qui sait attendre. »",
 		"Confucio dice: \"Las cosas buenas les llegan a quienes saben esperar.\"",
@@ -2629,6 +2761,12 @@ const LangText langTexts[] = {
 		"Comandi",
 		"Steuerung",
 	} },
+	{ "Copied to", {
+		"Copié dans",
+		"Copiado en",
+		"Copiato in",
+		"Kopiert nach",
+	} },
 	{ "Course: %s", {
 		"Niveau : %s",
 		"Nivel: %s",
@@ -2646,6 +2784,18 @@ const LangText langTexts[] = {
 		"Estás en: Sala del pozo\n<- Sala de entrada\n-> Abismo sin fondo\nV Sala lateral\n^ Cueva Laberinto Brumosa superior",
 		"Ti trovi in: Sala del Pozzo\n<- Sala d'Ingresso\n-> Pozzo senza Fondo\nV Sala Laterale\n^ Grotta Labirinto Superiore",
 		"Du bist hier: Grubenraum\n<- Eingangsraum\n-> Bodenlose Grube\nV Seitenraum\n^ Obere Grüne Giftgrotte",
+	} },
+	{ "Cuts are 600 pixels away from the ends and from each other.", {
+		"Les coupures sont à 600 pixels des bords et les unes des autres.",
+		"Los cortes van a 600 píxeles de los bordes y entre sí.",
+		"I tagli vanno a 600 pixel dai bordi e tra loro.",
+		"Schnitte brauchen 600 Pixel Abstand zum Rand und zueinander.",
+	} },
+	{ "Cyan", {
+		"Cyan",
+		"Cian",
+		"Ciano",
+		"Cyan",
 	} },
 	{ "D-Pad Down", {
 		"Croix Bas",
@@ -2719,6 +2869,18 @@ const LangText langTexts[] = {
 		"Cancellare questo livello?",
 		"Dieses Level löschen?",
 	} },
+	{ "Desert", {
+		"Désert",
+		"Desierto",
+		"Deserto",
+		"Wüste",
+	} },
+	{ "Desert and Hills", {
+		"Désert et collines",
+		"Desierto y colinas",
+		"Deserto e colline",
+		"Wüste und Hügel",
+	} },
 	{ "Did you know that by pressing X, you can preform a Spin Attack?", {
 		"Tu savais qu'en appuyant sur X, tu peux faire une attaque toupie ?",
 		"¿Sabías que pulsando X puedes hacer un Ataque Giratorio?",
@@ -2743,6 +2905,24 @@ const LangText langTexts[] = {
 		"Lo sapevi che toccando Fiamme o Lava rimbalzi altissimo?  Beh, probabilmente sì, visto che sei su questa piattaforma in un Castello Infuocato, sopra un Mare di Lava largo 100 miglia!",
 		"Wusstest du, dass du von Flammen oder Lava richtig hoch hochspringst?  Na ja, das weißt du wohl schon, denn du stehst auf dieser Plattform in einem Feuerschloss über einem 100 Meilen breiten Lavameer!",
 	} },
+	{ "Distance", {
+		"Distance",
+		"Distancia",
+		"Distanza",
+		"Abstand",
+	} },
+	{ "Distance, sideways", {
+		"Distance, côtés",
+		"Distancia, lados",
+		"Distanza, lati",
+		"Weg, seitlich",
+	} },
+	{ "Distance, up and down", {
+		"Distance, haut-bas",
+		"Distancia, vertical",
+		"Distanza, su e giù",
+		"Weg, auf und ab",
+	} },
 	{ "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that wheterh or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?", {
 		"Si je sais où est le secret de la montagne ?  Eh bien, c'est un secret ; c'est même tellement secret que le fait que je le sache ou non est aussi un secret !  Au fait, cette discussion doit aussi rester secrète... Compris ?",
 		"¿Que si sé dónde está el Secreto de la montaña?  Bueno, eso es un secreto; de hecho, es tan secreto que ¡si lo sé o no también es un secreto!  Por cierto, esta conversación también debe mantenerse en secreto... ¿Entendido?",
@@ -2766,6 +2946,18 @@ const LangText langTexts[] = {
 		"¡No mires abajo!",
 		"Non Guardare Giù!",
 		"Nicht nach unten schauen!",
+	} },
+	{ "Don't save", {
+		"Ne pas enregistrer",
+		"No guardar",
+		"Non salvare",
+		"Nicht speichern",
+	} },
+	{ "Down", {
+		"Bas",
+		"Abajo",
+		"Giù",
+		"Unten",
 	} },
 	{ "Down (dive)", {
 		"Bas (plonger)",
@@ -2971,6 +3163,12 @@ const LangText langTexts[] = {
 		"Eddie: Mario, dobbiamo sbrigarci a prendere abbastanza Soli Custodi per spezzare l'incantesimo e raggiungere la Stella Lancio!!",
 		"Eddie: Mario, wir müssen uns beeilen und genug Insignien der Sonne holen, um den Zauber zu brechen und den Schleuderstern zu erreichen!!",
 	} },
+	{ "Edit", {
+		"Modifier",
+		"Editar",
+		"Modifica",
+		"Bearbeiten",
+	} },
 	{ "Emergency Exit", {
 		"Sortie de secours",
 		"Salida de emergencia",
@@ -2982,6 +3180,12 @@ const LangText langTexts[] = {
 		"Escalera infinita",
 		"Scale Infinite",
 		"Endlose Treppe",
+	} },
+	{ "Enemies and objects", {
+		"Ennemis et objets",
+		"Enemigos y objetos",
+		"Nemici e oggetti",
+		"Gegner und Objekte",
 	} },
 	{ "Enter a Code", {
 		"Entrer un code",
@@ -2995,17 +3199,41 @@ const LangText langTexts[] = {
 		"Da quando Bowser ha attaccato il Castello, ha fatto scappare tutti i Toad.......",
 		"Seit Bowser das Schloss angegriffen hat, hat er alle Toads verscheucht.......",
 	} },
+	{ "Evil bricks", {
+		"Briques du mal",
+		"Ladrillos malvados",
+		"Mattoni malvagi",
+		"Böse Ziegel",
+	} },
 	{ "Excavating the 8 Red Coins", {
 		"Déterre les 8 pièces rouges",
 		"Excavando las 8 monedas rojas",
 		"Scavando le 8 Monete Rosse",
 		"Ausgrabung der 8 Roten Münzen",
 	} },
+	{ "Export to SD", {
+		"Exporter sur la SD",
+		"Exportar a la SD",
+		"Esporta su SD",
+		"Auf SD exportieren",
+	} },
 	{ "FLUDD", {
 		"J.E.T.",
 		"ACUAC",
 		"SPLAC",
 		"Dreckweg",
+	} },
+	{ "Facing", {
+		"Regarde vers",
+		"Mira hacia",
+		"Guarda verso",
+		"Blickt nach",
+	} },
+	{ "Falling speed", {
+		"Vitesse de chute",
+		"Velocidad de caída",
+		"Velocità di caduta",
+		"Falltempo",
 	} },
 	{ "File %c is new\n", {
 		"Le fichier %c est nouveau\n",
@@ -3025,6 +3253,12 @@ const LangText langTexts[] = {
 		"Selezione File",
 		"Dateiauswahl",
 	} },
+	{ "Find %d Star Coins to open these tiles", {
+		"Trouve %d Star Coins pour ouvrir ces tuiles",
+		"Consigue %d Star Coins para abrir estas piezas",
+		"Trova %d Star Coin per aprire queste tessere",
+		"Finde %d Star Coins, um diese Teile zu öffnen",
+	} },
 	{ "Find 5 Star Coins to open it", {
 		"Trouve 5 Star Coins pour l'ouvrir",
 		"Consigue 5 Star Coins para abrirlo",
@@ -3042,6 +3276,36 @@ const LangText langTexts[] = {
 		"Encuentra la poza escondida en la Cueva Laberinto Brumosa y recupera el Sol.",
 		"Trova la piscina nascosta nella Grotta Labirinto e recupera il Sole Custode.",
 		"Finde das in der Grünen Giftgrotte versteckte Becken und hol die Insignie der Sonne.",
+	} },
+	{ "Fire Castle", {
+		"Château de feu",
+		"Castillo de fuego",
+		"Castello di fuoco",
+		"Feuerschloss",
+	} },
+	{ "Fire Castle (Outside)", {
+		"Château de feu (dehors)",
+		"Castillo de fuego (fuera)",
+		"Castello di fuoco (fuori)",
+		"Feuerschloss (draußen)",
+	} },
+	{ "Fire Field", {
+		"Plaine de feu",
+		"Campo de fuego",
+		"Campo di fuoco",
+		"Feuerfeld",
+	} },
+	{ "First goes", {
+		"Va d'abord",
+		"Primero va",
+		"Prima va",
+		"Zuerst nach",
+	} },
+	{ "First wait", {
+		"Première attente",
+		"Primera espera",
+		"Prima attesa",
+		"Erste Pause",
 	} },
 	{ "Five Silver Stars are hidden around this place... Now to find them....", {
 		"Cinq étoiles d'argent sont cachées par ici... Reste à les trouver....",
@@ -3127,11 +3391,35 @@ const LangText langTexts[] = {
 		"Vai a destra ed esplora quella striscia di fianco di montagna montagnoso!",
 		"Geh nach rechts und erkunde diesen schmalen, bergigen Berghang!",
 	} },
+	{ "Gold", {
+		"Or",
+		"Oro",
+		"Oro",
+		"Gold",
+	} },
+	{ "Grass", {
+		"Herbe",
+		"Hierba",
+		"Erba",
+		"Gras",
+	} },
 	{ "Great! You now have enough Shine Sprites to access the last room of the Basement!  Hopefully Bowser is hiding in there.", {
 		"Super ! Tu as maintenant assez de Soleils pour accéder à la dernière salle du sous-sol !  Avec un peu de chance, Bowser s'y cache.",
 		"¡Genial! ¡Ya tienes Soles suficientes para entrar en la última sala del sótano!  Ojalá Bowser se esconda allí.",
 		"Ottimo! Ora hai abbastanza Soli Custodi per entrare nell'ultima stanza del Seminterrato!  Speriamo che Bowser si nasconda lì.",
 		"Super! Jetzt hast du genug Insignien der Sonne für den letzten Raum im Keller!  Hoffentlich versteckt sich Bowser dort.",
+	} },
+	{ "Green", {
+		"Vert",
+		"Verde",
+		"Verde",
+		"Grün",
+	} },
+	{ "Grey bricks", {
+		"Briques grises",
+		"Ladrillos grises",
+		"Mattoni grigi",
+		"Graue Ziegel",
 	} },
 	{ "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with Minus)", {
 		"Ha ha ! Tu ne verras jamais ce qui t'attend ! (Essaie d'éloigner la caméra avec Moins)",
@@ -3193,6 +3481,12 @@ const LangText langTexts[] = {
 		"Eh, sei caduto nella mia trappola. Se vuoi questo Sole Custode dovrai buttarmi giù da questa piattaforma.",
 		"Heh, du bist in meine Falle getappt. Wenn du diese Insignie der Sonne willst, musst du mich von dieser Plattform werfen.",
 	} },
+	{ "Height", {
+		"Hauteur",
+		"Alto",
+		"Altezza",
+		"Höhe",
+	} },
 	{ "Hello, %s", {
 		"Bonjour, %s",
 		"Hola, %s",
@@ -3216,6 +3510,18 @@ const LangText langTexts[] = {
 		"Récord:  %d",
 		"Record:  %d",
 		"Rekord:  %d",
+	} },
+	{ "Hills and Clouds", {
+		"Collines et nuages",
+		"Colinas y nubes",
+		"Colline e nuvole",
+		"Hügel und Wolken",
+	} },
+	{ "Hills and Ocean", {
+		"Collines et océan",
+		"Colinas y océano",
+		"Colline e oceano",
+		"Hügel und Meer",
 	} },
 	{ "Hint: Press Z in the air to ground pound!", {
 		"Astuce : appuie sur Z en l'air pour faire une charge au sol !",
@@ -3499,6 +3805,12 @@ const LangText langTexts[] = {
 		"Se tocchi un cuore rotante a grande velocità, ti cura...  Anzi, è meglio delle monete, perché non finisce mai.",
 		"Wenn du ein sich drehendes Herz schnell berührst, heilt es dich...  Es ist sogar besser als Münzen, denn es geht nie aus.",
 	} },
+	{ "Import from SD", {
+		"Importer de la SD",
+		"Importar de la SD",
+		"Importa da SD",
+		"Von SD importieren",
+	} },
 	{ "In this land, Goomba's and Bob-Ombs have always been rivals.  Ontop of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?", {
 		"Dans ce pays, Goombas et Bob-ombs ont toujours été rivaux.  Au sommet du mont Bob-omb, le Roi attend les challengers, mais les Goombas n'ont jamais été assez forts.  Es-tu prêt à risquer un combat contre le Roi Bob-omb ?",
 		"En esta tierra, los Goombas y los Bob-ombs siempre han sido rivales.  En lo alto del Monte Bob-omb, el Rey espera a cualquier aspirante, pero los Goombas nunca han sido lo bastante fuertes.  ¿Te atreves a arriesgarte a luchar contra el Rey Bob-omb?",
@@ -3631,6 +3943,12 @@ const LangText langTexts[] = {
 		"È un po' triste...",
 		"Es ist irgendwie traurig...",
 	} },
+	{ "Items", {
+		"Objets",
+		"Objetos",
+		"Oggetti",
+		"Items",
+	} },
 	{ "Jump", {
 		"Sauter",
 		"Saltar",
@@ -3642,6 +3960,12 @@ const LangText langTexts[] = {
 		"¡Métete en el cañón y despega! (Pista: Hay un secreto escondido justo encima)",
 		"Salta nel cannone e decolla! (Suggerimento: C'è un segreto nascosto proprio in alto)",
 		"Spring in die Kanone und heb ab! (Tipp: Direkt darüber ist ein Geheimnis versteckt)",
+	} },
+	{ "Jungle", {
+		"Jungle",
+		"Jungla",
+		"Giungla",
+		"Dschungel",
 	} },
 	{ "Just 1 more Shine Sprite before Bowser's spell on the Endless Staircase is broken!", {
 		"Plus qu'un Soleil avant que le sort de Bowser sur l'escalier sans fin soit brisé !",
@@ -3889,6 +4213,24 @@ const LangText langTexts[] = {
 		"Koopa: Chi c'è laggiù?",
 		"Koopa: Wer ist das da drüben?",
 	} },
+	{ "Leads to", {
+		"Mène à",
+		"Lleva a",
+		"Porta a",
+		"Führt nach",
+	} },
+	{ "Leave", {
+		"Quitter",
+		"Salir",
+		"Esci",
+		"Verlassen",
+	} },
+	{ "Left", {
+		"Gauche",
+		"Izquierda",
+		"Sinistra",
+		"Links",
+	} },
 	{ "Left Leads to Tutorial\nRight Leads to Castle", {
 		"À gauche : tutoriel\nÀ droite : château",
 		"A la izquierda, el tutorial\nA la derecha, el castillo",
@@ -3973,6 +4315,12 @@ const LangText langTexts[] = {
 		"Sotto la Sala Laterale c'è un Labirinto così Tossico che nessuna creatura non metallica potrebbe sopravvivere.  ",
 		"Unter dem Seitenraum liegt ein so giftiges Labyrinth, dass kein nicht-metallisches Wesen überleben könnte.  ",
 	} },
+	{ "Look", {
+		"Aspect",
+		"Aspecto",
+		"Aspetto",
+		"Aussehen",
+	} },
 	{ "Look before you go up that hill! Time it carefully...!", {
 		"Regarde bien avant de monter cette colline ! Choisis bien ton moment...!",
 		"¡Mira bien antes de subir esa cuesta! ¡Calcula el momento...!",
@@ -3996,6 +4344,12 @@ const LangText langTexts[] = {
 		"Ábrete paso por este mundo chiflado de caos cronológico.",
 		"Attraversa questo mondo pazzo di Caos Cronologico.",
 		"Durchquere diese verrückte Welt des Zeitchaos.",
+	} },
+	{ "Mario's start can be moved, not erased.", {
+		"Le départ de Mario se déplace mais ne s'efface pas.",
+		"La salida de Mario se mueve, pero no se borra.",
+		"La partenza di Mario si sposta, ma non si cancella.",
+		"Marios Start lässt sich verschieben, nicht löschen.",
 	} },
 	{ "Mario... I remember you... You can't grab me and throw me this time, so I'll destroy you with my bombs!!", {
 		"Mario... Je me souviens de toi... Cette fois, tu ne pourras pas m'attraper et me lancer, alors je vais te détruire avec mes bombes !!",
@@ -4027,11 +4381,35 @@ const LangText langTexts[] = {
 		"Mini-livello: %s",
 		"Mini-Level: %s",
 	} },
+	{ "Mirrored", {
+		"Retourné",
+		"Reflejado",
+		"Specchiato",
+		"Gespiegelt",
+	} },
 	{ "Mission: %s", {
 		"Mission : %s",
 		"Misión: %s",
 		"Missione: %s",
 		"Mission: %s",
+	} },
+	{ "More", {
+		"Plus",
+		"Más",
+		"Altro",
+		"Mehr",
+	} },
+	{ "More (%d/%d)", {
+		"Suite (%d/%d)",
+		"Más (%d/%d)",
+		"Altro (%d/%d)",
+		"Mehr (%d/%d)",
+	} },
+	{ "Mushroom Kingdom", {
+		"Royaume Champignon",
+		"Reino Champiñón",
+		"Regno dei Funghi",
+		"Pilz-Königreich",
 	} },
 	{ "Mushroom Kingdom\n(Tutorial)", {
 		"Royaume Champignon\n(Tutoriel)",
@@ -4050,6 +4428,12 @@ const LangText langTexts[] = {
 		"Reino Champiñón 2",
 		"Regno dei Funghi 2",
 		"Pilz-Königreich 2",
+	} },
+	{ "Music", {
+		"Musique",
+		"Música",
+		"Musica",
+		"Musik",
 	} },
 	{ "Mwahahahaha!!!! What are you doing in my Lair!?", {
 		"Mwahahahaha !!!! Qu'est-ce que tu fais dans mon repaire !?",
@@ -4081,6 +4465,12 @@ const LangText langTexts[] = {
 		"Il mio migliore amico, Henry, è sparito non si sa come in questa stanza,",
 		"Mein bester Freund Henry ist irgendwie in diesem Raum verschwunden,",
 	} },
+	{ "Name", {
+		"Nom",
+		"Nombre",
+		"Nome",
+		"Name",
+	} },
 	{ "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.", {
 		"Près du labyrinthe de glace, Givros attend quiconque ose le défier..  Qui sait, la récompense est peut-être un Soleil.",
 		"Cerca del laberinto de hielo, el Jefe Pingüino espera a quien se atreva a desafiarle..  Quién sabe, quizá la recompensa por vencerle sea un Sol.",
@@ -4099,6 +4489,12 @@ const LangText langTexts[] = {
 		"Nuovo Record!",
 		"Neuer Rekord!",
 	} },
+	{ "New Level", {
+		"Nouveau niveau",
+		"Nuevo nivel",
+		"Nuovo livello",
+		"Neues Level",
+	} },
 	{ "New Toad:  ......It looks as if he just escaped from Bowser's clutches with the next Key.", {
 		"Nouveau Toad :  ......On dirait qu'il vient d'échapper aux griffes de Bowser avec la clé suivante.",
 		"Toad nuevo:  ......Parece que acaba de escapar de las garras de Bowser con la siguiente llave.",
@@ -4111,11 +4507,23 @@ const LangText langTexts[] = {
 		"La...prossima...volta...sarò...più...forte...........",
 		"Nächstes...Mal...werde...ich...stärker...sein...........",
 	} },
+	{ "No", {
+		"Non",
+		"No",
+		"No",
+		"Nein",
+	} },
 	{ "No Star Selected", {
 		"Aucune étoile choisie",
 		"Ninguna estrella elegida",
 		"Nessuna Stella Scelta",
 		"Kein Stern gewählt",
+	} },
+	{ "No files yet. Put .txt files with a level's code in:", {
+		"Aucun fichier. Mets des .txt avec le code d'un niveau dans :",
+		"No hay archivos. Pon archivos .txt con el código de un nivel en:",
+		"Nessun file. Metti file .txt con il codice di un livello in:",
+		"Noch keine Dateien. Lege .txt-Dateien mit einem Level-Code hier ab:",
 	} },
 	{ "No levels yet.", {
 		"Aucun niveau.",
@@ -4141,6 +4549,12 @@ const LangText langTexts[] = {
 		"Memoria insufficiente per questo livello",
 		"Nicht genug Speicher für dieses Level",
 	} },
+	{ "Nothing to set.", {
+		"Rien à régler.",
+		"Nada que ajustar.",
+		"Niente da regolare.",
+		"Nichts einzustellen.",
+	} },
 	{ "Now it feels empty and secluded.", {
 		"Maintenant, c'est vide et isolé.",
 		"Ahora parece vacío y solitario.",
@@ -4164,6 +4578,12 @@ const LangText langTexts[] = {
 		"¿EN SERIO?",
 		"Ah sì?",
 		"Ach wirklich?",
+	} },
+	{ "OK", {
+		"OK",
+		"OK",
+		"OK",
+		"OK",
 	} },
 	{ "OMG!  To the left is a Huge Maze!!  This gonna be so impossible!!  There are enemies, moving platforms, and -- Oh No -- Dead Ends!!!   AHHH!!!", {
 		"OMG !  À gauche, il y a un énorme labyrinthe !!  Ça va être impossible !!  Il y a des ennemis, des plateformes mobiles et -- Oh non -- des impasses !!!   AHHH !!!",
@@ -4212,6 +4632,12 @@ const LangText langTexts[] = {
 		"Uno de ellos vacía toda el agua",
 		"Uno di loro svuota tutta l'Acqua",
 		"Einer davon lässt das ganze Wasser ab",
+	} },
+	{ "Out of memory.", {
+		"Mémoire insuffisante.",
+		"Memoria insuficiente.",
+		"Memoria insufficiente.",
+		"Zu wenig Speicher.",
 	} },
 	{ "Outskirts of Bowser's Castle:\nKamek's Castle", {
 		"Abords du château de Bowser :\nLe château de Kamek",
@@ -4285,6 +4711,12 @@ const LangText langTexts[] = {
 		"Peach: Grazie, Mario, per avermi salvata...",
 		"Peach: Danke, Mario, dass du mich gerettet hast...",
 	} },
+	{ "Platforms", {
+		"Plateformes",
+		"Plataformas",
+		"Piattaforme",
+		"Plattformen",
+	} },
 	{ "Point the outer camera at the level's QR code.", {
 		"Vise le QR code du niveau avec l'appareil photo extérieur.",
 		"Apunta la cámara exterior al código QR del nivel.",
@@ -4302,6 +4734,12 @@ const LangText langTexts[] = {
 		"Golpe en el aire, lee carteles en el",
 		"Schianto in aria, leggi i cartelli da",
 		"Stampfen in der Luft, Schilder am",
+	} },
+	{ "Power", {
+		"Puissance",
+		"Potencia",
+		"Potenza",
+		"Kraft",
 	} },
 	{ "Power-ups last 30 s, as most of the game's stars", {
 		"Bonus : 30 s, comme la plupart des étoiles du jeu",
@@ -4338,6 +4776,12 @@ const LangText langTexts[] = {
 		"Pulsa un botón      START: cancelar",
 		"Premi un pulsante      START: annulla",
 		"Drücke eine Taste      START: abbrechen",
+	} },
+	{ "Purple", {
+		"Violet",
+		"Morado",
+		"Viola",
+		"Lila",
 	} },
 	{ "Purple Coin Theme", {
 		"Thème des pièces violettes",
@@ -4393,6 +4837,12 @@ const LangText langTexts[] = {
 		"Lett. anticipata: %d pronti %d no  %.1f MB",
 		"Vorab: %d bereit %d nicht  %.1f MB",
 	} },
+	{ "Red", {
+		"Rouge",
+		"Rojo",
+		"Rosso",
+		"Rot",
+	} },
 	{ "Red Coins can be tricky, but did you know that they can actually flip you off (the platform)?", {
 		"Les pièces rouges peuvent être piégeuses, mais tu savais qu'elles peuvent même te faire basculer (de la plateforme) ?",
 		"Las monedas rojas pueden ser traicioneras, pero ¿sabías que pueden llegar a tirarte (de la plataforma)?",
@@ -4405,6 +4855,12 @@ const LangText langTexts[] = {
 		"Monete Rosse nella Città Sommersa",
 		"Rote Münzen in der Unterwasserstadt",
 	} },
+	{ "Red bricks", {
+		"Briques rouges",
+		"Ladrillos rojos",
+		"Mattoni rossi",
+		"Rote Ziegel",
+	} },
 	{ "Red-Coins of the Summit and Skies", {
 		"Pièces rouges du sommet et des cieux",
 		"Monedas rojas de la cumbre y los cielos",
@@ -4416,6 +4872,12 @@ const LangText langTexts[] = {
 		"Monedas rojas al rojo vivo",
 		"Monete Rosse Roventi",
 		"Glühend heiße Rote Münzen",
+	} },
+	{ "Redo", {
+		"Refaire",
+		"Rehacer",
+		"Ripeti",
+		"Vor",
 	} },
 	{ "Remixed by HouseMasta (see credits)", {
 		"Remix de HouseMasta (voir générique)",
@@ -4440,6 +4902,12 @@ const LangText langTexts[] = {
 		"¡Recorre en las mágicas alfombras arcoíris todo el camino hasta el precioso cielo azul, atraviesa esponjosas nubes de algodón de azúcar y doradas mezclas de dulces riquezas, hasta llegar al mágico barco flotante en el cielo!",
 		"Cavalca i magici tappeti arcobaleno fino al bellissimo cielo azzurro, attraverso soffici nuvole di zucchero filato e dorati intrugli di dolci ricchezze, fino alla magica nave volante nel cielo!",
 		"Reite auf den magischen Regenbogenteppichen bis in den wunderschönen blauen Himmel, über flauschige Zuckerwattewolken und goldene Gebräue süßer Reichtümer bis zum magischen fliegenden Schiff am Himmel!",
+	} },
+	{ "Right", {
+		"Droite",
+		"Derecha",
+		"Destra",
+		"Rechts",
 	} },
 	{ "Ripped from Super Mario 64", {
 		"Tiré de Super Mario 64",
@@ -4495,6 +4963,18 @@ const LangText langTexts[] = {
 		"Stanze: vai (A), B indietro, L/R a dieci a dieci, X potenziamenti",
 		"Räume: hingehen (A), B zurück, L/R zehn auf einmal, X Power-ups",
 	} },
+	{ "Rows, bottom", {
+		"Lignes, bas",
+		"Filas, abajo",
+		"Righe, sotto",
+		"Zeilen, unten",
+	} },
+	{ "Rows, top", {
+		"Lignes, haut",
+		"Filas, arriba",
+		"Righe, sopra",
+		"Zeilen, oben",
+	} },
 	{ "Run! Run... Run!!!!", {
 		"Cours ! Cours... Cours !!!!",
 		"¡Corre! Corre... ¡¡¡¡Corre!!!!",
@@ -4513,6 +4993,24 @@ const LangText langTexts[] = {
 		"START: salta    ",
 		"START: überspringen",
 	} },
+	{ "Sand", {
+		"Sable",
+		"Arena",
+		"Sabbia",
+		"Sand",
+	} },
+	{ "Save", {
+		"Enregistrer",
+		"Guardar",
+		"Salva",
+		"Speichern",
+	} },
+	{ "Save the changes?", {
+		"Enregistrer les changements ?",
+		"¿Guardar los cambios?",
+		"Salvare le modifiche?",
+		"Änderungen speichern?",
+	} },
 	{ "Scale the Mountain", {
 		"Escalade la montagne",
 		"Escala la montaña",
@@ -4525,17 +5023,59 @@ const LangText langTexts[] = {
 		"Leggi codice QR",
 		"QR-Code scannen",
 	} },
+	{ "Scenery", {
+		"Décor",
+		"Decorado",
+		"Scenario",
+		"Dekoration",
+	} },
 	{ "Search high and low for these hidden red coins.", {
 		"Cherche partout ces pièces rouges cachées.",
 		"Busca por todas partes estas monedas rojas escondidas.",
 		"Cerca dappertutto queste monete rosse nascoste.",
 		"Suche überall nach diesen versteckten roten Münzen.",
 	} },
+	{ "Seconds", {
+		"Secondes",
+		"Segundos",
+		"Secondi",
+		"Sekunden",
+	} },
 	{ "Secret Course", {
 		"Niveau secret",
 		"Nivel secreto",
 		"Livello Segreto",
 		"Geheimes Level",
+	} },
+	{ "Secret Course #1", {
+		"Niveau secret 1",
+		"Nivel secreto 1",
+		"Livello Segreto 1",
+		"Geheimes Level 1",
+	} },
+	{ "Secret Course #2", {
+		"Niveau secret 2",
+		"Nivel secreto 2",
+		"Livello Segreto 2",
+		"Geheimes Level 2",
+	} },
+	{ "Sees Mario from", {
+		"Voit Mario à",
+		"Ve a Mario a",
+		"Vede Mario da",
+		"Sieht Mario ab",
+	} },
+	{ "Settings", {
+		"Réglages",
+		"Ajustes",
+		"Opzioni",
+		"Optionen",
+	} },
+	{ "Share", {
+		"Partager",
+		"Compartir",
+		"Condividi",
+		"Teilen",
 	} },
 	{ "Shhh! You are in Princess Peach's secret passageway of secrets, secretly used to secretly travel secretly from room to room in secretistical secretism.", {
 		"Chut ! Tu es dans le passage secret des secrets de la Princesse Peach, secrètement utilisé pour voyager secrètement de salle en salle dans le plus secret des secrets.",
@@ -4585,11 +5125,23 @@ const LangText langTexts[] = {
 		"Splendente in cima all'Antica Piramide",
 		"Glanz auf der uralten Pyramide",
 	} },
+	{ "Shoots", {
+		"Tire",
+		"Dispara",
+		"Spara",
+		"Schießt",
+	} },
 	{ "Show as QR", {
 		"Afficher en QR",
 		"Mostrar en QR",
 		"Mostra in QR",
 		"Als QR zeigen",
+	} },
+	{ "Show the place", {
+		"Montrer l'endroit",
+		"Mostrar el lugar",
+		"Mostra il punto",
+		"Ort zeigen",
 	} },
 	{ "Silver Stars in the Skies", {
 		"Étoiles d'argent dans les cieux",
@@ -4608,6 +5160,36 @@ const LangText langTexts[] = {
 		"Tierra de Arenas Movedizas",
 		"Deserto Ingoiatutto",
 		"Wobiwaba Wüste",
+	} },
+	{ "Size", {
+		"Taille",
+		"Tamaño",
+		"Dimensione",
+		"Größe",
+	} },
+	{ "Size (%)", {
+		"Taille (%)",
+		"Tamaño (%)",
+		"Dimensione (%)",
+		"Größe (%)",
+	} },
+	{ "Sky", {
+		"Ciel",
+		"Cielo",
+		"Cielo",
+		"Himmel",
+	} },
+	{ "Snow", {
+		"Neige",
+		"Nieve",
+		"Neve",
+		"Schnee",
+	} },
+	{ "Snow ledge", {
+		"Corniche de neige",
+		"Cornisa de nieve",
+		"Cornicione di neve",
+		"Schneevorsprung",
 	} },
 	{ "Snowman's Land", {
 		"Royaume des Neiges",
@@ -4675,6 +5257,30 @@ const LangText langTexts[] = {
 		"Spiacente, ma Bowser ha chiuso questo passaggio.",
 		"Tut mir leid, aber Bowser hat diesen Durchgang versperrt.",
 	} },
+	{ "Space", {
+		"Espace",
+		"Espacio",
+		"Spazio",
+		"Weltraum",
+	} },
+	{ "Speed", {
+		"Vitesse",
+		"Velocidad",
+		"Velocità",
+		"Tempo",
+	} },
+	{ "Speed, sideways", {
+		"Vitesse, côtés",
+		"Velocidad, lados",
+		"Velocità, lati",
+		"Tempo, seitlich",
+	} },
+	{ "Speed, up and down", {
+		"Vitesse, haut-bas",
+		"Velocidad, vertical",
+		"Velocità, su e giù",
+		"Tempo, auf und ab",
+	} },
 	{ "Speed: %6.2f, %6.2f", {
 		"Vitesse : %6.2f, %6.2f",
 		"Velocidad: %6.2f, %6.2f",
@@ -4698,6 +5304,18 @@ const LangText langTexts[] = {
 		"Moneda Estrella < %d >: %s",
 		"Moneta stella < %d >: %s",
 		"Sternmünze < %d >: %s",
+	} },
+	{ "Start, sideways", {
+		"Départ, côtés",
+		"Inicio, lados",
+		"Inizio, lati",
+		"Start, seitlich",
+	} },
+	{ "Start, up and down", {
+		"Départ, haut-bas",
+		"Inicio, vertical",
+		"Inizio, su e giù",
+		"Start, auf und ab",
 	} },
 	{ "Swing across along the Giant Pendelums to reach this Shine Sprite.", {
 		"Balance-toi sur les pendules géants pour atteindre ce Soleil.",
@@ -4728,6 +5346,12 @@ const LangText langTexts[] = {
 		"Tema del terror",
 		"Tema del Terrore",
 		"Schreckens-Thema",
+	} },
+	{ "Text", {
+		"Texte",
+		"Texto",
+		"Testo",
+		"Text",
 	} },
 	{ "Thank You!", {
 		"Merci !",
@@ -5137,6 +5761,12 @@ const LangText langTexts[] = {
 		"Questa porta non ha un altro lato, quindi non si apre!",
 		"Diese Tür hat keine andere Seite, also geht sie nicht auf!",
 	} },
+	{ "There is no room for more items.", {
+		"Il n'y a plus de place pour d'autres objets.",
+		"No caben más objetos.",
+		"Non c'è posto per altri oggetti.",
+		"Kein Platz für weitere Objekte.",
+	} },
 	{ "There is your 16 Star Coin prize!!  Go on!  Run up to it and embrace it!", {
 		"Voilà ta récompense des 16 Pièces Étoiles !!  Vas-y !  Cours la prendre dans tes bras !",
 		"¡¡Ahí tienes tu premio de 16 Monedas Estrella!!  ¡Vamos!  ¡Corre hacia él y abrázalo!",
@@ -5317,6 +5947,12 @@ const LangText langTexts[] = {
 		"Pendolo Tictoccato\n(Mini-livello n. 3)",
 		"Tick Tack Trauma\n(Mini-Level Nr. 3)",
 	} },
+	{ "Tiles", {
+		"Tuiles",
+		"Piezas",
+		"Tessere",
+		"Teile",
+	} },
 	{ "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!", {
 		"À l'est du Royaume des Neiges trône une majestueuse sculpture de glace..  Mais attends !!  Il y a un Soleil dedans !!",
 		"Al este de la Tierra del Muñeco de Nieve se alza una majestuosa escultura de hielo..  ¡¡Pero espera!!  ¡¡Hay un Sol dentro!!",
@@ -5443,6 +6079,12 @@ const LangText langTexts[] = {
 		"In cima al Castello:\nLa Scalinata",
 		"Spitze des Schlosses:\nDie Treppe",
 	} },
+	{ "Touch the place it leads to.", {
+		"Touche l'endroit où elle mène.",
+		"Toca el lugar al que lleva.",
+		"Tocca il punto in cui porta.",
+		"Berühre den Ort, zu dem es führt.",
+	} },
 	{ "Travel to the empty Basement and collect the lonely Shine Sprite there...  Don't worry about finding that poor thing, it's just sitting out there in the open... It's not as if it's a trap or anything...", {
 		"Va dans le sous-sol vide et récupère le Soleil solitaire qui s'y trouve...  Pas de souci pour le trouver, il traîne là, bien en vue... Ce n'est pas comme si c'était un piège ou quoi...",
 		"Viaja al sótano vacío y recoge el Sol solitario que hay allí...  No te preocupes por encontrar a ese pobrecito, está ahí tirado a la vista de todos... Ni que fuera una trampa ni nada...",
@@ -5467,6 +6109,18 @@ const LangText langTexts[] = {
 		"Spruzzoturbo",
 		"Turbo-Düse",
 	} },
+	{ "Turning speed", {
+		"Vitesse de rotation",
+		"Velocidad de giro",
+		"Velocità di rotazione",
+		"Drehtempo",
+	} },
+	{ "Turns", {
+		"Tourne à",
+		"Gira a",
+		"Gira a",
+		"Dreht nach",
+	} },
 	{ "Um.... Sorry about that....", {
 		"Euh.... Désolé pour ça....",
 		"Mmm.... Perdona por eso....",
@@ -5479,11 +6133,29 @@ const LangText langTexts[] = {
 		"Sotto il Castello:\nSeminterrato",
 		"Unter dem Schloss:\nKeller",
 	} },
+	{ "Underground", {
+		"Souterrain",
+		"Subterráneo",
+		"Sottoterra",
+		"Untergrund",
+	} },
+	{ "Undo", {
+		"Annuler",
+		"Deshacer",
+		"Annulla",
+		"Zurück",
+	} },
 	{ "Unlock Everything: %s", {
 		"Tout débloquer : %s",
 		"Desbloquear todo: %s",
 		"Sblocca Tutto: %s",
 		"Alles freischalten: %s",
+	} },
+	{ "Up", {
+		"Haut",
+		"Arriba",
+		"Su",
+		"Oben",
 	} },
 	{ "Up (doors)", {
 		"Haut (portes)",
@@ -5509,6 +6181,24 @@ const LangText langTexts[] = {
 		"Berretto Invisibilità (invisibile)",
 		"Tarnkappe (unsichtbar)",
 	} },
+	{ "Vanishes after", {
+		"Disparaît après",
+		"Desaparece tras",
+		"Sparisce dopo",
+		"Verschwindet nach",
+	} },
+	{ "Vanishes when touched", {
+		"Disparaît au contact",
+		"Desaparece al tocarlo",
+		"Sparisce al tocco",
+		"Weg bei Berührung",
+	} },
+	{ "Volcano", {
+		"Volcan",
+		"Volcán",
+		"Vulcano",
+		"Vulkan",
+	} },
 	{ "W00T!! Yeah!!  75% of the Shne Sprites completed!  I hope you're doing the same thing with Star Coins...", {
 		"OUAIS !! Ouais !!  75 % des Soleils trouvés !  J'espère que tu fais pareil avec les Pièces Étoiles...",
 		"¡¡W00T!! ¡¡Sí!!  ¡75% de los Soles conseguidos!  Espero que estés haciendo lo mismo con las Monedas Estrella...",
@@ -5520,6 +6210,36 @@ const LangText langTexts[] = {
 		"AVISO: MAQUINARIA PESADA EN FUNCIONAMIENTO.  NO NOS HACEMOS RESPONSABLES DE LAS LESIONES QUE PUEDAN PRODUCIRSE.",
 		"ATTENZIONE: MACCHINARI PESANTI IN FUNZIONE.  NON CI RITENIAMO RESPONSABILI PER EVENTUALI INFORTUNI.",
 		"ACHTUNG: HIER LAUFEN SCHWERE MASCHINEN.  WIR HAFTEN NICHT FÜR VERLETZUNGEN.",
+	} },
+	{ "Wait", {
+		"Attente",
+		"Espera",
+		"Attesa",
+		"Pause",
+	} },
+	{ "Wait at the top", {
+		"Attente en haut",
+		"Espera arriba",
+		"Attesa in alto",
+		"Pause oben",
+	} },
+	{ "Wait between turns", {
+		"Attente entre les tours",
+		"Espera entre giros",
+		"Attesa tra i giri",
+		"Pause zwischen Drehungen",
+	} },
+	{ "Wait on the ground", {
+		"Attente au sol",
+		"Espera en el suelo",
+		"Attesa a terra",
+		"Pause am Boden",
+	} },
+	{ "Waits for Mario", {
+		"Attend Mario",
+		"Espera a Mario",
+		"Aspetta Mario",
+		"Wartet auf Mario",
 	} },
 	{ "Walk left", {
 		"Aller à gauche",
@@ -5605,6 +6325,12 @@ const LangText langTexts[] = {
 		"Quando vieni colpito da un attacco, i tuoi PS appaiono in alto sullo schermo a forma di Torta.",
 		"Wenn dich ein Angriff trifft, werden deine KP oben auf dem Bildschirm als Torte angezeigt.",
 	} },
+	{ "White", {
+		"Blanc",
+		"Blanco",
+		"Bianco",
+		"Weiß",
+	} },
 	{ "Whoever said math can't hurt is dead wrong;  these Triangles will flip, murder, squish, rotate, bite and scratch you until you're dead!  Well, maybe not all of those, but you get the idea...", {
 		"Qui a dit que les maths ne font pas mal se trompe lourdement ;  ces triangles vont te retourner, t'assassiner, t'écraser, te faire tourner, te mordre et te griffer jusqu'à ce que mort s'ensuive !  Bon, peut-être pas tout ça, mais tu as compris l'idée...",
 		"Quien dijo que las matemáticas no hacen daño se equivocaba de lleno;  estos triángulos te voltearán, te matarán, te aplastarán, te girarán, te morderán y te arañarán hasta que mueras.  Bueno, quizá no todo eso, pero ya me entiendes...",
@@ -5622,6 +6348,12 @@ const LangText langTexts[] = {
 		"¿¡¿¡Por qué Runouw (el desarrollador) no me programó para poder saltar!?!?",
 		"Perché Runouw (lo sviluppatore) non mi ha programmato per Saltare?!?!",
 		"Warum hat Runouw (der Entwickler) mich nicht so programmiert, dass ich springen kann?!?!",
+	} },
+	{ "Width", {
+		"Largeur",
+		"Ancho",
+		"Larghezza",
+		"Breite",
 	} },
 	{ "Wing Cap", {
 		"Casquette ailée",
@@ -5694,6 +6426,12 @@ const LangText langTexts[] = {
 		"¡Bien! ¡ACUAC Turbo! El ACUAC Turbo te permite embestir a los enemigos y quitarlos de en medio;  así puedes atravesar zonas que de otro modo serían muy difíciles.  ¡Y lo mejor es que eres (casi) invencible!",
 		"Evviva! Lo Spruzzoturbo! Lo Spruzzoturbo ti fa sfrecciare tra i nemici, spazzandoli via;  così puoi sfondare punti altrimenti difficilissimi.  E il bello è che sei (quasi sempre) invincibile!",
 		"Juhu! Die Turbo-Düse! Mit der Turbo-Düse sprintest du durch Gegner und schleuderst sie beiseite;  so kommst du durch sonst sehr schwierige Stellen.  Und das Beste: Du bist (meistens) unbesiegbar!",
+	} },
+	{ "Yes", {
+		"Oui",
+		"Sí",
+		"Sì",
+		"Ja",
 	} },
 	{ "You are within the Castle Grounds", {
 		"Tu es dans les jardins du château",

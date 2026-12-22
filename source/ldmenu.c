@@ -24,7 +24,10 @@
 #define SIDE_X 262
 #define SIDE_W 126
 #define SIDE_Y 58
-#define SIDE_STEP 38
+#define SIDE_STEP 31
+#define SIDE_H 24
+#define LV_STEP 26
+#define LV_H 21
 #define TYPED_MAX 2000 // letters the keyboard takes
 
 // QR codes shown: version 8 (49 modules), 4 pixels each on the 240 lines of the
@@ -34,9 +37,9 @@
 #define SHOW_PIXELS 4
 #define SHOW_TICKS 26 // each, when there are several
 
-typedef enum { ST_LIST, ST_LEVEL, ST_DELETE, ST_SCAN, ST_SHOW } State;
-enum { SIDE_CODE, SIDE_QR, SIDE_BACK, SIDE_COUNT };
-enum { LV_PLAY, LV_QR, LV_DELETE, LV_CANCEL, LV_COUNT };
+typedef enum { ST_LIST, ST_LEVEL, ST_DELETE, ST_SCAN, ST_SHOW, ST_IMPORT } State;
+enum { SIDE_NEW, SIDE_CODE, SIDE_QR, SIDE_IMPORT, SIDE_BACK, SIDE_COUNT };
+enum { LV_PLAY, LV_EDIT, LV_QR, LV_EXPORT, LV_DELETE, LV_CANCEL, LV_COUNT };
 
 static C2D_SpriteSheet sheet;
 static C2D_TextBuf textBuf;
@@ -45,6 +48,9 @@ static LdSlot *slots;
 static int order[LDS_SLOTS], count; // the slots taken
 static int row, top, side, action;
 static bool onSide;
+static char (*files)[LDS_FILE];     // in the import folder
+static int fileCount, fileRow, fileTop;
+static int editSlot;
 static char *code;                  // the level picked
 static size_t codeLen;
 static char message[128];
@@ -96,16 +102,35 @@ static void readList(void)
 		onSide = true;
 }
 
+static int topFor(int r, int t, int n)
+{
+	if (r < t)
+		t = r;
+	if (r >= t + ROWS)
+		t = r - ROWS + 1;
+	if (t > n - ROWS)
+		t = n - ROWS;
+	return t < 0 ? 0 : t;
+}
+
 static void showRow(void)
 {
-	if (row < top)
-		top = row;
-	if (row >= top + ROWS)
-		top = row - ROWS + 1;
-	if (top > count - ROWS)
-		top = count - ROWS;
-	if (top < 0)
-		top = 0;
+	top = topFor(row, top, count);
+}
+
+static int moveRow(int r, int n, u32 down)
+{
+	if (!n)
+		return 0;
+	if (down & KEY_UP)
+		r = r ? r - 1 : n - 1;
+	if (down & KEY_DOWN)
+		r = r + 1 < n ? r + 1 : 0;
+	if (down & KEY_L)
+		r = r > ROWS ? r - ROWS : 0;
+	if (down & KEY_R)
+		r = r + ROWS < n ? r + ROWS : n - 1;
+	return r;
 }
 
 bool ldmenuOpen(bool list)
@@ -142,6 +167,8 @@ void ldmenuClose(void)
 	state = ST_LIST;
 	ldsReset(&reader);
 	stopShow();
+	free(files);
+	files = NULL;
 	if (sheet)
 		C2D_SpriteSheetFree(sheet);
 	sheet = NULL;
@@ -243,6 +270,53 @@ static bool pick(int slot)
 	return code != NULL;
 }
 
+static void startImport(void)
+{
+	if (!files)
+		files = malloc(LDS_IMPORTS * sizeof *files);
+	fileCount = files ? ldStoreImports(files) : 0;
+	fileRow = fileTop = 0;
+	state = ST_IMPORT;
+	messageTime = 0;
+}
+
+static void importUpdate(u32 down)
+{
+	if (down & KEY_B) {
+		state = ST_LIST;
+		return;
+	}
+	fileRow = moveRow(fileRow, fileCount, down);
+	fileTop = topFor(fileRow, fileTop, fileCount);
+	if (!(down & KEY_A) || !fileCount)
+		return;
+	size_t len = 0;
+	char *s = ldStoreImport(files[fileRow], &len);
+	state = ST_LIST;
+	if (s)
+		newLevel(s, len);
+	else
+		ldmenuSay("This level can't be read.");
+	free(s);
+}
+
+int ldmenuSlot(void)
+{
+	return editSlot;
+}
+
+void ldmenuShow(int slot)
+{
+	for (int i = 0; i < count; i++)
+		if (order[i] == slot && pick(slot)) {
+			row = i;
+			showRow();
+			onSide = false;
+			state = ST_LEVEL;
+			action = LV_QR;
+		}
+}
+
 static LdmenuResult listUpdate(u32 down)
 {
 	if (down & KEY_B)
@@ -257,14 +331,7 @@ static LdmenuResult listUpdate(u32 down)
 		if (down & KEY_DOWN)
 			side = (side + 1) % SIDE_COUNT;
 	} else {
-		if (down & KEY_UP)
-			row = row ? row - 1 : count - 1;
-		if (down & KEY_DOWN)
-			row = row + 1 < count ? row + 1 : 0;
-		if (down & KEY_L)
-			row = row > ROWS ? row - ROWS : 0;
-		if (down & KEY_R)
-			row = row + ROWS < count ? row + ROWS : count - 1;
+		row = moveRow(row, count, down);
 		showRow();
 	}
 	if (!(down & KEY_A))
@@ -276,6 +343,14 @@ static LdmenuResult listUpdate(u32 down)
 		} else {
 			ldmenuSay("This level can't be read.");
 		}
+	} else if (side == SIDE_NEW) {
+		free(code);
+		code = NULL;
+		codeLen = 0;
+		editSlot = -1;
+		return LDM_EDIT;
+	} else if (side == SIDE_IMPORT) {
+		startImport();
 	} else if (side == SIDE_CODE) {
 		typeCode();
 	} else if (side == SIDE_QR) {
@@ -299,18 +374,31 @@ static LdmenuResult levelUpdate(u32 down)
 	if (!(down & KEY_A))
 		return LDM_STAY;
 	switch (action) {
-	case LV_PLAY: {
+	case LV_PLAY:
+	case LV_EDIT: {
 		LdLevel l; // a file changed on a PC may be broken
 		LdError e = ldParse(code, codeLen, &l);
 		if (e == LD_OK) {
 			ldFree(&l);
-			return LDM_PLAY;
+			editSlot = order[row];
+			return action == LV_PLAY ? LDM_PLAY : LDM_EDIT;
 		}
 		ldmenuSay(ldErrorText(e));
 		break;
 	}
 	case LV_QR:
 		startShow();
+		break;
+	case LV_EXPORT:
+		if (ldStoreExport(order[row], code, codeLen)) {
+			snprintf(message, sizeof message, "%s ", tr("Copied to"));
+			size_t n = strlen(message);
+			snprintf(message + n, sizeof message - n, "sd:/3ds/sm63_3ds/export/level%02d.txt", order[row] + 1);
+			messageTime = 260;
+			sfxPlay(SFX_ONE_UP);
+		} else {
+			ldmenuSay("The level could not be saved on the SD card.");
+		}
 		break;
 	case LV_DELETE:
 		state = ST_DELETE;
@@ -401,6 +489,9 @@ LdmenuResult ldmenuUpdate(u32 down)
 	case ST_SHOW:
 		showUpdate(down);
 		break;
+	case ST_IMPORT:
+		importUpdate(down);
+		break;
 	}
 	return LDM_STAY;
 }
@@ -436,27 +527,36 @@ static const char *nameOf(int i)
 	return *s->name ? s->name : tr("(no name)");
 }
 
-static void drawList(void)
+// the levels, or the import folder's files
+static void drawList(bool import)
 {
-	paper(LIST_X, LIST_Y, LIST_W, ROWS * ROW_H + 6);
-	if (!count)
-		text(tr("No levels yet."), LIST_X + LIST_W / 2, LIST_Y + 64, 0.6f, grey(0x20), 1, LIST_W - 16);
-	for (int i = top; i < count && i < top + ROWS; i++) {
-		float y = LIST_Y + 3 + (i - top) * ROW_H;
-		bool hl = i == row && !onSide;
+	int n = import ? fileCount : count, at = import ? fileRow : row, first = import ? fileTop : top;
+	float w = import ? 376 : LIST_W;
+	paper(LIST_X, LIST_Y, w, ROWS * ROW_H + 6);
+	if (!n) {
+		float y = LIST_Y + (import ? 34 : 64);
+		text(tr(import ? "No files yet. Put .txt files with a level's code in:" : "No levels yet."), LIST_X + w / 2, y, 0.6f, grey(0x20), 1, w - 16);
+		if (import)
+			text("sd:/3ds/sm63_3ds/import/", LIST_X + w / 2, y + 30, 0.6f, C2D_Color32(20, 20, 160, 255), 1, w - 16);
+	}
+	for (int i = first; i < n && i < first + ROWS; i++) {
+		float y = LIST_Y + 3 + (i - first) * ROW_H;
+		bool hl = i == at && (import || !onSide);
 		if (hl)
-			C2D_DrawRectSolid(LIST_X + 3, y, 0.5f, LIST_W - 6 - (count > ROWS ? 8 : 0), ROW_H, C2D_Color32(20, 20, 230, 255));
+			C2D_DrawRectSolid(LIST_X + 3, y, 0.5f, w - 6 - (n > ROWS ? 8 : 0), ROW_H, C2D_Color32(20, 20, 230, 255));
 		u32 c = hl ? grey(255) : grey(0x20);
-		text(nameOf(i), LIST_X + 8, y + 2, 0.52f, c, 0, 160);
+		text(import ? files[i] : nameOf(i), LIST_X + 8, y + 2, 0.52f, c, 0, w - 76);
+		if (import)
+			continue;
 		char size[16];
 		const LdSlot *s = &slots[order[i]];
 		snprintf(size, sizeof size, "%dx%d", s->w, s->h);
-		text(size, LIST_X + LIST_W - (count > ROWS ? 16 : 8), y + 3, 0.46f, c, 2, 52);
+		text(size, LIST_X + w - (n > ROWS ? 16 : 8), y + 3, 0.46f, c, 2, 52);
 	}
-	if (count > ROWS) {
-		float h = ROWS * ROW_H, bar = h * ROWS / count;
-		C2D_DrawRectSolid(LIST_X + LIST_W - 9, LIST_Y + 3, 0.5f, 6, h, grey(255));
-		C2D_DrawRectSolid(LIST_X + LIST_W - 9, LIST_Y + 3 + (h - bar) * top / (count - ROWS), 0.5f, 6, bar, grey(0x66));
+	if (n > ROWS) {
+		float h = ROWS * ROW_H, bar = h * ROWS / n;
+		C2D_DrawRectSolid(LIST_X + w - 9, LIST_Y + 3, 0.5f, 6, h, grey(255));
+		C2D_DrawRectSolid(LIST_X + w - 9, LIST_Y + 3 + (h - bar) * first / (n - ROWS), 0.5f, 6, bar, grey(0x66));
 	}
 }
 
@@ -522,19 +622,22 @@ void ldmenuDraw(void)
 		return;
 	}
 	ldmenuButton(true, (LIST_X + LIST_W / 2.0f - 200) / MENU_K, (28 - 120) / MENU_K, 0.85f, 0);
-	drawList();
-	if (state == ST_LIST) {
-		const char *const label[SIDE_COUNT] = { "Enter a Code", "Scan a QR Code", "Back" };
+	drawList(state == ST_IMPORT);
+	if (state == ST_IMPORT) {
+		paper(LIST_X, 216, 376, 20);
+		text(tr(fileCount ? "A: Import    B: Back" : "B: Back"), 200, 218, 0.5f, grey(0x20), 1, 368);
+	} else if (state == ST_LIST) {
+		const char *const label[SIDE_COUNT] = { "New Level", "Enter a Code", "Scan a QR Code", "Import from SD", "Back" };
 		for (int i = 0; i < SIDE_COUNT; i++)
-			button(tr(label[i]), SIDE_X, SIDE_Y + i * SIDE_STEP, SIDE_W, 28, onSide && side == i);
+			button(tr(label[i]), SIDE_X, SIDE_Y + i * SIDE_STEP, SIDE_W, SIDE_H, onSide && side == i);
 	} else {
-		const char *const label[LV_COUNT] = { "", "Show as QR", "Delete", "Cancel" };
+		const char *const label[LV_COUNT] = { "", "Edit", "Show as QR", "Export to SD", "Delete", "Cancel" };
 		for (int i = 0; i < LV_COUNT; i++)
 			if (i != LV_PLAY)
-				button(tr(label[i]), SIDE_X, SIDE_Y + i * SIDE_STEP, SIDE_W, 28, action == i);
+				button(tr(label[i]), SIDE_X, SIDE_Y + 4 + i * LV_STEP, SIDE_W, LV_H, action == i);
 		if (action == LV_PLAY)
-			C2D_DrawRectSolid(SIDE_X + 8, SIDE_Y - 4, 0.5f, 110, 36, C2D_Color32(20, 20, 230, 255));
-		animDrawPiece(sheet, LM_PLAY, ldmenu_sprite_info[LM_PLAY], (SIDE_X + 63 - 200) / MENU_K, (SIDE_Y + 14 - 120) / MENU_K,
+			C2D_DrawRectSolid(SIDE_X + 8, SIDE_Y - 10, 0.5f, 110, 36, C2D_Color32(20, 20, 230, 255));
+		animDrawPiece(sheet, LM_PLAY, ldmenu_sprite_info[LM_PLAY], (SIDE_X + 63 - 200) / MENU_K, (SIDE_Y + 8 - 120) / MENU_K,
 		              1 / MENU_K, 1 / MENU_K, 0, 1);
 	}
 	if (state == ST_DELETE) {

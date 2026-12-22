@@ -46,6 +46,7 @@
 #include "edges.h"
 #include "select.h"
 #include "movie.h"
+#include "ldeditor.h"
 #include "ldlevel.h"
 #include "ldmenu.h"
 #include "sfx.h"
@@ -129,7 +130,7 @@ static void dbgLine(const char *fmt, ...)
 	cprintf("%.*s%*s\n", n, line, 39 - letters, "");
 }
 
-typedef enum { SCREEN_MENU, SCREEN_MOVIE, SCREEN_SELECT, SCREEN_PLAY, SCREEN_PRELOAD } Screen;
+typedef enum { SCREEN_MENU, SCREEN_MOVIE, SCREEN_SELECT, SCREEN_PLAY, SCREEN_PRELOAD, SCREEN_EDIT } Screen;
 
 static Mario mario;
 static float camX, camY;
@@ -180,6 +181,7 @@ static bool startRoom(const char *id, float x, float y, int facing)
 
 // _root.TestLevel(): a Level Designer level, from its code (no room may be up)
 static bool levelFromMenu; // it was picked in the menus' list: back there after it
+static bool levelFromEditor; // or tried from the Level Designer
 static const char *levelError;
 
 static bool startLevel(const char *code, size_t len)
@@ -397,8 +399,9 @@ static void startCreditsRoom(const Room **room)
 // and loaded again after the menu's, so that the menu's big atlases find room in
 // a linear heap left in pieces by a long play (the credits load and free many
 // films and courses: a menu atlas that can't be loaded crashed the game)
-// levels: not the title but the list of Level Designer levels, with a line said
-static bool openTitle(C2D_SpriteSheet *marioSheet, const char *levels)
+// levels: not the title but the list of Level Designer levels, with a line said;
+// after a level tried from the Level Designer, back there instead
+static bool openTitle(C2D_SpriteSheet *marioSheet, const char *levels, bool editor)
 {
 	trapRelease();
 	objectsExit();
@@ -407,13 +410,32 @@ static bool openTitle(C2D_SpriteSheet *marioSheet, const char *levels)
 	if (*marioSheet)
 		C2D_SpriteSheetFree(*marioSheet);
 	*marioSheet = NULL;
-	bool ok = levels ? menuOpenLevels(levels) : menuOpen(true);
+	bool ok = editor ? ldeditorWake() : levels ? menuOpenLevels(levels) : menuOpen(true);
 	*marioSheet = C2D_SpriteSheetLoad("romfs:/gfx/mario.t3x");
 	hudInit();
 	objectsSheet();
 	if (!ok || !*marioSheet)
 		cprintf("\x1b[31mCould not load the menus (%.1f MB free)\x1b[0m\n", linearSpaceFree() / 1048576.0f);
 	return ok;
+}
+
+// the end of a level (won, lost or left): the list it was picked in, the Level
+// Designer it was tried from, or the title (levels: NULL)
+static Screen leaveLevel(C2D_SpriteSheet *marioSheet, const char *levels, bool editor, bool *ok)
+{
+	levelFromMenu = levelFromEditor = false;
+	*ok = openTitle(marioSheet, levels, editor);
+	if (!editor) {
+		ldeditorClose(); // a level left by the debug menu's list
+		return SCREEN_MENU;
+	}
+	if (*ok) {
+		ldeditorSay(levels ? levels : "");
+		return SCREEN_EDIT;
+	}
+	ldeditorClose();
+	*ok = menuOpenLevels("Out of memory.");
+	return SCREEN_MENU;
 }
 
 int main(void)
@@ -564,6 +586,19 @@ int main(void)
 				paused = false;
 				continue;
 			}
+			if (picked == MENU_EDIT) {
+				size_t len;
+				const char *code = ldmenuCode(&len);
+				int coins = menuStarCoins();
+				menuClose();
+				ticks = 0;
+				menuKeys = 0;
+				if (ldeditorOpen(ldmenuSlot(), code, len, coins))
+					screen = SCREEN_EDIT;
+				else
+					menuOk = menuOpenLevels("This level can't be read.");
+				continue;
+			}
 			if (picked >= 0) {
 				levelFromMenu = false;
 				menuClose();
@@ -603,6 +638,62 @@ int main(void)
 			continue;
 		}
 
+		if (screen == SCREEN_EDIT) {
+			touchPosition t;
+			circlePosition c;
+			hidTouchRead(&t);
+			hidCircleRead(&c);
+			u32 held = hidKeysHeld();
+			EditorInput e = { .down = down, .held = held, .padX = c.dx, .padY = c.dy, .touching = held & KEY_TOUCH, .touchX = t.px, .touchY = t.py };
+			EditorResult r = ldeditorUpdate(&e);
+			if (r == LDE_PLAY) {
+				size_t len = 0;
+				char *code = ldeditorCode(&len);
+				ldeditorSleep();
+				gameNoFile(); // nothing of a level may be saved over a file
+				game.luigi = false;
+				musicStop();
+				ticks = 0;
+				bottomClear();
+				bool ok = code && startLevel(code, len);
+				free(code);
+				if (!ok) {
+					if (ldeditorWake()) {
+						ldeditorSay(levelError ? levelError : "Out of memory.");
+						continue;
+					}
+					ldeditorClose();
+					menuOk = menuOpenLevels("Out of memory.");
+					screen = SCREEN_MENU;
+					continue;
+				}
+				levelFromEditor = true;
+				room = worldRoom();
+				fadeIn = 12;
+				screen = SCREEN_PLAY;
+				paused = false;
+				continue;
+			}
+			if (r != LDE_STAY) {
+				int slot = ldeditorSlot();
+				ldeditorClose();
+				menuOk = menuOpenLevels("");
+				if (r == LDE_SHARE)
+					ldmenuShow(slot);
+				screen = SCREEN_MENU;
+				menuKeys = 0;
+				ticks = 0;
+				continue;
+			}
+			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+			C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
+			C2D_SceneBegin(top);
+			ldeditorDrawTop();
+			if (bottomBegin())
+				ldeditorDrawBottom();
+			C3D_FrameEnd(0);
+			continue;
+		}
 		if (screen == SCREEN_MOVIE) {
 			// a key pressed on a frame without a tick waits for the next one
 			static bool filmQuit; // the Bowser 2 film's SaveMessage: "Save and quit"
@@ -658,7 +749,7 @@ int main(void)
 				musicStop();
 				inCastle = false;
 				screen = SCREEN_MENU;
-				menuOk = openTitle(&marioSheet, NULL);
+				menuOk = openTitle(&marioSheet, NULL, false);
 				ticks = 0;
 				bottomClear();
 				continue;
@@ -728,7 +819,7 @@ int main(void)
 				musicStop();
 				inCastle = false;
 				screen = SCREEN_MENU;
-				menuOk = openTitle(&marioSheet, NULL);
+				menuOk = openTitle(&marioSheet, NULL, false);
 				ticks = 0;
 				bottomClear();
 				continue;
@@ -910,6 +1001,7 @@ int main(void)
 			if (r == PAUSE_EXIT_LEVEL || r == PAUSE_QUIT) {
 				// leave the course: back to the star select, or to the title
 				paused = false;
+				bool editor = levelFromEditor && ldOn();
 				if (ldOn()) // port: a Level Designer level is left for the castle's grounds
 					inCastle = true;
 				worldFree();
@@ -917,11 +1009,9 @@ int main(void)
 				sfxLoop(SFX_FLUDD, false);
 				room = NULL;
 				bottomClear();
-				if (r == PAUSE_QUIT || levelFromMenu) {
+				if (r == PAUSE_QUIT || levelFromMenu || editor) {
 					inCastle = false;
-					screen = SCREEN_MENU;
-					menuOk = openTitle(&marioSheet, r == PAUSE_QUIT ? NULL : "");
-					levelFromMenu = false;
+					screen = leaveLevel(&marioSheet, r == PAUSE_QUIT ? NULL : "", editor, &menuOk);
 				} else if (inCastle) {
 					// Exit Level in the castle: back to where the hub starts
 					startRoom("Castle", HUB_START_X, HUB_START_Y, 1);
@@ -1287,7 +1377,7 @@ int main(void)
 			creditsStop();
 			inCastle = false;
 			screen = SCREEN_MENU;
-			menuOk = openTitle(&marioSheet, NULL);
+			menuOk = openTitle(&marioSheet, NULL, false);
 			continue;
 		}
 		if (toTitle) {
@@ -1301,7 +1391,7 @@ int main(void)
 			bottomClear();
 			inCastle = false;
 			screen = SCREEN_MENU;
-			menuOk = openTitle(&marioSheet, NULL);
+			menuOk = openTitle(&marioSheet, NULL, false);
 			continue;
 		}
 		// FLUDD's spray loops while it's on ("fluddrepeat" in Char Main)
@@ -1333,17 +1423,15 @@ int main(void)
 			// ReturnToCastle(): TotalCoins = Coins (saving is up to the Highscores Screen)
 			game.lastCoins = game.coins;
 			starsReset();
-			bool level = ldOn();
+			bool level = ldOn(), editor = level && levelFromEditor;
 			worldFree();
 			musicStop();
-			if (level && levelFromMenu) {
-				levelFromMenu = false;
+			if (level && (levelFromMenu || editor)) {
 				inCastle = false;
 				room = NULL;
 				bottomClear();
-				screen = SCREEN_MENU;
 				menuKeys = 0;
-				menuOk = openTitle(&marioSheet, newStar ? "Level complete!" : "Game over...");
+				screen = leaveLevel(&marioSheet, newStar ? "Level complete!" : "Game over...", editor, &menuOk);
 				continue;
 			}
 			if (level) { // its Shine is nobody's: no painting, no score

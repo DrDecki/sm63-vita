@@ -49,7 +49,8 @@ float C3D_GetProcessingTime(void); float C3D_GetDrawingTime(void); float C3D_Get
 u64 svcGetSystemTick(void); void svcSleepThread(s64);
 enum { SYSCLOCK_ARM11 = 268111856 };
 typedef struct { int max; } SwkbdState;
-enum { SWKBD_TYPE_WESTERN = 1, SWKBD_NOTEMPTY_NOTBLANK = 3 };
+enum { SWKBD_TYPE_NORMAL = 0, SWKBD_TYPE_NUMPAD = 2, SWKBD_DEFAULT_QWERTY = 16, SWKBD_TYPE_WESTERN = 1, SWKBD_NOTEMPTY_NOTBLANK = 3 };
 typedef enum { SWKBD_BUTTON_NONE, SWKBD_BUTTON_LEFT, SWKBD_BUTTON_CONFIRM = 2 } SwkbdButton;
 void swkbdInit(SwkbdState *, int, int, int); void swkbdSetHintText(SwkbdState *, const char *);
+void swkbdSetInitialText(SwkbdState *, const char *); void swkbdSetFeatures(SwkbdState *, u32); void swkbdSetNumpadKeys(SwkbdState *, int, int);
 void swkbdSetValidation(SwkbdState *, int, int, int); SwkbdButton swkbdInputText(SwkbdState *, char *, size_t);

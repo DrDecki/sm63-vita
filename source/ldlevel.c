@@ -584,6 +584,12 @@ static const char *const backgrounds[16][BG_COUNT] = {
 	[15] = { NULL }, // "LD-Black": the stage is black
 };
 
+const RoomBackground *ldBackground(int n, int layer)
+{
+	const char *id = n >= 0 && n < 16 && layer >= 0 && layer < BG_COUNT ? backgrounds[n][layer] : NULL;
+	return id ? background(id) : NULL;
+}
+
 // a way to the next section: past RightWarpX - 64, or LeftWarpX + 64
 static void addSectionWay(Section *s, bool right)
 {
@@ -773,7 +779,7 @@ bool ldStart(const char **id, float *x, float *y, int *facing)
 	return true;
 }
 
-void ldSongs(const char **intro, const char **repeat)
+void ldSong(int song, const char **intro, const char **repeat)
 {
 	// LDSongIntroArray, LDSongRepeatArray
 	static const char *const songs[19][2] = {
@@ -798,12 +804,17 @@ void ldSongs(const char **intro, const char **repeat)
 		{ NULL, "insidethecastlewalls" },
 	};
 	static char paths[2][80];
-	int n = open && level.music > 0 && level.music < 19 ? level.music : 0;
+	int n = song > 0 && song < 19 ? song : 0;
 	for (int k = 0; k < 2; k++)
 		if (songs[n][k])
 			snprintf(paths[k], sizeof paths[k], "romfs:/music/%s.ogg", songs[n][k]);
 	*intro = songs[n][0] ? paths[0] : NULL;
 	*repeat = songs[n][1] ? paths[1] : NULL;
+}
+
+void ldSongs(const char **intro, const char **repeat)
+{
+	ldSong(open ? level.music : 0, intro, repeat);
 }
 
 bool ldEnter(const Room *r)

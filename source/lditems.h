@@ -22,6 +22,10 @@ extern const int ldItemInfoCount;
 extern const LdItemInfo ldOddInfo[];
 extern const int ldOddInfoCount;
 
+// each type's box in the palette, in romfs:/gfx/ldicons.t3x (32x32), -1: none
+#define LDI_TYPES 146
+extern const int8_t ldIcons[LDI_TYPES];
+
 // background 12's "LD-CastleLavaCloseBG", which no room has
 extern const RoomBackground ldLavaBackground;
 
