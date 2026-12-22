@@ -31,6 +31,7 @@ const char *ldName(void);
 bool ldStart(const char **id, float *x, float *y, int *facing);
 // the room of that id, built if need be; NULL when it isn't one of the level's
 const Room *ldRoomFind(const char *id);
+bool ldRoomThere(const char *id); // without building it: only the last one found is kept
 bool ldIs(const Room *r);
 
 // its songs (LDMusic), NULL when it has none

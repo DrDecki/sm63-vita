@@ -71,6 +71,7 @@ static bool open;
 static Section sections[2];     // the room up, and the next one while it's got ready
 static const Section *cur;      // the one worldLoad() started
 static int split[MAX_SECTIONS + 1], splitCount; // LevelSplitX, sorted; 0: not cut
+static char sectionNames[MAX_SECTIONS + 1][24];
 static int redCoins, silverStars; // _root.LDRedCoin, LDSilverStar
 static u8 *boxOn;               // breakable boxes still there, a bit a tile
 static u8 *taken;               // a bit an item, then a bit a tile
@@ -159,6 +160,8 @@ LdError ldOpen(const char *code, size_t len)
 		split[splitCount++] = 0;
 		split[splitCount++] = level.w * 32;
 		qsort(split, splitCount, sizeof split[0], byNumber);
+		for (int i = 1; i < splitCount; i++)
+			snprintf(sectionNames[i], sizeof sectionNames[i], LD_ROOM "%d", i);
 	}
 	return LD_OK;
 }
@@ -345,13 +348,48 @@ static void addWater(Section *s, const LdItem *it)
 	};
 }
 
+// startBlock: the section of a cut level that has x in it
+static int sectionAt(float x)
+{
+	int n = 1;
+	for (int i = 1; i < splitCount; i++)
+		if (x > split[i - 1] && x < split[i]) {
+			n = i;
+			break;
+		}
+	// cuts closer than a tile leave no room between them
+	while (n < splitCount - 1 && split[n] / 32 <= split[n - 1] / 32)
+		n++;
+	return n;
+}
+
 // a door or a pipe within the level (doorplace = "XY")
+//
+// DoorTrasition("XY") puts Mario at the place in the same section, even past its
+// ends; the test of the ways beside (LevelDesignerEnterFrame) then takes him to
+// PlayLevelDesignerLevel(), which starts the section that has the place in it, however
+// far. Here the door leads there at once.
 static void addWay(Section *s, const LdItem *it, int flags)
 {
 	RoomWarp *w = &s->warps[s->room.warp_count++];
 	int x = (int)roundf(it->x) - s->left * 32 + ORIGIN, y = (int)roundf(it->y) - 16 + ORIGIN;
-	*w = (RoomWarp){ .kind = WARP_DOOR, .x0 = x, .y0 = y, .x1 = x, .y1 = y, .room = s->id, .in = "StarIn",
-	                 .x = fmaxf(-ORIGIN, fminf(s->w * 32 + ORIGIN, num(it, 3) - s->left * 32)),
+	float to = num(it, 3);
+	int n = s->number, left = s->left, wide = s->w;
+	if (n && ((to - s->left * 32 > s->w * 32 - 64 && n < splitCount - 1) || (to - s->left * 32 < 64 && n > 1))) {
+		to = to - s->left * 32 < 64 ? fminf(to, split[n - 1] - 96) : fmaxf(to, split[n] + 96);
+		n = sectionAt(to);
+		left = split[n - 1] / 32;
+		wide = split[n] / 32 - left;
+	}
+	to -= left * 32;
+	if (n != s->number) { // startX, away from the ways beside
+		if (n > 1)
+			to = fmaxf(to, 96);
+		if (n < splitCount - 1)
+			to = fminf(to, wide * 32 - 96);
+	}
+	*w = (RoomWarp){ .kind = WARP_DOOR, .x0 = x, .y0 = y, .x1 = x, .y1 = y, .room = n == s->number ? s->id : sectionNames[n], .in = "StarIn",
+	                 .x = fmaxf(-ORIGIN, fminf(wide * 32 + ORIGIN, to)),
 	                 .y = fmaxf(-ORIGIN, fminf(s->h * 32 + ORIGIN, num(it, 4))), .flags = flags };
 	w->camX = w->x;
 	w->camY = w->y;
@@ -703,12 +741,24 @@ static bool build(Section *s, int number)
 	return gridItems(s);
 }
 
-const Room *ldRoomFind(const char *id)
+// the number of the section called that, -1 for none
+static int numberOf(const char *id)
 {
 	if (!open || strncmp(id, LD_ROOM, sizeof LD_ROOM - 1))
-		return NULL;
+		return -1;
 	int number = atoi(id + sizeof LD_ROOM - 1);
-	if (splitCount ? number < 1 || number >= splitCount : number != 0)
+	return (splitCount ? number < 1 || number >= splitCount : number != 0) ? -1 : number;
+}
+
+bool ldRoomThere(const char *id)
+{
+	return numberOf(id) >= 0;
+}
+
+const Room *ldRoomFind(const char *id)
+{
+	int number = numberOf(id);
+	if (number < 0)
 		return NULL;
 	for (int i = 0; i < 2; i++)
 		if (sections[i].room.id && sections[i].number == number)
@@ -752,15 +802,7 @@ bool ldStart(const char **id, float *x, float *y, int *facing)
 	}
 	int number = 0;
 	if (splitCount) {
-		number = 1;
-		for (int i = 1; i < splitCount; i++)
-			if (sx > split[i - 1] && sx < split[i]) {
-				number = i;
-				break;
-			}
-		// cuts closer than a tile leave no room between them
-		while (number < splitCount - 1 && split[number] / 32 <= split[number - 1] / 32)
-			number++;
+		number = sectionAt(sx);
 	}
 	char name[24];
 	snprintf(name, sizeof name, number ? "%s%d" : "%s", LD_ROOM, number);

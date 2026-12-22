@@ -235,6 +235,12 @@ const Room *roomFind(const char *id)
 	return NULL;
 }
 
+// whether a way leads somewhere: asked every tick, so nothing is built for it
+static bool roomThere(const char *id)
+{
+	return ldRoomThere(id) || roomFind(id);
+}
+
 int roomIndex(const Room *r)
 {
 	for (int i = 0; r && i < room_count; i++)
@@ -865,7 +871,7 @@ static bool sideWall(const RoomWarp *w)
 	if (w->kind == WARP_ZONE && !strcmp(w->room, "8-E3-1") && room && !strcmp(room->id, "8-E1-2-2") &&
 	    !(game.star[39] && game.star[41]))
 		return true;
-	return w->kind == WARP_ZONE && !roomFind(w->room) && w->out &&
+	return w->kind == WARP_ZONE && !roomThere(w->room) && w->out &&
 	       (!strcmp(w->out, "righttransition") || !strcmp(w->out, "lefttransition"));
 }
 
@@ -1206,7 +1212,7 @@ static void enterDoor(Mario *m, const RoomWarp *w)
 	// a locked door: doorlockfunction() says why
 	if (castleDoorLocked(room, w->x0, w->y0, m))
 		return;
-	if (!roomFind(w->room)) {
+	if (!roomThere(w->room)) {
 		castleDoorMessage(missingText, w->x0 - room->origin_x, m);
 		return;
 	}
@@ -1240,7 +1246,7 @@ static bool bigDoorHere(const Mario *m, const RoomWarp *w, const RoomEntity *e)
 
 static void enterBigDoor(Mario *m, const RoomWarp *w)
 {
-	if (!roomFind(w->room)) {
+	if (!roomThere(w->room)) {
 		castleDoorMessage(missingText, w->x0 - room->origin_x, m);
 		return;
 	}
@@ -1287,7 +1293,7 @@ void worldPipeCheck(Mario *m)
 			continue;
 		}
 		if (w->kind != WARP_DOOR || !(w->flags & WARP_PIPE) || fabsf(fx - w->x0) > 18 ||
-		    fy < w->y0 - 40 || fy > w->y0 + 30 || !roomFind(w->room) || !gateOpen(w))
+		    fy < w->y0 - 40 || fy > w->y0 + 30 || !roomThere(w->room) || !gateOpen(w))
 			continue;
 		// "Castle Grounds Warpipe" and its ground: only there once Star[41] is got
 		if (!strcmp(w->room, "8-E3-1") && !strcmp(room->id, "Castle") && !game.star[41])
@@ -1469,7 +1475,7 @@ void worldUpdate(Mario *m, float *camX, float *camY)
 			continue;
 		if (!gateOpen(w))
 			continue;
-		if (!roomFind(w->room) && strcmp(w->room, "Credits")) {
+		if (!roomThere(w->room) && strcmp(w->room, "Credits")) {
 			// port: once each time Mario comes in (C-7's tower up to 9-05)
 			touchingMissing = true;
 			if (missingZone != w) {
