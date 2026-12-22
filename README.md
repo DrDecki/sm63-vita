@@ -49,7 +49,7 @@ Found a bug, or something that doesn't play like the original? Open an issue on 
 
 ## Building
 
-Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`.
+Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`. `tools/export_hires.py` draws the rooms and backgrounds at a higher resolution, for ports to other machines.
 
 ## Credits
 
