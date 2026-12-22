@@ -24,8 +24,6 @@ void pauseDraw(const Mario *m);
 // original's Cheat Menu (Unlock Everything, Shines and Star Coins got or not) with
 // Bowser's keys and 1-ups. X turns the pages. The room picked:
 const char *pauseDebugRoom(void);
-// the code of a Level Designer level picked in the same list, NULL for a room
-const char *pauseDebugLevel(void);
 extern bool debugEnabled;
 
 #endif

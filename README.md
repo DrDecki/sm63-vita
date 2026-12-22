@@ -10,12 +10,12 @@ A native Nintendo 3DS port of Runouw's Super Mario 63, built from the game's ori
 - All 64 Shine Sprites and 64 Star Coins
 - Original music and sound effects
 - Four save files
+- Level Designer: make levels with the stylus, play levels made on the PC version, share them by code, QR code or SD card
+- English, French, Spanish, Italian and German
 
 ## Planned
 
-- Level editor
 - Multiplayer
-- Bottom screen features
 
 ## Installation
 
@@ -40,8 +40,15 @@ Audio requires a DSP firmware dump at `/3ds/dspfirm.cdc` (run DSP1 once). Saves 
 | X | Spin |
 | L | Ground pound (in the air), read signs and talk (on the ground) |
 | R | FLUDD (hold to charge the Rocket nozzle) |
-| D-Pad Up / Down | Switch nozzle |
+| D-Pad Up | Switch nozzle |
+| ZR / ZL | Zoom in and out (D-Pad Right / Left on an Old 3DS or 2DS) |
 | START | Pause |
+
+Buttons can be changed in Options > Controls.
+
+## Level Designer
+
+In Extras, or behind the 5 Star Coin door in the castle. It opens with 5 Star Coins on one of the save files. Levels are kept in `/3ds/sm63_3ds/levels/`; to add one from a PC, put its code in a `.txt` file in `/3ds/sm63_3ds/import/` and choose Import from SD.
 
 ## Bug reports
 

@@ -944,19 +944,6 @@ int main(void)
 			}
 			if (r == PAUSE_CLOSED)
 				paused = false;
-			if (r == PAUSE_DEBUG_WARP && pauseDebugLevel()) {
-				paused = false;
-				worldFreeAll();
-				musicStop();
-				sfxLoop(SFX_FLUDD, false);
-				bottomClear();
-				if (!startLevel(pauseDebugLevel(), strlen(pauseDebugLevel())))
-					startRoom("Castle", HUB_START_X, HUB_START_Y, 1);
-				room = worldRoom();
-				fadeIn = 12;
-				ticks = 0;
-				continue;
-			}
 			if (r == PAUSE_DEBUG_WARP && pauseDebugRoom()) {
 				// the debug list (X+Y): to the room's origin (StartChar(room, 0, 0))
 				paused = false;
