@@ -10,7 +10,8 @@
 // keyboard and the camera). The original opened its designer from here (its
 // "LDMenu"); the layout is the port's, with the designer's own look.
 
-bool ldmenuOpen(void);
+// list: the levels read from the card too (not for the button in Extras alone)
+bool ldmenuOpen(bool list);
 void ldmenuClose(void);
 typedef enum { LDM_STAY, LDM_BACK, LDM_PLAY } LdmenuResult;
 LdmenuResult ldmenuUpdate(u32 down); // a tick

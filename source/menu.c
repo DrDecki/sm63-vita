@@ -396,14 +396,14 @@ static void enter(Scr s)
 		levelsBtn.ywave = frand(90);
 		levelsBtn.rwave = frand(90);
 		readFiles();
-		ldmenuOpen(); // its button's picture too
+		ldmenuOpen(false); // its button
 		songMode = false;
 		for (int i = 0; i < 4; i++)
 			stScale[i] = 100;
 		cursor = EX_CREDITS;
 		break;
 	case SCR_LEVELS:
-		ldmenuOpen();
+		ldmenuOpen(true);
 		break;
 	case SCR_CREDITS:
 		buttonInit(&backBtn, 167.45f, -109.5f, 0);

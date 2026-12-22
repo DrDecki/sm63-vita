@@ -108,7 +108,7 @@ static void showRow(void)
 		top = 0;
 }
 
-bool ldmenuOpen(void)
+bool ldmenuOpen(bool list)
 {
 	if (!sheet)
 		sheet = C2D_SpriteSheetLoad("romfs:/gfx/ldmenu.t3x");
@@ -122,8 +122,10 @@ bool ldmenuOpen(void)
 	side = action = 0;
 	onSide = false;
 	messageTime = 0;
-	readList();
-	showRow();
+	if (list) {
+		readList();
+		showRow();
+	}
 	return true;
 }
 
