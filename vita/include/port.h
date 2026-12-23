@@ -39,6 +39,8 @@ bool platKeyboard(const SwkbdState *kbd, char *out, size_t size);
 bool pakOpen(const char *path);
 bool pakRead(const char *name, void **data, size_t *size);
 FILE *__real_fopen(const char *path, const char *mode);
+void platFileLock(void);
+void platFileUnlock(void);
 
 void portLog(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 

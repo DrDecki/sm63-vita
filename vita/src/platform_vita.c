@@ -29,6 +29,43 @@ static SceUID audioThread = -1;
 static volatile bool audioOn;
 static void (*audioMix)(s16 *, int);
 
+static SceKernelLwMutexWork fileLock __attribute__((aligned(8)));
+
+__attribute__((constructor)) static void fileLockInit(void)
+{
+	sceKernelCreateLwMutex(&fileLock, "sm63 files", SCE_KERNEL_MUTEX_ATTR_RECURSIVE, 0, NULL);
+}
+
+void platFileLock(void)
+{
+	sceKernelLockLwMutex(&fileLock, 1, NULL);
+}
+
+void platFileUnlock(void)
+{
+	sceKernelUnlockLwMutex(&fileLock, 1);
+}
+
+FILE *__real_fmemopen(void *data, size_t size, const char *mode);
+FILE *__wrap_fmemopen(void *data, size_t size, const char *mode);
+FILE *__wrap_fmemopen(void *data, size_t size, const char *mode)
+{
+	platFileLock();
+	FILE *f = __real_fmemopen(data, size, mode);
+	platFileUnlock();
+	return f;
+}
+
+int __real_fclose(FILE *f);
+int __wrap_fclose(FILE *f);
+int __wrap_fclose(FILE *f)
+{
+	platFileLock();
+	int r = __real_fclose(f);
+	platFileUnlock();
+	return r;
+}
+
 void portLog(const char *fmt, ...)
 {
 	char line[512];
@@ -38,7 +75,7 @@ void portLog(const char *fmt, ...)
 	va_end(a);
 	sceIoMkdir(SD_ROOT, 0777);
 	sceIoMkdir(SD_DIR, 0777);
-	FILE *f = __real_fopen(SD_DIR "/log.txt", "a");
+	FILE *f = fopen(SD_DIR "/log.txt", "a");
 	if (f) {
 		fprintf(f, "%s\n", line);
 		fclose(f);

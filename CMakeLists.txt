@@ -34,7 +34,7 @@ target_compile_definitions(sm63 PRIVATE
 	APP_VERSION="${GAME_VERSION}" BUILD_COMMIT="${BUILD_COMMIT}"
 	SD_ROOT="ux0:data" SD_DIR="ux0:data/sm63")
 target_compile_options(sm63 PRIVATE -std=gnu17 -O2 -g -mtune=cortex-a9 -mfpu=neon -ffunction-sections -fdata-sections -Wall)
-target_link_options(sm63 PRIVATE -Wl,-q -Wl,--gc-sections -Wl,--wrap=fopen)
+target_link_options(sm63 PRIVATE -Wl,-q -Wl,--gc-sections -Wl,--wrap=fopen -Wl,--wrap=fmemopen -Wl,--wrap=fclose)
 target_link_libraries(sm63
 	vitaGL vitashark SceShaccCgExt SceShaccCg_stub taihen_stub mathneon
 	SceAppMgr_stub SceAppUtil_stub SceAudio_stub SceCamera_stub SceCommonDialog_stub SceCtrl_stub

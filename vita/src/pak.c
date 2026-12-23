@@ -84,14 +84,20 @@ static int cookieClose(void *arg)
 FILE *__wrap_fopen(const char *path, const char *mode);
 FILE *__wrap_fopen(const char *path, const char *mode)
 {
-	if (strncmp(path, "romfs:/", 7))
-		return __real_fopen(path, mode);
+	if (strncmp(path, "romfs:/", 7)) {
+		platFileLock();
+		FILE *real = __real_fopen(path, mode);
+		platFileUnlock();
+		return real;
+	}
 	const Entry *e = find(path + 7);
 	Cookie *c = e ? malloc(sizeof(*c)) : NULL;
 	if (!c)
 		return NULL;
 	*c = (Cookie){ e->at, e->size, 0 };
+	platFileLock();
 	FILE *f = fopencookie(c, "rb", (cookie_io_functions_t){ .read = cookieRead, .seek = cookieSeek, .close = cookieClose });
+	platFileUnlock();
 	if (!f) {
 		free(c);
 		return NULL;
