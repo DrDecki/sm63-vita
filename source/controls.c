@@ -9,6 +9,12 @@
 #define PAD_DEADZONE 40
 #define CPAD_KEYS (KEY_CPAD_UP | KEY_CPAD_DOWN | KEY_CPAD_LEFT | KEY_CPAD_RIGHT)
 
+#ifdef SM63_VITA
+#define TABLE "CTL2"
+#else
+#define TABLE "CTL1"
+#endif
+
 const u32 controlButtons[] = {
 	KEY_A, KEY_B, KEY_X, KEY_Y, KEY_L, KEY_R, KEY_ZL, KEY_ZR, KEY_SELECT,
 	KEY_DUP, KEY_DDOWN, KEY_DLEFT, KEY_DRIGHT,
@@ -109,7 +115,15 @@ void controlsDefaults(void)
 	keys[CT_SPIN][0] = KEY_X;
 	keys[CT_POUND][0] = KEY_L;
 	keys[CT_FLUDD][0] = KEY_R;
+#ifdef SM63_VITA
+	keys[CT_LEFT][1] = KEY_DLEFT;
+	keys[CT_RIGHT][1] = KEY_DRIGHT;
+	keys[CT_UP][1] = KEY_DUP;
+	keys[CT_DOWN][1] = KEY_DDOWN;
+	keys[CT_NOZZLE][0] = KEY_Y;
+#else
 	keys[CT_NOZZLE][0] = KEY_DUP;
+#endif
 	keys[CT_ZOOM_IN][0] = controlsNew3DS() ? KEY_ZR : KEY_DRIGHT;
 	keys[CT_ZOOM_OUT][0] = controlsNew3DS() ? KEY_ZL : KEY_DLEFT;
 }
@@ -168,7 +182,7 @@ static bool known(u32 key)
 void controlsWrite(unsigned char *out)
 {
 	need();
-	memcpy(out, "CTL1", 4);
+	memcpy(out, TABLE, 4);
 	out[4] = CT_COUNT;
 	out[5] = CT_SLOTS;
 	out[6] = out[7] = 0;
@@ -187,7 +201,7 @@ void controlsWrite(unsigned char *out)
 void controlsRead(const unsigned char *in, int len)
 {
 	controlsDefaults();
-	if (len < 8 || memcmp(in, "CTL1", 4) || in[5] != CT_SLOTS)
+	if (len < 8 || memcmp(in, TABLE, 4) || in[5] != CT_SLOTS)
 		return;
 	int count = in[4] < CT_COUNT ? in[4] : CT_COUNT;
 	if (len < 8 + in[4] * CT_SLOTS * 4)

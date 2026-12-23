@@ -3237,7 +3237,7 @@ static const RoomTile r8_e3_2_tiles[] = {
 };
 
 static const RoomEntity r8_e3_2_entities[] = {
-	{ENT_SIGN, 630, 1645, "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'D-Pad Up'</b> to switch between the different Fludds you have collected!  Go on!  Press it!"}, // Coded Sign
+	{ENT_SIGN, 630, 1645, "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'Triangle'</b> to switch between the different Fludds you have collected!  Go on!  Press it!"}, // Coded Sign
 	{ENT_SHYGUY, 1519, 1796}, // Shy Guy Code
 	{ENT_ROCKET_BOX, 1322, 3234}, // Rocket Nozzle Box Clip
 	{ENT_GREEN_CIRCLE, 1368, 2490, "scale=1;distance=50;speed=-3;angle=120;dotdistance=370"}, // Green Circle Platform
@@ -18557,7 +18557,7 @@ static const RoomEntity r9_03_2_entities[] = {
 	{ENT_COIN, 1364, 1437}, // Gold Coin Code
 	{ENT_COIN, 1364, 1397}, // Gold Coin Code
 	{ENT_COIN, 1364, 1357}, // Gold Coin Code
-	{ENT_SIGN, 896, 1667, "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use D-Pad Up to switch easily."}, // Coded Sign
+	{ENT_SIGN, 896, 1667, "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use Triangle to switch easily."}, // Coded Sign
 	{ENT_SIGN, 2307, 1460, ""}, // Coded Sign
 	{ENT_SIGN, 2298, 1301, "The Invisible Cap turns Mario invisible, so he can travel through certain walls."}, // Coded Sign
 	{ENT_KOOPA, 1456, 1830, "underwater=true;State=Flying"}, // Koopa Code

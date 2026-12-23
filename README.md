@@ -18,14 +18,14 @@ Saves and settings are stored in `ux0:data/sm63`.
 
 | Button | Action |
 | --- | --- |
-| Left stick | Move, tap twice to run |
-| Left stick up | Enter doors and paintings |
-| Left stick down | Dive, enter pipes |
+| D-Pad or left stick | Move, tap twice to run |
+| Up | Enter doors and paintings |
+| Down | Dive, enter pipes |
 | Cross, Circle | Jump |
 | Square | Spin |
 | L | Ground pound in the air, read signs and talk on the ground |
 | R | FLUDD, hold it to charge the Rocket nozzle |
-| D-Pad up | Switch nozzle |
+| Triangle | Switch nozzle |
 | Right stick up, down | Zoom in and out |
 | Start | Pause |
 

@@ -1363,11 +1363,11 @@ const LangText langTexts[] = {
 		"<b><i>Never gonna    Let   you   down!    </b></i>",
 		"<b><i>Never gonna    Let   you   down!    </b></i>",
 	} },
-	{ "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'D-Pad Up'</b> to switch between the different Fludds you have collected!  Go on!  Press it!", {
-		"<b><i>Oh là là...</b></i>  Avec l'Aérobuse, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'Haut (croix)'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !",
-		"<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'Cruceta arriba'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!",
-		"<b><i>Oh cielo...</b></i>  Con lo Spruzzoplano non arrivi alla prossima piattaforma!!!\n\n<b>Ma aspetta!!</b>\nPuoi premere <b>'Croce su'</b> per passare da uno SPLAC 3000 all'altro tra quelli raccolti!  Dai!  Premilo!",
-		"<b><i>Oje...</b></i>  Mit der Schwebe-Düse erreichst du die nächste Plattform nicht!!!\n\n<b>Aber warte!!</b>\nDrücke <b>'Steuerkreuz hoch'</b>, um zwischen den gesammelten Düsen des Dreckweg 08/17 zu wechseln!  Los!  Drück schon!",
+	{ "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'Triangle'</b> to switch between the different Fludds you have collected!  Go on!  Press it!", {
+		"<b><i>Oh là là...</b></i>  Avec l'Aérobuse, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'Triangle'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !",
+		"<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'Triángulo'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!",
+		"<b><i>Oh cielo...</b></i>  Con lo Spruzzoplano non arrivi alla prossima piattaforma!!!\n\n<b>Ma aspetta!!</b>\nPuoi premere <b>'Triangolo'</b> per passare da uno SPLAC 3000 all'altro tra quelli raccolti!  Dai!  Premilo!",
+		"<b><i>Oje...</b></i>  Mit der Schwebe-Düse erreichst du die nächste Plattform nicht!!!\n\n<b>Aber warte!!</b>\nDrücke <b>'Dreieck'</b>, um zwischen den gesammelten Düsen des Dreckweg 08/17 zu wechseln!  Los!  Drück schon!",
 	} },
 	{ "<b>AAAAAHHHHH!!!!!!!!!!</b>", {
 		"<b>AAAAAHHHHH !!!!!!!!!!</b>",
@@ -3835,11 +3835,11 @@ const LangText langTexts[] = {
 		"In questa terra, Goomba e Bob-omba sono sempre stati rivali.  In cima al Monte Bob-omba, il Re aspetta qualunque sfidante, ma i Goomba non si sono mai dimostrati abbastanza forti.  Sei pronto a rischiare una Battaglia con Re Bob-omba?",
 		"In diesem Land sind Gumbas und Bob-ombs schon immer Rivalen.  Oben auf dem Bob-omb-Berg wartet der König auf jeden Herausforderer, doch die Gumbas waren nie stark genug.  Wagst du einen Kampf gegen König Bob-omb?",
 	} },
-	{ "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use D-Pad Up to switch easily.", {
-		"Dans cette énigme, il faut passer souvent de la Turbobuse à la Catabuse ; pour aller plus vite, utilise Haut (croix) pour changer facilement.",
-		"En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar Cruceta arriba para cambiar fácilmente.",
-		"In questo enigma dovrai passare spesso tra Spruzzoturbo e Spruzzorazzo; per fare prima, puoi usare Croce su per cambiare facilmente.",
-		"In diesem Rätsel musst du immer wieder zwischen Turbo- und Raketen-Düse wechseln; als Abkürzung kannst du dafür einfach Steuerkreuz hoch benutzen.",
+	{ "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use Triangle to switch easily.", {
+		"Dans cette énigme, il faut passer souvent de la Turbobuse à la Catabuse ; pour aller plus vite, utilise Triangle pour changer facilement.",
+		"En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar Triángulo para cambiar fácilmente.",
+		"In questo enigma dovrai passare spesso tra Spruzzoturbo e Spruzzorazzo; per fare prima, puoi usare Triangolo per cambiare facilmente.",
+		"In diesem Rätsel musst du immer wieder zwischen Turbo- und Raketen-Düse wechseln; als Abkürzung kannst du dafür einfach Dreieck benutzen.",
 	} },
 	{ "In: Vertical Hallway\n<- Goomba Pit\nV Side Room\n^ Pit Room", {
 		"Ici : couloir vertical\n<- Fosse aux Goombas\nV Salle latérale\n^ Salle du gouffre",
