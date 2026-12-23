@@ -68,6 +68,22 @@ static u32 grey(int v)
 	return C2D_Color32(v, v, v, 255);
 }
 
+void ldPlayButton(C2D_TextBuf buf, float x, float y, float w, float h)
+{
+	u32 green = C2D_Color32(0, 232, 20, 255), light = C2D_Color32(150, 255, 160, 255), dark = C2D_Color32(0, 90, 10, 255);
+	C2D_Text t;
+	float k = h / 30 * 0.68f, tw, th;
+	C2D_TextParse(&t, buf, tr("Play level"));
+	C2D_TextGetDimensions(&t, k, k, &tw, &th);
+	C2D_DrawRectSolid(x, y, 0.5f, w, h, dark);
+	C2D_DrawRectangle(x + 1, y + 1, 0.5f, w - 2, h - 2, green, light, green, light);
+	x += w / 2;
+	y += (h - 30 * k) / 2;
+	for (int i = 0; i < 4; i++)
+		C2D_DrawText(&t, C2D_WithColor | C2D_AlignCenter, x + (i & 1 ? 1 : -1), y + (i & 2 ? 1 : -1), 0.5f, k, k, dark);
+	C2D_DrawText(&t, C2D_WithColor | C2D_AlignCenter, x, y, 0.5f, k, k, C2D_Color32(255, 255, 255, 255));
+}
+
 // align: 0 left, 1 middle, 2 right; no wider than maxW
 static void text(const char *s, float x, float y, float scale, u32 color, int align, float maxW)
 {
@@ -231,6 +247,10 @@ static void startScan(void)
 	ldsReset(&reader);
 	if (!ldcamOpen()) {
 		ldmenuSay("The camera can't be used.");
+#ifdef SM63_VITA
+		size_t n = strlen(message);
+		snprintf(message + n, sizeof message - n, " (%08X)", ldcamError());
+#endif
 		return;
 	}
 	state = ST_SCAN;
@@ -571,7 +591,7 @@ static void drawScan(void)
 	else if (reader.total > 1)
 		snprintf(s, sizeof s, tr("QR codes read: %d of %d"), reader.got, reader.total);
 	else
-		snprintf(s, sizeof s, "%s", tr("Point the outer camera at the level's QR code."));
+		snprintf(s, sizeof s, "%s", tr("Point the rear camera at the level's QR code."));
 	text(s, 200, 206, 0.5f, grey(255), 1, 390);
 	text(tr("B: Cancel"), 200, 221, 0.45f, grey(200), 1, 390);
 	if (reader.total > 1) { // a box for each, filled as they are read
@@ -637,7 +657,10 @@ void ldmenuDraw(void)
 				button(tr(label[i]), SIDE_X, SIDE_Y + 4 + i * LV_STEP, SIDE_W, LV_H, action == i);
 		if (action == LV_PLAY)
 			C2D_DrawRectSolid(SIDE_X + 8, SIDE_Y - 10, 0.5f, 110, 36, C2D_Color32(20, 20, 230, 255));
-		animDrawPiece(sheet, LM_PLAY, ldmenu_sprite_info[LM_PLAY], (SIDE_X + 63 - 200) / MENU_K, (SIDE_Y + 8 - 120) / MENU_K,
+		if (gameLang != LANG_EN)
+			ldPlayButton(textBuf, SIDE_X + 11, SIDE_Y - 7, 104, 30);
+		else
+			animDrawPiece(sheet, LM_PLAY, ldmenu_sprite_info[LM_PLAY], (SIDE_X + 63 - 200) / MENU_K, (SIDE_Y + 8 - 120) / MENU_K,
 		              1 / MENU_K, 1 / MENU_K, 0, 1);
 	}
 	if (state == ST_DELETE) {

@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include "paths.h"
 #include "menu.h"
 #include "anim.h"
 #include "title_anim.h"
@@ -23,10 +24,11 @@
 #include "controls.h"
 #include "remap.h"
 #include "score.h"
+#include "camera.h"
 #include "lang.h"
 #include "ldmenu.h"
 
-#define OPTIONS_PATH "sdmc:/3ds/sm63_3ds/options.bin"
+#define OPTIONS_PATH SD_DIR "/options.bin"
 // the title movie: frames 0 to 339, then its end (" star appears", 1035 to 1103),
 // then back to "repeat" (81). The original plays courses behind a small logo from
 // 340 to 1034 (StartCreditsCourse): left out
@@ -130,7 +132,7 @@ static const TestSong testSongs[] = {
 	{ M("supermariogalaxypurplecoin_intro"), M("supermariogalaxypurplecoin_repeat"), "Purple Coin Theme", "Ripped from Super Mario Galaxy" },
 	{ M("boss_music_64_intro"), M("boss_music_64_repeat"), "Boss Theme", "Ripped from Super Mario 64" },
 	{ NULL, M("boss_music"), "Run! Run... Run!!!!", "Ripped from Super Mario Galaxy" },
-	{ M("wingcap_intro"), M("wingcap_repeat"), "Invisiblility", "Ripped from Super Mario 64" },
+	{ M("wingcap_intro"), M("wingcap_repeat"), "Invisibility", "Ripped from Super Mario 64" },
 	{ M("metalcap_intro"), M("metalcap_repeat"), "Metal Cap Theme", "Ripped from Super Mario 64" },
 	{ M("wingcap_intro"), M("wingcap_repeat"), "Invincibility", "Ripped from Super Mario 64" },
 	{ NULL, M("endlessstairs_repeat"), "Endless Stairs", "Ripped from Super Mario 64" },
@@ -227,8 +229,9 @@ static void piece(int id, float x, float y, float s, float rot, float alpha)
 // "Menu Background Clip": its hills ("Menu BG Hills BG", "Menu BG Hills Close BG")
 // and its three ground blocks ("Menu BG Grass RMP") move left a little every frame;
 // a block that leaves on the left comes back on the right as another one (RMP())
-static float hillsX, closeX, grassX[3];
-static int grassFrame[3], rmpNum, rmpLast;
+#define GRASS_BLOCKS (VIEW_EXTRA ? 4 : 3)
+static float hillsX, closeX, grassX[4];
+static int grassFrame[4], rmpNum, rmpLast;
 
 static int bgRmp(void)
 {
@@ -246,10 +249,10 @@ static int bgRmp(void)
 
 static void bgInit(void)
 {
-	static const float x0[3] = { -107.4f, 117.6f, 342.6f };
+	static const float x0[4] = { -107.4f, 117.6f, 342.6f, 567.6f };
 	rmpNum = rmpLast = 1;
 	hillsX = closeX = 0;
-	for (int i = 0; i < 3; i++) {
+	for (int i = 0; i < GRASS_BLOCKS; i++) {
 		grassX[i] = x0[i];
 		grassFrame[i] = bgRmp();
 	}
@@ -264,10 +267,10 @@ static void bgUpdate(void)
 	closeX -= 1.5f / 2;
 	if (closeX <= -1000)
 		closeX += 1000;
-	for (int i = 0; i < 3; i++) {
+	for (int i = 0; i < GRASS_BLOCKS; i++) {
 		grassX[i] -= 2;
-		if (grassX[i] <= -345) {
-			grassX[i] += 225 * 3;
+		if (grassX[i] <= -345 - VIEW_EXTRA) {
+			grassX[i] += 225 * GRASS_BLOCKS;
 			grassFrame[i] = bgRmp();
 		}
 	}
@@ -276,13 +279,16 @@ static void bgUpdate(void)
 static void bgDraw(void)
 {
 	// "Clouds" layer (and the outline), then "Hills", then "RGL"
+	const float *bg = menu_sprite_info[menuLang][MS_BG];
 	piece(MS_BG, 0, 0, 1, 0, 1);
+	if (VIEW_EXTRA)
+		animDrawSides(menuSheet, MS_BG, MENU_X(bg[0]), MENU_Y(bg[1]), MENU_K / bg[2]);
 	static const float tile[4] = { -327.5f, -27.5f, 272.45f, 572.5f };
 	for (int i = 0; i < 4; i++)
 		piece(MS_HILL, hillsX + tile[i] * 0.75f, 97.95f + 0.1f * 0.75f, 0.75f, 0, 1);
 	piece(MS_HILL, closeX + 465.7f, 84, 1.25f, 0, 1);
 	if (menubgSheet)
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < GRASS_BLOCKS; i++) {
 			int id = MB_GRASS_1 + grassFrame[i] - 1;
 			animDrawPiece(menubgSheet, id, menubg_sprite_info[id], grassX[i], 50.5f, 1.0006f, 1, 0, 1);
 		}
@@ -332,8 +338,8 @@ void menuLoadOptions(void)
 
 void menuSaveOptions(void)
 {
-	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/sm63_3ds", 0777);
+	mkdir(SD_ROOT, 0777);
+	mkdir(SD_DIR, 0777);
 	FILE *f = fopen(OPTIONS_PATH, "wb");
 	if (!f)
 		return;
@@ -1238,16 +1244,27 @@ static void drawStory(void)
 	}
 }
 
+static void drawFilm(C2D_SpriteSheet sheet, const AnimPart *parts, int count)
+{
+	if (!VIEW_EXTRA || !count || parts->piece || !sheet) {
+		animDraw(sheet, parts, count, 1);
+		return;
+	}
+	animDraw(sheet, parts, 1, 1);
+	animDrawSides(sheet, 0, MENU_X(parts->tx), MENU_Y(parts->ty), parts->a * MENU_K);
+	animDraw(sheet, parts + 1, count - 1, 1);
+}
+
 void menuDraw(void)
 {
 	C2D_TextBufClear(textBuf);
 	if (scr == SCR_TITLE) {
 		int f = titleFrame;
 		if (f < TITLE_FRAMES) {
-			animDraw(titleSheet, &title_parts[title_frames[f]], title_frames[f + 1] - title_frames[f], 1);
+			drawFilm(titleSheet, &title_parts[title_frames[f]], title_frames[f + 1] - title_frames[f]);
 		} else {
 			f -= TITLE_FRAMES;
-			animDraw(titleStarSheet, &titlestar_parts[titlestar_frames[f]], titlestar_frames[f + 1] - titlestar_frames[f], 1);
+			drawFilm(titleStarSheet, &titlestar_parts[titlestar_frames[f]], titlestar_frames[f + 1] - titlestar_frames[f]);
 		}
 		if (titleFrame >= TITLE_START_AT)
 			piece(MS_START, 0, 100.65f, startScale / 100, 0, startAlpha / 100);
@@ -1295,9 +1312,17 @@ void menuDraw(void)
 			C2D_ViewReset();
 			remapDraw();
 		} else if (scr == SCR_EXTRAS) {
+#ifdef SM63_VITA
+			animFitStage(0);
+#endif
 			drawExtras();
+			C2D_ViewReset();
 		} else if (scr == SCR_CREDITS) {
+#ifdef SM63_VITA
+			animFitStage(0);
+#endif
 			drawCredits();
+			C2D_ViewReset();
 		} else if (scr == SCR_LEVELS) {
 			ldmenuDraw();
 		}

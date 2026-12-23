@@ -310,12 +310,12 @@ static const struct {
 	{ "4-2", -400, -15.2f, 1, 0, 6, "This Door is Locked!" },
 	{ "4-2", -400, -371.75f, 1, 2, 0, "This Door is also Locked! There should be another Key somewhere here." },
 	{ "4-3", -200, -1783.9f, 0, 0, -1, "There is no other side to this door, so it won't open!" },
-	{ "4-4", -1285.55f, 6.45f, 1, 0, 0, "A Ghostly Green light glows from the other side of the door, but ithe door won't open." },
+	{ "4-4", -1285.55f, 6.45f, 1, 0, 0, "A Ghostly Green light glows from the other side of the door, but the door won't open." },
 	{ "4-4", -100, -1787.9f, 0, 0, -1, "There is no other side to this door, so it won't open!" },
 	{ "4-8", 800, 77, 0, 0, -1, "Both Green & Golden lights shimmer from the other side of this door, however, something is "
 	                             "preventing you from opening it." },
-	{ "4-8", 1380.2f, 76.95f, 0, 0, -1, "It seems as if this door leads outside, but unfortunatly, it's locked" },
-	{ "4-8", 1358.4f, 76.95f, 0, 0, -1, "It seems as if this door leads outside, but unfortunatly, it's locked" },
+	{ "4-8", 1380.2f, 76.95f, 0, 0, -1, "It seems as if this door leads outside, but unfortunately, it's locked" },
+	{ "4-8", 1358.4f, 76.95f, 0, 0, -1, "It seems as if this door leads outside, but unfortunately, it's locked" },
 };
 
 static int mansionDoor(const Room *r, const RoomEntity *e)
@@ -548,7 +548,7 @@ static const char *starMessage(int n)
 	case 31: return "Just 1 more Shine Sprite before Bowser's spell on the Endless Staircase is broken!";
 	case 32: return "The Endless Staircase is no more!  You can finally go and defeat Bowser once and for all.";
 	case 48: return "W00T!! Yeah!!  75% of the Shne Sprites completed!  I hope you're doing the same thing with Star Coins...";
-	case 63: return "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....";
+	case 63: return "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can get the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....";
 	default: return NULL;
 	}
 }

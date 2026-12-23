@@ -31,6 +31,7 @@
 #include "readahead.h"
 #include "controls.h"
 #include "movie.h"
+#include "camera.h"
 #include "anim.h"
 #include "intro_anim.h"
 #include "m2air_anim.h"
@@ -224,7 +225,7 @@ static bool sheetLoad(int k)
 		return false;
 	C2D_Image whole = C2D_SpriteSheetGetImage(sheets[k], 0);
 	const Tex3DS_SubTexture *w = whole.subtex;
-	float tw = whole.tex->width, th = whole.tex->height;
+	float tw = w->width / (w->right - w->left), th = w->height / fabsf(w->bottom - w->top);
 	for (int i = sheetFirst[k]; i < sheetFirst[k + 1]; i++) {
 		if (slots[i] < 0)
 			continue;
@@ -1149,6 +1150,12 @@ static void drawMessage(void)
 	C2D_TextOptimize(&text);
 	// Arial bold 15, white, with a black glow
 	float s = 15 * PT * k, wrap = 286.9f * k;
+#ifdef SM63_VITA
+	char all[404];
+	snprintf(all, sizeof(all), "%s%s", pre ? "\n" : "", full);
+	wrap = 264 * k;
+	s = portTextScale(all, s, wrap, 55.85f * k);
+#endif
 	float tx = x + (-143.45f + 2) * k, ty = y + (-28.9f + 2) * k;
 	u8 al = (u8)(a * 255);
 	u32 black = C2D_Color32(0, 0, 0, al);
@@ -1203,6 +1210,14 @@ void movieDraw(void)
 		first = hf[0];
 		last = hf[1];
 	}
+	const bool zoom = VIEW_EXTRA && which != MOVIE_CREDITS_TEXT && which != MOVIE_DISCLAIMER;
+	C3D_Mtx plain;
+	C2D_ViewSave(&plain);
+	if (zoom) {
+		C2D_ViewTranslate(200, 120);
+		C2D_ViewScale(VIEW_W / 400.0f, VIEW_W / 400.0f);
+		C2D_ViewTranslate(-200, -120);
+	}
 	for (int i = first; i < last; i++) {
 		const AnimPart *p = &from[i];
 		float sx = hypotf(p->a, p->b), det = p->a * p->d - p->b * p->c;
@@ -1231,7 +1246,7 @@ void movieDraw(void)
 				x3 = x1 + x2 - x0;
 				y3 = y1 + y2 - y0;
 			}
-			if (fmaxf(fmaxf(x0, x1), fmaxf(x2, x3)) < 0 || fminf(fminf(x0, x1), fminf(x2, x3)) > 400 ||
+			if (fmaxf(fmaxf(x0, x1), fmaxf(x2, x3)) < -VIEW_EXTRA / 2 || fminf(fminf(x0, x1), fminf(x2, x3)) > 400 + VIEW_EXTRA / 2 ||
 			    fmaxf(fmaxf(y0, y1), fmaxf(y2, y3)) < 0 || fminf(fminf(y0, y1), fminf(y2, y3)) > 240)
 				continue;
 			if (tl->size < 0) {
@@ -1263,9 +1278,12 @@ void movieDraw(void)
 		C2D_DrawRectSolid(0, 0, 0.5f, 400, 240, C2D_Color32(0, 0, 0, cur->dark[frame]));
 	if (which == MOVIE_CREDITS_END && chapter == 2 && frame < CASTLE_FADE)
 		C2D_DrawRectSolid(0, 0, 0.5f, 400, 240, C2D_Color32(0, 0, 0, (u8)(255 * (1 - frame / (float)CASTLE_FADE))));
+	C2D_ViewRestore(&plain);
 	if (which == MOVIE_CREDITS_TEXT) {
 		// the stage's sides
-		float side = 200 - 225 * CREDITS_K;
+		float side = 200 - 225 * CREDITS_K + 1.5f;
+		C2D_DrawRectSolid(0, 0, 0.5f, 400, 1.5f, C2D_Color32(0, 0, 0, 255));
+		C2D_DrawRectSolid(0, 238.5f, 0.5f, 400, 1.5f, C2D_Color32(0, 0, 0, 255));
 		C2D_DrawRectSolid(0, 0, 0.5f, side, 240, C2D_Color32(0, 0, 0, 255));
 		C2D_DrawRectSolid(400 - side, 0, 0.5f, side, 240, C2D_Color32(0, 0, 0, 255));
 		return;

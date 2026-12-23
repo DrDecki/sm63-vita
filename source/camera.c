@@ -39,7 +39,7 @@
 #define MAX_ZONES 8
 #define MAX_BOXES 16 // 8-E3-2, 9-01: 10
 
-float viewW = 400, viewH = 240;
+float viewW = VIEW_W, viewH = 240;
 
 static float zoom = 100, zoom2 = 100;
 static float scale2; // _root.coursescale2, added to CameraZoom2
@@ -81,7 +81,7 @@ void cameraStart(const Room *room)
 {
 	zoom = zoom2 = 100;
 	scale2 = 0;
-	viewW = 400;
+	viewW = VIEW_W;
 	viewH = 240;
 	maxOut = maxZoomOut(room->id);
 	maxIn = 200;

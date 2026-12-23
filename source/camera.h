@@ -35,6 +35,13 @@ void cameraOffset(float *x, float *y);
 // the scale. Everything drawn in the course is culled against it.
 extern float viewW, viewH;
 
+#ifdef SM63_VITA
+#define VIEW_EXTRA 24
+#else
+#define VIEW_EXTRA 0
+#endif
+#define VIEW_W (400 + VIEW_EXTRA)
+
 // (x, y) relative to the view's top-left corner, with margins on each side
 static inline bool viewOutside(float x, float y, float left, float top, float right, float bottom)
 {

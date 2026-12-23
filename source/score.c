@@ -6,6 +6,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <citro2d.h>
+#include "paths.h"
 #include "lang.h"
 #include "score.h"
 #include "anim.h"
@@ -14,7 +15,7 @@
 #include "sfx.h"
 #include "score_sprites.h"
 
-#define RECORD_PATH "sdmc:/3ds/sm63_3ds/highscores.bin"
+#define RECORD_PATH SD_DIR "/highscores.bin"
 #define LEVELS 12
 // points to the system font's scale: a 16 point field is drawn at 0.6
 #define PT (0.6f / 16)
@@ -180,8 +181,8 @@ int scoreRecord(int level)
 // _root.SaveHighScores()
 static void saveRecords(void)
 {
-	mkdir("sdmc:/3ds", 0777);
-	mkdir("sdmc:/3ds/sm63_3ds", 0777);
+	mkdir(SD_ROOT, 0777);
+	mkdir(SD_DIR, 0777);
 	FILE *f = fopen(RECORD_PATH, "wb");
 	if (!f)
 		return;

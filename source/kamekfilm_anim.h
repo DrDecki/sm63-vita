@@ -142,7 +142,7 @@ static const AnimEvent kamekfilm_events[] = {
 	{92, EV_MSG, 2, 1, 0, "Kamek:  And I practically told him where the Orb of Power is!  And this is how he repays me\?!\?!\?!\?\?!"},
 	{93, EV_MSG, 2, 1, 0, "Kamek:  He has kicked me out of his high ranking officers..... in other words,  he Fired his teacher!!"},
 	{94, EV_MSG, 2, 1, 0, "Kamek:  @#$%%#@@  I should've known Bowser couldn't handle that much Power..."},
-	{95, EV_MSG, 2, 1, 0, "Kamek:  The Orb of Power must've posessed him;  he's trying to destroy the entire planet!!"},
+	{95, EV_MSG, 2, 1, 0, "Kamek:  The Orb of Power must've possessed him;  he's trying to destroy the entire planet!!"},
 	{96, EV_MSG, 2, 1, 0, "Kamek:  Not just take it over, but actually blow it up with that Meteor he's planning on summoning!!"},
 	{97, EV_MSG, 2, 1, 0, "Kamek:  I raised him from a baby!!  That's it, Bowser!!!!  I will defeat you!"},
 	{98, EV_MSG, 2, 1, 0, "Kamek:  You have always treated me like scum,  and now you're gonna get it!"},

@@ -515,7 +515,8 @@ class Renderer:
                 if self.hard_bitmaps:
                     ctx.get_source().set_extend(cairo.EXTEND_PAD)
                     ctx.set_antialias(cairo.ANTIALIAS_NONE)
-                    ctx.rectangle(0, 0, img.get_width(), img.get_height())
+                    kx, ky = img.get_device_scale()
+                    ctx.rectangle(0, 0, img.get_width() / kx, img.get_height() / ky)
                     ctx.fill()
                 else:
                     ctx.paint()
@@ -936,7 +937,8 @@ def pivot(xfl, el):
     if el.tag == NS + 'DOMBitmapInstance':
         img = xfl.image(norm(el.get('libraryItemName')))
         if img is not None:
-            return img.get_width() / 2, img.get_height() / 2
+            kx, ky = img.get_device_scale()
+            return img.get_width() / kx / 2, img.get_height() / ky / 2
     return 0.0, 0.0
 
 

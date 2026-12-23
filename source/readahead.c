@@ -11,12 +11,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include "readahead.h"
+#ifdef SM63_VITA
+#include <port.h>
+#endif
 #include "lang.h" // langSheetPath: the Spanish atlas, when the game is in Spanish
 #include "tinfl.c"
 #define ZSTD_STATIC_LINKING_ONLY
 #include "zstd/zstd.h"
 
-#ifdef __3DS__
+#if defined(__3DS__) || defined(SM63_VITA)
 #include <3ds.h>
 typedef LightLock Lock;
 static void lockInit(Lock *l) { LightLock_Init(l); }
@@ -36,7 +39,11 @@ static void nap(void) { usleep(1000); }
 #define SLOTS 64
 #define PATH_LEN 64
 // what may wait in memory: 16 of the rooms' tiles (256 KB each once inflated)
+#ifdef SM63_VITA
+#define BUDGET (24 << 20)
+#else
 #define BUDGET (4 << 20)
+#endif
 // frames a file stays ready without being wanted again (what is read ahead is
 // wanted again every frame, or every tick of the game)
 #define KEEP_FRAMES 45
@@ -44,7 +51,11 @@ static void nap(void) { usleep(1000); }
 // the largest picture the threads unpack (2 MB and its header): the bigger
 // atlases are left to the main thread (tools/choose_zt3x.py keeps them in
 // tex3ds's own compression, unpacked straight into the texture)
+#ifdef SM63_VITA
+#define LARGEST ((16 << 20) + 65536)
+#else
 #define LARGEST ((2 << 20) + 65536)
+#endif
 // what a LOAD_IDLE file may take of the budget, at most, with what is held
 #define IDLE_ROOM ((1 << 20) + (256 << 10) + 65536)
 
@@ -68,7 +79,7 @@ static size_t held; // bytes of the ready ones
 static unsigned frameNo, orderNo;
 static int hits, misses;
 
-#ifdef __3DS__
+#if defined(__3DS__) || defined(SM63_VITA)
 static Thread threads[WORKERS];
 #else
 static pthread_t threads[WORKERS];
@@ -84,6 +95,10 @@ static bool endsWith(const char *s, const char *end)
 
 static bool readAll(const char *path, void **data, size_t *size)
 {
+#ifdef SM63_VITA
+	if (!strncmp(path, "romfs:/", 7))
+		return pakRead(path + 7, data, size);
+#endif
 	FILE *f = fopen(path, "rb");
 	if (!f)
 		return false;
@@ -281,7 +296,7 @@ static void worker(void *arg)
 	}
 }
 
-#ifndef __3DS__
+#if !defined(__3DS__) && !defined(SM63_VITA)
 static void *workerPosix(void *arg)
 {
 	worker(arg);
@@ -297,7 +312,7 @@ bool aheadInit(void)
 	quit = false;
 	memset(slots, 0, sizeof(slots));
 	held = 0;
-#ifdef __3DS__
+#if defined(__3DS__) || defined(SM63_VITA)
 	// below the main thread (and the music's, which is above it)
 	s32 prio = 0x30;
 	svcGetThreadPriority(&prio, CUR_THREAD_HANDLE);
@@ -330,7 +345,7 @@ void aheadExit(void)
 		return;
 	quit = true;
 	for (int i = 0; i < WORKERS; i++) {
-#ifdef __3DS__
+#if defined(__3DS__) || defined(SM63_VITA)
 		if (threads[i]) {
 			threadJoin(threads[i], U64_MAX);
 			threadFree(threads[i]);

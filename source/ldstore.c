@@ -6,16 +6,17 @@
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
+#include "paths.h"
 #include "ldshare.h"
 #include "ldstore.h"
 
-#define ROOT_PATH "sdmc:/3ds/sm63_3ds"
+#define ROOT_PATH SD_DIR
 #define DIR_PATH ROOT_PATH "/levels"
 #define TAIL 1600 // a name of LD_MAX_TEXT characters, all escaped (%uXXXX)
 
 static void makeDir(const char *path)
 {
-	mkdir("sdmc:/3ds", 0777);
+	mkdir(SD_ROOT, 0777);
 	mkdir(ROOT_PATH, 0777);
 	mkdir(path, 0777);
 }

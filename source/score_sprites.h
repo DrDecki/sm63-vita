@@ -38,9 +38,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-42.26f, -13.30f, 1.2778f}, // SAVE_TXT
-		{-53.22f, -9.39f, 1.2778f}, // NOSAVE_TXT
-		{-55.57f, -7.83f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -7.83f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -5.48f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -4.70f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // es
@@ -50,9 +50,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-42.26f, -13.30f, 1.2778f}, // SAVE_TXT
-		{-53.22f, -9.39f, 1.2778f}, // NOSAVE_TXT
-		{-55.57f, -7.83f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -7.83f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -5.48f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -4.70f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // it
@@ -62,9 +62,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-42.26f, -13.30f, 1.2778f}, // SAVE_TXT
-		{-53.22f, -9.39f, 1.2778f}, // NOSAVE_TXT
-		{-55.57f, -7.83f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -9.39f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -5.48f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -4.70f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 	{ // de
@@ -74,9 +74,9 @@ static const float score_sprite_info[5][SC_COUNT][3] = {
 		{-66.60f, -27.00f, 1.1111f}, // NOSAVE_HL
 		{-65.70f, -23.40f, 1.1111f}, // EXIT
 		{-69.30f, -27.00f, 1.1111f}, // EXIT_HL
-		{-42.26f, -13.30f, 1.2778f}, // SAVE_TXT
-		{-53.22f, -9.39f, 1.2778f}, // NOSAVE_TXT
-		{-55.57f, -7.83f, 1.2778f}, // EXIT_TXT
+		{-42.26f, -7.83f, 1.2778f}, // SAVE_TXT
+		{-53.22f, -5.48f, 1.2778f}, // NOSAVE_TXT
+		{-55.57f, -4.70f, 1.2778f}, // EXIT_TXT
 		{-7.88f, -9.00f, 0.8889f}, // COIN
 	},
 };

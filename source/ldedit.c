@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "lang.h"
 #include "ldedit.h"
 
 #define STEPS 100              // of undo
@@ -240,7 +241,7 @@ bool ldeNew(void)
 		for (int y = 0; y < level.h; y++)
 			level.tiles[x * level.h + y] = y == level.h - 3 ? 101 : y > level.h - 3 ? 103 : LD_EMPTY_TILE;
 	level.music = level.background = 1;
-	strcpy(level.name, "My Level");
+	strcpy(level.name, tr("My Level"));
 	open = true;
 	return true;
 }

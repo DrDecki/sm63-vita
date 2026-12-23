@@ -5,6 +5,8 @@ matrix of each piece on each frame, so the game can play it back.
 usage: export_anim.py <xfl_dir> <project_dir> [names]
        export_anim.py <xfl_dir> <project_dir> --langs [--matisse <font>] [names]
        (the films' writing in the other languages: their own sheets, FILM_TEXT)
+       with --hires <dir>: the sheets of the tiled films twice as big, with the same
+       tiles, into <dir>/<name>/, for vita/tools/build_assets.py; nothing else is written
 
 For each animation in ANIMS: every layer that shows something becomes a piece
 (one per different content of the layer: symbols, bitmaps, groups),
@@ -978,6 +980,8 @@ PER_SHEET = (SHEET // TILE) ** 2
 QUALITY = 1.0     # texels per screen pixel wanted
 MAX_DENSITY = 2.0  # texels per movie unit, at most (the bitmaps are no finer)
 SCREEN = (0, 0, 400, 240)
+HIRES = None
+FINE = 2
 
 
 def filtered(rec, fx):
@@ -1107,16 +1111,27 @@ def render_symbol(x, sym, frame, scale):
     r.symbol(cairo.Context(rec), sym, frame)
     return _render_rec(rec, scale)
 
-def render_tile(rec, nx, ny, L):
+def render_tile(rec, nx, ny, L, fine=1):
     """The square (nx, ny, L) of a piece in CONTENT pixels, with a border of 1"""
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, TILE, TILE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, TILE * fine, TILE * fine)
     c = cairo.Context(surf)
-    k = CONTENT / L
-    c.translate(1, 1); c.scale(k, k); c.translate(-nx, -ny)
+    k = CONTENT / L * fine
+    c.translate(fine, fine); c.scale(k, k); c.translate(-nx, -ny)
     c.set_source_surface(rec, 0, 0)
     c.paint()
     buf = io.BytesIO(); surf.write_to_png(buf)
     return Image.open(io.BytesIO(buf.getvalue())).convert('RGBA')
+
+
+def write_hires(folder, images):
+    side = TILE * FINE
+    d = os.path.join(HIRES, folder)
+    os.makedirs(d, exist_ok=True)
+    for k in range((len(images) + PER_SHEET - 1) // PER_SHEET):
+        sheet = Image.new('RGBA', (SHEET * FINE, SHEET * FINE), (0, 0, 0, 0))
+        for j, im in enumerate(images[k * PER_SHEET:(k + 1) * PER_SHEET]):
+            sheet.paste(im, (j % (SHEET // TILE) * side, j // (SHEET // TILE) * side))
+        sheet.save(os.path.join(d, f'sheet{k}.png'), compress_level=1)
 
 
 def solid_black(im):
@@ -1192,7 +1207,12 @@ def export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, 
             if pi not in recs:
                 recs[pi] = piece_recording(xl, lp[pi][3], lp[pi][7])
             nx, ny, L = tiles[i]
-            new[n] = render_tile(recs[pi], nx, ny, L)
+            new[n] = render_tile(recs[pi], nx, ny, L, FINE if HIRES else 1)
+        if HIRES:
+            write_hires(f'{name}_{lang}', new)
+            X.TRANSLATE.clear()
+            print(name, lang)
+            continue
         d = os.path.join(proj, 'gfx', f'{name}_{lang}')
         wrote = 0
         for k in range(64):
@@ -1237,6 +1257,20 @@ def export_tiled(x, proj, name, symbol, f0, f1, skip):
     d = os.path.join(proj, 'gfx', name)
     os.makedirs(d, exist_ok=True)
     tiles, piece_first, images, owners = [], [], [], []
+    if HIRES:
+        src = open(os.path.join(proj, 'source', name + '_anim.h')).read()
+        old = [tuple(map(float, t)) for t in re.findall(r'\{([-\d.]+)f, ([-\d.]+)f, ([-\d.]+)f\}', src.split('_piece_tiles')[0])]
+        first = list(map(int, re.search(r'_piece_tiles\[\w+ \+ 1\] = \{([^}]*)\}', src).group(1).replace(',', ' ').split()))
+        assert len(first) == len(pieces) + 1 and first[-1] == len(old), name
+        for pi, p in enumerate(pieces):
+            rec = piece_recording(x, p[3], p[7]) if first[pi] < first[pi + 1] else None
+            for nx, ny, L in old[first[pi]:first[pi + 1]]:
+                tiles.append((nx, ny, L))
+                if L > 0:
+                    images.append(render_tile(rec, nx, ny, L, FINE)); owners.append(pi)
+        if LANG_XS:
+            return export_lang_sheets(proj, name, symbol, f0, f1, skip, pieces, tiles, images, owners)
+        return write_hires(name, images)
     for pi, p in enumerate(pieces):
         piece_first.append(len(tiles))
         rec = piece_recording(x, p[3], p[7])
@@ -1441,7 +1475,14 @@ def load_lang(xfl, lang, film):
 
 
 def main():
+    global HIRES
     args = sys.argv[1:]
+    if '--hires' in args:
+        from export_hires import SmoothXFL
+        i = args.index('--hires')
+        HIRES = args[i + 1]
+        del args[i:i + 2]
+        X.XFL = SmoothXFL
     langs = '--langs' in args
     if langs:
         args.remove('--langs')
@@ -1454,7 +1495,7 @@ def main():
     proj = args[1]
     only = args[2:]
     for a in ANIMS:
-        if not only or a[0] in only:
+        if (not only or a[0] in only) and (not HIRES or len(a) > 6 and a[6]):
             if langs:
                 if a[0] not in FILM_TEXT and a[0] not in FILM_STATIC:
                     continue

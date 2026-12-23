@@ -1053,7 +1053,7 @@ static void switchesAdded(void)
 	if (!strcmp(r->id, "8-E3-1")) {
 		// the Touch-Move Green Platform of frame 6: PlayMessage(), the game held
 		game.playpause = true;
-		signsPlayMessage("A platform has appeareed.");
+		signsPlayMessage("A platform has appeared.");
 		switchMsg = 1;
 	}
 }

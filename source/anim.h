@@ -100,4 +100,25 @@ static inline void animDrawPiece(C2D_SpriteSheet sheet, int id, const float info
 	}
 }
 
+static inline void animDrawSides(C2D_SpriteSheet sheet, int id, float x, float y, float k)
+{
+	enum { EDGE = 3, STRIP = 20 };
+	C2D_Image img = C2D_SpriteSheetGetImage(sheet, id);
+	Tex3DS_SubTexture sub = *img.subtex;
+	float w = sub.width, u = (sub.right - sub.left) / w, from[2] = { EDGE, w - EDGE - STRIP };
+	img.subtex = &sub;
+	for (int i = 0; i < 2; i++) {
+		float left = sub.left;
+		Tex3DS_SubTexture cut = sub;
+		cut.left = left + u * from[i];
+		cut.right = left + u * (from[i] + STRIP);
+		cut.width = STRIP;
+		img.subtex = &cut;
+		C2D_DrawParams dp = {
+			{ x + (i ? w - EDGE : EDGE - STRIP) * k, y, -STRIP * k, sub.height * k }, { 0, 0 }, 0.5f, 0
+		};
+		C2D_DrawImage(img, &dp, NULL);
+	}
+}
+
 #endif

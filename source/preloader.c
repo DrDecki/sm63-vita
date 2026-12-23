@@ -325,7 +325,12 @@ void preloaderDraw(void)
 	float over = sy + (si->y + si->h) / MENU_K - bottom;
 	if (over > 0)
 		sy -= over;
-	draw(PRE_IMG_SKIP, PRE_SKIP_X, sy, skipAlpha / 100, skipScale / 100);
+	float sx = PRE_SKIP_X;
+	float right = 200 / MENU_K + 225 - PRE_X;
+	over = sx + (si->x + si->w) / MENU_K - right;
+	if (over > 0)
+		sx -= over;
+	draw(PRE_IMG_SKIP, sx, sy, skipAlpha / 100, skipScale / 100);
 	// the attached coins, over everything
 	for (int i = 0; i < COINS_MAX; i++) {
 		const PreCoinState *c = &coins[i];

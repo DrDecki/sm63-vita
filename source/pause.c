@@ -20,6 +20,7 @@
 #include "remap.h"
 #include "hud.h"
 #include "coins.h"
+#include "camera.h"
 
 #define IN_FRAMES 13
 
@@ -266,9 +267,11 @@ static void go(Page p, const Mario *m)
 // "level" in "Pause New Clip": _root.Playinglevel, or the castle (Starnamenum 0)
 static const char *levelName(void)
 {
+	if (ldOn())
+		return ldName();
 	static const char *const names[] = {
 		NULL, "Bob-omb Battle Field", "Snowmans Land", "Hazy Maze Cave", "Boo's Mansion", "Lethal Lava Land",
-		"Tall Tall Mountain", "Raindbow Ride", "Bowsers Castle", "Sinking Sand Land", "Wet Dry World", "Tick Tock Clock",
+		"Tall Tall Mountain", "Rainbow Ride", "Bowsers Castle", "Sinking Sand Land", "Wet Dry World", "Tick Tock Clock",
 	};
 	// "Pause New Clip": Playinglevel's name; else (Playinglevel 0) "Castle Grounds"
 	// with Starnamenum 0, or "Secret Course"
@@ -601,6 +604,19 @@ static void text(const char *s, float x, float y, float sc, u32 color, float wra
 	}
 }
 
+static void nozzleName(const char *s, float x, float y, float alpha)
+{
+	float sc = 0.55f;
+#ifdef SM63_VITA
+	sc = portTextScale(tr(s), sc, 66, 0);
+	if (sc < 0.55f) {
+		x += x < 0 ? -10 : 10;
+		sc = portTextScale(tr(s), 0.55f, 84, 0);
+	}
+#endif
+	text(s, x, y, sc, C2D_Color32(0, 0, 0, (u8)(alpha * 255)), 0);
+}
+
 // a piece of the Star Map, cut to the mask of "Pause New Clip"
 static void pieceClip(int id, float x, float y, float alpha)
 {
@@ -695,7 +711,17 @@ void pauseDraw(const Mario *m)
 	float t = frame / (float)IN_FRAMES;
 	float al = 0.07f + 0.93f * t, dy = 20 * (1 - t);
 	animFitStage(dy * MENU_K * 0.9f);
+#ifdef SM63_VITA
+	C3D_Mtx fit;
+	C2D_ViewSave(&fit);
+	C2D_ViewTranslate(200, 0);
+	C2D_ViewScale((VIEW_W + 4) / 360.0f, 1);
+	C2D_ViewTranslate(-200, 0);
 	piece(PS_BACKDROP, 0, 0, 1, al);
+	C2D_ViewRestore(&fit);
+#else
+	piece(PS_BACKDROP, 0, 0, 1, al);
+#endif
 	switch (page) {
 	case PG_DEFAULT: {
 		// the counters at the top: drawn after, where the HUD has them (hudDrawCounters)
@@ -741,10 +767,10 @@ void pauseDraw(const Mario *m)
 	}
 	case PG_FLUDD:
 		piece(PS_FLUDD, 0.05f, -122.05f, 1.4f, al);
-		text("None", -100, -64, 0.55f, C2D_Color32(0, 0, 0, (u8)(al * 255)), 0);
-		text("Hover", 95, -64, 0.55f, C2D_Color32(0, 0, 0, (u8)(al * 255)), 0);
-		text("Turbo", -100, 2, 0.55f, C2D_Color32(0, 0, 0, (u8)(al * 255)), 0);
-		text("Rocket", 97, 2, 0.55f, C2D_Color32(0, 0, 0, (u8)(al * 255)), 0);
+		nozzleName("None", -100, -64, al);
+		nozzleName("Hover", 95, -64, al);
+		nozzleName("Turbo", -100, 2, al);
+		nozzleName("Rocket", 97, 2, al);
 		// Mario with the nozzle he wears
 		piece(PS_MARIO, -8.9f, -38.45f, 1, al);
 		if (m->fludd == FLUDD_HOVER)

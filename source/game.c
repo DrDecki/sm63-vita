@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include "paths.h"
 #include "game.h"
 #include "sfx.h"
 #include "rooms.h"
@@ -210,7 +211,7 @@ void gameUpdate(void)
 // The save files: the stars and Star Coins got, and the nozzles found.
 // Four of them like the original's files A to D; the single save.bin of
 // earlier versions becomes file A.
-#define SAVE_DIR "sdmc:/3ds/sm63_3ds"
+#define SAVE_DIR SD_DIR
 #define OLD_SAVE_PATH SAVE_DIR "/save.bin"
 #define SAVE_MAGIC 0x32333653 // "S632": star[] is a bit per Shine
 #define SAVE_MAGIC_1 0x31333653 // "S631" (up to v0.5.2): a byte per Shine 0 to 7
@@ -283,7 +284,7 @@ static bool writeFile(int idx, const SaveFile *in)
 {
 	char path[64];
 	savePath(path, sizeof(path), idx);
-	mkdir("sdmc:/3ds", 0777);
+	mkdir(SD_ROOT, 0777);
 	mkdir(SAVE_DIR, 0777);
 	// port: written to a new file first, the old one kept as .bak, so that the SD
 	// card coming out while saving can't leave only a cut-short file

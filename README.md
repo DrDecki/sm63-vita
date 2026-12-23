@@ -1,68 +1,90 @@
-# Super Mario 63 3DS
+# Super Mario 63 Vita
 
-A native Nintendo 3DS port of Runouw's Super Mario 63, built from the game's original Flash source. Runs on all 3DS and 2DS models.
+A native PS Vita port of Super Mario 63, the Flash game by Runouw. It is based on [Super Mario 63 3DS](https://github.com/Rena-Studios/sm63_3ds) by Renalee5 and contains the whole game, including Luigi, the Level Designer and all five languages.
 
-## Features
+## Requirements
 
-- The full story, from the intro to the end credits
-- All courses, mini-courses and secret levels, and Bowser's three fights
-- Luigi as a playable character
-- All 64 Shine Sprites and 64 Star Coins
-- Original music and sound effects
-- Four save files
-- Level Designer: make levels with the stylus, play levels made on the PC version, share them by code, QR code or SD card
-- English, French, Spanish, Italian and German
-
-## Planned
-
-- Multiplayer
+- A PS Vita or PS TV with HENkaku or Enso
+- [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases)
+- `libshacccg.suprx`, which you can install with [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D)
 
 ## Installation
 
-Download the latest release from the [Releases](../../releases) page, then either:
+Download `sm63.vpk` from the [releases](../../releases) and install it with VitaShell. The game data is inside the VPK.
 
-- install `sm63_3ds.cia` with FBI, or
-- copy `sm63_3ds.3dsx` to `/3ds/` on your SD card and launch it from the Homebrew Launcher.
-
-To install the latest `.cia` straight from the console, scan this QR code in FBI (Remote Install > Scan QR Code):
-
-<img src="meta/qr_cia.png" alt="QR code for the latest sm63_3ds.cia" width="200">
-
-Audio requires a DSP firmware dump at `/3ds/dspfirm.cdc` (run DSP1 once). Saves are stored in `/3ds/sm63_3ds/`.
+Saves and settings are stored in `ux0:data/sm63`.
 
 ## Controls
 
 | Button | Action |
 | --- | --- |
-| Circle Pad | Move (tap twice to run), Up to enter doors and paintings, Down to enter pipes |
-| A / B | Jump |
-| Down | Dive |
-| X | Spin |
-| L | Ground pound (in the air), read signs and talk (on the ground) |
-| R | FLUDD (hold to charge the Rocket nozzle) |
-| D-Pad Up | Switch nozzle |
-| ZR / ZL | Zoom in and out (D-Pad Right / Left on an Old 3DS or 2DS) |
-| START | Pause |
+| Left stick | Move, tap twice to run |
+| Left stick up | Enter doors and paintings |
+| Left stick down | Dive, enter pipes |
+| Cross, Circle | Jump |
+| Square | Spin |
+| L | Ground pound in the air, read signs and talk on the ground |
+| R | FLUDD, hold it to charge the Rocket nozzle |
+| D-Pad up | Switch nozzle |
+| Right stick up, down | Zoom in and out |
+| Start | Pause |
 
-Buttons can be changed in Options > Controls.
+In menus, Cross confirms and Circle goes back. You can change the buttons in Options > Controls.
 
 ## Level Designer
 
-In Extras, or behind the 5 Star Coin door in the castle. It opens with 5 Star Coins on one of the save files. Levels are kept in `/3ds/sm63_3ds/levels/`; to add one from a PC, put its code in a `.txt` file in `/3ds/sm63_3ds/import/` and choose Import from SD.
+It is in Extras and behind the 5 Star Coin door in the castle. You need 5 Star Coins on one of your save files to open it.
 
-## Bug reports
+The editor works with touch. You can also move a pointer with the right stick and press Cross to tap. The left stick scrolls, L and R undo and redo, Triangle picks the arrow, Square the eraser, and Start plays the level.
 
-Found a bug, or something that doesn't play like the original? Open an issue on the [Issues](../../issues) page, with your console, the version shown on the bottom screen, where it happened and a photo if you can.
+Levels are saved in `ux0:data/sm63/levels`. To play a level from the PC or 3DS version, put its code in a `.txt` file in `ux0:data/sm63/import` and choose Import from SD, or scan its QR code with the back camera.
 
 ## Building
 
-Requires devkitPro (`3ds-dev`) and Python 3. Run `make`. The assets were converted from [Runouw's source release](https://github.com/runouw/Super-Mario-63) with the scripts in `tools/`. `tools/export_hires.py` draws the rooms and backgrounds at a higher resolution, for ports to other machines.
+You need [VitaSDK](https://vitasdk.org) with vitaGL (built with `HAVE_SHADER_CACHE=1`), vitaShaRK and SceShaccCgExt, and Python 3 with Pillow and NumPy.
+
+The sharper rooms, movies and credits are not in the repo. Draw them first with pycairo, lxml and SciPy installed:
+
+```
+git clone https://github.com/runouw/Super-Mario-63 ../Super-Mario-63
+python3 tools/export_hires.py ../Super-Mario-63/Super_Mario_63_2010 . build-vita/hires 2
+python3 tools/export_anim.py ../Super-Mario-63/Super_Mario_63_2010 . --hires build-vita/hires/film
+python3 tools/export_anim.py ../Super-Mario-63/Super_Mario_63_2010 . --langs --hires build-vita/hires/film
+python3 tools/export_menu.py --hires build-vita/hires ../Super-Mario-63/Super_Mario_63_2010 . credits_langs
+```
+
+If you skip this, the port uses the 3DS graphics with smoothed edges. Then build the VPK:
+
+```
+sh build.sh
+```
+
+The first build converts all graphics, which takes a while. Run `sh build.sh assets` to convert them again after changing something in `gfx` or `romfs`.
 
 ## Credits
 
-- Super Mario 63 by Runouw
-- 3DS port by Renalee5
-- HOME Menu icon by simoncadieux18
-- stb_vorbis (public domain), zstd (BSD), miniz tinfl (MIT), quirc (ISC), QR Code generator by Project Nayuki (MIT)
+- Runouw for Super Mario 63
+- Renalee5 for the 3DS version
+- simoncadieux18 for the icon
+- Rinnegatamante for vitaGL and vitaShaRK
+- bythos14 for SceShaccCgExt
+- yifanlu for taiHEN
+- Lachlan Tychsen-Smith for math-neon
 
-Mario and all related characters belong to Nintendo. This is a non-commercial fan project, not affiliated with Nintendo or Runouw.
+## Licenses
+
+The code is licensed under the [GPL 3.0](LICENSE), with the permission of Renalee5. This does not cover the graphics, music, sounds and characters, which belong to their owners.
+
+The VPK contains these libraries, all of them unmodified:
+
+| Library | License |
+| --- | --- |
+| [vitaGL](https://github.com/Rinnegatamante/vitaGL) | LGPL 3.0 |
+| [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK) | LGPL 3.0 |
+| [SceShaccCgExt](https://github.com/bythos14/SceShaccCgExt) | GPL 3.0 |
+| [taiHEN](https://github.com/yifanlu/taiHEN) | MIT |
+| [math-neon](https://github.com/Rinnegatamante/math-neon) | MIT |
+
+The port also uses stb_vorbis, zstd ([license](include/zstd/LICENSE)), miniz, quirc ([license](source/qr/LICENSE-quirc.txt)), the QR Code generator by Project Nayuki and the font M PLUS Rounded 1c ([license](vita/font/OFL.txt)).
+
+Mario and all related characters belong to Nintendo. This is a free fan project and has nothing to do with Nintendo or Runouw.

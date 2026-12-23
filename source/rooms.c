@@ -743,7 +743,7 @@ static const RoomEntity r1_2_s3_entities[] = {
 	{ENT_COIN, 1791, 795}, // Gold Coin Code
 	{ENT_COIN, 1751, 775}, // Gold Coin Code
 	{ENT_COIN, 1711, 789}, // Gold Coin Code
-	{ENT_SIGN, 1720, 1123, "To use a Sling Star, jump in and preform the Spin Attack to blast off!"}, // Coded Sign
+	{ENT_SIGN, 1720, 1123, "To use a Sling Star, jump in and perform the Spin Attack to blast off!"}, // Coded Sign
 	{ENT_COIN, 2198, 1084}, // Gold Coin Code
 	{ENT_COIN, 2178, 1024}, // Gold Coin Code
 	{ENT_COIN, 2148, 964}, // Gold Coin Code
@@ -1450,9 +1450,9 @@ static const RoomEntity rc_1_entities[] = {
 	{ENT_COIN, 1143, 992}, // Gold Coin Code
 	{ENT_COIN, 1173, 992}, // Gold Coin Code
 	{ENT_TOAD, 624, 1068}, // Toad Main Clip
-	{ENT_TOAD, 1396, 1068, "staramount=5;Mood=Smile;M1Moo=Talk;M1Txt=Did you know that by pressing X, you can preform a Spin Attack?;M2Moo=Talk;M2Txt=It can be used to launch enemies near you far away, or break blocks in your path.;M3Moo=Talk;M3Txt=...But I also heard you could hold the button down while in the air so that you can glide down slower and farther...;M4Moo=Happy;M4Txt=...making jumping over difficult obstacles much easier, or even possible in the first place!"}, // Toad Main Clip
+	{ENT_TOAD, 1396, 1068, "staramount=5;Mood=Smile;M1Moo=Talk;M1Txt=Did you know that by pressing X, you can perform a Spin Attack?;M2Moo=Talk;M2Txt=It can be used to launch enemies near you far away, or break blocks in your path.;M3Moo=Talk;M3Txt=...But I also heard you could hold the button down while in the air so that you can glide down slower and farther...;M4Moo=Happy;M4Txt=...making jumping over difficult obstacles much easier, or even possible in the first place!"}, // Toad Main Clip
 	{ENT_TOAD, 706, 1068, "staramount=3;Mood=Smile;M1Moo=Talk;M2Moo=Talk;M2Txt=Since the Shine Sprites are starting to return to the Castle, most of the Toads are returning too."}, // Toad Main Clip
-	{ENT_TOAD, 1295, 1068, "staramount=15;count2=0;speed=2;frame=walk;Mood=Mad;M1Moo=Crazy;M1Txt=....Oh No!!!!....;M2Moo=Mad;M2Txt=.......I was told to deliver this letter to General Pepper, Commander-in-Cheif of the Cornerian Defense Forces.....;M3Moo=Crazy;M3Txt=......But I have no idea what a Corneria is!!;M4Moo=Mad", {1, 0, 0, 1.0012}}, // Toad Main Clip
+	{ENT_TOAD, 1295, 1068, "staramount=15;count2=0;speed=2;frame=walk;Mood=Mad;M1Moo=Crazy;M1Txt=....Oh No!!!!....;M2Moo=Mad;M2Txt=.......I was told to deliver this letter to General Pepper, Commander-in-Chief of the Cornerian Defense Forces.....;M3Moo=Crazy;M3Txt=......But I have no idea what a Corneria is!!;M4Moo=Mad", {1, 0, 0, 1.0012}}, // Toad Main Clip
 	{ENT_TOAD, 769, 1031}, // Toad Main Clip
 	{ENT_TOAD, 1200, 927}, // Toad Main Clip
 	{ENT_OTHER, 1051, 810}, // 9-01 Painting
@@ -1611,7 +1611,7 @@ static const RoomEntity r8_e1_1_entities[] = {
 	{ENT_COIN, 1476, 559}, // Gold Coin Code
 	{ENT_BLUE_COIN, 2023, 542}, // Blue Coin Code
 	{ENT_ZONE, 1847, 483}, // Blank Movieclip
-	{ENT_TOAD, 1125, 629, "staramount=0;Mood=Smile;M1Moo=Talk;M1Txt=.....Did you know that you could also talk to Toads like me with the Z button?;M3Moo=Talk;M3Txt=.... I thought it was the FINAL Fantasy, meaning the LAST...... EVER .......;M4Moo=Mad;M4Txt=....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-games-released-are-spin-offs-of-;M5Moo=Mad;M5Txt=-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-even-over-takes-this-name-in-terms-of-length- Fantasy...;M6Moo=Talk;M6Txt=But none the less, I am still enjoying that game thoroughly, so I have no other complaints..."}, // Toad Main Clip
+	{ENT_TOAD, 1125, 629, "staramount=0;Mood=Smile;M1Moo=Talk;M1Txt=.....Did you know that you could also talk to Toads like me with the L button?;M3Moo=Talk;M3Txt=.... I thought it was the FINAL Fantasy, meaning the LAST...... EVER .......;M4Moo=Mad;M4Txt=....It should really be Final-but-not-really-final-because-we-will-undoubtedly-release-more-and-more-sequels-despite-half-the-games-released-are-spin-offs-of-;M5Moo=Mad;M5Txt=-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-even-over-takes-this-name-in-terms-of-length- Fantasy...;M6Moo=Talk;M6Txt=But none the less, I am still enjoying that game thoroughly, so I have no other complaints..."}, // Toad Main Clip
 	{ENT_SIGN, 852, 625, "You can run by double tapping Right or Left.\nIn the air you can press Down to Lunge or Dive forwards\nAlso, while on ducking/crouching on the ground, you can backflip off the ground by quickly pressing Up and back."}, // Coded Sign
 	{ENT_ZONE, 2292, 431}, // Blank Movieclip
 	{ENT_ZONE, 723, 610}, // Blank Movieclip
@@ -1785,7 +1785,7 @@ static const RoomEntity r8_e1_2_entities[] = {
 	{ENT_CHEEP, 1800, 681, "scale=1;chasespeed=0.4;idlespeed=2"}, // Cheep Cheep Code
 	{ENT_CHEEP, 1693, 626, "scale=1;chasespeed=0.3;idlespeed=2"}, // Cheep Cheep Code
 	{ENT_CHEEP, 1918, 643, "scale=1;chasespeed=0.3;idlespeed=2"}, // Cheep Cheep Code
-	{ENT_TOAD, 1055, 690, "staramount=0;_xscale=-100;frame=walk;Mood=Mad;M1Moo=Talk;M1Txt=.....I keep pressing the UP button, but my character can't jump...;M2Moo=Crazy;M2Txt=Why didn't Runouw (the developer) program me to be able to Jump?!?!;M4Moo=Mad;M4Txt=....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-games-released-are-spin-offs-of-;M5Moo=Mad;M5Txt=-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-even-over-takes-this-name-in-terms-of-length- Fantasy...;M6Moo=Talk;M6Txt=But none the less, I am still enjoying that game thoroughly, so I have no other complaints..."}, // Toad Main Clip
+	{ENT_TOAD, 1055, 690, "staramount=0;_xscale=-100;frame=walk;Mood=Mad;M1Moo=Talk;M1Txt=.....I keep pressing the UP button, but my character can't jump...;M2Moo=Crazy;M2Txt=Why didn't Runouw (the developer) program me to be able to Jump?!?!;M4Moo=Mad;M4Txt=....It should really be Final-but-not-really-final-because-we-will-undoubtedly-release-more-and-more-sequels-despite-half-the-games-released-are-spin-offs-of-;M5Moo=Mad;M5Txt=-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-even-over-takes-this-name-in-terms-of-length- Fantasy...;M6Moo=Talk;M6Txt=But none the less, I am still enjoying that game thoroughly, so I have no other complaints..."}, // Toad Main Clip
 	{ENT_COIN, 511, 682}, // Gold Coin Code
 	{ENT_COIN, 551, 682}, // Gold Coin Code
 	{ENT_COIN, 591, 682}, // Gold Coin Code
@@ -2419,7 +2419,7 @@ static const RoomEntity rc_10_entities[] = {
 	{ENT_TOAD, 1351, 1115}, // Toad Main Clip
 	{ENT_TOAD, 1171, 1115, "staramount=21"}, // Toad Main Clip
 	{ENT_TOAD, 654, 1115, "staramount=15", {1, 0, 0, 1.0012}}, // Toad Main Clip
-	{ENT_TOAD, 819, 1114, "staramount=2;Mood=Sad;M1Moo=Mad;M1Txt=.... Ugghhh..... You know about the 2008 Economic Crash?;M2Moo=Mad;M2Txt=....Well, I had all my money placed in those stocks.....;M3Moo=Crazy;M3Txt=And now thy're all gone!!!;M4Moo=Mad;M4Txt=.......<i>Lousy Bush...</i>;M6Moo=Crazy;M6Txt=I keep forgetting where the Secret Passage is once I find it!!;M7Moo=Sad;M7Txt=.......................;M8Moo=Confused;M8Txt=...Huh?.......Who are you?!"}, // Toad Main Clip
+	{ENT_TOAD, 819, 1114, "staramount=2;Mood=Sad;M1Moo=Mad;M1Txt=.... Ugghhh..... You know about the 2008 Economic Crash?;M2Moo=Mad;M2Txt=....Well, I had all my money placed in those stocks.....;M3Moo=Crazy;M3Txt=And now they're all gone!!!;M4Moo=Mad;M4Txt=.......<i>Lousy Bush...</i>;M6Moo=Crazy;M6Txt=I keep forgetting where the Secret Passage is once I find it!!;M7Moo=Sad;M7Txt=.......................;M8Moo=Confused;M8Txt=...Huh?.......Who are you?!"}, // Toad Main Clip
 	{ENT_ZONE, 297, 681}, // Blank Movieclip
 	{ENT_ZONE, 554, 862}, // Blank Movieclip
 	{ENT_ZONE, 303, 343}, // Blank Movieclip
@@ -2527,7 +2527,7 @@ static const RoomEntity rc_12_entities[] = {
 	{ENT_STAR_DOOR, 972, 588, "doorplace=C-10-3", {0.7511, 0, 0, 0.7513}}, // Star Door
 	{ENT_TOAD, 1213, 592, "staramount=21"}, // Toad Main Clip
 	{ENT_TOAD, 635, 592, "staramount=15", {1, 0, 0, 1.0012}}, // Toad Main Clip
-	{ENT_TOAD, 409, 593, "staramount=27;Mood=Sad;M1Moo=Mad;M1Txt=Mwahahahaha!!!! What are you doing in my Lair!?;M2Moo=Crazy;M2Txt=...You dare Challange the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!;M3Moo=Mad;M3Txt=.......Tremble at the face of my all powerful <i>PSYCHIC ABILITIES!!</i>;M4Moo=Mad;M4Txt=........I Said <b>Tremble</b>!!!!!              .....For I am MEWTWO!!!!;M5Moo=Crazy;M5Txt=....I COMMAND YOU TO OBEY ME NOW!!!!!!!;M6Moo=Shocked;M6Txt=..........WHAT??     You think that I'm just <i>pretending</i> I'm Mewtwo!?!?!;M7Moo=Shocked;M7Txt=........That I'm <i>not really</i> the MASTER OF THE POKE-UNIVERSE?!?!?!;M8Moo=Mad;M8Txt=...I'LL SHOW YOU!!!!;M9Moo=ShadowBall;M9Txt=<b>.............SHADOW BALL!!!!!!!!!!!!!!!!!!!!!!!!!!!!</b>;M10Moo=Confused;M10Txt=-fatal-error-occured-.........-forced-shut-down-of-system-........-error-M3W2-occured-;M11Moo=Mad;M11Txt=...Aw Darn it.........Not again........ I ran out of <i>Pokemon Power!!</i>;M12Moo=Crazy;M12Txt=....TELEPORT!!!!;M13Moo=Crazy;M13Txt= "}, // Toad Main Clip
+	{ENT_TOAD, 409, 593, "staramount=27;Mood=Sad;M1Moo=Mad;M1Txt=Mwahahahaha!!!! What are you doing in my Lair!?;M2Moo=Crazy;M2Txt=...You dare Challenge the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!;M3Moo=Mad;M3Txt=.......Tremble at the face of my all powerful <i>PSYCHIC ABILITIES!!</i>;M4Moo=Mad;M4Txt=........I Said <b>Tremble</b>!!!!!              .....For I am MEWTWO!!!!;M5Moo=Crazy;M5Txt=....I COMMAND YOU TO OBEY ME NOW!!!!!!!;M6Moo=Shocked;M6Txt=..........WHAT??     You think that I'm just <i>pretending</i> I'm Mewtwo!?!?!;M7Moo=Shocked;M7Txt=........That I'm <i>not really</i> the MASTER OF THE POKE-UNIVERSE?!?!?!;M8Moo=Mad;M8Txt=...I'LL SHOW YOU!!!!;M9Moo=ShadowBall;M9Txt=<b>.............SHADOW BALL!!!!!!!!!!!!!!!!!!!!!!!!!!!!</b>;M10Moo=Confused;M10Txt=-fatal-error-occurred-.........-forced-shut-down-of-system-........-error-M3W2-occurred-;M11Moo=Mad;M11Txt=...Aw Darn it.........Not again........ I ran out of <i>Pokemon Power!!</i>;M12Moo=Crazy;M12Txt=....TELEPORT!!!!;M13Moo=Crazy;M13Txt= "}, // Toad Main Clip
 	{ENT_TOAD, 1298, 454, "staramount=27"}, // Toad Main Clip
 	{ENT_TOAD, 512, 507, "staramount=15", {1, 0, 0, 1.0012}}, // Toad Main Clip
 	{ENT_TOAD, 840, 391, "staramount=27"}, // Toad Main Clip
@@ -3237,7 +3237,7 @@ static const RoomTile r8_e3_2_tiles[] = {
 };
 
 static const RoomEntity r8_e3_2_entities[] = {
-	{ENT_SIGN, 630, 1645, "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'SHIFT'</b> to switch between the different Fludds you have collected!  Go on!  Press it!"}, // Coded Sign
+	{ENT_SIGN, 630, 1645, "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'D-Pad Up'</b> to switch between the different Fludds you have collected!  Go on!  Press it!"}, // Coded Sign
 	{ENT_SHYGUY, 1519, 1796}, // Shy Guy Code
 	{ENT_ROCKET_BOX, 1322, 3234}, // Rocket Nozzle Box Clip
 	{ENT_GREEN_CIRCLE, 1368, 2490, "scale=1;distance=50;speed=-3;angle=120;dotdistance=370"}, // Green Circle Platform
@@ -5675,7 +5675,7 @@ static const RoomEntity r2_2_entities[] = {
 	{ENT_RED_COIN, 341, 907}, // Red Coin Code
 	{ENT_STAR_COIN, 1020, 1644, "StarCoinNum=11"}, // Star Coin Code
 	{ENT_SIGN, 639, 1417, "@2mice"}, // Coded Sign
-	{ENT_TOAD, 1799, 1585, "staramount=0;Mood=Mad;M1Moo=Crazy;M1Txt=..................Not Again!!!!;M2Moo=Mad;M2Txt=.....My House has been buried in snow!!;M3Moo=Sad;M3Txt=.......Ah Well.......;M4Moo=Shocked;M4Txt=...<b>Oh!!</b>..... You scared me for a second...;M5Moo=Talk;M5Txt=.....You can take that Sling Star to get up into the mountains or....;M6Moo=Talk;M6Txt=......You can continue right towards the gaint Snowman......."}, // Toad Main Clip
+	{ENT_TOAD, 1799, 1585, "staramount=0;Mood=Mad;M1Moo=Crazy;M1Txt=..................Not Again!!!!;M2Moo=Mad;M2Txt=.....My House has been buried in snow!!;M3Moo=Sad;M3Txt=.......Ah Well.......;M4Moo=Shocked;M4Txt=...<b>Oh!!</b>..... You scared me for a second...;M5Moo=Talk;M5Txt=.....You can take that Sling Star to get up into the mountains or....;M6Moo=Talk;M6Txt=......You can continue right towards the giant Snowman......."}, // Toad Main Clip
 	{ENT_COIN, 482, 1377}, // Gold Coin Code
 	{ENT_ZONE, 185, 1271}, // Blank Movieclip
 	{ENT_ZONE, 2066, 1152}, // Blank Movieclip
@@ -5802,7 +5802,7 @@ static const RoomEntity r2_2a_entities[] = {
 	{ENT_BOX, 2219, 898, "10coins;blocknum=2"}, // Breakable Orange Box
 	{ENT_ROCKET_BOX, 747, 1446}, // Rocket Nozzle Box Clip
 	{ENT_COIN, 668, 1442}, // Gold Coin Code
-	{ENT_TOAD, 592, 1329, "staramount=0;Mood=Smile;M1Moo=Happy;M1Txt=...........Look!!!;M2Moo=Happy;M2Txt=.......You can see the Iceblock Maze from here!;M4Moo=Shocked;M4Txt=...<b>Oh!!</b>..... You scared me for a second...;M5Moo=Talk;M5Txt=.....You can take that Sling Star over to the left to get up into the mountains <i>or</i>....;M6Moo=Talk;M6Txt=......You can continue right towards the gaint Snowman......."}, // Toad Main Clip
+	{ENT_TOAD, 592, 1329, "staramount=0;Mood=Smile;M1Moo=Happy;M1Txt=...........Look!!!;M2Moo=Happy;M2Txt=.......You can see the Iceblock Maze from here!;M4Moo=Shocked;M4Txt=...<b>Oh!!</b>..... You scared me for a second...;M5Moo=Talk;M5Txt=.....You can take that Sling Star over to the left to get up into the mountains <i>or</i>....;M6Moo=Talk;M6Txt=......You can continue right towards the giant Snowman......."}, // Toad Main Clip
 	{ENT_SIGN, 565, 1410, "@2mice"}, // Coded Sign
 	{ENT_ZONE, 360, 1237}, // Blank Movieclip
 	{ENT_ZONE, 2492, 912}, // Blank Movieclip
@@ -6204,7 +6204,7 @@ static const RoomEntity r2_4_entities[] = {
 	{ENT_NOZZLE_BOX, 1871, 805}, // Squirt Nozzle Box Clip
 	{ENT_KOOPA, 1730, 849}, // Koopa Code
 	{ENT_TURBO_BOX, 428, 649}, // Turbo Nozzle Box Clip
-	{ENT_TOAD, 2082, 558, "staramount=0;Mood=Smile;M1Moo=Talk;M1Txt=.......Wow!!........;M2Moo=Happy;M2Txt=...........I never realized how large this Iceblock Maze really was!;M3Moo=Mad;M5Moo=Talk;M5Txt=.....You can take that Sling Star to get up into the mountains or....;M6Moo=Talk;M6Txt=......You can continue right towards the gaint Snowman......."}, // Toad Main Clip
+	{ENT_TOAD, 2082, 558, "staramount=0;Mood=Smile;M1Moo=Talk;M1Txt=.......Wow!!........;M2Moo=Happy;M2Txt=...........I never realized how large this Iceblock Maze really was!;M3Moo=Mad;M5Moo=Talk;M5Txt=.....You can take that Sling Star to get up into the mountains or....;M6Moo=Talk;M6Txt=......You can continue right towards the giant Snowman......."}, // Toad Main Clip
 	{ENT_SHYGUY, 1976, 758}, // Shy Guy Code
 	{ENT_ZONE, 167, 319}, // Blank Movieclip
 	{ENT_ZONE, 2813, 629}, // Blank Movieclip
@@ -10888,7 +10888,7 @@ static const RoomEntity r4_5_entities[] = {
 	{ENT_ONE_UP, 499, 656}, // 1 Up Code
 	{ENT_TIPPING_LOG, 3126, 564, "scale=3"}, // Tipping Log
 	{ENT_ROT_BLOCK, 1278, 615, "rotwait=0;rotdirection=Right;DirectionX=Right;DirectionY=Up;distanceX=0;distanceY=0;accelX=0;accelY=0;speedX=0;speedY=0;Xoffstart=0;Yoffstart=0;blocktype=2;scale=80", {0.8, 0, 0, 0.8}}, // Rotating Block Plat
-	{ENT_SIGN, 753, 1016, "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with Minus)", {1, 0, 0, 0.9992}}, // Coded Sign
+	{ENT_SIGN, 753, 1016, "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with R-Stick ↓)", {1, 0, 0, 0.9992}}, // Coded Sign
 	{ENT_SWITCH, 526, 410}, // Switch
 	{ENT_SIGN, 589, 422, "Ghost: Mario, DO NOT Activate this Ghostly Green Switch, or else Bad things will befall you!", {1, 0, 0, 0.9992}}, // Coded Sign
 	{ENT_BLUE_COIN, 738, 576}, // Blue Coin Code
@@ -14955,7 +14955,7 @@ static const RoomEntity r5_9_entities[] = {
 	{ENT_COIN, 1608, 1394}, // Gold Coin Code
 	{ENT_BULLET_LAUNCHER, 1883, 1426, "frame=Gold;eat=false;chase=false;limit=30;speed=5;offset=0;waittime=96;addrandomly=false;enemyhurt=false;onlyright=true;lockedside=true"}, // Golden Bullet Bill Launcher
 	{ENT_BULLET_LAUNCHER, 1899, 1426, "frame=White;eat=false;chase=false;limit=30;speed=5;offset=32;waittime=96;addrandomly=false;enemyhurt=false;onlyright=true;lockedside=true;ttint=7"}, // Golden Bullet Bill Launcher
-	{ENT_SIGN, 1836, 1362, "Did you know that jumping ontop of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>..."}, // Coded Sign
+	{ENT_SIGN, 1836, 1362, "Did you know that jumping on top of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>..."}, // Coded Sign
 	{ENT_GOOMBA, 1792, 1345}, // Goomba
 	{ENT_COIN, 1939, 1359}, // Gold Coin Code
 	{ENT_COIN, 1969, 1339}, // Gold Coin Code
@@ -17544,7 +17544,7 @@ static const RoomEntity r9_04_entities[] = {
 	{ENT_COIN, 4141, 750}, // Gold Coin Code
 	{ENT_COIN, 4233, 612}, // Gold Coin Code
 	{ENT_COIN, 3789, 470}, // Gold Coin Code
-	{ENT_SIGN, 2240, 1269, "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting yiou barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!"}, // Coded Sign
+	{ENT_SIGN, 2240, 1269, "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting you barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!"}, // Coded Sign
 	{ENT_BOX, 1934, 682, "30coins"}, // Breakable Orange Box
 	{ENT_BOX, 4873, 1096, "5coins"}, // Breakable Orange Box
 	{ENT_BOX, 4873, 1064, "5coins"}, // Breakable Orange Box
@@ -18557,7 +18557,7 @@ static const RoomEntity r9_03_2_entities[] = {
 	{ENT_COIN, 1364, 1437}, // Gold Coin Code
 	{ENT_COIN, 1364, 1397}, // Gold Coin Code
 	{ENT_COIN, 1364, 1357}, // Gold Coin Code
-	{ENT_SIGN, 896, 1667, "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use SHIFT to switch easily."}, // Coded Sign
+	{ENT_SIGN, 896, 1667, "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use D-Pad Up to switch easily."}, // Coded Sign
 	{ENT_SIGN, 2307, 1460, ""}, // Coded Sign
 	{ENT_SIGN, 2298, 1301, "The Invisible Cap turns Mario invisible, so he can travel through certain walls."}, // Coded Sign
 	{ENT_KOOPA, 1456, 1830, "underwater=true;State=Flying"}, // Koopa Code
@@ -19281,7 +19281,7 @@ static const RoomEntity r8_3_entities[] = {
 	{ENT_COIN, 802, 285}, // Gold Coin Code
 	{ENT_COIN, 852, 285}, // Gold Coin Code
 	{ENT_HEART, 924, 393}, // Heart Clip1
-	{ENT_SIGN, 1035, 412, "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Firey Castle, over a Sea of Lava 100 miles wide!"}, // Coded Sign
+	{ENT_SIGN, 1035, 412, "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Fiery Castle, over a Sea of Lava 100 miles wide!"}, // Coded Sign
 	{ENT_COIN, 1014, 322}, // Gold Coin Code
 	{ENT_COIN, 1011, 282}, // Gold Coin Code
 	{ENT_COIN, 989, 202}, // Gold Coin Code

@@ -1570,7 +1570,7 @@ static const AnimEvent endingfilm_events[] = {
 	{402, EV_MSG, 2, 1, 0, "Kamek: Normally, Bowser would never want to destroy the entire planet!  He just wants to rule it!"},
 	{404, EV_MSG, 2, 1, 0, "Kamek: The Orb of Power has taken control of him!"},
 	{406, EV_MSG, 2, 1, 0, "Kamek: It's Orb of Power that wants the world to be destroyed forever!"},
-	{408, EV_MSG, 2, 1, 0, "Kamek: And now that the meteor is close enough, theres no way to stop it!"},
+	{408, EV_MSG, 2, 1, 0, "Kamek: And now that the meteor is close enough, there's no way to stop it!"},
 	{410, EV_MSG, 2, 1, 0, "Kamek: *gasp*  That's it!!  We will reverse Bowser's force field!"},
 	{412, EV_MSG, 2, 1, 0, "Kamek: Then the explosion of the meteor will be trapped in Bowser's Castle..."},
 	{472, EV_MSG, 2, 1, 0, "Kamek:  There.  We need to get out of here fast! The whole place will start to explode!"},

@@ -268,7 +268,7 @@ static const AnimEvent m2orb_events[] = {
 	{51, EV_MSG, 3, 1, 0, "Bowser: With this, I have control of this Castle!"},
 	{56, EV_MSG, 3, 1, 0, "Bowser: Kamek, status report!"},
 	{74, EV_MSG, 2, 1, 0, "Kamek: Master Bowser, the Toads have retreated, and Peach has been captured..."},
-	{76, EV_MSG, 2, 1, 0, "Kamek: Mario is lying unconcious outside the Castle; he shouldn't wake up for a few hours."},
+	{76, EV_MSG, 2, 1, 0, "Kamek: Mario is lying unconscious outside the Castle; he shouldn't wake up for a few hours."},
 	{78, EV_MSG, 2, 1, 0, "Kamek:The Battle has been won."},
 	{96, EV_MSG, 3, 1, 0, "Bowser: Perfect, everything is going according to plan..."},
 	{101, EV_MSG, 3, 1, 0, "Bowser: Kamek, DESTROY IT NOW!!!!!"},

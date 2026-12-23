@@ -132,6 +132,10 @@ void cinemaDraw(void)
 	C2D_TextOptimize(&text);
 	// Arial bold 15, white, with a black glow
 	float s = 15 * PT * k, wrap = 286.9f * k;
+#ifdef SM63_VITA
+	wrap = 264 * k;
+	s = portTextScale(last, s, wrap, 55.85f * k);
+#endif
 	float tx = x + (-143.45f + 2) * k, ty = y + (-28.9f + 2) * k;
 	u8 al = (u8)(a * 255);
 	u32 black = C2D_Color32(0, 0, 0, al);

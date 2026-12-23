@@ -609,7 +609,7 @@ static const AnimEvent m2party_events[] = {
 	{71, EV_SOUND, 0, SFX_M_STEP_GRASS, 0, NULL},
 	{84, EV_SOUND, 0, SFX_M_STEP_GRASS, 0, NULL},
 	{239, EV_MSG, 1, 1, 0, "A Toad: I just finished setting up the banners inside the Castle..."},
-	{255, EV_MSG, 4, 1, 0, "Peach The Cake for Mario is still sittting in the Fridge?  We'll need heat it up for when Mario gets here...."},
+	{255, EV_MSG, 4, 1, 0, "Peach: The Cake for Mario is still sitting in the Fridge?  We'll need to heat it up for when Mario gets here...."},
 	{270, EV_MSG, 1, 1, 0, "A Toad:......Mario is still a half-an-hour away;  that should be enough time..."},
 	{296, EV_MSG, 1, 1, 0, "Toads on the Left: No!  That's not it!  We're here to celebrate the day Mario defeated Bowser..."},
 	{316, EV_MSG, 1, 1, 0, "Another Toad: But Bowser has been defeated many times already, not just once..."},

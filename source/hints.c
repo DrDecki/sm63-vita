@@ -82,7 +82,10 @@ void hintsDraw(void)
 	C2D_TextParse(&t, textBuf, tr(s));
 	C2D_TextOptimize(&t);
 	// Arial 11, white with a black glow, at (6, 40.5) of the Stats Clip
-	const float k = 11 * 0.6f / 16;
+	float k = 11 * 0.6f / 16;
+#ifdef SM63_VITA
+	k = portTextScale(s, k, 392, 0);
+#endif
 	u32 black = C2D_Color32(0, 0, 0, 255);
 	for (int dx = -1; dx <= 1; dx++)
 		for (int dy = -1; dy <= 1; dy++)

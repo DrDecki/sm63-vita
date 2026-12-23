@@ -16,7 +16,7 @@
 // _root.StarNameArray and _root.StarDescArray
 static const struct { int star; const char *name, *desc; } stars[] = {
 	{1, "Battle with King Bob-omb",
-	 "In this land, Goomba's and Bob-Ombs have always been rivals.  Ontop of Mount Bob-Omb, the King awaits any "
+	 "In this land, Goomba's and Bob-Ombs have always been rivals.  On top of Mount Bob-Omb, the King awaits any "
 	 "challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?"},
 	{2, "Island in the Sky",
 	 "Theres an island in the sky; journey upwards, past turbulent winds, past flying koopas, past even a "
@@ -29,17 +29,17 @@ static const struct { int star; const char *name, *desc; } stars[] = {
 	 "understands why, but it works, so take advantage of it."},
 	{5, "The Secret of the Mountain",
 	 "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that "
-	 "wheterh or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?"},
+	 "whether or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?"},
 	{6, "The Snowmans Head",
 	 "Snowman's Land, as you can tell by the name, is named after the giant Snowman here.  On such an important landmark "
 	 "must lie a Shine Sprite."},
 	{7, "The Iceblock Maze",
-	 "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!"},
+	 "To the East of Snowman's Land sits a majestic sculpture of ice..  But wait!!  There's a Shine Sprite in it!!"},
 	{8, "Chief Chilly",
-	 "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for "
+	 "Near the Iceblock Maze, Chief Chilly awaits anyone who dares challenge him..  Who knows, maybe the reward for "
 	 "beating him is a Shine Sprite."},
 	{9, "Red-Coins of the Summit and Skies",
-	 "Somehwere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears."},
+	 "Somewhere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears."},
 	{10, "The Secret of the Igloo",
 	 "Buried deep in the upper mountains of Snowman's Land lies an Igloo;  it may be small on the outside, but inside, "
 	 "... well, that's a secret."},
@@ -74,7 +74,7 @@ static const struct { int star; const char *name, *desc; } stars[] = {
 	{23, "The Lava Wheel",
 	 "The Toad's Lava-Wheel, which power's their Lava Castle, appears to have Silver Stars in it!"},
 	{24, "Red-Hot Red-Coins",
-	 "Around <i>the Steps</i> lie 8 Red Coins,  but can you even touch them without burning yourself?"},
+	 "Around the Steps lie 8 Red Coins,  but can you even touch them without burning yourself?"},
 	{25, "The Secret of the Fortress",
 	 "A Secret passage lies hidden inside the Blue Toad's Fortress... if only you could find it.."},
 	{26, "Scale the Mountain",
@@ -99,10 +99,10 @@ static const struct { int star; const char *name, *desc; } stars[] = {
 	 "OMG!  To the left is a Huge Maze!!  This gonna be so impossible!!  There are enemies, moving platforms, and -- Oh No -- "
 	 "Dead Ends!!!   AHHH!!!"},
 	{35, "The Secret of the Triangle Tower",
-	 "That Blue-Brick tower t0 the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd..."},
+	 "That Blue-Brick tower to the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd..."},
 	{41, "Mushroom Kingdom 2", "The outskirts of the Mushroom Kingdom (also known here as Tutorial #2)"},
 	{55, "Inside the Pyramid",
-	 "The Ancent Pyramid of Shifting Sand Land is the burial site of the Koopa Pharoah, Yuuzgonadai."},
+	 "The Ancient Pyramid of Shifting Sand Land is the burial site of the Koopa Pharaoh, Yuuzgonadai."},
 	{56, "Trekking for 8 Red-Coins",
 	 "Some of the Red Coins are cursed, so that you'll need some Ancient Magic to reach some of them..."},
 	{57, "Shining Atop the Ancient Pyramid",
@@ -115,11 +115,11 @@ static const struct { int star; const char *name, *desc; } stars[] = {
 	{60, "The 5 Secrets of the Shallows and Sky",
 	 "Five Silver Stars are hidden around this place... Now to find them...."},
 	{61, "The Top of the Clock",
-	 "Make your way across this wacky world of Chronoic Chaos."},
+	 "Make your way across this wacky world of Chronic Chaos."},
 	{62, "The Flippin' Red Coins",
 	 "Red Coins can be tricky, but did you know that they can actually flip you off (the platform)?"},
-	{63, "The Pit of the Pendelums",
-	 "Swing across along the Giant Pendelums to reach this Shine Sprite."},
+	{63, "The Pit of the Pendulums",
+	 "Swing across along the Giant Pendulums to reach this Shine Sprite."},
 };
 
 const char *selectStarName(int star)
@@ -269,6 +269,14 @@ static void text(const char *s, u32 flags, float x, float y, float scale, u32 co
 	}
 }
 
+#ifdef SM63_VITA
+#define SELECT_STARS_Y 74
+#define SELECT_NUMBER_Y 21
+#else
+#define SELECT_STARS_Y 82
+#define SELECT_NUMBER_Y 22
+#endif
+
 void selectDraw(C2D_SpriteSheet marioSheet)
 {
 	if (!textBuf)
@@ -286,7 +294,7 @@ void selectDraw(C2D_SpriteSheet marioSheet)
 	text(title, C2D_AlignCenter, 200, 10, 0.9f, titleColor, 0);
 
 	for (int i = 1; i <= count; i++) {
-		float x = 200 + (i - (count + 1) / 2.0f) * 64, y = 82;
+		float x = 200 + (i - (count + 1) / 2.0f) * 64, y = SELECT_STARS_Y;
 		bool on = i == choice;
 		float s = on ? 1.25f + 0.08f * sinf(tick / 6.0f) : 0.9f;
 		if (game.star[first + i - 1])
@@ -295,11 +303,16 @@ void selectDraw(C2D_SpriteSheet marioSheet)
 			objectsDrawSpriteAlpha(obj_anim_shine_invis[0], x, y, s, on ? 0.8f : 0.35f);
 		char n[12];
 		snprintf(n, sizeof(n), "%d", i);
-		text(n, C2D_AlignCenter, x, y + 22, 0.55f, on ? strong : dim, 0);
+		text(n, C2D_AlignCenter, x, y + SELECT_NUMBER_Y, 0.55f, on ? strong : dim, 0);
 	}
 
 	text(selectStarName(first + choice - 1), C2D_AlignCenter, 200, 114, 0.65f, strong, 0);
-	text(selectStarDescription(first + choice - 1), C2D_AlignCenter | C2D_WordWrap, 200, 138, 0.42f, desc, 370);
+	const char *about = selectStarDescription(first + choice - 1);
+	float size = 0.42f;
+#ifdef SM63_VITA
+	size = portTextScale(tr(about), size, 370, 41);
+#endif
+	text(about, C2D_AlignCenter | C2D_WordWrap, 200, 138, size, desc, 370);
 
 	char info[64];
 	int got = 0;

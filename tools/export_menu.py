@@ -381,32 +381,32 @@ RETEXT = {
     M_ + 'Story/Menu Delete Yes Text': ('black', {0: ['Yes,', 'Delete']}, {'maxw': 1.0}),
     M_ + 'Story/Menu Delete No Text': ('black', {0: ['No,', 'Keep it']}, {'maxw': 1.1}),
     M_ + 'Story/Menu File Select Box': ('arial', {0: ['Copy To?']}, {'keep_strokes': True, 'maxw': 1.0}),
-    'Menu - "Credtishfsgaafgd"': ('arial', {0: ['Credits']}, {'maxw': 1.15}),
+    'Menu - "Credtishfsgaafgd"': ('arial', {0: ['Credits']}, {'maxw': 1.0, 'shrink': 0.85}),
     'Menu - "Sound Test"': ('arial', {0: ['Sound Test']}, {'maxw': 1.1}),
     'Menu - "Mute Music"': ('arial', {0: ['Mute Music']}, {'maxw': 1.05}),
     'Menu -  "On"': ('arial', {0: ['ON'], 2: ['ON'], 3: ['ON']}, {'maxw': 1.6, 'keep_strokes': True}),
     'Menu -  "Off"': ('arial', {0: ['OFF'], 2: ['OFF'], 3: ['OFF']}, {'maxw': 1.6, 'keep_strokes': True}),
     'Pause - "Paused"': ('anton', {0: ['PAUSED']}, {}),
-    'Pause New "Star Map"': ('arial', {0: ['Star Map']}, {}),
-    'Pause New "Fludd"': ('arial', {0: ['Fludd']}, {'maxw': 2.4}),
-    'Pause New "Options"': ('arial', {0: ['Options']}, {}),
-    'Pause New "Exit"': ('arial', {0: ['Exit']}, {'maxw': 2.4}),
-    'Pause New "Back"': ('arial', {0: ['Back']}, {'maxw': 2.4}),
-    'Pause New "Exit Level"': ('arial', {0: ['Exit Level']}, {}),
-    'Pause New "Return to Title"': ('arial', {0: ['Quit Game']}, {}),
+    'Pause New "Star Map"': ('arial', {0: ['Star Map']}, {'maxw': 1.0, 'shrink': 0.8}),
+    'Pause New "Fludd"': ('arial', {0: ['Fludd']}, {'maxw': 1.4, 'shrink': 0.75}),
+    'Pause New "Options"': ('arial', {0: ['Options']}, {'maxw': 0.98}),
+    'Pause New "Exit"': ('arial', {0: ['Exit']}, {'maxw': 1.5}),
+    'Pause New "Back"': ('arial', {0: ['Back']}, {'maxw': 1.5}),
+    'Pause New "Exit Level"': ('arial', {0: ['Exit Level']}, {'maxw': 0.98, 'shrink': 0.8}),
+    'Pause New "Return to Title"': ('arial', {0: ['Quit Game']}, {'maxw': 0.98, 'shrink': 0.8}),
     # inside their buttons (their grounds 108, 127 and 132 units wide)
-    'Menu/Highscores Save Text': ('arial', {0: ['Save']}, {'maxw': 84}),
-    "Menu/Highscores Don't Save text": ('arial', {0: ["Don't Save"]}, {'maxw': 105}),
-    'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {'maxw': 110}),
+    'Menu/Highscores Save Text': ('arial', {0: ['Save']}, {'maxw': 84, 'shrink': 0.72}),
+    "Menu/Highscores Don't Save text": ('arial', {0: ["Don't Save"]}, {'maxw': 105, 'shrink': 0.72}),
+    'Menu/Highscores Savexit twxt': ('arial', {0: ['Save & Exit']}, {'maxw': 110, 'shrink': 0.72}),
 }
 for f in 'ABCD':
     RETEXT[M_ + f'Story/Menu Story File {f} Text'] = ('arial', {0: ['File', f]},
-                                                       {'maxw': 1.3, 'gap_abs': 5, 'align': 'right', 'shrink': 0.85})
+                                                       {'maxw': 0.92 if f == 'A' else 1.1, 'gap_abs': 5, 'align': 'right', 'shrink': 0.85})
 COURSES = ['Bob-Omb Battle Field', "Snowman's Land", 'Hazy Maze Cave', "Boo's Mansion", 'Lethal Lava Land',
            'Tall Tall Mountain', 'Rainbow Ride', 'Shifting Sand Land', 'Wet-Dry World', 'Tick Tock Clock']
 for i, r in enumerate(MAP_ROWS):
     label = f'Course {i + 1}:' if i < 7 else f'Mini Course {i - 6}:'
-    RETEXT[f'Pause New SM{r}'] = ('arial', {0: [label, '???'], 1: [label, COURSES[i]]}, {'align': 'left', 'maxw': 200})
+    RETEXT[f'Pause New SM{r}'] = ('arial', {0: [label, '???'], 1: [label, COURSES[i]]}, {'align': 'left', 'maxw': 122})
 # the Star Map's labels, in the shape with its lines (instances and counters left out to cut them)
 MAP_LABELS = {0: ['Storyline', 'Bowser:', 'Red-Coins', 'Castle Secret Stars:', 'Group A', 'Group B', 'Group C', '???'],
               2: ['Storyline', 'Castle Secret Star Courses:', 'Castle Star Coins:']}
@@ -577,7 +577,16 @@ def export_credits_list(x, proj):
     print('credits list', im.size)
 
 
-def export_credits_list_langs(xfl, proj):
+def hires_credits_list(x, out, name, size, x0, y0):
+    png, bx, by, _, _ = E.render(x, X.norm('Credits List'), 0, SCREEN_SCALE * 2, texts=True)
+    im = Image.open(io.BytesIO(png)).convert('RGBA')
+    big = Image.new('RGBA', (size[0] * 2, size[1] * 2), (0, 0, 0, 0))
+    big.paste(im, (round(bx - 2 * x0), round(by - 2 * y0)))
+    os.makedirs(out, exist_ok=True)
+    big.save(os.path.join(out, name + '.png'))
+
+
+def export_credits_list_langs(xfl, proj, hires=None):
     """"Credits List" in the other languages (tools/lang/pictures.json, run by run),
     with the port's line for the 3DS icon at the end, in the English picture's size
     (the letters made smaller if it would not fit)"""
@@ -592,17 +601,21 @@ def export_credits_list_langs(xfl, proj):
     en = Image.open(os.path.join(proj, 'gfx', 'credits_list.png'))
     X.TRANSLATE.clear()
     _, ex0, ey0, _, _ = E.render(x, X.norm('Credits List'), 0, SCREEN_SCALE, texts=True)
-    for lang in LANGS[1:]:
+    for lang in LANGS if hires else LANGS[1:]:
         k = 1.0
         while True:
             X.TRANSLATE.clear()
-            X.TRANSLATE[whole] = [((words[t][lang] if t in words else t), b, k) for t, b in runs]
+            X.TRANSLATE[whole] = [((words[t].get(lang, t) if t in words else t), b, k) for t, b in runs]
             png, x0, y0, w, h = E.render(x, X.norm('Credits List'), 0, SCREEN_SCALE, texts=True)
             im = Image.open(io.BytesIO(png)).convert('RGBA')
             # placed as the English picture (whose drawing started at ex0, ey0)
             if im.height + y0 - ey0 <= en.height or k < 0.7:
                 break
             k -= 0.02
+        if hires:
+            hires_credits_list(x, hires, f'credits_list_{lang}' if lang != 'en' else 'credits_list', en.size, ex0, ey0)
+            print('credits list', lang, k)
+            continue
         X.TRANSLATE.clear()
         out = Image.new('RGBA', en.size, (0, 0, 0, 0))
         dx, dy = round(x0 - ex0), round(y0 - ey0)
@@ -618,6 +631,11 @@ def main():
     if '--matisse' in args:
         i = args.index('--matisse')
         R.FONTS['matisse'] = args[i + 1]
+        del args[i:i + 2]
+    hires = None
+    if '--hires' in args:
+        i = args.index('--hires')
+        hires = args[i + 1]
         del args[i:i + 2]
     xfl, proj = args[0], args[1]
     only = args[2:] or ['menu', 'pause', 'menubg', 'score', 'credits', 'ldmenu']
@@ -637,7 +655,7 @@ def main():
     if 'credits' in only:
         export_credits_list(x, proj)
     if 'credits_langs' in only:
-        export_credits_list_langs(xfl, proj)
+        export_credits_list_langs(xfl, proj, hires)
 
 
 if __name__ == '__main__':

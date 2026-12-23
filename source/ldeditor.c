@@ -11,13 +11,23 @@
 #include "ldeditor.h"
 #include "lditems.h"
 #include "ldlevel.h"
+#include "ldmenu.h"
 #include "ldstore.h"
 #include "ldtiles.h"
 #include "ldui_sprites.h"
 #include "music.h"
 #include "sfx.h"
 
+#ifdef SM63_VITA
+#include <port.h>
+#define WINDOW_X 52
+#define W (320 + 2 * WINDOW_X)
+#define RECENTS 10
+#else
+#define WINDOW_X 0
 #define W 320 // the bottom screen
+#define RECENTS 7
+#endif
 #define H 240
 #define TOP_W 400
 #define Z 0.5f         // both screens show the level at half its size
@@ -26,7 +36,6 @@
 #define LEFT_W 38      // the tools
 #define SNAP 8         // items are put on a grid of 8 pixels
 #define MOVE_MIN 6     // pixels of the stylus before an item follows it
-#define RECENTS 7
 #define SEEN 512       // items drawn at once
 #define BG_TILES 64
 #define SAY_FRAMES 150
@@ -406,7 +415,11 @@ bool ldeditorWake(void)
 
 bool ldeditorOpen(int s, const char *code, size_t len, int starCoins)
 {
-	static const Element first[RECENTS] = { { false, 101 }, { false, 103 }, { false, 151 }, { false, 171 }, { true, 51 }, { true, 2 }, { true, 6 } };
+	static const Element first[RECENTS] = { { false, 101 }, { false, 103 }, { false, 151 }, { false, 171 }, { true, 51 }, { true, 2 }, { true, 6 },
+#ifdef SM63_VITA
+		                                { true, 3 }, { true, 39 }, { true, 40 },
+#endif
+	};
 	slot = s;
 	coins = starCoins;
 	if (code ? ldeLoad(code, len) != LD_OK : !ldeNew())
@@ -1022,6 +1035,7 @@ static void paletteDown(int x, int y)
 
 static EditorResult windowDown(int x, int y)
 {
+	x -= WINDOW_X;
 	int n = SR_COUNT;
 	if (win == WIN_LEAVE) {
 		if (in(&leftBox, x, y)) {
@@ -1070,9 +1084,9 @@ static EditorResult windowDown(int x, int y)
 
 // ---- the main screen's buttons ------------------------------------------------------
 
-static const Box moreBox = { 263, 4, 53, 33 };
+static const Box moreBox = { W - 57, 4, 53, 33 };
 static const Box arrowBox = { 2, 45, 34, 34 }, eraserBox = { 2, 83, 34, 34 }, undoBox = { 2, 122, 34, 34 }, redoBox = { 2, 160, 34, 34 };
-static const Box settingsBox = { 4, 207, 68, 27 }, shareBox = { 76, 207, 58, 27 }, saveBox = { 138, 207, 58, 27 }, playBox = { 216, 206, 98, 29 };
+static const Box settingsBox = { 4, 207, 68, 27 }, shareBox = { 76, 207, 58, 27 }, saveBox = { 138, 207, 58, 27 }, playBox = { W - 104, 206, 98, 29 };
 
 static Box recentBox(int i)
 {
@@ -1238,7 +1252,7 @@ EditorResult ldeditorUpdate(const EditorInput *in)
 			gridMove(x, y);
 		} else if (drag == D_BUTTON && (win == WIN_SETTINGS || win == WIN_ITEM)) {
 			if (++heldTime > HOLD_FRAMES && heldTime % 4 == 0)
-				rowsTouch(x, y, true);
+				rowsTouch(x - WINDOW_X, y, true);
 		}
 	} else if (!in->touching) {
 		if (was)
@@ -1376,7 +1390,7 @@ static void drawItems(float left, int layer)
 static void drawLevel(float left, int w)
 {
 	const LdeLevel *l = ldeLevel();
-	drawBackgrounds(left + W / 2, w, w == TOP_W);
+	drawBackgrounds(left + W / 2, w, w >= TOP_W);
 	findItems(left, w);
 	drawTiles(left, w, true);
 	drawItems(left, LDI_BACK);
@@ -1528,7 +1542,6 @@ static void drawWindow(void)
 {
 	const LdeLevel *l = ldeLevel();
 	char v[LD_MAX_SIGN + 1];
-	rect(0, 0, W, H, C2D_Color32(40, 40, 40, 140));
 	if (win == WIN_PALETTE) {
 		drawPalette();
 		return;
@@ -1582,10 +1595,30 @@ static void drawWindow(void)
 	button(tr("OK"), rightBox, true);
 }
 
+#ifdef SM63_VITA
+static void drawPlace(void)
+{
+	const LdeLevel *l = ldeLevel();
+	const float x = 204, w = W - 112 - x;
+	char s[LD_MAX_TEXT + 40];
+	snprintf(s, sizeof s, "%s%s", *l->name ? l->name : tr("(no name)"), ldeChanged() ? " *" : "");
+	text(s, x + w / 2, 203, 0.46f, INK, 1, w);
+	snprintf(s, sizeof s, "%dx%d", l->w, l->h);
+	text(s, x + w / 2, 215, 0.4f, INK, 1, w);
+	float a = fmaxf(0, fminf(1, (camX + 32) / (l->w * 32.0f))), b = fmaxf(a, fminf(1, (camX + 32 + W * 2) / (l->w * 32.0f)));
+	rect(x, 230, w, 5, grey(0));
+	rect(x + 1, 231, w - 2, 3, grey(230));
+	rect(x + 1 + a * (w - 2), 231, fmaxf(3, (b - a) * (w - 2)), 3, BLUE);
+}
+#endif
+
 void ldeditorDrawBottom(void)
 {
 	if (!ldeLevel() || !textBuf)
 		return;
+#ifdef SM63_VITA
+	C2D_TextBufClear(textBuf);
+#endif
 	drawLevel(0, W);
 	drawGrid();
 	paper(-1, -1, W + 2, BAR_H);
@@ -1609,11 +1642,29 @@ void ldeditorDrawBottom(void)
 	button(tr("Settings"), settingsBox, true);
 	button(tr("Share"), shareBox, true);
 	button(tr("Save"), saveBox, true);
-	ui(LU_PLAY, playBox.x + 2, playBox.y + 1);
-	if (win != WIN_NONE)
+	if (gameLang == LANG_EN)
+		ui(LU_PLAY, playBox.x + 2, playBox.y + 1);
+	else
+		ldPlayButton(textBuf, playBox.x + 2, playBox.y + 1, playBox.w - 4, playBox.h - 2);
+#ifdef SM63_VITA
+	drawPlace();
+#endif
+	if (win != WIN_NONE) {
+		rect(0, 0, W, H, C2D_Color32(40, 40, 40, 140));
+		C2D_ViewTranslate(WINDOW_X, 0);
 		drawWindow();
-	if (messageTime > 0) {
-		paper(42, win == WIN_NONE ? 178 : 182, 274, 20);
-		text(message, 179, win == WIN_NONE ? 180 : 184, 0.48f, C2D_Color32(20, 20, 120, 255), 1, 268);
+		C2D_ViewTranslate(-WINDOW_X, 0);
 	}
+	if (messageTime > 0) {
+		float x = win == WIN_NONE ? 42 : WINDOW_X + 4, w = win == WIN_NONE ? W - 46 : 312;
+		paper(x, win == WIN_NONE ? 178 : 182, w, 20);
+		text(message, x + w / 2, win == WIN_NONE ? 180 : 184, 0.48f, C2D_Color32(20, 20, 120, 255), 1, w - 6);
+	}
+#ifdef SM63_VITA
+	int x, y;
+	if (portPointer(&x, &y)) {
+		C2D_DrawTriangle(x - 1, y - 2, grey(0), x - 1, y + 15, grey(0), x + 12, y + 11, grey(0), 0.5f);
+		C2D_DrawTriangle(x, y, grey(255), x, y + 13, grey(255), x + 10, y + 10, grey(255), 0.5f);
+	}
+#endif
 }

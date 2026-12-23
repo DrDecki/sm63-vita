@@ -38,7 +38,7 @@ static const AreaCall calls[] = {
 	{ "2-1", 2, 0, "Snowman's Land\n(Course #2)" },
 	{ "2-5", 2, 0, "Snowman's Land:\nInside the Igloo" },
 	{ "3-1", 2, 0, "Hazy Maze Cave\n(Course #3)" },
-	{ "3-8", 0, 0, "Hzy Maze Cave:\nSecret of the Lake" },
+	{ "3-8", 0, 0, "Hazy Maze Cave:\nSecret of the Lake" },
 	{ "4-1", 1, 0, "Boo's Mansion\n(Course #4)" },
 	{ "4-11", 0, 0, "Boo's Mansion:\nSecret of the Library" },
 	{ "5-1", 2, 0, "Lethal Lava Land\n(Course #5)" },
@@ -49,7 +49,7 @@ static const AreaCall calls[] = {
 	{ "6-5", 2, 0, "Tall Tall Mountain:\nSecret of the Mountainside" },
 	{ "7-1", 2, 0, "Rainbow Ride:\n(Course #7)" },
 	{ "7-6", 2, 0, "Rainbow Ride:\nSecret of the Triangle Tower" },
-	{ "8-1", 2, 0, "Bowser's Castle\n(The Final Challange)" },
+	{ "8-1", 2, 0, "Bowser's Castle\n(The Final Challenge)" },
 	{ "8-E1-1", 2, 0, "Mushroom Kingdom\n(Tutorial)" },
 	{ "8-E2-1", 2, 1, "Bowser's Trap\n(In the Dark World)" },
 	{ "8-E2-1", 2, 2, "Bowser's First Trap\n(In the Dark World)" },
@@ -78,7 +78,7 @@ static const AreaCall calls[] = {
 	// two calls: the second is removed at once (AreaTextAppear is false by then)
 	{ "M2-1", 0, 0, "Wet-Dry World\n(Mini Course #2)" },
 	{ "M2-1", 2, 0, "Wet-Dry World" },
-	{ "M2-2", 2, 0, "Bosers Trap 2" },
+	{ "M2-2", 2, 0, "Bowser's Trap 2" },
 	{ "M3-1", 2, 0, "Tick-Tock Clock\n(Mini Course #3)" },
 	{ "K-1", 2, 0, "The Edge of \nMushroom Kingdom" },
 };
@@ -197,8 +197,13 @@ void areaTextDraw(float screenW)
 	C2D_Text t;
 	C2D_TextParse(&t, buf, tr(text));
 	C2D_TextOptimize(&t);
-	const float scale = 0.72f; // Arial 20 next to the HUD's 16 point at 0.6
+	float scale = 0.72f; // Arial 20 next to the HUD's 16 point at 0.6
+#ifdef SM63_VITA
+	scale = portTextScale(tr(text), scale, 284, 0);
+#endif
 	float y = cy - 23.35f + 1;
+	if (!strchr(tr(text), '\n'))
+		y += 11;
 	u32 black = C2D_Color32(0, 0, 0, (u8)(alpha * 255)), white = C2D_Color32(255, 255, 255, (u8)(alpha * 255));
 	static const float out[8][2] = { { -1.5f, 0 }, { 1.5f, 0 }, { 0, -1.5f }, { 0, 1.5f },
 	                                 { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } };

@@ -1212,7 +1212,7 @@ static void grateDraw(float camX, float camY)
 	C2D_Image img = C2D_SpriteSheetGetImage(grateSheet, 0);
 	float x = floorf(GRATE_X + grate.dx + originX - camX) + GRATE903_X;
 	float y = floorf(GRATE_Y + grate.dy + originY - camY) + GRATE903_Y;
-	if (x > 400 || y > 240 || x + img.subtex->width < 0 || y + img.subtex->height < 0)
+	if (x > 400 + VIEW_EXTRA || y > 240 || x + img.subtex->width < -VIEW_EXTRA || y + img.subtex->height < 0)
 		return;
 	C2D_DrawImageAt(img, x, y, 0.5f, NULL, 1, 1);
 }

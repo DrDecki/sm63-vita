@@ -22,6 +22,9 @@
 #include "score.h"
 #include "coins.h"
 #include "sfx.h"
+#ifdef SM63_VITA
+#include <port.h>
+#endif
 
 #define W 320
 #define H 240
@@ -129,6 +132,10 @@ static void toPictures(void)
 // back for a few seconds; the rest is dropped
 static void hook(const char *s, bool error)
 {
+#ifdef SM63_VITA
+	if (error)
+		portLog("%s", s);
+#endif
 	if (error) {
 		toConsole();
 		errorUntil = osGetTime() + ERROR_MS;

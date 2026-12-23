@@ -211,7 +211,7 @@ const LangText langTexts[] = {
 		"\033[31mniente gfx %d%d, %.1f MB\033[0m",
 		"\033[31mkeine Grafik %d%d, %.1f MB\033[0m",
 	} },
-	{ " Bowser:  ....THE Meteor of ULTAMITE DESTRUCTION....", {
+	{ " Bowser:  ....THE Meteor of ULTIMATE DESTRUCTION....", {
 		" Bowser :  ....LE Météore de la DESTRUCTION ULTIME....",
 		" Bowser:  ....EL Meteorito de la DESTRUCCIÓN DEFINITIVA....",
 		" Bowser:  ....IL Meteorite della DISTRUZIONE TOTALE....",
@@ -295,11 +295,11 @@ const LangText langTexts[] = {
 		"(Suggerimento: Colpisci questo interruttore per aprire le Finestre) ",
 		"(Tipp: Triff diesen Schalter, um die Fenster zu öffnen) ",
 	} },
-	{ "(Hint: Press <b>C</b> to use Fludd)", {
-		"(Astuce : appuie sur <b>C</b> pour utiliser J.E.T.)",
-		"(Pista: Pulsa <b>C</b> para usar el ACUAC)",
-		"(Suggerimento: Premi <b>C</b> per usare lo SPLAC 3000)",
-		"(Tipp: Drücke <b>C</b>, um den Dreckweg 08/17 zu benutzen)",
+	{ "(Hint: Press <b>R</b> to use Fludd)", {
+		"(Astuce : appuie sur <b>R</b> pour utiliser J.E.T.)",
+		"(Pista: Pulsa <b>R</b> para usar el ACUAC)",
+		"(Suggerimento: Premi <b>R</b> per usare lo SPLAC 3000)",
+		"(Tipp: Drücke <b>R</b>, um den Dreckweg 08/17 zu benutzen)",
 	} },
 	{ "(Hint: Press <b>UP</b> to swim upwards)", {
 		"(Astuce : appuie sur <b>HAUT</b> pour nager vers le haut)",
@@ -343,7 +343,7 @@ const LangText langTexts[] = {
 		"*scappa via ridendo*",
 		"*rennt lachend weg*",
 	} },
-	{ "-fatal-error-occured-.........-forced-shut-down-of-system-........-error-M3W2-occured-", {
+	{ "-fatal-error-occurred-.........-forced-shut-down-of-system-........-error-M3W2-occurred-", {
 		"-erreur-fatale-survenue-.........-arrêt-forcé-du-système-........-erreur-M3W2-survenue-",
 		"-error-fatal-detectado-.........-apagado-forzoso-del-sistema-........-error-M3W2-detectado-",
 		"-errore-fatale-verificatosi-.........-arresto-forzato-del-sistema-........-errore-M3W2-verificatosi-",
@@ -649,7 +649,7 @@ const LangText langTexts[] = {
 		".......Però questa sabbia non sembra affatto sabbia <i>normale</i>..........",
 		".......Aber dieser Sand scheint kein <i>normaler</i> Sand zu sein..........",
 	} },
-	{ ".......I was told to deliver this letter to General Pepper, Commander-in-Cheif of the Cornerian Defense Forces.....", {
+	{ ".......I was told to deliver this letter to General Pepper, Commander-in-Chief of the Cornerian Defense Forces.....", {
 		".......On m'a chargé de remettre cette lettre au Général Pepper, commandant en chef des forces de défense de Corneria.....",
 		".......Me dijeron que entregara esta carta al general Pepper, comandante en jefe de las Fuerzas de Defensa de Corneria.....",
 		".......Mi hanno detto di consegnare questa lettera al Generale Pepper, Comandante in Capo delle Forze di Difesa di Corneria.....",
@@ -781,7 +781,7 @@ const LangText langTexts[] = {
 		"......No, il segreto non è su questo muro!",
 		"......Nein, das Geheimnis ist nicht an dieser Wand!",
 	} },
-	{ "......One of our Toad sqaudrons managed to inflitrate the Bully Tower;  he found this <b>Key</b>, it in doing so, got himself badly injured.", {
+	{ "......One of our Toad squadrons managed to infiltrate the Bully Tower;  he found this <b>Key</b>, but in doing so, got himself badly injured.", {
 		"......Une de nos escouades de Toads a réussi à infiltrer la tour des Voyous ;  il a trouvé cette <b>clé</b>, mais il a été gravement blessé.",
 		"......Uno de nuestros escuadrones Toad logró infiltrarse en la Torre Bully;  encontró esta <b>llave</b>, pero al hacerlo resultó gravemente herido.",
 		"......Una delle nostre squadriglie di Toad è riuscita a infiltrarsi nella Torre dei Bulli;  ha trovato questa <b>Chiave</b>, ma così facendo si è ferito gravemente.",
@@ -799,7 +799,7 @@ const LangText langTexts[] = {
 		"......Ieri mi annoiavo, così ho deciso di comprare quel nuovo gioco di Final Fantasy",
 		"......Gestern war mir langweilig, also habe ich mir dieses neue Final-Fantasy-Spiel gekauft",
 	} },
-	{ "......You can continue right towards the gaint Snowman.......", {
+	{ "......You can continue right towards the giant Snowman.......", {
 		"......Tu peux continuer à droite vers le Bonhomme de neige géant.......",
 		"......Puedes seguir a la derecha hacia el muñeco de nieve gigante.......",
 		"......Puoi proseguire a destra verso il Pupazzo di neve gigante.......",
@@ -811,11 +811,11 @@ const LangText langTexts[] = {
 		".....AAaaAAAaaa..... AAaaAAAAaaA!!!!",
 		".....AAaaAAAaaa..... AAaaAAAAaaA!!!!",
 	} },
-	{ ".....Did you know that you could also talk to Toads like me with the Z button?", {
-		".....Tu savais que tu pouvais aussi parler aux Toads comme moi avec le bouton Z ?",
-		".....¿Sabías que también puedes hablar con Toads como yo con el botón Z?",
-		".....Lo sapevi che puoi parlare con i Toad come me anche con il pulsante Z?",
-		".....Wusstest du, dass du mit Toads wie mir auch mit der Z-Taste reden kannst?",
+	{ ".....Did you know that you could also talk to Toads like me with the L button?", {
+		".....Tu savais que tu pouvais aussi parler aux Toads comme moi avec le bouton L ?",
+		".....¿Sabías que también puedes hablar con Toads como yo con el botón L?",
+		".....Lo sapevi che puoi parlare con i Toad come me anche con il pulsante L?",
+		".....Wusstest du, dass du mit Toads wie mir auch mit der L-Taste reden kannst?",
 	} },
 	{ ".....I have no idea where the Secret of the Fortress is...", {
 		".....Je n'ai aucune idée d'où est le secret de la forteresse...",
@@ -919,7 +919,7 @@ const LangText langTexts[] = {
 		"....Aspetto qui da circa 12 ore...",
 		"....Ich warte hier schon seit etwa 12 Stunden...",
 	} },
-	{ "....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-", {
+	{ "....It should really be Final-but-not-really-final-because-we-will-undoubtedly-release-more-and-more-sequels-despite-half-the-", {
 		"....Il devrait vraiment s'appeler Final-mais-pas-vraiment-final-parce-qu'on-sortira-sans-aucun-doute-encore-et-encore-des-suites-alors-que-la-moitié-des-",
 		"....En realidad debería llamarse Final-pero-no-del-todo-final-porque-sin-duda-sacaremos-más-y-más-secuelas-aunque-la-mitad-de-los-",
 		"....Dovrebbe proprio chiamarsi Final-ma-non-proprio-final-perché-senza-dubbio-usciranno-sempre-più-seguiti-nonostante-metà-dei-",
@@ -1009,7 +1009,7 @@ const LangText langTexts[] = {
 		"...Tutti, tranne me e pochi Toad, sono scappati.",
 		"...Alle außer mir und ein paar Toads sind weggelaufen.",
 	} },
-	{ "...And so I decided to sumbit 10 jokes, so that I'd have 10 times more likely to win.", {
+	{ "...And so I decided to submit 10 jokes, so that I'd be 10 times more likely to win.", {
 		"...Alors j'ai décidé d'envoyer 10 blagues, pour avoir 10 fois plus de chances de gagner.",
 		"...Así que decidí enviar 10 chistes, para tener 10 veces más posibilidades de ganar.",
 		"...E così ho deciso di mandare 10 battute, per avere 10 volte più probabilità di vincere.",
@@ -1141,13 +1141,13 @@ const LangText langTexts[] = {
 		"...Cosa... Cosa hai detto?\?",
 		"...Was... Was sagst du?\?",
 	} },
-	{ "...YOUR'RE MY HERO!!", {
+	{ "...YOU'RE MY HERO!!", {
 		"...TU ES MON HÉROS !!",
 		"...¡¡ERES MI HÉROE!!",
 		"...SEI IL MIO EROE!!",
 		"...DU BIST MEIN HELD!!",
 	} },
-	{ "...You dare Challange the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!", {
+	{ "...You dare Challenge the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!", {
 		"...Tu oses défier le tout-puissant <b>MEWTWO</b> dans un Poké-match ?!?!?!",
 		"...¿¡¿¡¿Te atreves a desafiar al todopoderoso <b>MEWTWO</b> a un Poke-combate?!?!?!",
 		"...Osi sfidare l'Onnipotente <b>MEWTWO</b> a una Poké-Lotta?!?!?!",
@@ -1315,7 +1315,7 @@ const LangText langTexts[] = {
 		"<b><i>Eddie: </i></b>Vai là; io resto qui e mi assicuro che Kamek o Bowser non facciano niente al Sole Custode che abbiamo...",
 		"<b><i>Eddie: </i></b>Geh dorthin; ich bleibe hier und passe auf, dass Kamek oder Bowser unserer Insignie der Sonne nichts antun...",
 	} },
-	{ "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a suprise for the Party...", {
+	{ "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a surprise for the Party...", {
 		"<b><i>Eddie : </i></b>C'est plus rapide... T'inquiète, on l'avait fait installer comme surprise pour la fête...",
 		"<b><i>Eddie: </i></b>Es más rápido... Tranquilo, la instalamos como sorpresa para la fiesta...",
 		"<b><i>Eddie: </i></b>È più veloce... Tranquillo, l'abbiamo fatto installare come sorpresa per la Festa...",
@@ -1363,11 +1363,11 @@ const LangText langTexts[] = {
 		"<b><i>Never gonna    Let   you   down!    </b></i>",
 		"<b><i>Never gonna    Let   you   down!    </b></i>",
 	} },
-	{ "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'SHIFT'</b> to switch between the different Fludds you have collected!  Go on!  Press it!", {
-		"<b><i>Oh là là...</b></i>  Avec l'Aérobuse, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'SHIFT'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !",
-		"<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'SHIFT'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!",
-		"<b><i>Oh cielo...</b></i>  Con lo Spruzzoplano non arrivi alla prossima piattaforma!!!\n\n<b>Ma aspetta!!</b>\nPuoi premere <b>'SHIFT'</b> per passare da uno SPLAC 3000 all'altro tra quelli raccolti!  Dai!  Premilo!",
-		"<b><i>Oje...</b></i>  Mit der Schwebe-Düse erreichst du die nächste Plattform nicht!!!\n\n<b>Aber warte!!</b>\nDrücke <b>'SHIFT'</b>, um zwischen den gesammelten Düsen des Dreckweg 08/17 zu wechseln!  Los!  Drück schon!",
+	{ "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'D-Pad Up'</b> to switch between the different Fludds you have collected!  Go on!  Press it!", {
+		"<b><i>Oh là là...</b></i>  Avec l'Aérobuse, tu ne peux pas atteindre la plateforme suivante !!!\n\n<b>Mais attends !!</b>\nTu peux appuyer sur <b>'Haut (croix)'</b> pour changer de buse parmi celles que tu as trouvées !  Vas-y !  Appuie !",
+		"<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'Cruceta arriba'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!",
+		"<b><i>Oh cielo...</b></i>  Con lo Spruzzoplano non arrivi alla prossima piattaforma!!!\n\n<b>Ma aspetta!!</b>\nPuoi premere <b>'Croce su'</b> per passare da uno SPLAC 3000 all'altro tra quelli raccolti!  Dai!  Premilo!",
+		"<b><i>Oje...</b></i>  Mit der Schwebe-Düse erreichst du die nächste Plattform nicht!!!\n\n<b>Aber warte!!</b>\nDrücke <b>'Steuerkreuz hoch'</b>, um zwischen den gesammelten Düsen des Dreckweg 08/17 zu wechseln!  Los!  Drück schon!",
 	} },
 	{ "<b>AAAAAHHHHH!!!!!!!!!!</b>", {
 		"<b>AAAAAHHHHH !!!!!!!!!!</b>",
@@ -1537,7 +1537,7 @@ const LangText langTexts[] = {
 		"Un 3° Toad: Allora è la prima volta in assoluto che Mario ha sventato il Piano di Bowser, non una delle tante volte insignificanti dopo...",
 		"Ein 3. Toad: Dann ist es das allererste Mal, dass Mario Bowsers Plan vereitelt hat, nicht eines der vielen unwichtigen Male danach...",
 	} },
-	{ "A Ghostly Green light glows from the other side of the door, but ithe door won't open.", {
+	{ "A Ghostly Green light glows from the other side of the door, but the door won't open.", {
 		"Une lumière verte fantomatique brille de l'autre côté de la porte, mais la porte ne s'ouvre pas.",
 		"Una luz verde fantasmal brilla al otro lado de la puerta, pero la puerta no se abre.",
 		"Una luce Verde Spettrale brilla dall'altro lato della porta, ma la porta non si apre.",
@@ -1609,7 +1609,7 @@ const LangText langTexts[] = {
 		"Un livello ha da 24 a 999 colonne e da 16 a 999 righe.",
 		"Ein Level ist 24 bis 999 Spalten breit und 16 bis 999 Zeilen hoch.",
 	} },
-	{ "A platform has appeareed.", {
+	{ "A platform has appeared.", {
 		"Une plateforme est apparue.",
 		"Ha aparecido una plataforma.",
 		"È apparsa una piattaforma.",
@@ -1693,7 +1693,7 @@ const LangText langTexts[] = {
 		"E il mio B-neutro sarebbe.....puntini puntini....",
 		"Und mein neutrales B wäre.....Punkt Punkt Punkt....",
 	} },
-	{ "And now thy're all gone!!!", {
+	{ "And now they're all gone!!!", {
 		"Et maintenant ils sont tous partis !!!",
 		"¡¡¡Y ahora ha desaparecido todo!!!",
 		"E ora sono tutti spariti!!!",
@@ -1789,11 +1789,11 @@ const LangText langTexts[] = {
 		"Non sono fantastici gli ascensori?!?!",
 		"Sind Aufzüge nicht toll?!?!",
 	} },
-	{ "Around <i>the Steps</i> lie 8 Red Coins,  but can you even touch them without burning yourself?", {
-		"Autour <i>des marches</i> se trouvent 8 pièces rouges, mais peux-tu seulement les toucher sans te brûler ?",
-		"Alrededor de <i>los escalones</i> hay 8 monedas rojas,  pero ¿puedes siquiera tocarlas sin quemarte?",
-		"Intorno <i>ai Gradini</i> ci sono 8 Monete Rosse,  ma riuscirai a toccarle senza bruciarti?",
-		"Rund um <i>die Stufen</i> liegen 8 Rote Münzen,  aber kannst du sie überhaupt berühren, ohne dich zu verbrennen?",
+	{ "Around the Steps lie 8 Red Coins,  but can you even touch them without burning yourself?", {
+		"Autour des marches se trouvent 8 pièces rouges, mais peux-tu seulement les toucher sans te brûler ?",
+		"Alrededor de los escalones hay 8 monedas rojas,  pero ¿puedes siquiera tocarlas sin quemarte?",
+		"Intorno ai Gradini ci sono 8 Monete Rosse,  ma riuscirai a toccarle senza bruciarti?",
+		"Rund um die Stufen liegen 8 Rote Münzen,  aber kannst du sie überhaupt berühren, ohne dich zu verbrennen?",
 	} },
 	{ "As long as you are reading this sign, the flames cannot touch you.\n\nYep... It doesn't make sense, but it works.", {
 		"Tant que tu lis ce panneau, les flammes ne peuvent pas te toucher.\n\nOui... Ça n'a aucun sens, mais ça marche.",
@@ -1969,12 +1969,6 @@ const LangText langTexts[] = {
 		"Villa di Boo",
 		"Buu Huus Villa",
 	} },
-	{ "Bosers Trap 2", {
-		"Piège de Bowser 2",
-		"La trampa de Bowser 2",
-		"Trappola di Bowser 2",
-		"Bowsers Falle 2",
-	} },
 	{ "Boss Fight 1", {
 		"Boss 1",
 		"Jefe 1",
@@ -2029,7 +2023,7 @@ const LangText langTexts[] = {
 		"Castello di Bowser",
 		"Bowsers Schloss",
 	} },
-	{ "Bowser's Castle\n(The Final Challange)", {
+	{ "Bowser's Castle\n(The Final Challenge)", {
 		"Château de Bowser\n(L'épreuve finale)",
 		"Castillo de Bowser\n(El desafío final)",
 		"Castello di Bowser\n(La Sfida Finale)",
@@ -2071,6 +2065,12 @@ const LangText langTexts[] = {
 		"La Trappola di Bowser\n(Nel Mondo Oscuro)",
 		"Bowsers Falle\n(In der dunklen Welt)",
 	} },
+	{ "Bowser's Trap 2", {
+		"Piège de Bowser 2",
+		"La trampa de Bowser 2",
+		"Trappola di Bowser 2",
+		"Bowsers Falle 2",
+	} },
 	{ "Bowser:    ......You have 2 Days left to decide............", {
 		"Bowser :    ......Vous avez 2 jours pour vous décider............",
 		"Bowser:    ......Tenéis 2 días para decidir............",
@@ -2095,7 +2095,7 @@ const LangText langTexts[] = {
 		"Bowser:  ... ...  La Fine è giunta, inutile mucchio di fanghiglia pixelata...",
 		"Bowser:  ... ...  Das Ende ist gekommen, du wertloser Haufen verpixelter Schlamm...",
 	} },
-	{ "Bowser:  ... ...  Your entire World will meet it's firey demise!!!", {
+	{ "Bowser:  ... ...  Your entire World will meet its fiery demise!!!", {
 		"Bowser :  ... ...  Votre monde tout entier va périr dans les flammes !!!",
 		"Bowser:  ... ...  ¡¡¡Todo tu mundo encontrará su ardiente final!!!",
 		"Bowser:  ... ...  Il vostro intero Mondo farà una fine infuocata!!!",
@@ -2263,7 +2263,7 @@ const LangText langTexts[] = {
 		"Bowser: ...Allora finalmente sei arrivato...",
 		"Bowser: ...Da bist du also endlich...",
 	} },
-	{ "Bowser: ...THE Meteor of Ultamite Destruction that, in 2 days, will Crash into the Castle....", {
+	{ "Bowser: ...THE Meteor of Ultimate Destruction that, in 2 days, will Crash into the Castle....", {
 		"Bowser : ...LE Météore de la Destruction Ultime qui, dans 2 jours, s'écrasera sur le château....",
 		"Bowser: ...EL Meteorito de la Destrucción Definitiva, que dentro de 2 días se estrellará contra el castillo....",
 		"Bowser: ...IL Meteorite della Distruzione Totale che, tra 2 giorni, si Schianterà sul Castello....",
@@ -2755,7 +2755,7 @@ const LangText langTexts[] = {
 		"Congratulazioni!  Hai tutte le Monete stella di Super Mario 63, quindi la tua ricompensa è l'ingresso nella <b>Stanza Fungo</b>!  Cordialmente, Runouw....",
 		"Glückwunsch!  Du hast alle Sternmünzen in Super Mario 63, deine Belohnung ist also der Zutritt zum <b>Pilz-Raum</b>!  Mit freundlichen Grüßen, Runouw....",
 	} },
-	{ "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....", {
+	{ "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can get the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....", {
 		"Félicitations ! Tu as débloqué tous les Soleils du jeu sauf un.  Mais je doute que tu trouves le dernier.  Il est si bien caché qu'il faudra pouvoir sauter par-dessus des cascades pour l'avoir.  Oh, au fait, le canon devant le château est débloqué....",
 		"¡Enhorabuena! Te falta solo 1 Sol para tenerlos todos.  Pero dudo que consigas el último.  Está tan bien escondido que tendrás que saltar por encima de cascadas para conseguirlo.  Ah, por cierto, el cañón de fuera del castillo está desbloqueado....",
 		"Congratulazioni! Ti manca solo 1 Sole Custode per averli tutti.  Ma dubito che riuscirai a prendere l'ultimo Sole Custode.  È nascosto così bene che dovrai saper saltare sopra le Cascate per prenderlo.  Ah, a proposito, il Cannone fuori dal Castello è sbloccato....",
@@ -2893,13 +2893,13 @@ const LangText langTexts[] = {
 		"Deserto e colline",
 		"Wüste und Hügel",
 	} },
-	{ "Did you know that by pressing X, you can preform a Spin Attack?", {
+	{ "Did you know that by pressing X, you can perform a Spin Attack?", {
 		"Tu savais qu'en appuyant sur X, tu peux faire une attaque toupie ?",
 		"¿Sabías que pulsando X puedes hacer un Ataque Giratorio?",
 		"Lo sapevi che premendo X puoi fare un Attacco Rotante?",
 		"Wusstest du, dass du mit X eine Drehattacke ausführen kannst?",
 	} },
-	{ "Did you know that jumping ontop of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>...", {
+	{ "Did you know that jumping on top of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>...", {
 		"Tu savais que sauter sur la tête d'un Bill Balle peut le détruire ?  Mais surtout, ça te donne aussi un <b>élan vers le haut</b>...",
 		"¿Sabías que saltar sobre la cabeza de un Bill Bala puede destruirlo?  Pero, lo que es más importante, también te da un <b>impulso hacia arriba</b>...",
 		"Lo sapevi che saltando sulla testa di un Pallottolo Bill puoi distruggerlo?  Ma soprattutto, ti dà anche una <b>spinta verso l'alto</b>...",
@@ -2911,11 +2911,11 @@ const LangText langTexts[] = {
 		"Lo sapevi che c'è un passaggio segreto vicino al quadro di Terra Innevata?",
 		"Wusstest du, dass es einen Geheimgang beim Gemälde von Frostbeulen Frust gibt?",
 	} },
-	{ "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Firey Castle, over a Sea of Lava 100 miles wide!", {
+	{ "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Fiery Castle, over a Sea of Lava 100 miles wide!", {
 		"Tu savais que toucher les flammes ou la lave te fait rebondir très haut ?  Bon, tu le sais sûrement déjà, puisque tu es sur cette plateforme dans un château de feu, au-dessus d'une mer de lave de 150 km de large !",
 		"¿Sabías que tocar llamas o lava te hace rebotar muy alto?  Bueno, seguramente ya lo sabes, porque estás sobre esta plataforma de un castillo en llamas, ¡encima de un mar de lava de 100 millas de ancho!",
 		"Lo sapevi che toccando Fiamme o Lava rimbalzi altissimo?  Beh, probabilmente sì, visto che sei su questa piattaforma in un Castello Infuocato, sopra un Mare di Lava largo 100 miglia!",
-		"Wusstest du, dass du von Flammen oder Lava richtig hoch hochspringst?  Na ja, das weißt du wohl schon, denn du stehst auf dieser Plattform in einem Feuerschloss über einem 100 Meilen breiten Lavameer!",
+		"Wusstest du, dass du von Flammen oder Lava richtig hoch springst?  Na ja, das weißt du wohl schon, denn du stehst auf dieser Plattform in einem Feuerschloss über einem 100 Meilen breiten Lavameer!",
 	} },
 	{ "Distance", {
 		"Distance",
@@ -2935,7 +2935,7 @@ const LangText langTexts[] = {
 		"Distanza, su e giù",
 		"Weg, auf und ab",
 	} },
-	{ "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that wheterh or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?", {
+	{ "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that whether or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?", {
 		"Si je sais où est le secret de la montagne ?  Eh bien, c'est un secret ; c'est même tellement secret que le fait que je le sache ou non est aussi un secret !  Au fait, cette discussion doit aussi rester secrète... Compris ?",
 		"¿Que si sé dónde está el Secreto de la montaña?  Bueno, eso es un secreto; de hecho, es tan secreto que ¡si lo sé o no también es un secreto!  Por cierto, esta conversación también debe mantenerse en secreto... ¿Entendido?",
 		"Se so dov'è il Segreto della Montagna?  Beh, è un Segreto, anzi, è talmente segreto che anche se lo so o no è un segreto!  A proposito, anche questa conversazione deve restare segreta... Capito?",
@@ -3079,11 +3079,29 @@ const LangText langTexts[] = {
 		"Eddie: ... La prossima Chiave!?!?!?!?",
 		"Eddie: ... Der nächste Schlüssel!?!?!?!?",
 	} },
+	{ "Eddie: .....Mario will then be able to fly over all those obstacles!!", {
+		"Eddie : .....Alors Mario pourra survoler tous ces obstacles !!",
+		"Edie: .....¡¡Así Mario podrá sobrevolar todos esos obstáculos!!",
+		"Eddie: .....Così Mario potrà volare sopra tutti quegli ostacoli!!",
+		"Eddie: .....Dann kann Mario über all diese Hindernisse fliegen!!",
+	} },
+	{ "Eddie: .....We can use the Super Sling Star that is locked in the uppermost tower!!", {
+		"Eddie : .....On peut utiliser le Super Anneau étoile enfermé dans la plus haute tour !!",
+		"Edie: .....¡¡Podemos usar la Súper Estrella Lanzadora que está encerrada en la torre más alta!!",
+		"Eddie: .....Possiamo usare la Super Stella Lancio chiusa nella torre più alta!!",
+		"Eddie: .....Wir können den Super-Schleuderstern benutzen, der im obersten Turm eingeschlossen ist!!",
+	} },
 	{ "Eddie: .....What Was THAT!?!?!?!?!", {
 		"Eddie : .....C'était QUOI, ÇA !?!?!?!?!",
 		"Eddie: .....¿¡¿¡¿Qué ha sido ESO!?!?!?!",
 		"Eddie: .....Cos'è stato QUELLO!?!?!?!?!",
 		"Eddie: .....Was war DAS!?!?!?!?!",
+	} },
+	{ "Eddie: .....Yes!!!", {
+		"Eddie : .....Oui !!!",
+		"Edie: .....¡¡¡Sí!!!",
+		"Eddie: .....Sì!!!",
+		"Eddie: .....Ja!!!",
 	} },
 	{ "Eddie: Almost every Toad ran away, abandoning the Castle. . .", {
 		"Eddie : Presque tous les Toads se sont enfuis et ont abandonné le château. . .",
@@ -3114,6 +3132,12 @@ const LangText langTexts[] = {
 		"Eddie: ¡Si este estaba ahí tirado, significa que Bowser no los destruyó, sino que solo los dispersó!",
 		"Eddie: Se questo era lì per terra, vuol dire che Bowser non li ha distrutti tutti, li ha solo sparpagliati!",
 		"Eddie: Wenn diese hier einfach so herumlag, hat Bowser sie nicht alle zerstört, sondern nur verstreut!",
+	} },
+	{ "Eddie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!", {
+		"Eddie : Mario, il faut vite récupérer assez de Soleils pour briser le sort et atteindre l'Anneau étoile !!",
+		"Edie: ¡¡Mario, tenemos que darnos prisa y conseguir suficientes Soles para romper el hechizo y llegar a la Estrella Lanzadora!!",
+		"Eddie: Mario, dobbiamo sbrigarci a prendere abbastanza Soli Custodi per spezzare l'incantesimo e raggiungere la Stella Lancio!!",
+		"Eddie: Mario, wir müssen uns beeilen und genug Insignien der Sonne holen, um den Zauber zu brechen und den Schleuderstern zu erreichen!!",
 	} },
 	{ "Eddie: Right after Kamek got you, the battle went completely downhill.", {
 		"Eddie : Juste après que Kamek t'a eu, la bataille a complètement mal tourné.",
@@ -3156,30 +3180,6 @@ const LangText langTexts[] = {
 		"Eddie: ¡¡¡¡Bieeen!!!!  ¡¡¡LO HEMOS CONSEGUIDO!!!",
 		"Eddie: Evviva!!!!  CE L'ABBIAMO FATTA!!!",
 		"Eddie: Juhu!!!!  WIR HABEN ES GESCHAFFT!!!",
-	} },
-	{ "Edie: .....Mario will then be able to fly over all those obstacles!!", {
-		"Eddie : .....Alors Mario pourra survoler tous ces obstacles !!",
-		"Edie: .....¡¡Así Mario podrá sobrevolar todos esos obstáculos!!",
-		"Eddie: .....Così Mario potrà volare sopra tutti quegli ostacoli!!",
-		"Eddie: .....Dann kann Mario über all diese Hindernisse fliegen!!",
-	} },
-	{ "Edie: .....We can use the Super Sling Star that is locked in the uppermost tower!!", {
-		"Eddie : .....On peut utiliser le Super Anneau étoile enfermé dans la plus haute tour !!",
-		"Edie: .....¡¡Podemos usar la Súper Estrella Lanzadora que está encerrada en la torre más alta!!",
-		"Eddie: .....Possiamo usare la Super Stella Lancio chiusa nella torre più alta!!",
-		"Eddie: .....Wir können den Super-Schleuderstern benutzen, der im obersten Turm eingeschlossen ist!!",
-	} },
-	{ "Edie: .....Yes!!!", {
-		"Eddie : .....Oui !!!",
-		"Edie: .....¡¡¡Sí!!!",
-		"Eddie: .....Sì!!!",
-		"Eddie: .....Ja!!!",
-	} },
-	{ "Edie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!", {
-		"Eddie : Mario, il faut vite récupérer assez de Soleils pour briser le sort et atteindre l'Anneau étoile !!",
-		"Edie: ¡¡Mario, tenemos que darnos prisa y conseguir suficientes Soles para romper el hechizo y llegar a la Estrella Lanzadora!!",
-		"Eddie: Mario, dobbiamo sbrigarci a prendere abbastanza Soli Custodi per spezzare l'incantesimo e raggiungere la Stella Lancio!!",
-		"Eddie: Mario, wir müssen uns beeilen und genug Insignien der Sonne holen, um den Zauber zu brechen und den Schleuderstern zu erreichen!!",
 	} },
 	{ "Edit", {
 		"Modifier",
@@ -3272,16 +3272,16 @@ const LangText langTexts[] = {
 		"Dateiauswahl",
 	} },
 	{ "Find %d Star Coins to open these tiles", {
-		"Trouve %d Star Coins pour ouvrir ces tuiles",
-		"Consigue %d Star Coins para abrir estas piezas",
-		"Trova %d Star Coin per aprire queste tessere",
-		"Finde %d Star Coins, um diese Teile zu öffnen",
+		"Trouve %d Pièces Étoiles pour ouvrir ces tuiles",
+		"Consigue %d Monedas Estrella para abrir estas piezas",
+		"Trova %d Monete stella per aprire queste tessere",
+		"Finde %d Sternmünzen, um diese Teile zu öffnen",
 	} },
 	{ "Find 5 Star Coins to open it", {
-		"Trouve 5 Star Coins pour l'ouvrir",
-		"Consigue 5 Star Coins para abrirlo",
-		"Trova 5 Star Coin per aprirlo",
-		"Finde 5 Star Coins, um ihn zu öffnen",
+		"Trouve 5 Pièces Étoiles pour l'ouvrir",
+		"Consigue 5 Monedas Estrella para abrirlo",
+		"Trova 5 Monete stella per aprirlo",
+		"Finde 5 Sternmünzen, um ihn zu öffnen",
 	} },
 	{ "Find the Hidden 8 Red-Coins in the Mansion", {
 		"Trouve les 8 pièces rouges cachées dans le manoir",
@@ -3439,11 +3439,11 @@ const LangText langTexts[] = {
 		"Mattoni grigi",
 		"Graue Ziegel",
 	} },
-	{ "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with Minus)", {
-		"Ha ha ! Tu ne verras jamais ce qui t'attend ! (Essaie d'éloigner la caméra avec Moins)",
-		"¡Ja, ja! ¡Nunca verás lo que tienes delante! (Prueba a alejar la cámara con Menos)",
-		"Ah Ah! Non vedrai mai cosa ti aspetta! (Prova ad allontanare la Telecamera con Meno)",
-		"Ha Ha! Du wirst nie sehen, was vor dir liegt! (Zoom die Kamera mit Minus heraus)",
+	{ "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with R-Stick ↓)", {
+		"Ha ha ! Tu ne verras jamais ce qui t'attend ! (Essaie d'éloigner la caméra avec R-Stick ↓)",
+		"¡Ja, ja! ¡Nunca verás lo que tienes delante! (Prueba a alejar la cámara con R-Stick ↓)",
+		"Ah Ah! Non vedrai mai cosa ti aspetta! (Prova ad allontanare la Telecamera con R-Stick ↓)",
+		"Ha Ha! Du wirst nie sehen, was vor dir liegt! (Zoom die Kamera mit R-Stick ↓ heraus)",
 	} },
 	{ "Haha!!  You can't knock me off this platform now that I have Bowser's Shine Sprite!", {
 		"Haha !!  Tu ne peux pas me faire tomber de cette plateforme maintenant que j'ai le Soleil de Bowser !",
@@ -3486,6 +3486,12 @@ const LangText langTexts[] = {
 		"Cueva Laberinto Brumosa - Gas",
 		"Grotta Labirinto - Nebbia",
 		"Grüne Giftgrotte - Nebel",
+	} },
+	{ "Hazy Maze Cave:\nSecret of the Lake", {
+		"Caverne Brumeuse :\nLe secret du lac",
+		"Cueva Laberinto Brumosa:\nEl secreto del lago",
+		"Grotta Labirinto:\nIl Segreto del Lago",
+		"Grüne Giftgrotte:\nDas Geheimnis des Sees",
 	} },
 	{ "He <i>'Claims'</i> that there is a secret passage that leads to this room.", {
 		"Il <i>« prétend »</i> qu'un passage secret mène à cette salle.",
@@ -3541,11 +3547,11 @@ const LangText langTexts[] = {
 		"Colline e oceano",
 		"Hügel und Meer",
 	} },
-	{ "Hint: Press Z in the air to ground pound!", {
-		"Astuce : appuie sur Z en l'air pour faire une charge au sol !",
-		"Pista: ¡Pulsa Z en el aire para dar un culetazo!",
-		"Suggerimento: Premi Z in aria per fare lo schianto a terra!",
-		"Tipp: Drücke Z in der Luft für eine Stampfattacke!",
+	{ "Hint: Press L in the air to ground pound!", {
+		"Astuce : appuie sur L en l'air pour faire une charge au sol !",
+		"Pista: ¡Pulsa L en el aire para dar un culetazo!",
+		"Suggerimento: Premi L in aria per fare lo schianto a terra!",
+		"Tipp: Drücke L in der Luft für eine Stampfattacke!",
 	} },
 	{ "Hover", {
 		"Aérobuse",
@@ -3624,12 +3630,6 @@ const LangText langTexts[] = {
 		"A la caza de monedas rojas",
 		"A caccia di Monete Rosse",
 		"Jagd auf Rote Münzen",
-	} },
-	{ "Hzy Maze Cave:\nSecret of the Lake", {
-		"Caverne Brumeuse :\nLe secret du lac",
-		"Cueva Laberinto Brumosa:\nEl secreto del lago",
-		"Grotta Labirinto:\nIl Segreto del Lago",
-		"Grüne Giftgrotte:\nDas Geheimnis des Sees",
 	} },
 	{ "I am a Toad...", {
 		"Je suis un Toad...",
@@ -3829,17 +3829,17 @@ const LangText langTexts[] = {
 		"Importa da SD",
 		"Von SD importieren",
 	} },
-	{ "In this land, Goomba's and Bob-Ombs have always been rivals.  Ontop of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?", {
+	{ "In this land, Goomba's and Bob-Ombs have always been rivals.  On top of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?", {
 		"Dans ce pays, Goombas et Bob-ombs ont toujours été rivaux.  Au sommet du mont Bob-omb, le Roi attend les challengers, mais les Goombas n'ont jamais été assez forts.  Es-tu prêt à risquer un combat contre le Roi Bob-omb ?",
 		"En esta tierra, los Goombas y los Bob-ombs siempre han sido rivales.  En lo alto del Monte Bob-omb, el Rey espera a cualquier aspirante, pero los Goombas nunca han sido lo bastante fuertes.  ¿Te atreves a arriesgarte a luchar contra el Rey Bob-omb?",
 		"In questa terra, Goomba e Bob-omba sono sempre stati rivali.  In cima al Monte Bob-omba, il Re aspetta qualunque sfidante, ma i Goomba non si sono mai dimostrati abbastanza forti.  Sei pronto a rischiare una Battaglia con Re Bob-omba?",
 		"In diesem Land sind Gumbas und Bob-ombs schon immer Rivalen.  Oben auf dem Bob-omb-Berg wartet der König auf jeden Herausforderer, doch die Gumbas waren nie stark genug.  Wagst du einen Kampf gegen König Bob-omb?",
 	} },
-	{ "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use SHIFT to switch easily.", {
-		"Dans cette énigme, il faut passer souvent de la Turbobuse à la Catabuse ; pour aller plus vite, utilise SHIFT pour changer facilement.",
-		"En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar SHIFT para cambiar fácilmente.",
-		"In questo enigma dovrai passare spesso tra Spruzzoturbo e Spruzzorazzo; per fare prima, puoi usare SHIFT per cambiare facilmente.",
-		"In diesem Rätsel musst du immer wieder zwischen Turbo- und Raketen-Düse wechseln; als Abkürzung kannst du dafür einfach SHIFT benutzen.",
+	{ "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use D-Pad Up to switch easily.", {
+		"Dans cette énigme, il faut passer souvent de la Turbobuse à la Catabuse ; pour aller plus vite, utilise Haut (croix) pour changer facilement.",
+		"En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar Cruceta arriba para cambiar fácilmente.",
+		"In questo enigma dovrai passare spesso tra Spruzzoturbo e Spruzzorazzo; per fare prima, puoi usare Croce su per cambiare facilmente.",
+		"In diesem Rätsel musst du immer wieder zwischen Turbo- und Raketen-Düse wechseln; als Abkürzung kannst du dafür einfach Steuerkreuz hoch benutzen.",
 	} },
 	{ "In: Vertical Hallway\n<- Goomba Pit\nV Side Room\n^ Pit Room", {
 		"Ici : couloir vertical\n<- Fosse aux Goombas\nV Salle latérale\n^ Salle du gouffre",
@@ -3889,7 +3889,7 @@ const LangText langTexts[] = {
 		"Invincibilità",
 		"Unbesiegbarkeit",
 	} },
-	{ "Invisiblility", {
+	{ "Invisibility", {
 		"Invisibilité",
 		"Invisibilidad",
 		"Invisibilità",
@@ -3925,7 +3925,7 @@ const LangText langTexts[] = {
 		"Sembra difficilissimo anche solo RAGGIUNGERLO!",
 		"Es sieht so schwer aus, ihn überhaupt zu ERREICHEN!",
 	} },
-	{ "It seems as if this door leads outside, but unfortunatly, it's locked", {
+	{ "It seems as if this door leads outside, but unfortunately, it's locked", {
 		"On dirait que cette porte mène dehors, mais malheureusement, elle est verrouillée",
 		"Parece que esta puerta da al exterior, pero, por desgracia, está cerrada",
 		"Sembra che questa porta porti fuori, ma purtroppo è chiusa a chiave",
@@ -4045,7 +4045,7 @@ const LangText langTexts[] = {
 		"Kamek:  Non solo conquistarlo, ma farlo proprio saltare in aria con quel Meteorite che vuole evocare!!",
 		"Kamek:  Nicht nur erobern, sondern es tatsächlich mit dem Meteor in die Luft jagen, den er herbeirufen will!!",
 	} },
-	{ "Kamek:  The Orb of Power must've posessed him;  he's trying to destroy the entire planet!!", {
+	{ "Kamek:  The Orb of Power must've possessed him;  he's trying to destroy the entire planet!!", {
 		"Kamek :  L'Orbe de Pouvoir a dû le posséder ;  il essaie de détruire la planète entière !!",
 		"Kamek:  El Orbe del Poder debe de haberle poseído;  ¡¡está intentando destruir el planeta entero!!",
 		"Kamek:  La Sfera del Potere deve averlo posseduto;  sta cercando di distruggere l'intero pianeta!!",
@@ -4075,7 +4075,7 @@ const LangText langTexts[] = {
 		"Kamek: ...",
 		"Kamek: ...",
 	} },
-	{ "Kamek: And now that the meteor is close enough, theres no way to stop it!", {
+	{ "Kamek: And now that the meteor is close enough, there's no way to stop it!", {
 		"Kamek : Et maintenant que le météore est assez proche, impossible de l'arrêter !",
 		"Kamek: ¡Y ahora que el meteorito está lo bastante cerca, ya no hay forma de detenerlo!",
 		"Kamek: E ora che il meteorite è abbastanza vicino, non c'è modo di fermarlo!",
@@ -4141,7 +4141,7 @@ const LangText langTexts[] = {
 		"Kamek: È la Sfera del Potere che vuole distruggere il mondo per sempre!",
 		"Kamek: Es ist die Kugel der Macht, die die Welt für immer zerstören will!",
 	} },
-	{ "Kamek: Mario is lying unconcious outside the Castle; he shouldn't wake up for a few hours.", {
+	{ "Kamek: Mario is lying unconscious outside the Castle; he shouldn't wake up for a few hours.", {
 		"Kamek : Mario gît inconscient devant le château ; il ne devrait pas se réveiller avant quelques heures.",
 		"Kamek: Mario está inconsciente fuera del castillo; no debería despertar en unas cuantas horas.",
 		"Kamek: Mario giace svenuto fuori dal Castello; non dovrebbe svegliarsi per qualche ora.",
@@ -4357,7 +4357,7 @@ const LangText langTexts[] = {
 		"Ci sono arrivato in un altro modo!  Con la STELLA LANCIO!!!",
 		"Auf anderem Weg da hoch gekommen!  Mit dem SCHLEUDERSTERN!!!",
 	} },
-	{ "Make your way across this wacky world of Chronoic Chaos.", {
+	{ "Make your way across this wacky world of Chronic Chaos.", {
 		"Traverse ce monde loufoque du Chaos Chronique.",
 		"Ábrete paso por este mundo chiflado de caos cronológico.",
 		"Attraversa questo mondo pazzo di Caos Cronologico.",
@@ -4477,6 +4477,12 @@ const LangText langTexts[] = {
 		"Il mio B-giù sarebbe \"Fungo\", in cui divento grande e forte per qualche secondo",
 		"Mein B-Unten wäre \"Pilz\", bei dem ich für ein paar Sekunden groß und stark werde",
 	} },
+	{ "My Level", {
+		"Mon niveau",
+		"Mi nivel",
+		"Il mio livello",
+		"Mein Level",
+	} },
 	{ "My best friend, Henry, somehow disappeared in this room,", {
 		"Mon meilleur ami, Henry, a mystérieusement disparu dans cette salle,",
 		"Mi mejor amigo, Henry, desapareció de alguna manera en esta sala,",
@@ -4489,7 +4495,7 @@ const LangText langTexts[] = {
 		"Nome",
 		"Name",
 	} },
-	{ "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.", {
+	{ "Near the Iceblock Maze, Chief Chilly awaits anyone who dares challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.", {
 		"Près du labyrinthe de glace, Givros attend quiconque ose le défier..  Qui sait, la récompense est peut-être un Soleil.",
 		"Cerca del laberinto de hielo, el Jefe Pingüino espera a quien se atreva a desafiarle..  Quién sabe, quizá la recompensa por vencerle sea un Sol.",
 		"Vicino al Labirinto di Ghiaccio, Gran Ghiaccio aspetta chiunque osi sfidarlo..  Chissà, forse la ricompensa per batterlo è un Sole Custode.",
@@ -4681,12 +4687,6 @@ const LangText langTexts[] = {
 		"Oltre 9.000 Anni fa.........",
 		"Vor über 9.000 Jahren.........",
 	} },
-	{ "Peach The Cake for Mario is still sittting in the Fridge?  We'll need heat it up for when Mario gets here....", {
-		"Peach, le gâteau pour Mario est toujours au frigo ?  Il faudra le réchauffer pour l'arrivée de Mario....",
-		"Peach: ¿La tarta de Mario sigue en el frigorífico?  Habrá que calentarla para cuando llegue Mario....",
-		"Peach La Torta per Mario è ancora in Frigo?  Dovremo scaldarla per quando arriva Mario....",
-		"Peach Der Kuchen für Mario steht noch im Kühlschrank?  Wir müssen ihn aufwärmen, bevor Mario kommt....",
-	} },
 	{ "Peach: \"NO!! NOT A FALCON PUNCH!!!   AAAAAAAAAHHHHH!!!!!11!!!!111!\"", {
 		"Peach : « NON !! PAS UN FALCON PUNCH !!!   AAAAAAAAAHHHHH !!!!!11!!!!111! »",
 		"Peach: \"¡¡NO!! ¡¡¡NO, UN FALCON PUNCH NO!!!   ¡¡¡¡AAAAAAAAAHHHHH!!!!!11!!!!111!\"",
@@ -4735,6 +4735,12 @@ const LangText langTexts[] = {
 		"Peach: Grazie, Mario, per avermi salvata...",
 		"Peach: Danke, Mario, dass du mich gerettet hast...",
 	} },
+	{ "Peach: The Cake for Mario is still sitting in the Fridge?  We'll need to heat it up for when Mario gets here....", {
+		"Peach : le gâteau pour Mario est toujours au frigo ?  Il faudra le réchauffer pour l'arrivée de Mario....",
+		"Peach: ¿La tarta de Mario sigue en el frigorífico?  Habrá que calentarla para cuando llegue Mario....",
+		"Peach: La Torta per Mario è ancora in Frigo?  Dovremo scaldarla per quando arriva Mario....",
+		"Peach: Der Kuchen für Mario steht noch im Kühlschrank?  Wir müssen ihn aufwärmen, bevor Mario kommt....",
+	} },
 	{ "Pipe: touch it twice with the arrow to choose where it leads.", {
 		"Tuyau : touche-le 2 fois avec la flèche pour choisir où il mène.",
 		"Tubería: tócala 2 veces con la flecha para elegir adónde lleva.",
@@ -4747,11 +4753,17 @@ const LangText langTexts[] = {
 		"Piattaforme",
 		"Plattformen",
 	} },
-	{ "Point the outer camera at the level's QR code.", {
-		"Vise le QR code du niveau avec l'appareil photo extérieur.",
-		"Apunta la cámara exterior al código QR del nivel.",
-		"Punta la fotocamera esterna sul codice QR del livello.",
-		"Richte die äußere Kamera auf den QR-Code des Levels.",
+	{ "Play level", {
+		"Jouer",
+		"Jugar",
+		"Gioca",
+		"Spielen",
+	} },
+	{ "Point the rear camera at the level's QR code.", {
+		"Vise le QR code du niveau avec la caméra arrière.",
+		"Apunta la cámara trasera al código QR del nivel.",
+		"Punta la fotocamera posteriore sul codice QR del livello.",
+		"Richte die hintere Kamera auf den QR-Code des Levels.",
 	} },
 	{ "Pound / read", {
 		"Charge / lire",
@@ -4837,6 +4849,12 @@ const LangText langTexts[] = {
 		"RAM: %.1f MB app, %.1f MB lineare liberi",
 		"RAM: %.1f MB App, %.1f MB linear frei",
 	} },
+	{ "RUN!!!!", {
+		"FUYEZ !!!!",
+		"¡¡¡¡CORRE!!!!",
+		"CORRI!!!!",
+		"LAUF!!!!",
+	} },
 	{ "Rainbow Ride", {
 		"Course Arc-en-ciel",
 		"Paseo Arcoíris",
@@ -4854,12 +4872,6 @@ const LangText langTexts[] = {
 		"Paseo Arcoíris:\nEl secreto de la torre triangular",
 		"Cammino Arcobaleno:\nIl Segreto della Torre Triangolare",
 		"Regenbogen Raserei:\nDas Geheimnis des Dreiecksturms",
-	} },
-	{ "Raindbow Ride", {
-		"Course Arc-en-ciel",
-		"Paseo Arcoíris",
-		"Cammino Arcobaleno",
-		"Regenbogen Raserei",
 	} },
 	{ "Read ahead: %d ready %d not  %.1f MB", {
 		"Lecture anticipée : %d prêts %d non  %.1f Mo",
@@ -5275,17 +5287,17 @@ const LangText langTexts[] = {
 		"Alcune Monete Rosse sono maledette, quindi ti servirà un po' di Magia Antica per raggiungerne alcune...",
 		"Einige Rote Münzen sind verflucht, du brauchst also uralte Magie, um manche davon zu erreichen...",
 	} },
-	{ "Somehwere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears.", {
-		"Quelque part au-dessus de nous flottent ces 8 pièces bordeaux.  Si tu les récupères toutes, un Soleil apparaît.",
-		"En algún lugar sobre nosotros flotan esas 8 monedas granates.  Si las reúnes todas, aparecerá un Sol.",
-		"Da qualche parte sopra di noi fluttuano quelle 8 monete rossastre.  Se le raccogli tutte, appare un Sole Custode.",
-		"Irgendwo über uns schweben diese 8 rötlichen Münzen.  Wenn du alle sammelst, erscheint eine Insignie der Sonne.",
-	} },
 	{ "Sometimes, a Shine Sprite can break down into 5 Silver Stars and get scattered throughout the land.  You'll have to collect all 5 fragments, to recover it...", {
 		"Parfois, un Soleil se brise en 5 étoiles d'argent qui s'éparpillent dans la région.  Il faut récupérer les 5 fragments pour le reconstituer...",
 		"A veces, un Sol puede romperse en 5 estrellas plateadas que se reparten por toda la zona.  Tendrás que reunir los 5 fragmentos para recuperarlo...",
 		"A volte un Sole Custode può spezzarsi in 5 Stelle d'argento che si sparpagliano per tutta la terra.  Dovrai raccogliere tutti e 5 i frammenti per recuperarlo...",
 		"Manchmal zerfällt eine Insignie der Sonne in 5 Silbersterne, die im ganzen Land verstreut werden.  Du musst alle 5 Bruchstücke sammeln, um sie zurückzuholen...",
+	} },
+	{ "Somewhere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears.", {
+		"Quelque part au-dessus de nous flottent ces 8 pièces bordeaux.  Si tu les récupères toutes, un Soleil apparaît.",
+		"En algún lugar sobre nosotros flotan esas 8 monedas granates.  Si las reúnes todas, aparecerá un Sol.",
+		"Da qualche parte sopra di noi fluttuano quelle 8 monete rossastre.  Se le raccogli tutte, appare un Sole Custode.",
+		"Irgendwo über uns schweben diese 8 rötlichen Münzen.  Wenn du alle sammelst, erscheint eine Insignie der Sonne.",
 	} },
 	{ "Sorry, but Bowser has locked up this passage-way.", {
 		"Désolé, mais Bowser a verrouillé ce passage.",
@@ -5353,7 +5365,7 @@ const LangText langTexts[] = {
 		"Inizio, su e giù",
 		"Start, auf und ab",
 	} },
-	{ "Swing across along the Giant Pendelums to reach this Shine Sprite.", {
+	{ "Swing across along the Giant Pendulums to reach this Shine Sprite.", {
 		"Balance-toi sur les pendules géants pour atteindre ce Soleil.",
 		"Balancéate por los péndulos gigantes para llegar a este Sol.",
 		"Dondola sui Pendoli Giganti per raggiungere questo Sole Custode.",
@@ -5407,7 +5419,7 @@ const LangText langTexts[] = {
 		"Grazie!!!",
 		"Danke!!!",
 	} },
-	{ "That Blue-Brick tower t0 the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...", {
+	{ "That Blue-Brick tower to the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...", {
 		"Cette tour de briques bleues à droite a un petit rebord plein de secrets, mais il est trop haut sans la Catabuse...",
 		"Esa torre de ladrillos azules de la derecha tiene un pequeño saliente lleno de secretos, pero está demasiado alto para llegar sin el ACUAC Cohete...",
 		"Quella torre di Mattoni Blu a destra ha una piccola sporgenza piena di segreti, ma è troppo alta da raggiungere senza lo Spruzzorazzo...",
@@ -5419,7 +5431,7 @@ const LangText langTexts[] = {
 		"Quel Toad laggiù vicino al quadro del Monte Gigante...",
 		"Der Toad da drüben beim Gemälde von Fliegenpilz Fiasko...",
 	} },
-	{ "That clock over there is unsually large....", {
+	{ "That clock over there is unusually large....", {
 		"Cette horloge là-bas est anormalement grande....",
 		"Ese reloj de ahí es inusualmente grande....",
 		"Quell'orologio laggiù è insolitamente grande....",
@@ -5437,7 +5449,7 @@ const LangText langTexts[] = {
 		"Il <b>Calore Intenso</b> dentro il Vulcano è troppo per lo SPLAC 3000;  l'acqua sta evaporando.",
 		"Die <b>große Hitze</b> im Vulkan ist zu viel für den Dreckweg 08/17;  das Wasser verdampft.",
 	} },
-	{ "The Ancent Pyramid of Shifting Sand Land is the burial site of the Koopa Pharoah, Yuuzgonadai.", {
+	{ "The Ancient Pyramid of Shifting Sand Land is the burial site of the Koopa Pharaoh, Yuuzgonadai.", {
 		"L'ancienne pyramide des Sables Trop Mouvants est le tombeau du pharaon Koopa, Yuuzgonadai.",
 		"La antigua pirámide de la Tierra de Arenas Movedizas es el lugar de enterramiento del faraón Koopa, Yuuzgonadai.",
 		"L'Antica Piramide del Deserto Ingoiatutto è il luogo di sepoltura del Faraone Koopa, Yuuzgonadai.",
@@ -5587,7 +5599,7 @@ const LangText langTexts[] = {
 		"Il Meteorite",
 		"Der Meteor",
 	} },
-	{ "The Pit of the Pendelums", {
+	{ "The Pit of the Pendulums", {
 		"La fosse aux pendules",
 		"El pozo de los péndulos",
 		"Il Pozzo dei Pendoli",
@@ -5599,7 +5611,7 @@ const LangText langTexts[] = {
 		"Le Monete Rosse della Montagna",
 		"Die Roten Münzen des Berges",
 	} },
-	{ "The Same Toad:   .......Meter of Ultamite Destruction?!?!?!?!?!?", {
+	{ "The Same Toad:   .......Meter of Ultimate Destruction?!?!?!?!?!?", {
 		"Le même Toad :   .......Météore de la Destruction Ultime ?!?!?!?!?!?",
 		"El mismo Toad:   .......¿¡¿¡¿Meteorito de la Destrucción Definitiva?!?!?!?!?!",
 		"Lo Stesso Toad:   .......Meteorite della Distruzione Totale?!?!?!?!?!?",
@@ -6007,13 +6019,13 @@ const LangText langTexts[] = {
 		"Tessere",
 		"Teile",
 	} },
-	{ "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!", {
+	{ "To the East of Snowman's Land sits a majestic sculpture of ice..  But wait!!  There's a Shine Sprite in it!!", {
 		"À l'est du Royaume des Neiges trône une majestueuse sculpture de glace..  Mais attends !!  Il y a un Soleil dedans !!",
 		"Al este de la Tierra del Muñeco de Nieve se alza una majestuosa escultura de hielo..  ¡¡Pero espera!!  ¡¡Hay un Sol dentro!!",
 		"A Est di Terra Innevata si trova una maestosa scultura di ghiaccio..  Ma aspetta!!  C'è un Sole Custode dentro!!",
 		"Östlich von Frostbeulen Frust steht eine majestätische Eisskulptur..  Aber warte!!  Da ist eine Insignie der Sonne drin!!",
 	} },
-	{ "To use a Sling Star, jump in and preform the Spin Attack to blast off!", {
+	{ "To use a Sling Star, jump in and perform the Spin Attack to blast off!", {
 		"Pour utiliser un Anneau étoile, saute dedans et fais l'attaque toupie pour décoller !",
 		"Para usar una Estrella Lanzadora, métete dentro y haz el Ataque Giratorio para salir disparado.",
 		"Per usare una Stella Lancio, saltaci dentro e fai l'Attacco Rotante per decollare!",
@@ -6481,7 +6493,7 @@ const LangText langTexts[] = {
 		"SÌ!!!!",
 		"JA!!!!",
 	} },
-	{ "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting yiou barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!", {
+	{ "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting you barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!", {
 		"Youpi ! La Turbobuse ! Il te permet de foncer à travers les ennemis en les écartant, pour passer en force des endroits très difficiles.  Et le meilleur, c'est que tu es (presque) invincible !",
 		"¡Bien! ¡ACUAC Turbo! El ACUAC Turbo te permite embestir a los enemigos y quitarlos de en medio;  así puedes atravesar zonas que de otro modo serían muy difíciles.  ¡Y lo mejor es que eres (casi) invencible!",
 		"Evviva! Lo Spruzzoturbo! Lo Spruzzoturbo ti fa sfrecciare tra i nemici, spazzandoli via;  così puoi sfondare punti altrimenti difficilissimi.  E il bello è che sei (quasi sempre) invincibile!",
@@ -6691,7 +6703,7 @@ const LangText langTexts[] = {
 		"Ora hai abbastanza Soli Custodi per aprire un'altra porta;  forse questa porterà a Bowser.",
 		"Jetzt hast du genug Insignien der Sonne für eine weitere Tür;  vielleicht führt diese zu Bowser.",
 	} },
-	{ "You see, I found this Sumbit-Your-Joke contest on the internet...", {
+	{ "You see, I found this Submit-Your-Joke contest on the internet...", {
 		"Tu vois, j'ai trouvé ce concours « Envoie ta blague » sur Internet...",
 		"Verás, encontré en internet un concurso de Envía-Tu-Chiste...",
 		"Vedi, ho trovato su internet questo concorso Manda-la-tua-Barzelletta...",

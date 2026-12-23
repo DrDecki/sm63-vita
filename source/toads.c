@@ -183,7 +183,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			say(t, TALK, "Did you know that there is a secret passage near the Snowman's Land painting?");
 		} else if (at(x, y, 345.95f, -30.8f)) {
 			stars = 5;
-			say(t, TALK, "Did you know that by pressing X, you can preform a Spin Attack?");
+			say(t, TALK, "Did you know that by pressing X, you can perform a Spin Attack?");
 			say(t, TALK, "It can be used to launch enemies near you far away, or break blocks in your path.");
 			say(t, TALK, "...But I also heard you could hold the button down while in the air so that you can glide down slower and farther...");
 			say(t, HAPPY, "...making jumping over difficult obstacles much easier, or even possible in the first place!");
@@ -208,7 +208,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			t->walk = true;
 			t->mood = MAD;
 			say(t, CRAZY, "....Oh No!!!!....");
-			say(t, MAD, ".......I was told to deliver this letter to General Pepper, Commander-in-Cheif of the Cornerian Defense Forces.....");
+			say(t, MAD, ".......I was told to deliver this letter to General Pepper, Commander-in-Chief of the Cornerian Defense Forces.....");
 			say(t, CRAZY, "......But I have no idea what a Corneria is!!");
 			say(t, MAD, "......................My only hint was to \"Do a Barrel Roll!\" .................... What does that Mean!?!?!");
 		} else if (at(x, y, -281.4f, -67.9f)) {
@@ -251,7 +251,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			say(t, TALK, "......Yesterday, I was bored, so I decided to buy that new Final Fantasy game");
 			say(t, SHOCKED, "...FFMMDCCCLXXXVIII.... That is the two-thousand eight-hundred and ninety-eighth game in the series!?!?!");
 			say(t, TALK, ".... I thought it was the <b>FINAL</b> Fantasy, meaning the LAST...... <i>EVER</i> .......");
-			say(t, MAD, "....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-");
+			say(t, MAD, "....It should really be Final-but-not-really-final-because-we-will-undoubtedly-release-more-and-more-sequels-despite-half-the-");
 			say(t, MAD, "-games-released-are-spin-offs-of-other-previous-f-f-titles-so-that-the-number-that-represents-this-new-game-is-so-large-that-it-");
 			say(t, MAD, "-it-even-overtakes-the-normal-letter-name-of-final-fantasy-in-terms-of-length-and-number-of-characters Fantasy...");
 			say(t, TALK, "But none the less, I am still enjoying that game thoroughly, so I have no other complaints...");
@@ -393,7 +393,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			t->eddie = true;
 			t->standnext = false;
 			say(t, TALK, "<b><i>Eddie: </i></b>Up this elevator;  actually, you know what, take the Sling Star over there.");
-			say(t, HAPPY, "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a suprise for the Party...");
+			say(t, HAPPY, "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a surprise for the Party...");
 			t->msgs[1].hook = HOOK_EDDIE_SLING;
 			say(t, CRAZY, "<b><i>Eddie: </i></b>..... That is, before Bowser came.");
 			say(t, HAPPY, "<b><i>Eddie: </i></b>Just jump into it and press X to Spin around and blast up to the top!");
@@ -441,7 +441,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			say(t, TALK, "It looks so hard even REACHING him!");
 			say(t, HAPPY, "Let alone pwning him, like you did!");
 			say(t, SMILE, "......");
-			say(t, HAPPY, "...YOUR'RE MY HERO!!");
+			say(t, HAPPY, "...YOU'RE MY HERO!!");
 		} else if (at(x, y, -91.5f, -6.5f)) {
 			stars = 4;
 			if (!game.star[1])
@@ -472,7 +472,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 		sayF(t, TALK, "There was an <b>Invisible Platform</b> here all along;  ...   ..   .... Good-Bye", 0, HOOK_LAB_PLATFORM);
 		sayF(t, TALK, "blah", 0, HOOK_LAB_END);
 	} else if (strcmp(room, "8-E1-1") == 0) {
-		say(t, TALK, ".....Did you know that you could also talk to Toads like me with the Z button?");
+		say(t, TALK, ".....Did you know that you could also talk to Toads like me with the L button?");
 		// M2 is undefined: the talk ends there
 	} else if (strcmp(room, "8-E1-2") == 0) {
 		t->xscale = -1;
@@ -606,8 +606,8 @@ static bool setup(Toad *t, const char *room, float x, float y)
 				return false;
 			t->mood = MAD;
 			say(t, TALK, "I'm kind of sad, right now....");
-			say(t, TALK, "You see, I found this Sumbit-Your-Joke contest on the internet...");
-			say(t, TALK, "...And so I decided to sumbit 10 jokes, so that I'd have 10 times more likely to win.");
+			say(t, TALK, "You see, I found this Submit-Your-Joke contest on the internet...");
+			say(t, TALK, "...And so I decided to submit 10 jokes, so that I'd be 10 times more likely to win.");
 			say(t, TALK, "...But when the results were released....");
 			say(t, MAD, "....Mine didn't get first, in fact, no <b>Pun in Ten did</b>....");
 			sayF(t, HAPPY, ".........................", -1, HOOK_MARIO_NO);
@@ -631,7 +631,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			t->mood = SAD;
 			say(t, MAD, ".... Ugghhh..... You know about the 2008 Economic Crash?");
 			say(t, MAD, "....Well, I had all my money placed in those stocks.....");
-			say(t, CRAZY, "And now thy're all gone!!!");
+			say(t, CRAZY, "And now they're all gone!!!");
 			say(t, MAD, ".......<i>Lousy Bush...</i>");
 		} else {
 			return false;
@@ -653,7 +653,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			t->x += rand() % 30;
 			if (random2(&toaddisp10) != 0)
 				return false;
-			say(t, TALK, "That clock over there is unsually large....");
+			say(t, TALK, "That clock over there is unusually large....");
 			say(t, TALK, "I heard the Princess got it imported over from some strange magical place.");
 			say(t, TALK, "And so the clock has lots of weird, strange properties to it, almost as if there is an entire world inside it!");
 		} else if (at(x, y, -337.25f, -15.3f)) {
@@ -673,7 +673,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			t->xscale = -1;
 			t->mood = SAD;
 			say(t, MAD, "Mwahahahaha!!!! What are you doing in my Lair!?");
-			say(t, CRAZY, "...You dare Challange the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!");
+			say(t, CRAZY, "...You dare Challenge the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!");
 			say(t, MAD, ".......Tremble at the face of my all powerful <i>PSYCHIC ABILITIES!!</i>");
 			sayF(t, MAD, "........I Said <b>Tremble</b>!!!!!              .....For I am MEWTWO!!!!", -1, HOOK_MARIO_NO);
 			sayF(t, CRAZY, "....I COMMAND YOU TO OBEY ME NOW!!!!!!!", -1, HOOK_MARIO_STAND);
@@ -683,7 +683,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			sayF(t, MAD, "...I'LL SHOW YOU!!!!", -1, HOOK_MARIO_STAND);
 			// "ShadowBall": a label after the frames kept in toads.t3x; the "InvertWave" waves aren't drawn
 			sayF(t, NO_LABEL, "<b>.............SHADOW BALL!!!!!!!!!!!!!!!!!!!!!!!!!!!!</b>", -1, HOOK_MARIO_NOO);
-			sayF(t, CONFUSED, "-fatal-error-occured-.........-forced-shut-down-of-system-........-error-M3W2-occured-", -1, HOOK_MARIO_STAND);
+			sayF(t, CONFUSED, "-fatal-error-occurred-.........-forced-shut-down-of-system-........-error-M3W2-occurred-", -1, HOOK_MARIO_STAND);
 			say(t, MAD, "...Aw Darn it.........Not again........ I ran out of <i>Pokemon Power!!</i>");
 			say(t, CRAZY, "....TELEPORT!!!!");
 			sayF(t, CRAZY, " ", -1, HOOK_TELEPORT);
@@ -842,7 +842,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 			sayF(t, SAD, ".......Ah Well.......", -1, HOOK_FACE_RIGHT);
 			sayF(t, SHOCKED, "...<b>Oh!!</b>..... You scared me for a second...", -1, HOOK_FACE_LEFT);
 			say(t, TALK, ".....You can take that Sling Star to get up into the mountains or....");
-			say(t, TALK, "......You can continue right towards the gaint Snowman.......");
+			say(t, TALK, "......You can continue right towards the giant Snowman.......");
 		} else {
 			return false;
 		}
@@ -955,7 +955,7 @@ static bool setup(Toad *t, const char *room, float x, float y)
 				say(t, MAD, "........But with the arrival of these 5 Shine Sprites, somehow the Bullies have turned evil.");
 				say(t, TALK, "............The Bully-Toad War (initials are B.T.W.) started and has been raging on for sometime now....");
 				say(t, HAPPY, "...But I think an end is in sight!!!! You see......");
-				say(t, TALK, "......One of our Toad sqaudrons managed to inflitrate the Bully Tower;  he found this <b>Key</b>, it in doing so, got himself badly injured.");
+				say(t, TALK, "......One of our Toad squadrons managed to infiltrate the Bully Tower;  he found this <b>Key</b>, but in doing so, got himself badly injured.");
 				say(t, TALK, "The Bully's Door is unlocked!  But we don't have anybody else to infiltrate");
 				say(t, TALK, "<b>We need you to finally end this War.</b>\n<i>(Plus, you get to keep the Shine Sprite)</i>");
 			} else if (game.starnum == 2) {
@@ -1629,13 +1629,17 @@ void toadsDraw(float camX, float camY)
 	}
 }
 
-static void drawText(const char *str, float x, float y, float alpha)
+static void drawText(const char *str, const char *all, float x, float y, float alpha)
 {
 	C2D_Text text;
 	C2D_TextParse(&text, textBuf, tr(str));
 	C2D_TextOptimize(&text);
 	// Arial bold 15, #FFFFB3, with a black glow
 	float k = 15 * PT * SCALE, wrap = 286.9f * SCALE;
+#ifdef SM63_VITA
+	wrap = 264 * SCALE;
+	k = portTextScale(all, k, wrap, 55.85f * SCALE);
+#endif
 	u8 a = (u8)(alpha * 255);
 	u32 black = C2D_Color32(0, 0, 0, a);
 	for (int dx = -1; dx <= 1; dx++)
@@ -1667,5 +1671,5 @@ void toadsDrawMessage(void)
 		str[0] = '\n';
 	memcpy(str + pre, shown, n);
 	str[pre + n] = 0;
-	drawText(str, x + (-143.45f + 2) * SCALE, y + (-28.9f + 2) * SCALE, a);
+	drawText(str, shown, x + (-143.45f + 2) * SCALE, y + (-28.9f + 2) * SCALE, a);
 }

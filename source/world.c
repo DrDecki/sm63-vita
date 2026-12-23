@@ -513,7 +513,7 @@ static bool bgNear(int k, const RoomBackground *bg, int i, float midX, float mid
 	}
 	int x = (int)floorf(ox) - bg->origin_x + bg->tiles[i].x;
 	int y = (int)floorf(oy + c13bgTilesY(k)) - bg->origin_y + bg->tiles[i].y;
-	return x + TILE_SIZE > -margin && x < 400 + margin && y + TILE_SIZE > -margin && y < 240 + margin;
+	return x + TILE_SIZE > -margin && x < 400 + VIEW_EXTRA + margin && y + TILE_SIZE > -margin && y < 240 + margin;
 }
 
 // near either view the room may start with: around Mario at (x, y), or on
@@ -711,7 +711,7 @@ bool worldLoad(const Room *r, float x, float y)
 	// what the view will show around Mario, before the first frame (the credits'
 	// courses: their own view, streamed right after)
 	if (!tight)
-		worldStreamTiles(x + r->origin_x - 200, y + r->origin_y - 140, 400, 240, true);
+		worldStreamTiles(x + r->origin_x - VIEW_W / 2, y + r->origin_y - 140, VIEW_W, 240, true);
 	u64 t1 = osGetTime();
 	// StartChar's point: changecourse's (cx, cy), else around Mario
 	loadBackgrounds(r, x, y, courseX || courseY ? courseX : x, courseX || courseY ? courseY : y - 20);
@@ -758,7 +758,7 @@ static void wantView(const Room *r, float camX, float camY, int margin, int prio
 {
 	int mx = margin, my = margin * 2 / 3;
 	for (int i = 0; i < r->tile_count && i < MAX_TILES; i++)
-		if (near(&r->tiles[i], camX - mx, camY - my, camX + 400 + mx, camY + 240 + my))
+		if (near(&r->tiles[i], camX - mx, camY - my, camX + VIEW_W + mx, camY + 240 + my))
 			wantTile(r->tiles[i].name, prio);
 }
 
@@ -1637,7 +1637,7 @@ void worldDrawBackgrounds(int camX, int camY, int viewW, int viewH, float zoom)
 		// CharCode scales them by a part of the zoom, around the middle of the
 		// screen: BGCourse (coursescale-100)/5+100, MidBackground /2, BGCloseCourse /1
 		float s = 1 + (zoom - 1) * bgZoom[k];
-		float hw = 200 / s, hh = 120 / s;
+		float hw = VIEW_W / 2 / s, hh = 120 / s;
 		if (s != 1) {
 			C2D_ViewTranslate(200, 120);
 			C2D_ViewScale(s, s);

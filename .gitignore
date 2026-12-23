@@ -6,3 +6,4 @@ romfs/gfx/
 *.cia
 *.map
 __pycache__/
+build-vita/

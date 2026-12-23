@@ -8,7 +8,7 @@ const Hint hints[] = {
 	{"8-E1-1", 702.613, -12.5764, 798.387, 102.276, HINT_ALWAYS, "(Hint:  Jumping twice in a row makes you jump higher)"},
 	{"8-E1-1", 1204.26, -70.9768, 1611.64, 44.9768, HINT_ALWAYS, "(Hint:  If you get hurt, collect 5 coins to heal 1 health)"},
 	{"8-E1-1-2", 662.36, 104.801, 1102.54, 292.499, HINT_ALWAYS, "(Hint: Press <b>UP</b> to swim upwards)"},
-	{"8-E1-2", 729.924, -296.852, 854.276, -136.148, HINT_ALWAYS, "(Hint: Press <b>C</b> to use Fludd)"},
+	{"8-E1-2", 729.924, -296.852, 854.276, -136.148, HINT_ALWAYS, "(Hint: Press <b>R</b> to use Fludd)"},
 	{"9-07", 60.3467, -170.649, 296.753, 17.0488, HINT_ALWAYS, "(Remember: <b>X</b> is Spin Attack, and <b>DOWN</b> while airborne dives forward)"},
 };
 

@@ -16,9 +16,17 @@ const u32 controlButtons[] = {
 };
 const int controlButtonCount = sizeof(controlButtons) / sizeof(controlButtons[0]);
 static const char *const buttonNames[] = {
+#ifdef SM63_VITA
+	"\1", "\2", "\3", "\4", "L", "R", "R-Stick ↓", "R-Stick ↑", "SELECT",
+#else
 	"A", "B", "X", "Y", "L", "R", "ZL", "ZR", "SELECT",
+#endif
 	"D-Pad Up", "D-Pad Down", "D-Pad Left", "D-Pad Right",
+#ifdef SM63_VITA
+	"L-Stick ↑", "L-Stick ↓", "L-Stick ←", "L-Stick →",
+#else
 	"C-Pad Up", "C-Pad Down", "C-Pad Left", "C-Pad Right",
+#endif
 };
 static const char *const names[CT_COUNT] = {
 	"Walk left", "Walk right", "Up (doors)", "Down (dive)",

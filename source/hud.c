@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include "lang.h"
 #include "hud.h"
+#include "camera.h"
 #include "hud_sprites.h"
 #include "coins.h"
 #include "objects.h"
@@ -312,11 +313,12 @@ static void drawCounters(int coins, float screenW)
 	rowCounter(55.3f, 136.65f, game.starCoins);
 
 	// coins, top right
+	float coinsX = right + (VIEW_EXTRA ? 5 : 0);
 	if (countersSpin >= 0)
-		coinsDrawIconFrame(right + 342.65f, ROW_Y + 0.35f, countersSpin, countersAlpha);
+		coinsDrawIconFrame(coinsX + 342.65f, ROW_Y + 0.35f, countersSpin, countersAlpha);
 	else
-		coinsDrawIcon(right + 342.65f, ROW_Y + 0.35f);
-	rowCounter(right + 282.8f, right + 364.15f, coins);
+		coinsDrawIcon(coinsX + 342.65f, ROW_Y + 0.35f);
+	rowCounter(coinsX + 282.8f, coinsX + 364.15f, coins);
 
 	// "Redcoins and Silver Stars appear HUD clip" (its y -12.05 is ROW_Y here):
 	// frame 1 the red coins, then the Silver Stars a line lower; frame 2 the
@@ -345,7 +347,7 @@ static void drawLives(float screenW)
 	if (game.shines == 0)
 		return;
 	// on the same line as the other counters, like they are moved here
-	float x = 306.35f + (screenW - 450) * 0.75f;
+	float x = 306.35f + (screenW - 450) * 0.75f - (VIEW_EXTRA ? 4 : 0);
 	C2D_ImageTint t;
 	C2D_AlphaImageTint(&t, countersAlpha);
 	piece(HUD_LIVES, x - 38.85f, ROW_Y - 8, countersAlpha < 1 ? &t : NULL);

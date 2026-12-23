@@ -2,6 +2,7 @@
 #define LDMENU_H
 
 #include <3ds.h>
+#include <citro2d.h>
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -26,5 +27,6 @@ void ldmenuShow(int slot);
 void ldmenuSay(const char *s);
 // the designer's button in Extras: (x, y) in the menu's coordinates
 void ldmenuButton(bool open, float x, float y, float scale, float rot);
+void ldPlayButton(C2D_TextBuf buf, float x, float y, float w, float h);
 
 #endif

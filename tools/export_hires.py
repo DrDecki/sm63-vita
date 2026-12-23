@@ -11,13 +11,17 @@ ones of rooms.c: draw a tile at (x, y) with its size divided by <scale>. A tile 
 256 * <scale> pixels, which has to be a whole number.
 
 What the original draws with shapes gets sharper. What it has as bitmaps (most
-characters, blocks, trees) has no bigger version in the source release, those are
-only scaled. Nothing in <project_dir> is changed.
+characters, blocks, trees) has no bigger version in the source release, the edges
+of those are smoothed (vita/tools/smooth.py). Nothing in <project_dir> is changed.
 """
 import io, multiprocessing, os, re, sys
+import cairo
+import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vita', 'tools'))
+import smooth
 import export_rooms as E
 import xflrender as X
 from export_decor import BG816
@@ -100,6 +104,27 @@ def draw_layer(xfl, room, layer, bounds, frame, scale):
     return draw(xfl, room, name, bounds, X.LAYER_FRAMES.get(room + layer) if frame is None else frame, scale)
 
 
+class SmoothXFL(X.XFL):
+    def image(self, name):
+        new = name not in self.imgcache
+        img = super().image(name)
+        if new and img is not None and img.get_format() in (cairo.FORMAT_ARGB32, cairo.FORMAT_RGB24):
+            img.flush()
+            w, h = img.get_width(), img.get_height()
+            a = np.ndarray((h, w, 4), np.uint8, img.get_data(), strides=(img.get_stride(), 4, 1)).astype(np.uint16)
+            if img.get_format() == cairo.FORMAT_RGB24:
+                a[..., 3] = 255
+            k = np.maximum(a[..., 3:], 1)
+            a = smooth.twice(np.dstack([np.minimum(255, (a[..., 2::-1] * 255 + k // 2) // k), a[..., 3]]), True).astype(np.uint16)
+            a = np.dstack([(a[..., 2::-1] * a[..., 3:] + 127) // 255, a[..., 3]]).astype(np.uint8)
+            img = cairo.ImageSurface(cairo.FORMAT_ARGB32, 2 * w, 2 * h)
+            np.ndarray((2 * h, 2 * w, 4), np.uint8, img.get_data(), strides=(img.get_stride(), 4, 1))[:] = a
+            img.mark_dirty()
+            img.set_device_scale(2, 2)
+            self.imgcache[name] = img
+        return img
+
+
 xfl = None
 
 
@@ -118,7 +143,7 @@ def work(job):
 
 def init(root):
     global xfl
-    xfl = X.XFL(root)
+    xfl = SmoothXFL(root)
 
 
 def main():

@@ -128,7 +128,7 @@
   "es": "\u001b[31mLa sala %s aún no está\u001b[0m\n"
  },
  {
-  "en": " Bowser:  ....THE Meteor of ULTAMITE DESTRUCTION....",
+  "en": " Bowser:  ....THE Meteor of ULTIMATE DESTRUCTION....",
   "es": " Bowser:  ....EL Meteorito de la DESTRUCCIÓN DEFINITIVA...."
  },
  {
@@ -172,10 +172,6 @@
   "es": "(Pista: Golpea este interruptor para abrir las ventanas) "
  },
  {
-  "en": "(Hint: Press <b>C</b> to use Fludd)",
-  "es": "(Pista: Pulsa <b>C</b> para usar el ACUAC)"
- },
- {
   "en": "(Hint: Press <b>UP</b> to swim upwards)",
   "es": "(Pista: Pulsa <b>ARRIBA</b> para nadar hacia arriba)"
  },
@@ -200,7 +196,7 @@
   "es": "*se va corriendo entre risas*"
  },
  {
-  "en": "-fatal-error-occured-.........-forced-shut-down-of-system-........-error-M3W2-occured-",
+  "en": "-fatal-error-occurred-.........-forced-shut-down-of-system-........-error-M3W2-occurred-",
   "es": "-error-fatal-detectado-.........-apagado-forzoso-del-sistema-........-error-M3W2-detectado-"
  },
  {
@@ -404,7 +400,7 @@
   "es": ".......Pero esta arena no parece arena <i>normal</i>.........."
  },
  {
-  "en": ".......I was told to deliver this letter to General Pepper, Commander-in-Cheif of the Cornerian Defense Forces.....",
+  "en": ".......I was told to deliver this letter to General Pepper, Commander-in-Chief of the Cornerian Defense Forces.....",
   "es": ".......Me dijeron que entregara esta carta al general Pepper, comandante en jefe de las Fuerzas de Defensa de Corneria....."
  },
  {
@@ -492,7 +488,7 @@
   "es": "......No, ¡el secreto no está en esta pared!"
  },
  {
-  "en": "......One of our Toad sqaudrons managed to inflitrate the Bully Tower;  he found this <b>Key</b>, it in doing so, got himself badly injured.",
+  "en": "......One of our Toad squadrons managed to infiltrate the Bully Tower;  he found this <b>Key</b>, but in doing so, got himself badly injured.",
   "es": "......Uno de nuestros escuadrones Toad logró infiltrarse en la Torre Bully;  encontró esta <b>llave</b>, pero al hacerlo resultó gravemente herido."
  },
  {
@@ -504,16 +500,12 @@
   "es": "......Ayer estaba aburrido, así que decidí comprarme ese nuevo juego de Final Fantasy"
  },
  {
-  "en": "......You can continue right towards the gaint Snowman.......",
+  "en": "......You can continue right towards the giant Snowman.......",
   "es": "......Puedes seguir a la derecha hacia el muñeco de nieve gigante......."
  },
  {
   "en": ".....AAaaAAAaaa..... AAaaAAAAaaA!!!!",
   "es": ".....¡¡¡¡AAaaAAAaaa..... AAaaAAAAaaA!!!!"
- },
- {
-  "en": ".....Did you know that you could also talk to Toads like me with the Z button?",
-  "es": ".....¿Sabías que también puedes hablar con Toads como yo con el botón Z?"
  },
  {
   "en": ".....I have no idea where the Secret of the Fortress is...",
@@ -584,7 +576,7 @@
   "es": "....Llevo unas 12 horas esperando aquí..."
  },
  {
-  "en": "....It should really be Final-but-not-really-final-because-we-will-undoubtably-release-more-and-more-sequels-despite-half-the-",
+  "en": "....It should really be Final-but-not-really-final-because-we-will-undoubtedly-release-more-and-more-sequels-despite-half-the-",
   "es": "....En realidad debería llamarse Final-pero-no-del-todo-final-porque-sin-duda-sacaremos-más-y-más-secuelas-aunque-la-mitad-de-los-"
  },
  {
@@ -644,7 +636,7 @@
   "es": "...Todos, menos yo y unos pocos Toads, huyeron."
  },
  {
-  "en": "...And so I decided to sumbit 10 jokes, so that I'd have 10 times more likely to win.",
+  "en": "...And so I decided to submit 10 jokes, so that I'd be 10 times more likely to win.",
   "es": "...Así que decidí enviar 10 chistes, para tener 10 veces más posibilidades de ganar."
  },
  {
@@ -732,11 +724,11 @@
   "es": "...¿Qué... Qué dices??"
  },
  {
-  "en": "...YOUR'RE MY HERO!!",
+  "en": "...YOU'RE MY HERO!!",
   "es": "...¡¡ERES MI HÉROE!!"
  },
  {
-  "en": "...You dare Challange the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!",
+  "en": "...You dare Challenge the All Powerful <b>MEWTWO</b> to a Poke-Match?!?!?!",
   "es": "...¿¡¿¡¿Te atreves a desafiar al todopoderoso <b>MEWTWO</b> a un Poke-combate?!?!?!"
  },
  {
@@ -848,7 +840,7 @@
   "es": "<b><i>Eddie: </i></b>Ve allí; yo me quedaré aquí para asegurarme de que ni Kamek ni Bowser le hacen nada al Sol que tenemos..."
  },
  {
-  "en": "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a suprise for the Party...",
+  "en": "<b><i>Eddie: </i></b>It's faster... Don't worry, we had it installed as a surprise for the Party...",
   "es": "<b><i>Eddie: </i></b>Es más rápido... Tranquilo, la instalamos como sorpresa para la fiesta..."
  },
  {
@@ -878,10 +870,6 @@
  {
   "en": "<b><i>Never gonna    Let   you   down!    </b></i>",
   "es": "<b><i>Never gonna    Let   you   down!    </b></i>"
- },
- {
-  "en": "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'SHIFT'</b> to switch between the different Fludds you have collected!  Go on!  Press it!",
-  "es": "<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'SHIFT'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!"
  },
  {
   "en": "<b>AAAAAHHHHH!!!!!!!!!!</b>",
@@ -996,7 +984,7 @@
   "es": "Un 3.er Toad: Entonces es la primerísima vez que Mario frustró el plan de Bowser, no una de las muchas veces sin importancia que vinieron después..."
  },
  {
-  "en": "A Ghostly Green light glows from the other side of the door, but ithe door won't open.",
+  "en": "A Ghostly Green light glows from the other side of the door, but the door won't open.",
   "es": "Una luz verde fantasmal brilla al otro lado de la puerta, pero la puerta no se abre."
  },
  {
@@ -1040,7 +1028,7 @@
   "es": "Una brisa fría recorre el castillo.  ¿Por qué? Porque has abierto una puerta que lleva a un nuevo nivel helado."
  },
  {
-  "en": "A platform has appeareed.",
+  "en": "A platform has appeared.",
   "es": "Ha aparecido una plataforma."
  },
  {
@@ -1064,7 +1052,7 @@
   "es": "Y mi B normal sería.....puntos suspensivos...."
  },
  {
-  "en": "And now thy're all gone!!!",
+  "en": "And now they're all gone!!!",
   "es": "¡¡¡Y ahora ha desaparecido todo!!!"
  },
  {
@@ -1122,10 +1110,6 @@
  {
   "en": "Aren't elevators so fun?!?!",
   "es": "¿¡¿¡A que los ascensores son divertidísimos!?!?"
- },
- {
-  "en": "Around <i>the Steps</i> lie 8 Red Coins,  but can you even touch them without burning yourself?",
-  "es": "Alrededor de <i>los escalones</i> hay 8 monedas rojas,  pero ¿puedes siquiera tocarlas sin quemarte?"
  },
  {
   "en": "As long as you are reading this sign, the flames cannot touch you.\n\nYep... It doesn't make sense, but it works.",
@@ -1208,7 +1192,7 @@
   "es": "Mansión de Boo"
  },
  {
-  "en": "Bosers Trap 2",
+  "en": "Bowser's Trap 2",
   "es": "La trampa de Bowser 2"
  },
  {
@@ -1224,7 +1208,7 @@
   "es": "¡Bowser estaba a punto de experimentar conmigo!  Me alegro tanto de haber escapado antes de que me mutaran..."
  },
  {
-  "en": "Bowser's Castle\n(The Final Challange)",
+  "en": "Bowser's Castle\n(The Final Challenge)",
   "es": "Castillo de Bowser\n(El desafío final)"
  },
  {
@@ -1268,7 +1252,7 @@
   "es": "Bowser:  ... ...  El fin ha llegado, montón inútil de barro pixelado..."
  },
  {
-  "en": "Bowser:  ... ...  Your entire World will meet it's firey demise!!!",
+  "en": "Bowser:  ... ...  Your entire World will meet its fiery demise!!!",
   "es": "Bowser:  ... ...  ¡¡¡Todo tu mundo encontrará su ardiente final!!!"
  },
  {
@@ -1380,7 +1364,7 @@
   "es": "Bowser: ...Así que por fin has llegado..."
  },
  {
-  "en": "Bowser: ...THE Meteor of Ultamite Destruction that, in 2 days, will Crash into the Castle....",
+  "en": "Bowser: ...THE Meteor of Ultimate Destruction that, in 2 days, will Crash into the Castle....",
   "es": "Bowser: ...EL Meteorito de la Destrucción Definitiva, que dentro de 2 días se estrellará contra el castillo...."
  },
  {
@@ -1648,7 +1632,7 @@
   "es": "¡Enhorabuena!  Tienes todas las Monedas Estrella de Super Mario 63, ¡así que tu recompensa es la entrada a la <b>Sala Champiñón</b>!  Atentamente, Runouw...."
  },
  {
-  "en": "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....",
+  "en": "Congratulations! You have unlocked 1 short of Every Shine Sprite in the game.  But I doubt you can get the last Shine Sprite.  It's hidden so well, you'll have to be able to leap over Waterfalls to get it.  Oh, By the way, the Cannon outside the Castle is unlocked....",
   "es": "¡Enhorabuena! Te falta solo 1 Sol para tenerlos todos.  Pero dudo que consigas el último.  Está tan bien escondido que tendrás que saltar por encima de cascadas para conseguirlo.  Ah, por cierto, el cañón de fuera del castillo está desbloqueado...."
  },
  {
@@ -1680,11 +1664,11 @@
   "es": "Modo depuración activado (X+Y en el menú de pausa)"
  },
  {
-  "en": "Did you know that by pressing X, you can preform a Spin Attack?",
+  "en": "Did you know that by pressing X, you can perform a Spin Attack?",
   "es": "¿Sabías que pulsando X puedes hacer un Ataque Giratorio?"
  },
  {
-  "en": "Did you know that jumping ontop of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>...",
+  "en": "Did you know that jumping on top of a Bullet Bill's head can destroy them?  But more importantly, it also gives you a <b>boost upwards</b>...",
   "es": "¿Sabías que saltar sobre la cabeza de un Bill Bala puede destruirlo?  Pero, lo que es más importante, también te da un <b>impulso hacia arriba</b>..."
  },
  {
@@ -1692,11 +1676,11 @@
   "es": "¿Sabías que hay un pasadizo secreto cerca del cuadro de la Tierra del Muñeco de Nieve?"
  },
  {
-  "en": "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Firey Castle, over a Sea of Lava 100 miles wide!",
+  "en": "Did you know that touching Flames or Lava makes you bounce up really high?  Well, you probably already do, since you are standing on this platform in a Fiery Castle, over a Sea of Lava 100 miles wide!",
   "es": "¿Sabías que tocar llamas o lava te hace rebotar muy alto?  Bueno, seguramente ya lo sabes, porque estás sobre esta plataforma de un castillo en llamas, ¡encima de un mar de lava de 100 millas de ancho!"
  },
  {
-  "en": "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that wheterh or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?",
+  "en": "Do I know where the Secret of the Mountain is?  Well, that's a Secret, in fact, it's so much a secret, that whether or not I know it is also a secret!  By the way, this discussion is also to be kept secret... Understand?",
   "es": "¿Que si sé dónde está el Secreto de la montaña?  Bueno, eso es un secreto; de hecho, es tan secreto que ¡si lo sé o no también es un secreto!  Por cierto, esta conversación también debe mantenerse en secreto... ¿Entendido?"
  },
  {
@@ -1828,19 +1812,19 @@
   "es": "Eddie: ¡¡¡¡Bieeen!!!!  ¡¡¡LO HEMOS CONSEGUIDO!!!"
  },
  {
-  "en": "Edie: .....Mario will then be able to fly over all those obstacles!!",
+  "en": "Eddie: .....Mario will then be able to fly over all those obstacles!!",
   "es": "Edie: .....¡¡Así Mario podrá sobrevolar todos esos obstáculos!!"
  },
  {
-  "en": "Edie: .....We can use the Super Sling Star that is locked in the uppermost tower!!",
+  "en": "Eddie: .....We can use the Super Sling Star that is locked in the uppermost tower!!",
   "es": "Edie: .....¡¡Podemos usar la Súper Estrella Lanzadora que está encerrada en la torre más alta!!"
  },
  {
-  "en": "Edie: .....Yes!!!",
+  "en": "Eddie: .....Yes!!!",
   "es": "Edie: .....¡¡¡Sí!!!"
  },
  {
-  "en": "Edie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!",
+  "en": "Eddie: Mario, we must hurry and get enough Shine Sprites to undo the spell and reach the Sling Star!!",
   "es": "Edie: ¡¡Mario, tenemos que darnos prisa y conseguir suficientes Soles para romper el hechizo y llegar a la Estrella Lanzadora!!"
  },
  {
@@ -1932,8 +1916,8 @@
   "es": "¡Genial! ¡Ya tienes Soles suficientes para entrar en la última sala del sótano!  Ojalá Bowser se esconda allí."
  },
  {
-  "en": "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with Minus)",
-  "es": "¡Ja, ja! ¡Nunca verás lo que tienes delante! (Prueba a alejar la cámara con Menos)"
+  "en": "Ha Ha! You'll Never see what's ahead of you! (Try zooming the Camera Out with R-Stick ↓)",
+  "es": "¡Ja, ja! ¡Nunca verás lo que tienes delante! (Prueba a alejar la cámara con R-Stick ↓)"
  },
  {
   "en": "Haha!!  You can't knock me off this platform now that I have Bowser's Shine Sprite!",
@@ -1988,10 +1972,6 @@
   "es": "Récord:  %d"
  },
  {
-  "en": "Hint: Press Z in the air to ground pound!",
-  "es": "Pista: ¡Pulsa Z en el aire para dar un culetazo!"
- },
- {
   "en": "Hover",
   "es": "Flotador"
  },
@@ -2044,7 +2024,7 @@
   "es": "A la caza de monedas rojas"
  },
  {
-  "en": "Hzy Maze Cave:\nSecret of the Lake",
+  "en": "Hazy Maze Cave:\nSecret of the Lake",
   "es": "Cueva Laberinto Brumosa:\nEl secreto del lago"
  },
  {
@@ -2176,12 +2156,8 @@
   "es": "Si tocas un corazón giratorio a gran velocidad, puede curarte...  De hecho, son mejores que las monedas, porque nunca se agotan."
  },
  {
-  "en": "In this land, Goomba's and Bob-Ombs have always been rivals.  Ontop of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?",
+  "en": "In this land, Goomba's and Bob-Ombs have always been rivals.  On top of Mount Bob-Omb, the King awaits any challenger, however, Goomba's have never proved strong enough.  Are you willing enough to risk a Battle with King Bob-Omb?",
   "es": "En esta tierra, los Goombas y los Bob-ombs siempre han sido rivales.  En lo alto del Monte Bob-omb, el Rey espera a cualquier aspirante, pero los Goombas nunca han sido lo bastante fuertes.  ¿Te atreves a arriesgarte a luchar contra el Rey Bob-omb?"
- },
- {
-  "en": "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use SHIFT to switch easily.",
-  "es": "En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar SHIFT para cambiar fácilmente."
  },
  {
   "en": "In: Vertical Hallway\n<- Goomba Pit\nV Side Room\n^ Pit Room",
@@ -2216,7 +2192,7 @@
   "es": "Invencibilidad"
  },
  {
-  "en": "Invisiblility",
+  "en": "Invisibility",
   "es": "Invisibilidad"
  },
  {
@@ -2240,7 +2216,7 @@
   "es": "¡Parece dificilísimo hasta LLEGAR hasta él!"
  },
  {
-  "en": "It seems as if this door leads outside, but unfortunatly, it's locked",
+  "en": "It seems as if this door leads outside, but unfortunately, it's locked",
   "es": "Parece que esta puerta da al exterior, pero, por desgracia, está cerrada"
  },
  {
@@ -2308,7 +2284,7 @@
   "es": "Kamek:  ¡¡No solo conquistarlo, sino hacerlo saltar por los aires con ese meteorito que planea invocar!!"
  },
  {
-  "en": "Kamek:  The Orb of Power must've posessed him;  he's trying to destroy the entire planet!!",
+  "en": "Kamek:  The Orb of Power must've possessed him;  he's trying to destroy the entire planet!!",
   "es": "Kamek:  El Orbe del Poder debe de haberle poseído;  ¡¡está intentando destruir el planeta entero!!"
  },
  {
@@ -2328,7 +2304,7 @@
   "es": "Kamek: ..."
  },
  {
-  "en": "Kamek: And now that the meteor is close enough, theres no way to stop it!",
+  "en": "Kamek: And now that the meteor is close enough, there's no way to stop it!",
   "es": "Kamek: ¡Y ahora que el meteorito está lo bastante cerca, ya no hay forma de detenerlo!"
  },
  {
@@ -2372,7 +2348,7 @@
   "es": "Kamek: ¡Es el Orbe del Poder el que quiere destruir el mundo para siempre!"
  },
  {
-  "en": "Kamek: Mario is lying unconcious outside the Castle; he shouldn't wake up for a few hours.",
+  "en": "Kamek: Mario is lying unconscious outside the Castle; he shouldn't wake up for a few hours.",
   "es": "Kamek: Mario está inconsciente fuera del castillo; no debería despertar en unas cuantas horas."
  },
  {
@@ -2472,7 +2448,7 @@
   "es": "¡Hicimos otra forma de subir!  ¡¡¡Con la ESTRELLA LANZADORA!!!"
  },
  {
-  "en": "Make your way across this wacky world of Chronoic Chaos.",
+  "en": "Make your way across this wacky world of Chronic Chaos.",
   "es": "Ábrete paso por este mundo chiflado de caos cronológico."
  },
  {
@@ -2524,7 +2500,7 @@
   "es": "Mi mejor amigo, Henry, desapareció de alguna manera en esta sala,"
  },
  {
-  "en": "Near the Iceblock Maze, Chief Chilly awaits anyone who darse challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.",
+  "en": "Near the Iceblock Maze, Chief Chilly awaits anyone who dares challenge him..  Who knows, maybe the reward for beating him is a Shine Sprite.",
   "es": "Cerca del laberinto de hielo, el Jefe Pingüino espera a quien se atreva a desafiarle..  Quién sabe, quizá la recompensa por vencerle sea un Sol."
  },
  {
@@ -2562,6 +2538,10 @@
  {
   "en": "OMG!  To the left is a Huge Maze!!  This gonna be so impossible!!  There are enemies, moving platforms, and -- Oh No -- Dead Ends!!!   AHHH!!!",
   "es": "¡¡Madre mía!!  ¡¡A la izquierda hay un laberinto enorme!!  ¡¡Esto va a ser imposible!!  Hay enemigos, plataformas móviles y -- ¡oh, no! -- ¡¡¡callejones sin salida!!!   ¡¡¡AHHH!!!"
+ },
+ {
+  "en": "No",
+  "es": "No"
  },
  {
   "en": "Off",
@@ -2604,7 +2584,7 @@
   "es": "Hace más de 9000 años........."
  },
  {
-  "en": "Peach The Cake for Mario is still sittting in the Fridge?  We'll need heat it up for when Mario gets here....",
+  "en": "Peach: The Cake for Mario is still sitting in the Fridge?  We'll need to heat it up for when Mario gets here....",
   "es": "Peach: ¿La tarta de Mario sigue en el frigorífico?  Habrá que calentarla para cuando llegue Mario...."
  },
  {
@@ -2670,10 +2650,6 @@
  {
   "en": "Rainbow Ride:\nSecret of the Triangle Tower",
   "es": "Paseo Arcoíris:\nEl secreto de la torre triangular"
- },
- {
-  "en": "Raindbow Ride",
-  "es": "Paseo Arcoíris"
  },
  {
   "en": "Red Coins can be tricky, but did you know that they can actually flip you off (the platform)?",
@@ -2836,7 +2812,7 @@
   "es": "Algunas monedas rojas están malditas, así que necesitarás magia antigua para alcanzar algunas de ellas..."
  },
  {
-  "en": "Somehwere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears.",
+  "en": "Somewhere above us floats those 8 maroonish coins.  If you collect all of them, then a Shine Sprite appears.",
   "es": "En algún lugar sobre nosotros flotan esas 8 monedas granates.  Si las reúnes todas, aparecerá un Sol."
  },
  {
@@ -2856,7 +2832,7 @@
   "es": "Moneda Estrella < %d >: %s"
  },
  {
-  "en": "Swing across along the Giant Pendelums to reach this Shine Sprite.",
+  "en": "Swing across along the Giant Pendulums to reach this Shine Sprite.",
   "es": "Balancéate por los péndulos gigantes para llegar a este Sol."
  },
  {
@@ -2884,7 +2860,7 @@
   "es": "¡¡¡Gracias!!!"
  },
  {
-  "en": "That Blue-Brick tower t0 the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...",
+  "en": "That Blue-Brick tower to the right has a small ledge full of secrets, but it's too high to reach without Rocket Fludd...",
   "es": "Esa torre de ladrillos azules de la derecha tiene un pequeño saliente lleno de secretos, pero está demasiado alto para llegar sin el ACUAC Cohete..."
  },
  {
@@ -2892,7 +2868,7 @@
   "es": "Ese Toad de allí, junto al cuadro de la Montaña Altísima..."
  },
  {
-  "en": "That clock over there is unsually large....",
+  "en": "That clock over there is unusually large....",
   "es": "Ese reloj de ahí es inusualmente grande...."
  },
  {
@@ -2904,7 +2880,7 @@
   "es": "El <b>calor intenso</b> del volcán es demasiado para el ACUAC;  el agua se evapora."
  },
  {
-  "en": "The Ancent Pyramid of Shifting Sand Land is the burial site of the Koopa Pharoah, Yuuzgonadai.",
+  "en": "The Ancient Pyramid of Shifting Sand Land is the burial site of the Koopa Pharaoh, Yuuzgonadai.",
   "es": "La antigua pirámide de la Tierra de Arenas Movedizas es el lugar de enterramiento del faraón Koopa, Yuuzgonadai."
  },
  {
@@ -3004,7 +2980,7 @@
   "es": "El meteorito"
  },
  {
-  "en": "The Pit of the Pendelums",
+  "en": "The Pit of the Pendulums",
   "es": "El pozo de los péndulos"
  },
  {
@@ -3012,7 +2988,7 @@
   "es": "Las monedas rojas de la montaña"
  },
  {
-  "en": "The Same Toad:   .......Meter of Ultamite Destruction?!?!?!?!?!?",
+  "en": "The Same Toad:   .......Meter of Ultimate Destruction?!?!?!?!?!?",
   "es": "El mismo Toad:   .......¿¡¿¡¿Meteorito de la Destrucción Definitiva?!?!?!?!?!"
  },
  {
@@ -3216,11 +3192,11 @@
   "es": "Reloj Tic Tac\n(Mini nivel n.º 3)"
  },
  {
-  "en": "To the East of Snowman's Land sits a majestic scuplture of ice..  But wait!!  There's a Shine Sprite in it!!",
+  "en": "To the East of Snowman's Land sits a majestic sculpture of ice..  But wait!!  There's a Shine Sprite in it!!",
   "es": "Al este de la Tierra del Muñeco de Nieve se alza una majestuosa escultura de hielo..  ¡¡Pero espera!!  ¡¡Hay un Sol dentro!!"
  },
  {
-  "en": "To use a Sling Star, jump in and preform the Spin Attack to blast off!",
+  "en": "To use a Sling Star, jump in and perform the Spin Attack to blast off!",
   "es": "Para usar una Estrella Lanzadora, métete dentro y haz el Ataque Giratorio para salir disparado."
  },
  {
@@ -3444,7 +3420,7 @@
   "es": "¡¡¡¡SÍ!!!!"
  },
  {
-  "en": "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting yiou barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!",
+  "en": "Yay! Turbo Fludd! Turbo Fludd lets you dash through enemies, knocking them aside;  letting you barrage through otherwise very difficult spots.  And the best part is that your (for the most part) invincible!",
   "es": "¡Bien! ¡ACUAC Turbo! El ACUAC Turbo te permite embestir a los enemigos y quitarlos de en medio;  así puedes atravesar zonas que de otro modo serían muy difíciles.  ¡Y lo mejor es que eres (casi) invencible!"
  },
  {
@@ -3576,7 +3552,7 @@
   "es": "Ya tienes Soles suficientes para abrir otra puerta;  quizá esta lleve hasta Bowser."
  },
  {
-  "en": "You see, I found this Sumbit-Your-Joke contest on the internet...",
+  "en": "You see, I found this Submit-Your-Joke contest on the internet...",
   "es": "Verás, encontré en internet un concurso de Envía-Tu-Chiste..."
  },
  {
@@ -3861,7 +3837,7 @@
  },
  {
   "en": "Find 5 Star Coins to open it",
-  "es": "Consigue 5 Star Coins para abrirlo"
+  "es": "Consigue 5 Monedas Estrella para abrirlo"
  },
  {
   "en": "No levels yet.",
@@ -3944,8 +3920,8 @@
   "es": "Códigos QR leídos: %d de %d"
  },
  {
-  "en": "Point the outer camera at the level's QR code.",
-  "es": "Apunta la cámara exterior al código QR del nivel."
+  "en": "Point the rear camera at the level's QR code.",
+  "es": "Apunta la cámara trasera al código QR del nivel."
  },
  {
   "en": "B: Cancel",
@@ -4137,7 +4113,7 @@
  },
  {
   "en": "Find %d Star Coins to open these tiles",
-  "es": "Consigue %d Star Coins para abrir estas piezas"
+  "es": "Consigue %d Monedas Estrella para abrir estas piezas"
  },
  {
   "en": "Fire Castle",
@@ -4218,10 +4194,6 @@
  {
   "en": "Yes",
   "es": "Sí"
- },
- {
-  "en": "No",
-  "es": "No"
  },
  {
   "en": "Both sides",
@@ -4534,5 +4506,41 @@
  {
   "en": "Only a picture: the other pipe, with settings, leads somewhere.",
   "es": "Solo es decorado: la otra tubería, la que tiene ajustes, lleva a otro sitio."
+ },
+ {
+  "en": "(Hint: Press <b>R</b> to use Fludd)",
+  "es": "(Pista: Pulsa <b>R</b> para usar el ACUAC)"
+ },
+ {
+  "en": ".....Did you know that you could also talk to Toads like me with the L button?",
+  "es": ".....¿Sabías que también puedes hablar con Toads como yo con el botón L?"
+ },
+ {
+  "en": "<b><i>Oh Dear...</b></i>  With Hover Fludd, you can't reach the next platform!!!\n\n<b>But wait!!</b>\nYou can press <b>'D-Pad Up'</b> to switch between the different Fludds you have collected!  Go on!  Press it!",
+  "es": "<b><i>Vaya...</b></i>  ¡¡¡Con el ACUAC Flotador no llegas a la siguiente plataforma!!!\n\n<b>¡¡Pero espera!!</b>\n¡Puedes pulsar <b>'Cruceta arriba'</b> para cambiar entre los distintos ACUAC que has conseguido!  ¡Vamos!  ¡Púlsalo!"
+ },
+ {
+  "en": "Around the Steps lie 8 Red Coins,  but can you even touch them without burning yourself?",
+  "es": "Alrededor de los escalones hay 8 monedas rojas,  pero ¿puedes siquiera tocarlas sin quemarte?"
+ },
+ {
+  "en": "Hint: Press L in the air to ground pound!",
+  "es": "Pista: ¡Pulsa L en el aire para dar un culetazo!"
+ },
+ {
+  "en": "In this puzzle, you'll need to switch between Turbo and Rocket Fludd repeatedly; so, as a shortcut, you can use D-Pad Up to switch easily.",
+  "es": "En este puzle tendrás que cambiar entre el ACUAC Turbo y el Cohete una y otra vez; así que, como atajo, puedes usar Cruceta arriba para cambiar fácilmente."
+ },
+ {
+  "en": "My Level",
+  "es": "Mi nivel"
+ },
+ {
+  "en": "Play level",
+  "es": "Jugar"
+ },
+ {
+  "en": "RUN!!!!",
+  "es": "¡¡¡¡CORRE!!!!"
  }
 ]

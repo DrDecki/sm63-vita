@@ -1169,7 +1169,7 @@ static void goombossUpdate(Mario *m)
 		return;
 	}
 	if (gb.hp == 1)
-		hintsSet("Hint: Press Z in the air to ground pound!");
+		hintsSet("Hint: Press L in the air to ground pound!");
 	float marioX = m->x - gb.x;
 	float head[4], body[4], f[4], mb[4];
 	gbBox(0.354f, 0.212f, 2.5f, -49.5f, head);

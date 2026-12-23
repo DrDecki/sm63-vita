@@ -84,6 +84,9 @@
 #include "controls.h"
 #include "lang.h"
 #include "bottom.h"
+#ifdef SM63_VITA
+#include <port.h>
+#endif
 
 #define SCREEN_W 400
 #define SCREEN_H 240
@@ -172,7 +175,7 @@ static bool startRoom(const char *id, float x, float y, int facing)
 	starsReset();
 	castleReset();
 	const Room *room = worldRoom();
-	camX = room ? mario.x + room->origin_x - SCREEN_W / 2 : 0;
+	camX = room ? mario.x + room->origin_x - VIEW_W / 2 : 0;
 	camY = room ? mario.y + room->origin_y - SCREEN_H / 2 : 0;
 	camSnap = true;
 	if (!ok)
@@ -516,6 +519,9 @@ int main(void)
 		float frameTime = (float)(now - lastTick) / SYSCLOCK_ARM11;
 		lastTick = now;
 		const float frameTicks = fminf(frameTime, MAX_FRAME_TIME) * TICKS_PER_SECOND;
+#ifdef SM63_VITA
+		portLayout(screen == SCREEN_EDIT ? PORT_EDITOR : PORT_GAME);
+#endif
 		hidScanInput();
 		u32 down = hidKeysDown();
 
@@ -689,7 +695,9 @@ int main(void)
 			C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 			C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
 			C2D_SceneBegin(top);
+#ifndef SM63_VITA
 			ldeditorDrawTop();
+#endif
 			if (bottomBegin())
 				ldeditorDrawBottom();
 			C3D_FrameEnd(0);
@@ -1559,7 +1567,7 @@ int main(void)
 			// Camera Control Boxes), the view (400x240 divided by the zoom) kept
 			// inside the room and out of CamEdge, then smoothed
 			float zoom = cameraScale();
-			float vw = SCREEN_W / zoom, vh = SCREEN_H / zoom;
+			float vw = VIEW_W / zoom, vh = SCREEN_H / zoom;
 			float offX, offY;
 			cameraOffset(&offX, &offY);
 			float chX, chY; // a Sling Star throwing Mario puts him there from the middle
@@ -1649,7 +1657,7 @@ int main(void)
 			// middle of the 450 x 300 stage, all of it on the screen (movie.c, CREDITS_K)
 			float z = crS * SCREEN_H / 300.0f;
 			cameraForceScale(z);
-			viewW = SCREEN_W / z;
+			viewW = VIEW_W / z;
 			viewH = SCREEN_H / z;
 			camX = room->origin_x + crX - viewW / 2;
 			camY = room->origin_y + crY - viewH / 2;
@@ -1668,6 +1676,8 @@ int main(void)
 			float zoom = cameraScale();
 			int vw = (int)ceilf(viewW), vh = (int)ceilf(viewH);
 			worldDrawBackgrounds(cx, cy, vw, vh, zoom);
+			if (VIEW_EXTRA)
+				C2D_ViewTranslate(-VIEW_EXTRA / 2, 0);
 			if (zoom != 1)
 				C2D_ViewScale(zoom, zoom);
 			worldDrawLayer(LAYER_BACK, cx, cy, vw, vh);
@@ -1749,7 +1759,7 @@ int main(void)
 			kingDrawShockwaves(true, cx, cy);
 			doorsDraw(cx, cy, true);
 			starsDrawFront(cx, cy);
-			if (zoom != 1)
+			if (zoom != 1 || VIEW_EXTRA)
 				C2D_ViewReset();
 			// _root.Stats.screenfilter: under the HUD
 			float filter = mansionScreenFilter();
@@ -1760,8 +1770,10 @@ int main(void)
 				movieDraw();
 			} else {
 				hudDraw(&mario, coinsCollected(), SCREEN_W, SCREEN_H);
-				areaTextDraw(SCREEN_W);
-				hintsDraw();
+				if (!paused) {
+					areaTextDraw(SCREEN_W);
+					hintsDraw();
+				}
 				signsDrawPopup();
 				toadsDrawMessage();
 				messageDraw();
