@@ -85,6 +85,8 @@ The VPK contains these libraries, all of them unmodified:
 | [taiHEN](https://github.com/yifanlu/taiHEN) | MIT |
 | [math-neon](https://github.com/Rinnegatamante/math-neon) | MIT |
 
+The smoothing in `vita/tools/smooth.py` is based on [xBRZ](https://sourceforge.net/projects/xbrz/) by Zenju (GPL 3.0).
+
 The port also uses stb_vorbis, zstd ([license](include/zstd/LICENSE)), miniz, quirc ([license](source/qr/LICENSE-quirc.txt)), the QR Code generator by Project Nayuki and the font M PLUS Rounded 1c ([license](vita/font/OFL.txt)).
 
 Mario and all related characters belong to Nintendo. This is a free fan project and has nothing to do with Nintendo or Runouw.
